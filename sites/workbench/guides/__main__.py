@@ -1,48 +1,67 @@
 """Serve the regional guide player on loopback with a verified, read-only study."""
 
 import argparse
+import json
+from hashlib import sha256
 from pathlib import Path
 
-from med_assets.artifacts import POINTER_PREFIX, repo_file
-from med_assets.ultrasound.qualification.assembly import assemble
-from med_assets.ultrasound.qualification.ledger import digest, encode, read
-from med_assets.ultrasound.qualification.report import qualify
-from sites.workbench.qualification import REPO, VIEWER, Workbench, image_type, serve
+from med_assets.artifacts import POINTER_PREFIX, repo_file, unique_keys
+from sites.workbench.regional_player import REPO, VIEWER, Player, image_type, player_assets, serve
 from sites.workbench.volumetric import RegionalBundle
 
 HERE = Path(__file__).parent
 
 
-def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) -> Workbench:
+def read(raw: bytes) -> dict:
+    return json.loads(raw, object_pairs_hook=unique_keys)
+
+
+def selected_sources(presets, catalog: Path, pin: str) -> dict:
+    sources = read(catalog.read_bytes())["sources"]
+    selected = {}
+    for preset in presets:
+        reference = preset["registration"].get("reference")
+        if not isinstance(reference, dict) or not (key := reference.get("primaryClinical")):
+            continue
+        record = sources.get(key)
+        if not record or record["kind"] != "clinical":
+            raise ValueError(f"Missing clinical reference: {key}")
+        selected[key] = record
+    raw = json.dumps(selected, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    if sha256(raw).hexdigest() != pin:
+        raise ValueError("Changed guide reference catalog")
+    return selected
+
+
+def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) -> Player:
     volume = RegionalBundle(study)
     registration = read((HERE.parent / "app/src/cardiac.json").read_bytes())
     guided = read((HERE.parent / "app/src/guided-studies.json").read_bytes())
     if volume.digest != guided["cardiac"]:
         raise ValueError("Use the registered version 2 cardiac study")
-    snapshot, paths = assemble(REPO, inputs)
-    app = Workbench.mount(build, inputs / VIEWER, encode(qualify(snapshot)), paths, volume)
+    app = Player(player_assets(build, inputs / VIEWER, volume), volume)
     raw = repo_file(filling, "filling.json").read_bytes()
-    if digest(raw) != registration["filling"]:
+    if sha256(raw).hexdigest() != registration["filling"]:
         raise ValueError("Different valve study")
     app.assets["api/filling"] = raw
     companion = read(raw)
     for item in [companion["chest"], *companion["valves"]]:
         data = repo_file(filling, item["path"]).read_bytes()
-        if digest(data) != item["fileSha256"]:
+        if sha256(data).hexdigest() != item["fileSha256"]:
             raise ValueError("Changed filling surface or field")
         app.assets["filling/" + item["path"]] = data
 
     catalog = repo_file(inputs, "lessons/ultrasound-anatomy/protocol-views/references.json")
-    sources = read(catalog.read_bytes())["sources"]
+    sources = selected_sources(volume.presets.values(), catalog, guided["references"])
     refs = {}
     for view, preset in volume.presets.items():
         reference = preset["registration"].get("reference")
         if not isinstance(reference, dict):
             continue
         key = reference.get("primaryClinical")
-        record = sources.get(key)
-        if not record or record["kind"] != "clinical":
+        if not key:
             continue
+        record = sources[key]
         # A source can be a ZIP or contact sheet. Use the pinned individual frame.
         pin = record["blobSha256"]
         path = (
@@ -53,7 +72,7 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
         data = path.read_bytes()
         if data.startswith(POINTER_PREFIX):
             raise ValueError(f"Hydrate {path} or supply the verified reference at {media / pin}")
-        if digest(data) != record["blobSha256"]:
+        if sha256(data).hexdigest() != record["blobSha256"]:
             raise ValueError("Reference image changed for " + view)
         resource = "refs/" + view + "." + image_type(data).split("/")[1]
         app.assets[resource] = data
@@ -61,7 +80,7 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
             k: record[k] for k in ("credit", "license", "licenseUrl", "url", "title", "limits")
         }
         refs[view]["image"] = "/" + resource
-    app.assets["api/references"] = encode(refs)
+    app.assets["api/references"] = json.dumps(refs, allow_nan=False).encode()
     return app
 
 

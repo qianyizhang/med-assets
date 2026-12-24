@@ -98,15 +98,6 @@
 .study-strip button { min-height: 2rem; padding: .22rem .55rem; }
 .study-strip button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--mat); }
 
-.volume-reference {
-  display: block;
-  width: 100%;
-  aspect-ratio: 500 / 350;
-  object-fit: contain;
-  background: #080b10;
-  border-radius: .35rem;
-}
-
 .fidelity-options {
   flex-wrap: wrap;
   margin-block: .5rem;

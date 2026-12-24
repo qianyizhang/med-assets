@@ -5,29 +5,30 @@ import type {
 } from '@med-assets/contracts';
 import {
   AcousticEngine, AnatomyScene, ContactSurface, cartesian, gelThickness,
-  orient, scale, unit,
+  scale, unit,
 } from '../../../../packages/ultrasound-runtime/volumetric/index.js';
 import type {
-  Benchmark, ConsoleSettings, ImageWindow, Lesion, Pose, SkinHit, Vec3,
+  ConsoleSettings, Pose, SkinHit, Vec3,
 } from '../../../../packages/ultrasound-runtime/volumetric/index.js';
 import {fetchContract, reviewSession} from './runtime';
 import {workspaceUrl} from './routes';
 import {alignScene,overview} from './regional-camera';
-import {type MountedStudy,contactLimit, regionalManifest, regionalURL} from './volumetric-data';
-import {FidelityControls, openingConsole, previewName} from './fidelity-controls';
+import {type MountedStudy,contactLimit, regionalManifest} from './volumetric-data';
+import guided from './guided-studies.json';
 import consolidated from './consolidated.json';
-import {isGuidedStudy, landmarkGroup, scannerSweep, sweepOpening} from './probe-sweep';
+import {ProbeSweep, isGuidedStudy, landmarkGroup, scannerSweep, sweepOpening} from './probe-sweep';
 import {FidelityEngine} from '../../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js';
+import {drawScan, installRegion, toPose} from './regional-scan';
 import {regionalAssets} from './volumetric-assets';
 import './volumetric.css';
 
-const OFF = {type: 0, center: [0, 0, 0], size: [1, 1, 1]} satisfies Lesion;
 const LABELS = ['Standard B-mode', 'Semantic overlay', 'Transmission map', 'Clean Spatial Twin'];
 const vec = (numbers: number[]): Vec3 => [numbers[0]!, numbers[1]!, numbers[2]!];
-const imageWindow = (numbers: number[]): ImageWindow => [numbers[0]!, numbers[1]!, numbers[2]!, numbers[3]!];
-const toPose = (wire: VolumetricSettings['pose']): Pose => ({
-  ...wire, contact: vec(wire.contact), width: vec(wire.width), beam: vec(wire.beam),
-});
+function previewName(bundle?: string) {
+  if (bundle === guided.cardiac) return 'Guided study · Fetal heart';
+  if (bundle === guided.combined) return 'Guided study · Combined';
+  return 'Regional study';
+}
 
 function Setup() {
   return <section className="section-block volumetric-setup">
@@ -53,19 +54,6 @@ function Range({label, value, suffix, min, max, step, change}: {
 function defaultSettings(preset: VolumetricPreset): VolumetricSettings {
   return {pose: preset.pose, console: preset.console, windowMm: preset.windowMm,
     seed: preset.seed, patchId: preset.patchId, variantId: preset.variantId};
-}
-
-function lesionFor(region: VolumetricRegion, settings: VolumetricSettings): Lesion {
-  const patch = region.patches.find(row => row.id === settings.patchId);
-  if (patch) return {type: 5, patchId: patch.id, center: vec(patch.center ?? OFF.center),
-    size: vec(patch.size ?? OFF.size)};
-  if (settings.analytic) {
-    const anchorId = settings.analytic === 'cyst' ? 'breast-cyst' : 'calculus-decubitus';
-    const target = region.patches.find(row => row.id === anchorId);
-    return {type: settings.analytic === 'cyst' ? 6 : 4, center: vec(target?.center ?? region.cameraCenter),
-      size: settings.analytic === 'cyst' ? [5, 4.5, 5.6] : [4, 4, 4]};
-  }
-  return OFF;
 }
 
 type Surfaces = Awaited<ReturnType<ReturnType<typeof regionalAssets>['load']>>['displays'];
@@ -105,7 +93,6 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   const scanCanvas = useRef<HTMLCanvasElement>(null);
   const twinCanvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Viewer | undefined>(undefined);
-  const lastDraw = useRef<(() => void) | undefined>(undefined);
   const limit = contactLimit(preset.registration);
   const path = region.sweeps.find(item => item.id === preset.id);
   const sweep = path && scannerSweep(path);
@@ -113,34 +100,24 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
     if (saved) return saved;
     const initial = defaultSettings(preset);
     if (!fidelity || !sweep) return initial;
-    const bundle = reviewSession?.volumetric;
-    const opening = sweepOpening(preset, sweep) ?? {console: openingConsole(bundle, preset)};
-    return {...initial, ...opening};
+    return {...initial, ...sweepOpening(preset, sweep)};
   });
   const [angles, setAngles] = useState({tilt: 0, rock: 0, rotate: 0});
   const [status, setStatus] = useState('');
-  const [timing, setTiming] = useState<Benchmark>();
   const [saving, setSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState('');
   const saveRequest = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => saveRequest.current?.abort(), []);
-  const [benchmarking, setBenchmarking] = useState(false);
   const [ready, setReady] = useState(false);
   const [retry, setRetry] = useState(0);
   const [drawn, setDrawn] = useState(false);
   const [aperture, setAperture] = useState(0);
-  const [receiver, setReceiver] = useState(Boolean(preset.interruptedReceiver));
-  const [original, setOriginal] = useState(false);
-  const [reference, setReference] = useState<'twin' | 'issued' | 'opening'>('twin');
-  const hasOriginal = fidelity && sweep && !preset.variantId && region.variants.some(v => v.id === 'issued-control');
-  const variant = original && hasOriginal ? 'issued-control' : preset.variantId;
-  const group = fidelity && sweep ? landmarkGroup(reviewSession?.volumetric, preset.id) : undefined;
-  const landmarks = variant ? undefined : group;
+  const variant = preset.variantId;
+  const landmarks = fidelity && sweep && !variant ? landmarkGroup(reviewSession?.volumetric, preset.id) : undefined;
   const [part, setPart] = useState('');
   const parts = (region.variants.find(item => item.id === variant)?.displayMeshes ?? region.displayMeshes)
     .filter(item => !item.patchId);
   const runId = region.id + ':' + (variant ?? 'base');
-  const mounted = useRef(false);
   function drag(hit: SkinHit) {
     setSettings(previous => {
       const wallNormal = scale(hit.normal, -1);
@@ -156,7 +133,6 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   }
 
   useEffect(() => {
-    mounted.current = true;
     let active = true;
     const scan = scanCanvas.current!;
     const twin = twinCanvas.current!;
@@ -166,8 +142,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
       try {
         const scene = new AnatomyScene(assets.three, twin, drag);
         live.current = {engine, scene, id: runId};
-        if (engine instanceof FidelityEngine) engine.installDetails(runId, assets.body, assets.skins, assets.patches, assets.details);
-        else engine.install(runId, assets.body, null, assets.skins, assets.patches);
+        installRegion(engine, runId, assets);
         const show = inspectSurfaces(assets.displays, part, region, landmarks);
         scene.install(runId, show.meshes, new ContactSurface(assets.skins), show.center, show.distance);
         scene.select(runId);
@@ -185,32 +160,22 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
       setStatus(error instanceof Error ? error.message : 'Regional anatomy could not be loaded.');
     });
     return () => {
-      mounted.current = false;
       active = false;
       live.current?.engine.dispose();
       live.current?.scene.dispose();
       live.current = undefined;
-      lastDraw.current = undefined;
     };
   }, [region, variant, runId, files, retry, fidelity, part, landmarks]);
 
   useEffect(() => {
     const viewer = live.current;
-    if (!viewer || !ready || benchmarking) return;
+    if (!viewer || !ready) return;
     const render = () => {
       try {
-        const pose = orient(toPose(settings.pose), angles);
-        if (angles.tilt || angles.rock || angles.rotate) delete pose.seatingMm;
-        const lesion = lesionFor(region, settings);
         const {engine, scene, id} = viewer;
-        if (engine instanceof FidelityEngine) engine.interruptedReceiver = receiver;
-        engine.setSeed(settings.seed);
-        const draw = () => engine.draw(id, pose, settings.console, lesion, {
-          fine: region.fine, gland: region.gland, windowMm: imageWindow(settings.windowMm),
-        });
-        const seated = draw();
+        const {seated, lesion} = drawScan(engine, id, region,
+          {...settings, interruptedReceiver: preset.interruptedReceiver}, angles);
         scene.update(seated, engine.profile, lesion);
-        lastDraw.current = draw;
         setAperture(engine.profile.apertureFraction);
         setDrawn(true);
       } catch (error) {
@@ -219,7 +184,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
     };
     const frame = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frame);
-  }, [region, ready, settings, angles, benchmarking, receiver]);
+  }, [region, ready, settings, angles, preset.interruptedReceiver]);
 
   function reset() {
     const initial = saved ?? defaultSettings(preset);
@@ -240,22 +205,6 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
     setSettings(previous => ({...previous, console: {...previous.console, [key]: value}}));
   }
 
-  async function benchmark() {
-    if (!live.current || !lastDraw.current || benchmarking) return;
-    const {engine} = live.current;
-    const draw = lastDraw.current;
-    setBenchmarking(true);
-    setTiming(undefined);
-    try {
-      const result = await engine.benchmark(draw);
-      if (mounted.current) setTiming(result);
-    } catch (error) {
-      if (mounted.current) setStatus(error instanceof Error ? error.message : 'GPU timing unavailable.');
-    } finally {
-      if (mounted.current) setBenchmarking(false);
-    }
-  }
-
   async function saveCandidate() {
     if (!live.current || !scanCanvas.current || !reviewSession?.volumetric || !canSave || saveRequest.current || !selection || !reviewSession.writable) return;
     const {engine, id} = live.current;
@@ -264,15 +213,9 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
     setSaving(true);
     setSaveStatus('');
     try {
-      const pose = orient(toPose(settings.pose), angles);
-      if (angles.tilt || angles.rock || angles.rotate) delete pose.seatingMm;
+      // Always save Standard B-mode, then restore the active display.
       const console = {...settings.console, mode: 0} as const;
-      const lesion = lesionFor(region, settings);
-      // Encode immediately from the engineering render before restoring the active display.
-      engine.setSeed(settings.seed);
-      const seated = engine.draw(id, pose, console, lesion, {
-        fine: region.fine, gland: region.gland, windowMm: imageWindow(settings.windowMm),
-      });
+      const {seated} = drawScan(engine, id, region, {...settings, console}, angles);
       const image = scanCanvas.current.toDataURL('image/png').split(',')[1];
       engine.present(settings.console.mode);
       const result = await fetch('/api/volumetric/candidate', {
@@ -306,34 +249,23 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   const fine = region.fine ? '320 × 448' : '320 × 384';
   const dimensions = <span>{fine} beams × samples · {aperture.toLocaleString(undefined, {style: 'percent', maximumFractionDigits: 0})} coupled</span>;
   return <section className="volume-scanner" data-preset={preset.id} data-phase={preset.phase}
-    data-reference={preset.id}
     data-patch={settings.patchId ?? settings.analytic ?? 'off'} data-drawn={drawn ? 'true' : 'false'}>
     <p className="volume-cue"><strong>{preset.title}</strong> · {question ?? preset.openCue}</p>
     {fidelity && sweep && <div className="study-strip fidelity-options">
-      <label>Compare with <select value={reference} onChange={e => setReference(e.currentTarget.value as typeof reference)}>
-        <option value="twin">Spatial Twin</option>
-        {preset.prior && <option value="issued">Issued v0.2 preset</option>}
-        {preset.reviewOpening && <option value="opening">Slice 3 opening</option>}
-      </select></label>
-      {reference === 'twin' && <label>3D anatomy <select value={part} disabled={benchmarking}
+      <label>3D anatomy <select value={part}
         onChange={e => { setReady(false); setDrawn(false); setPart(e.target.value); }}>
         <option value="">Whole region</option>
         {landmarks && <option value={landmarks.label}>{landmarks.label}</option>}
         {[...new Set(parts.map(item => item.role))].sort().map(role =>
           <option key={role} value={role}>{role.replaceAll('-', ' ')}</option>)}
-      </select></label>}
-      {hasOriginal && <label><input type="checkbox" checked={original} disabled={!ready || benchmarking}
-        onChange={e => { setReady(false); setDrawn(false); setPart(''); setOriginal(e.target.checked); }}/> {group ? 'Issued v0.2 anatomy' : 'Original anatomy'}</label>}
-      <label><input type="checkbox" checked={receiver} disabled={!ready || benchmarking}
-        onChange={e => { setDrawn(false); setReceiver(e.target.checked); }}/> Air interruption correction</label>
+      </select></label>
       <span>Local preview · measurements withheld</span>
     </div>}
-    {sweep && <FidelityControls sweep={sweep} bundle={reviewSession?.volumetric} preset={preset} drawn={drawn}
+    {sweep && <ProbeSweep path={sweep} preset={preset} drawn={drawn}
       settings={settings} moved={Boolean(angles.tilt || angles.rock || angles.rotate)}
-      disabled={benchmarking || !ready} apply={next => {
+      disabled={!ready} apply={next => {
         setDrawn(false);
         setAngles({tilt: 0, rock: 0, rotate: 0});
-        setTiming(undefined);
         setSettings(previous => ({...previous, ...next, console: {...next.console, mode: previous.console.mode}}));
       }}/>}
     {limit && <p className="volume-cue">{limit}</p>}
@@ -341,11 +273,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
       <figure><figcaption>{scanLabel} {drawn && dimensions}</figcaption>
         <canvas ref={scanCanvas} width={500} height={350} aria-label={scanLabel}/>
       </figure>
-      {fidelity && reference !== 'twin' && <figure>
-        <figcaption>{reference === 'issued' ? 'Issued v0.2 preset' : 'Slice 3 opening'} <span>Fixed image · settings may differ</span></figcaption>
-        <img className="volume-reference" alt="Archived grayscale comparison" src={regionalURL((reference === 'issued' ? preset.prior : preset.reviewOpening)!.path)}/>
-      </figure>}
-      <figure hidden={reference !== 'twin'}><figcaption>Spatial Twin{part && <span>{part.replaceAll('-', ' ')} · display only</span>}</figcaption>
+      <figure><figcaption>Spatial Twin{part && <span>{part.replaceAll('-', ' ')} · display only</span>}</figcaption>
         <canvas ref={twinCanvas} aria-label="Spatial Twin with probe and scan field" aria-describedby="volume-twin-controls"/>
         <p id="volume-twin-controls" className="volume-twin-controls">Drag probe · Right-drag orbit · Shift-drag pan · Scroll zoom</p>
       </figure>
@@ -355,7 +283,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
       setStatus('');
       setRetry(n => n + 1);
     }}>Retry loading anatomy</button>}
-    <fieldset disabled={!ready || benchmarking || saving} className="volume-actions">
+    <fieldset disabled={!ready || saving} className="volume-actions">
       <legend className="sr-only">Display and settings</legend>
       <div className="volume-field"><label htmlFor={displayId}>Display</label><select id={displayId} value={settings.console.mode} onChange={event =>
         adjustConsole('mode', Number(event.currentTarget.value) as VolumetricSettings['console']['mode'])}>
@@ -381,17 +309,13 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
           }}/>
         Focused view
       </label>}
-      <button type="button" onClick={() => void benchmark()}>GPU benchmark</button>
       {canSave && <button type="button" disabled={!drawn || !!saveStatus}
         onClick={() => void saveCandidate()}>{saving ? 'Saving…' : 'Save candidate'}</button>}
     </fieldset>
     {canSave && <p>Private preview · Saves Standard B-mode in every display mode.</p>}
     {saveStatus && <p role="alert">{saveStatus}</p>}
-    {(benchmarking || timing) && <p role="status" data-gpu={timing && JSON.stringify(timing)}>
-      {benchmarking ? 'Measuring warm GPU time…' : timing?.p95 === undefined ? timing?.reason
-        : `GPU p50 ${timing.p50?.toFixed(2)} ms · p95 ${timing.p95.toFixed(2)} ms · ${timing.samples} samples`}</p>}
     <div className="volume-controls">
-      <fieldset disabled={!ready || benchmarking || saving}><legend>Probe</legend>
+      <fieldset disabled={!ready || saving}><legend>Probe</legend>
         {(['tilt', 'rock', 'rotate'] as const).map(key => <Range key={key}
           label={key[0]!.toUpperCase() + key.slice(1)} value={angles[key]} suffix="°"
           min={key === 'rotate' ? -180 : -70} max={key === 'rotate' ? 180 : 70} step={1}
@@ -408,7 +332,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
           change={value => adjustPose({contact: vec(settings.pose.contact.map((x, index) =>
             index === i ? preset.pose.contact[i]! + value : x))})}/>)}
       </fieldset>
-      <fieldset disabled={!ready || benchmarking || saving}><legend>Console</legend>
+      <fieldset disabled={!ready || saving}><legend>Console</legend>
         {([
           ['gain', 'Gain', ' dB', -30, 25, .5], ['dynamicRange', 'Dynamic range', ' dB', 25, 85, 1],
           ['frequency', 'Frequency', ' MHz', 2, 18, .1], ['tgc', 'TGC', ' dB/cm', 0, 25, .1],

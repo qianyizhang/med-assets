@@ -12,6 +12,7 @@ from med_assets.ultrasound.receipt import anatomy_pins
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
+    from sites.workbench.regional_study import retire_comparisons
     from sites.workbench.volumetric import RegionalBundle
 
 
@@ -158,3 +159,49 @@ class RegionalBundleTest(unittest.TestCase):
         self.region["variants"] *= 2
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             anatomy_pins(self.region, settings)
+
+
+class ReviewRetirementTest(unittest.TestCase):
+    def setUp(self):
+        self.region = {
+            "volumeStem": "live",
+            "skinMeshes": ["skin"],
+            "displayMeshes": [{"path": "live.mesh"}],
+            "variants": [
+                {
+                    "id": "issued-control",
+                    "volumeStem": "old",
+                    "skinMeshes": ["skin"],
+                    "displayMeshes": [{"path": "shared.mesh"}, {"path": "old.mesh"}],
+                },
+                {"id": "phase", "volumeStem": "phase", "displayMeshes": [{"path": "shared.mesh"}]},
+            ],
+            "payloads": dict.fromkeys(
+                [
+                    "old.bin",
+                    "old.json",
+                    "old.mesh",
+                    "skin",
+                    "live.mesh",
+                    "shared.mesh",
+                    "live.png",
+                    "old.png",
+                ]
+            ),
+        }
+
+    def test_retirement_keeps_shared_meshes_and_saved_images(self):
+        presets = [
+            {"prior": {"path": "live.png"}, "reviewOpening": {"path": "old.png"}},
+            {"variantId": "phase", "capture": {"path": "live.png"}},
+        ]
+        retire_comparisons(self.region, presets)
+        self.assertEqual(
+            set(self.region["payloads"]), {"live.png", "shared.mesh", "skin", "live.mesh"}
+        )
+        self.assertEqual([v["id"] for v in self.region["variants"]], ["phase"])
+        self.assertEqual(presets, [{}, {"variantId": "phase", "capture": {"path": "live.png"}}])
+
+    def test_a_selected_control_blocks_retirement(self):
+        with self.assertRaisesRegex(ValueError, "requires the issued control"):
+            retire_comparisons(self.region, [{"variantId": "issued-control"}])

@@ -145,7 +145,7 @@ Append `--cardiac` to the seal command. To inspect the sealed study, serve
 it with `qualification serve --inputs "$LESSONS" --volume "$STUDY/sealed"`.
 Open `#/volumetric?view=pregnancy-mid-normal--four-chamber` for the chamber
 view or `#/volumetric?view=pregnancy-mid-normal--3vt` for the saved plane.
-For sweep playback and comparison controls, [upgrade the sealed cardiac
+For sweep playback and local scan diagnostics, [upgrade the sealed cardiac
 study](../../../sites/workbench/guides/README.md#build-and-serve) and serve
 the resulting v2 directory with `--volume`.
 

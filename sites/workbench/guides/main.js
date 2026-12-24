@@ -6,7 +6,8 @@ import { loadSession } from '../app/src/runtime.ts'
 import { regionalManifest } from '../app/src/volumetric-data.ts'
 import { regionalAssets } from '../app/src/volumetric-assets.ts'
 import registration from '../app/src/guided-studies.json'
-import { cartesian, orient, parsePackedMesh } from '../../../packages/ultrasound-runtime/volumetric/index.js'
+import { drawScan, installRegion } from '../app/src/regional-scan.ts'
+import { cartesian, parsePackedMesh } from '../../../packages/ultrasound-runtime/volumetric/index.js'
 import { clamp, dot, sub } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
 import {
   FidelityEngine,
@@ -16,7 +17,6 @@ import {
 const $ = (id) => document.getElementById(id)
 const press = (id, on) => $(id).setAttribute('aria-pressed', String(on))
 const zero = () => ({ tilt: 0, rock: 0, rotate: 0 })
-const off = { type: 0, center: [0, 0, 0], size: [0, 0, 0] }
 const files = regionalAssets()
 const locations = new Map()
 let manifest, presets, refs, engine, stage, assets, region, run, labels
@@ -271,7 +271,7 @@ async function load(key, preset) {
   region = r
   assets = data
   try {
-    engine.installDetails(run, data.body, data.skins, data.patches, data.details)
+    installRegion(engine, run, data)
     labels = new Map(
       [...data.body.meta.tissues, ...data.details.flatMap((d) => d.meta.tissues)].map((t) => [t.id, t]),
     )
@@ -567,30 +567,22 @@ function inspectSlice() {
 }
 let goalKey
 function draw() {
-  const pose = orient(manual || frame.pose, angles)
-  if (manual || angles.tilt || angles.rock || angles.rotate) delete pose.seatingMm
-  const patch = region.patches.find((p) => p.id === frame.preset.patchId)
-  const lesion = patch
-    ? { type: 5, patchId: patch.id, center: patch.center || off.center, size: patch.size || off.size }
-    : off
-  engine.interruptedReceiver = !!frame.preset.interruptedReceiver
-  engine.setSeed(frame.preset.seed)
-  const windowMm = full ? (manual ? cartesian(pose) : frame.preset.windowMm) : frame.windowMm
-  const render = (p) =>
-    engine.draw(run, p, { ...frame.console, mode: display }, lesion, {
-      fine: region.fine,
-      gland: region.gland,
-      windowMm,
-    })
+  const { preset } = frame
+  const windowMm = full ? (manual ? cartesian(manual) : preset.windowMm) : frame.windowMm
+  const settings = {
+    seed: preset.seed, patchId: preset.patchId, interruptedReceiver: preset.interruptedReceiver,
+    console: { ...frame.console, mode: display }, windowMm, pose: frame.pose,
+  }
   if (mode === 'practice') {
     const key = [run, guideID, position, display, phase, full].join('/')
     if (goalKey !== key) {
-      render(orient(frame.pose, zero()))
+      drawScan(engine, run, region, settings)
       $('targetScan').getContext('2d').drawImage($('scan'), 0, 0)
       goalKey = key
     }
   }
-  const seated = render(pose)
+  if (manual) settings.pose = manual
+  const { pose, seated, lesion } = drawScan(engine, run, region, settings, angles, !!manual)
   const groups = kind === 'pregnancy' || !$('section').hidden ? inspectSlice() : []
   stage.update(seated, engine.profile, lesion, windowMm, groups)
   practice(pose)
@@ -850,7 +842,7 @@ function bind() {
 async function boot() {
   loading('Opening the study…')
   $('retry').onclick = () => location.reload()
-  const session = await loadSession()
+  const session = await loadSession('standalone')
   if (
     session.writable ||
     session.volumetric !== registration.cardiac ||

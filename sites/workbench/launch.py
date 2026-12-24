@@ -43,6 +43,7 @@ def main():
     parser.add_argument(
         "--data", type=Path, default=os.environ.get("WORKBENCH_DATA", REPO / ".artifacts")
     )
+    parser.add_argument("--port", type=int, default=0, help="Loopback port (default: auto)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--check", action="store_true", help="Verify all inputs without starting a server"
@@ -51,6 +52,8 @@ def main():
         "--no-open", action="store_true", help="Print the address without opening a browser"
     )
     args = parser.parse_args()
+    if not 0 <= args.port <= 65535:
+        parser.error("Port must be between 0 and 65535")
     try:
         app, route = prepare(args.data.resolve(), args.combined)
     except (ValueError, OSError, KeyError, RuntimeError) as error:
@@ -58,7 +61,7 @@ def main():
     if args.check:
         print("Verified", route, read(app.assets["api/session"])["volumetric"])
         return
-    serve(app, route=route, open_browser=not args.no_open)
+    serve(app, args.port, route=route, open_browser=not args.no_open)
 
 
 if __name__ == "__main__":

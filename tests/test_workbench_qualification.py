@@ -15,7 +15,8 @@ from med_assets.ultrasound.qualification.ledger import digest
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
     from sites.workbench.frontend_bundle import compiled_app, file_hashes
-    from sites.workbench.qualification import Handler, Workbench, WorkbenchServer
+    from sites.workbench.qualification import Handler, Workbench
+    from sites.workbench.serve import WorkbenchServer
 
 
 class WorkbenchQualificationTest(unittest.TestCase):
@@ -44,7 +45,7 @@ class WorkbenchQualificationTest(unittest.TestCase):
         data = b"<svg/>"
         pin = digest(data)
         image.write_bytes(data)
-        app = Workbench({"index.html": b"page", "api/qualification": b"{}"}, {pin: image}, None)
+        app = Workbench({"index.html": b"page", "api/qualification": b"{}"}, None, {pin: image})
         server = self.enterContext(
             WorkbenchServer(("127.0.0.1", 0), partial(Handler, workbench=app))
         )

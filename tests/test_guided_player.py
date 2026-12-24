@@ -1,5 +1,7 @@
 """Test the data boundary without a preinstalled study or an existing server."""
 
+import hashlib
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -47,3 +49,25 @@ class GuideLaunchTest(unittest.TestCase):
         self.assertEqual(failure.exception.code, 2)
         self.assertIn("Missing inputs directory", str(error.write.call_args_list))
         serve.assert_not_called()
+
+    def test_clinical_reference_subset_is_pinned_independently_of_unused_sources(self):
+        selected = {"clinical": {"kind": "clinical", "credit": "owner"}}
+        pin = hashlib.sha256(
+            json.dumps(selected, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        presets = [{"registration": {"reference": {"primaryClinical": "clinical"}}}]
+        with TemporaryDirectory() as folder:
+            catalog = Path(folder) / "references.json"
+            catalog.write_text(json.dumps({"sources": {**selected, "unused": {}}}))
+            self.assertEqual(guides.selected_sources(presets, catalog, pin), selected)
+            selected["clinical"]["credit"] = "changed"
+            catalog.write_text(json.dumps({"sources": selected}))
+            with self.assertRaisesRegex(ValueError, "Changed guide reference catalog"):
+                guides.selected_sources(presets, catalog, pin)
+            catalog.write_text('{"sources": {}}')
+            with self.assertRaisesRegex(ValueError, "Missing clinical reference"):
+                guides.selected_sources(presets, catalog, pin)
+
+    def test_standalone_mount_cannot_enable_candidate_saves(self):
+        with self.assertRaisesRegex(ValueError, "read-only"):
+            guides.player_assets(ROOT, ROOT, None, writable=True)

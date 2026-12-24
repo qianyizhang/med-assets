@@ -9,7 +9,7 @@ from med_assets.ultrasound.qualification.assembly import assemble
 from med_assets.ultrasound.qualification.inputs import OWNER, lesson_files
 from med_assets.ultrasound.qualification.report import qualify
 from sites.workbench.baseline import open_baseline
-from sites.workbench.qualification import REPO, VIEWER, viewer_files
+from sites.workbench.regional_player import REPO, VIEWER, viewer_files
 
 
 def validate_inputs(inputs: Path, baseline: Path | None) -> None:

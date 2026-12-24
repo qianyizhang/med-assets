@@ -3,9 +3,9 @@ import type {Contracts, WorkbenchSession} from '@med-assets/contracts';
 
 export let reviewSession: WorkbenchSession | undefined;
 
-export async function loadSession() {
+export async function loadSession(expected: WorkbenchSession['mode'] = 'qualification') {
   const session = await fetchContract('WorkbenchSession', '/api/session');
-  if (session.mode !== 'qualification') throw Error('Expected a qualification session');
+  if (session.mode !== expected || (expected === 'standalone' && session.writable)) throw Error('Unexpected player session');
   if (session.writable && (!session.volumetric || session.player !== import.meta.env.VITE_VOLUMETRIC_RENDERER)) {
     throw Error('Expected a preview of the installed renderer');
   }

@@ -97,11 +97,5 @@
     "tgc": 6.72
   },
   "filling": "ef7433274e2fbe4eefae7e2d6a6ee0d685b4a00ca872e44f0a4a2c316a8f0fb5",
-  "fourChamber": {
-    "sector": "1d0201535f2ca8781f200fe0063f37b68aa6cafd8dcada75dddb86011284db84",
-    "saved": "786ad7a8e3abd2a4d0a18859da45a50e2934c0174d7c78d79134f35495857d1a",
-    "detail": "721ebf755814b4c8ab03fc698d9644b4b2e2c541ae155caa51f691c30f4ea083",
-    "crop": "3b185f47df34c28989bfa4d65d6fc2c737a7419787f7ad345a4ecec4c4f273b3"
-  },
   "chestSequence": "c52f2ffdc028e7462b3963918bc82695ce50d8442c503d8e4b5e780c6dbf0e4d"
 }

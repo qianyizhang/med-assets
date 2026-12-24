@@ -54,7 +54,11 @@ for (const item of manifest.presets) {
   for (const key of ['regionId','pose','console','windowMm','seed','variantId','patchId','phase']) {
     assert.deepEqual(item[key], expected[key], item.id + ' ' + key);
   }
-  assert.deepEqual(item.prior, prior.capture, item.id);
+  if (manifest.schemaVersion === 1) assert.deepEqual(item.prior, prior.capture, item.id);
+  else {
+    assert.equal(item.prior, undefined, item.id);
+    assert.equal(item.reviewOpening, undefined, item.id);
+  }
   if (item.capture.sha256 !== prior.capture.sha256) {
     assert.ok(!pilots.has(item.id) && (item.interruptedReceiver ||
       (!item.variantId && ['pregnancy-first','pregnancy-mid','pregnancy-late'].includes(item.regionId))),

@@ -15,7 +15,12 @@ const url = new URL(process.argv[2])
 assert.equal(url.hostname, '127.0.0.1')
 assert.equal(url.protocol, 'http:')
 const session = await (await fetch(new URL('/api/session', url))).json()
+assert.equal(session.mode, 'standalone')
 assert.equal(session.writable, false)
+for (const path of ['/api/qualification', '/api/export', '/selected/example']) {
+  assert.equal((await fetch(new URL(path, url))).status, 404, path)
+}
+assert.equal((await fetch(new URL('/api/volumetric/candidate', url), { method: 'POST' })).status, 403)
 assert.equal(session.volumetric, guided.cardiac)
 const { chromium } = await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright')
 const browser = await chromium.launch({

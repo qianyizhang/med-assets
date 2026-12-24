@@ -85,15 +85,22 @@ override any of them with `--inputs`, `--study`, `--filling` or `--media`.
 
 | Directory | Required input |
 | --- | --- |
-| `inputs/` | [Prepared Workbench review inputs](../README.md#read-only-qualification), including the lesson catalogs and locked Three.js files. Preserve the nested hidden viewer directory. |
+| `inputs/` | The reference catalog at `lessons/ultrasound-anatomy/protocol-views/references.json` and the [locked viewer](../../anatomy-gallery/viewer.lock.json) build files under `sites/anatomy-gallery/.local/recovery/viewer-inputs/vendor/build/`. |
 | `study/` | The cardiac version 2 volume matching the [guided study pin](../app/src/guided-studies.json), including every payload named in its manifest. |
 | `filling/` | The matching cardiac control with `filling.json`, the chest field and valve meshes, pinned in [cardiac.json](../app/src/cardiac.json). |
 | `media/` | The adopted v0.2 reference media, stored by digest. Use only licensed copies. The clinical references have separate terms from the code. |
 
+An existing prepared review directory works as `--inputs`. A minimal copy
+needs only the two viewer modules and the catalog’s `sources` object for
+the 83 clinical sources used by 89 views. The [reference pin](../app/src/guided-studies.json)
+covers those records including attribution. Startup checks each selected
+image. The standalone session has no report, export, evidence selection
+or candidate save route.
+
 If starting from the [sealed cardiac study and filling control](../../../experiments/ultrasound-sweep/volumetric/README.md#rebuild-the-articulated-fetal-heart),
 set `SEALED` to the original cardiac volume root. Generate the absent
 `study/` once with the following command. This requires the original
-sealed inputs. The combined Workbench study has a different digest.
+sealed inputs. Rebuild older v2 installations into a new directory. The combined Workbench study has a different digest.
 
 ```sh
 uv run --offline --no-sync python -m sites.workbench.regional_study "$SEALED" "$GUIDE_DATA/study"

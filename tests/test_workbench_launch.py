@@ -23,6 +23,24 @@ class LaunchTest(unittest.TestCase):
         prepare.assert_called_once_with(ROOT, False)
         serve.assert_not_called()
 
+    def test_explicit_preview_port(self):
+        app = Mock()
+        with (
+            patch.object(launch, "prepare", return_value=(app, "#/volumetric")),
+            patch.object(launch, "serve") as serve,
+            patch.object(sys, "argv", ["launch", "--combined", "--no-open", "--port", "58026"]),
+        ):
+            launch.main()
+        serve.assert_called_once_with(app, 58026, route="#/volumetric", open_browser=False)
+        with (
+            patch.object(launch, "prepare") as prepare,
+            patch.object(sys, "argv", ["launch", "--port", "65536"]),
+            patch("sys.stderr"),
+            self.assertRaises(SystemExit),
+        ):
+            launch.main()
+        prepare.assert_not_called()
+
     def test_unregistered_study_is_rejected_before_opening(self):
         with (
             patch.object(launch, "RegionalBundle", return_value=Mock(digest="wrong")),

@@ -30,3 +30,9 @@ source identity, settings and evidence needed to reproduce it. Retire superseded
 review controls and temporary sessions when their work ends. The two fetal
 paths now travel with the v2 study, so both viewers can play them without a
 second registry in the browser.
+
+We retired the original-anatomy switch, receiver comparison and historical
+image picker after review. Revision `9a43a5c2` records the last UI with them.
+A receiver setting that affects a saved scan stays with the preset. Local
+frequency checks run separately, so reviewing a tuned image cannot change
+which scan opens for the next reader.

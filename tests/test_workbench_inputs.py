@@ -13,7 +13,7 @@ from med_assets.ultrasound.qualification.ledger import digest, encode
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
-    from sites.workbench import prepare, qualification
+    from sites.workbench import prepare, regional_player
 
 
 class WorkbenchInputsTest(unittest.TestCase):
@@ -28,7 +28,7 @@ class WorkbenchInputsTest(unittest.TestCase):
         (self.source / self.doc).write_bytes(b"{}")
         (self.source / OWNER / "rulings.ndjson").write_bytes(b"private")
         self.viewer = Path("vendor/build/example.js")
-        self.asset = self.source / qualification.VIEWER / self.viewer
+        self.asset = self.source / regional_player.VIEWER / self.viewer
         self.asset.parent.mkdir(parents=True)
         self.asset.write_bytes(b"script")
         lock = self.root / "sites/anatomy-gallery/viewer.lock.json"
@@ -43,7 +43,7 @@ class WorkbenchInputsTest(unittest.TestCase):
                 )
             )
         )
-        self.enterContext(patch.object(qualification, "REPO", self.root))
+        self.enterContext(patch.object(regional_player, "REPO", self.root))
         self.selected = self.enterContext(
             patch.object(prepare, "lesson_files", return_value={self.doc})
         )
@@ -53,7 +53,9 @@ class WorkbenchInputsTest(unittest.TestCase):
         self.assertEqual(prepare.prepare(self.source, self.output), 2)
         self.selected.assert_called_once_with(self.source, baseline=False)
         self.assertEqual(self.output.stat().st_mode & 0o777, 0o700)
-        self.assertEqual((self.output / qualification.VIEWER / self.viewer).read_bytes(), b"script")
+        self.assertEqual(
+            (self.output / regional_player.VIEWER / self.viewer).read_bytes(), b"script"
+        )
         self.assertFalse((self.output / OWNER / "rulings.ndjson").exists())
         (self.source / self.doc).write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "new output"):

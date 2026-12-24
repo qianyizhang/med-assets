@@ -11,14 +11,15 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
-    from sites.workbench.qualification import Handler, Workbench, WorkbenchServer, main
+    from sites.workbench.qualification import Handler, Workbench, main
+    from sites.workbench.serve import WorkbenchServer
 
 
 class AuthoringTest(unittest.TestCase):
     def setUp(self):
         self.store = Mock()
         self.store.submit.return_value = {"identity": "a" * 64, "iteration": "regional-" + "a" * 64}
-        self.app = Workbench({}, {}, None, preview=lambda: self.store)
+        self.app = Workbench({}, None, {}, preview=lambda: self.store)
         self.server = self.enterContext(
             WorkbenchServer(("127.0.0.1", 0), partial(Handler, workbench=self.app))
         )

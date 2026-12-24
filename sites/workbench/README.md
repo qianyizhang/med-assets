@@ -15,11 +15,11 @@ Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-c
 
 ## Regional scanner
 
-Version 1 studies open at their saved presets. For motion and guided comparisons, [prepare a version 2 study](#prepare-a-guided-study). Scanner and Guides share the [station calculation](app/src/regional-sweep.ts) for all nine regions. Only Scanner exposes the four exploratory controls alongside the 116 standard presets.
+Version 1 studies open at their saved presets. For sweep playback, [prepare a version 2 study](#prepare-a-guided-study). Scanner and Guides share [station selection](app/src/regional-sweep.ts) and [scan rendering](app/src/regional-scan.ts) for all nine regions. Only Scanner exposes the four exploratory controls alongside the 116 standard presets.
 
 ## Open a prepared Workbench on macOS
 
-After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the four-chamber full sector. **Closer inspection** zooms in on the same plane. Both sessions are read-only. Stop the server with Control–C.
+After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the saved 4 MHz four-chamber scan. Use **Focused view** for a closer look or adjust **Frequency** in the console. Both sessions are read-only. Stop the server with Control–C.
 
 The launchers use this checkout’s `.artifacts` directory. To use another prepared directory, pass `--data /absolute/path/to/.artifacts` or set `WORKBENCH_DATA`. Keep the installation at `ultrasound-workbench/0.2.0-candidate.1`. Prepare `inputs/baseline` and `inputs/review` under `ultrasound-regional-volumes/v03-consolidation` as described below.
 
@@ -33,11 +33,11 @@ uv run --offline --no-sync python -m sites.workbench.regional_study "$ROOT/0.3.0
 sites/workbench/launch-v03.command --check
 ```
 
-The [authoring command](regional_study.py) checks the source, copies verified payloads, adds orientation and [probe paths](author-sweeps.mjs), validates the complete manifest and installs a separate directory. Keep the input for historical replay. The [study pins](app/src/guided-studies.json) bind the combined and [cardiac](guides/README.md#build-and-serve) builds independently. An upgrade does not transfer approvals, change the adopted baseline or generate new evidence images.
+The [authoring command](regional_study.py) checks the source, copies verified payloads, adds orientation and [probe paths](author-sweeps.mjs), validates the complete manifest and installs a separate directory. Keep the sealed input for historical replay. The v2 copy excludes prior images, campaign opening images and unused issued anatomy controls. It preserves saved captures, shared meshes and every active preset. For an older local v2 installation, build a new copy from its sealed v1 source and check the digest before switching directories. The [study pins](app/src/guided-studies.json) bind the combined and [cardiac](guides/README.md#build-and-serve) builds independently. An upgrade does not transfer approvals, change the adopted baseline or generate new evidence images.
 
 For each new sweep, the saved preset is frame 13 of 25. The builder samples a small elevational slide with tilt, projects onto that preset's own skin, checks bounds and coupling, and reduces travel or uses a stationary fan if needed. Each frame is rendered from the original volume. The two registered fetal paths retain their 49 and 41 stations and original opening policies. These interpolated movements are local simulation exercises. They do not establish a clinically correct acquisition trajectory.
 
-Use `--check` to verify the selected installation, inputs and viewer without opening a browser or listening on a port. Use `--no-open` to print the local address and run the server. Set `WORKBENCH_PYTHON` to an installed interpreter with Pillow or prepare the offline uv cache with Pillow 13.0.0. A missing or mismatched study stops startup.
+Use `--check` to verify the selected installation, inputs and viewer without opening a browser or listening on a port. Use `--no-open` to print the local address and run the server. Pass `--port` to reuse a specific loopback port. Set `WORKBENCH_PYTHON` to an installed interpreter with Pillow or prepare the offline uv cache with Pillow 13.0.0. A missing or mismatched study stops startup.
 
 ### Check both launchers
 
@@ -84,9 +84,9 @@ To check the mounted baseline, serve it with `--baseline` and run `node sites/wo
 
 To compare the two versions, serve the adopted installation with `--baseline` and the sealed study separately with `--volume`. Run `node sites/workbench/tests/selected-settings.mjs "$BASELINE_URL" "$STUDY_URL"` with the printed addresses in that order. This checks the saved presets and rerenders the three accepted pilot settings in the candidate engine, including the selected renal variant. It compares the images in memory. The decisions stay attached to the original evidence.
 
-To verify the guided comparisons, serve the upgraded v2 study with `--volume`. With Playwright and Chrome available, run `node sites/workbench/tests/fidelity.mjs "$URL" "$NEW_OUTPUT"` using the printed URL and a fresh local directory. The test replays the registered comparisons, verifies full-sector and close-up behavior and checks the return to the starting image. Keep its screenshots and timing report local.
+To test Scanner, serve the upgraded v2 study with `--volume`. With Playwright and Chrome available, run `node sites/workbench/tests/fidelity.mjs "$URL" "$NEW_OUTPUT"` with a fresh private output directory. The [diagnostic harness](tests/scan-comparison.js) runs in a separate canvas in that test page. It checks the four-chamber and femur views at 4 and 7 MHz with both windows, records GPU timing where available and verifies that the visible saved scan stays unchanged. The harness and its [expected images by digest](tests/comparisons.json) stay out of the player.
 
-Run `node sites/workbench/tests/probe-sweep.mjs "$URL"` against each study. On a sealed v1 source it checks saved images and the absence of playback and guided comparisons. On v2 it verifies the 49 chest and 41 pelvic stations in order, reduced-motion opening, full-sector and close-up views, return to the saved preset and resource release. Run `node sites/workbench/tests/regional-sweeps.mjs "$URL"` on v2 to replay every sweep and compare each interpolated target with its saved B-mode.
+Run `node sites/workbench/tests/probe-sweep.mjs "$URL"` against each study. On a sealed v1 source it checks saved images and the absence of playback. On v2 it verifies the 49 chest and 41 pelvic stations in order, reduced-motion opening, full-sector and close-up views, return to the saved preset and resource release. Run `node sites/workbench/tests/regional-sweeps.mjs "$URL"` on v2 to replay every sweep and compare each interpolated target with its saved B-mode.
 
 ## Fork the baseline selection
 

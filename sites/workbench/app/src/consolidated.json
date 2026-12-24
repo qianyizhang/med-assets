@@ -1,7 +1,7 @@
 {
   "bundle": "269b883a7929d68a1bd9782e88de54b15d0f80059a912f06abbad7b5054e9500",
   "questions": {
-    "pregnancy-mid-normal--four-chamber": "Locate the spine, then count the four chambers. Use the close-up to inspect where they meet.",
+    "pregnancy-mid-normal--four-chamber": "Locate the spine, then count the four chambers.",
     "pregnancy-mid-normal--biometry-femur": "Can you distinguish both ends of the bright shaft from the darker cartilage?",
     "pregnancy-mid-normal--3vt": "Follow the sweep from the four chambers. Can you locate the airway beside the arch junction on the review plane?",
     "pregnancy-mid-normal--bladder": "Can you locate the bladder using the bony landmarks behind it?"
@@ -9,42 +9,5 @@
   "sweepOpenings": {
     "pregnancy-mid-normal--3vt": "guided",
     "pregnancy-mid-normal--bladder": "full-sector"
-  },
-  "fullSectorOpenings": {
-    "pregnancy-mid-normal--four-chamber": {
-      "windowMm": [
-        64,
-        58,
-        44.8,
-        -32
-      ],
-      "limit": "Compare the inlets. Valve motion and situs remain unverified.",
-      "images": {
-        "saved": "43fcc25f6bf651b14adb55bbe3a07f174c79c0763945f445038ce18395d68bfb",
-        "crop": "0dc3ecdc2e9353b7dc6dcc659ebcc94170c0460b798a6a4ace8e861a54a994af",
-        "sector": "767942b9480878f33d6ccc8b277df3b01322802492dc3bb60ef291fe6213c234",
-        "detail": "6d0881b203b0a2df9ddffee004d31d27c46a2cec29b3cc0b1e1c1976fd834eaf"
-      }
-    },
-    "pregnancy-mid-normal--biometry-femur": {
-      "windowMm": [
-        52,
-        31,
-        36.4,
-        -26
-      ],
-      "limit": "Compare the shaft ends with the cartilage. Length remains withheld.",
-      "images": {
-        "saved": "dd76d094d8d6d6a627d7debaf71697c34ad5dae4587777f16da918bad05c1947",
-        "crop": "8aff09ff61877c53c2b8b04c5f0c0fe120362e72e6f9680ce9a3b521f3db7885",
-        "sector": "94c099ba7c64d528bb8f1837656aa15953c5ecf4c1ff065963fb3b232bcbc648",
-        "detail": "3b4740aea6a5a08c695b0fda2d22383fbf6afa5def1a6c56f30c3a2984f8306c"
-      }
-    }
-  },
-  "comparisonConsole": {
-    "elevation": 1.6,
-    "frequency": 7,
-    "tgc": 6.72
   }
 }

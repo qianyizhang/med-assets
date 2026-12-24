@@ -1,6 +1,7 @@
 import guided from '../app/src/guided-studies.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import comparisons from './comparisons.json' with {type:'json'};
 import paths from '../app/src/probe-paths.json' with {type:'json'};
 import cardiac from '../app/src/cardiac.json' with {type:'json'};
 import consolidated from '../app/src/consolidated.json' with {type:'json'};
@@ -186,13 +187,8 @@ try {
     await fits();
     await page.evaluate(()=>{document.documentElement.style.fontSize='';});
     await page.setViewportSize(viewport);
-    const issued=page.getByRole('checkbox',{name:'Issued v0.2 anatomy'});
-    await issued.check();
-    const prior = await hash();
-    assert.notEqual(prior,opening);
-    assert.equal(await selector('3D anatomy').locator('option',{hasText:group}).count(),0);
-    await issued.uncheck();
-    await drawn();
+    assert.equal(await page.getByRole('checkbox', {name:'Issued v0.2 anatomy'}).count(), 0);
+    await selector('3D anatomy').selectOption('');
     assert.equal(await hash(),opening);
     assert.deepEqual(await resources(), released);
     await slider('Tilt').press('ArrowRight');
@@ -207,12 +203,10 @@ try {
     await page.waitForTimeout(350);
     assert.equal(await hash(), control);
   }
-  if (volume.schemaVersion === 1) {
-    for (const id of Object.keys(consolidated.fullSectorOpenings)) {
-      await open(id);
-      assert.equal(await selector('Scan comparison').count(), 0);
-      assert.equal(await hash(), volume.presets.find(p => p.id === id).capture.sha256);
-    }
+  for (const id of Object.keys(comparisons.fullSectorOpenings)) {
+    await open(id);
+    assert.equal(await selector('Scan comparison').count(), 0);
+    assert.equal(await hash(), volume.presets.find(p => p.id === id).capture.sha256);
   }
   await open('pregnancy-mid-abnormal--omphalocele-sagittal');
   assert.equal(await position.count(),volume.schemaVersion===2 ? 1 : 0);
