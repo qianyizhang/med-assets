@@ -16,7 +16,7 @@ import {alignScene,overview} from './regional-camera';
 import {type MountedStudy,contactLimit, regionalManifest, regionalURL} from './volumetric-data';
 import {FidelityControls, openingConsole, previewName} from './fidelity-controls';
 import consolidated from './consolidated.json';
-import {isGuidedStudy, landmarkGroup, sweepOpening} from './probe-sweep';
+import {isGuidedStudy, landmarkGroup, scannerSweep, sweepOpening} from './probe-sweep';
 import {FidelityEngine} from '../../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js';
 import {regionalAssets} from './volumetric-assets';
 import './volumetric.css';
@@ -107,13 +107,14 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   const live = useRef<Viewer | undefined>(undefined);
   const lastDraw = useRef<(() => void) | undefined>(undefined);
   const limit = contactLimit(preset.registration);
-  const sweep=region.sweeps.find(item=>item.id===preset.id);
+  const path = region.sweeps.find(item => item.id === preset.id);
+  const sweep = path && scannerSweep(path);
   const [settings, setSettings] = useState(() => {
     if (saved) return saved;
     const initial = defaultSettings(preset);
-    if (!fidelity) return initial;
+    if (!fidelity || !sweep) return initial;
     const bundle = reviewSession?.volumetric;
-    const opening = sweepOpening(bundle, preset,sweep) ?? {console: openingConsole(bundle, preset)};
+    const opening = sweepOpening(preset, sweep) ?? {console: openingConsole(bundle, preset)};
     return {...initial, ...opening};
   });
   const [angles, setAngles] = useState({tilt: 0, rock: 0, rotate: 0});
@@ -131,9 +132,9 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   const [receiver, setReceiver] = useState(Boolean(preset.interruptedReceiver));
   const [original, setOriginal] = useState(false);
   const [reference, setReference] = useState<'twin' | 'issued' | 'opening'>('twin');
-  const hasOriginal = fidelity && !preset.variantId && region.variants.some(v => v.id === 'issued-control');
+  const hasOriginal = fidelity && sweep && !preset.variantId && region.variants.some(v => v.id === 'issued-control');
   const variant = original && hasOriginal ? 'issued-control' : preset.variantId;
-  const group = fidelity ? landmarkGroup(reviewSession?.volumetric, preset.id) : undefined;
+  const group = fidelity && sweep ? landmarkGroup(reviewSession?.volumetric, preset.id) : undefined;
   const landmarks = variant ? undefined : group;
   const [part, setPart] = useState('');
   const parts = (region.variants.find(item => item.id === variant)?.displayMeshes ?? region.displayMeshes)
@@ -298,7 +299,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
 
   const canSave = !fidelity && reviewSession?.writable && selection && preset.disposition !== 'exploratory';
   const questions: Record<string, string> = consolidated.questions;
-  const question = fidelity && isGuidedStudy(reviewSession?.volumetric)
+  const question = fidelity && sweep && isGuidedStudy(reviewSession?.volumetric)
     ? questions[preset.id] : undefined;
   const scanLabel = fidelity && settings.console.mode === 0 && settings.console.elevation !== preset.console.elevation
     ? 'Comparison B-mode' : LABELS[settings.console.mode];
@@ -308,7 +309,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
     data-reference={preset.id}
     data-patch={settings.patchId ?? settings.analytic ?? 'off'} data-drawn={drawn ? 'true' : 'false'}>
     <p className="volume-cue"><strong>{preset.title}</strong> · {question ?? preset.openCue}</p>
-    {fidelity && <div className="study-strip fidelity-options">
+    {fidelity && sweep && <div className="study-strip fidelity-options">
       <label>Compare with <select value={reference} onChange={e => setReference(e.currentTarget.value as typeof reference)}>
         <option value="twin">Spatial Twin</option>
         {preset.prior && <option value="issued">Issued v0.2 preset</option>}
@@ -327,7 +328,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
         onChange={e => { setDrawn(false); setReceiver(e.target.checked); }}/> Air interruption correction</label>
       <span>Local preview · measurements withheld</span>
     </div>}
-    {(fidelity || sweep) && <FidelityControls sweep={sweep} bundle={reviewSession?.volumetric} preset={preset} drawn={drawn}
+    {sweep && <FidelityControls sweep={sweep} bundle={reviewSession?.volumetric} preset={preset} drawn={drawn}
       settings={settings} moved={Boolean(angles.tilt || angles.rock || angles.rotate)}
       disabled={benchmarking || !ready} apply={next => {
         setDrawn(false);
@@ -471,7 +472,7 @@ function Mounted({manifest, params, navigate}: {
     `${item.id} ${item.title} ${item.family} ${item.openCue}`.toLowerCase().includes(query.toLowerCase()));
   return <article className="volume-workspace">
     <header>
-      <h1>{manifest.fidelity ? previewName(reviewSession?.volumetric) : 'Volumetric'}</h1>
+      <h1>{manifest.schemaVersion === 2 ? previewName(reviewSession?.volumetric) : 'Volumetric'}</h1>
     </header>
     <div className="volume-selectors">
       <div className="volume-field"><label htmlFor={regionId}>Region</label><select id={regionId} value={region.id} onChange={event => {

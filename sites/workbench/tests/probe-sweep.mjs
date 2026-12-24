@@ -94,6 +94,16 @@ try {
     let opening, first;
     await page.emulateMedia({reducedMotion:chest ? 'reduce' : 'no-preference'});
     await open(id);
+    if (volume.schemaVersion === 1) {
+      assert.equal(await position.count(), 0);
+      assert.equal(await button('Play sweep').count(), 0);
+      assert.equal(await selector('3D anatomy').count(), 0);
+      assert.equal(await selector('Compare with').count(), 0);
+      assert.ok((await page.locator('.volume-cue').innerText()).includes(preset.openCue));
+      assert.equal(await hash(), saved);
+      console.log('Verified sealed preset without playback', id);
+      continue;
+    }
     assert.ok((await page.locator('.volume-cue').innerText()).includes(consolidated.questions[id]));
     // Exercise the registered opening and compare its review plane with the manual sweep below.
     if (chest) {
@@ -196,6 +206,13 @@ try {
     const control=await hash();
     await page.waitForTimeout(350);
     assert.equal(await hash(), control);
+  }
+  if (volume.schemaVersion === 1) {
+    for (const id of Object.keys(consolidated.fullSectorOpenings)) {
+      await open(id);
+      assert.equal(await selector('Scan comparison').count(), 0);
+      assert.equal(await hash(), volume.presets.find(p => p.id === id).capture.sha256);
+    }
   }
   await open('pregnancy-mid-abnormal--omphalocele-sagittal');
   assert.equal(await position.count(),volume.schemaVersion===2 ? 1 : 0);

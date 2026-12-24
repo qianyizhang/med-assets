@@ -88,19 +88,37 @@ try {
   const regions = page.locator('#regions button'),
     guides = page.locator('#guides button'),
     stops = page.locator('#stops button')
-  assert.equal(await regions.count(), 9)
+  const order = ['early', 'first', 'pregnancy', 'late', 'abdomen', 'heart', 'breast', 'carotid', 'thyroid']
+  assert.deepEqual(await regions.evaluateAll((items) => items.map((item) => item.dataset.region)), order)
+  const region = (key) => page.locator('#regions [data-region="' + key + '"]')
+  await page.locator('#regionButton').press('Enter')
+  await page.keyboard.press('Tab')
+  for (const key of order) {
+    assert.equal(await region(key).evaluate((button) => button === document.activeElement), true, key)
+    if (key !== order.at(-1)) await page.keyboard.press('Tab')
+  }
+  for (const [width, height] of [[950, 560], [1440, 900], [1101, 746]]) {
+    await page.setViewportSize({ width, height })
+    await page.waitForFunction(() => {
+      const menu = document.querySelector('#regionMenu').getBoundingClientRect()
+      return menu.height > 0 && menu.top >= 8 && menu.bottom <= innerHeight - 7 &&
+        menu.left >= 8 && menu.right <= innerWidth - 7
+    })
+  }
+  await page.keyboard.press('Escape')
+  assert.ok(await page.locator('#regionMenu').isHidden())
   // A failed volume fetch must expose recovery instead of showing stale anatomy as the new region.
   await page.route('**/abdomen-s1233/base.usvol.bin', (route) => route.abort(), { times: 1 })
   await click('regionButton')
-  await regions.nth(1).click()
+  await region('abdomen').click()
   await page.locator('#retry').waitFor()
   await open(page.locator('#retry'))
   assert.match(await page.locator('#area').innerText(), /Abdomen/)
   let seen = 0,
     visited = 0
-  for (let i = 0; i < 9; i++) {
+  for (const key of order) {
     await click('regionButton')
-    await open(regions.nth(i))
+    await open(region(key))
     const baseline = await hash()
     const { x, y, width: w, height: h } = await page.locator('#twin').boundingBox()
     await click('practice')
@@ -191,7 +209,7 @@ try {
     await click('play')
     await ready()
     assert.equal(await hash(), baseline)
-    if (i === 2) {
+    if (key === 'heart') {
       for (const value of ['normal-0-2', 'normal-0-5', '']) {
         await page.selectOption('#echoPhase', value)
         await ready()
@@ -221,7 +239,7 @@ try {
   assert.equal(seen, 123)
   // Compare every B-mode frame with the corresponding Workbench path.
   await click('regionButton')
-  await open(regions.nth(0))
+  await open(region('pregnancy'))
   for (const [title, id, expected] of [
     ['Fetal heart', '3vt', cardiac.chestSequence],
     ['Fetal pelvis', 'bladder', 'b204d439e0cddacba1553fbd161c2fde0f7631c66a12d09f62aeb482f2ed692f'],

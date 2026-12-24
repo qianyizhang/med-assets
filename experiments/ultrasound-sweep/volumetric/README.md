@@ -144,13 +144,16 @@ preset pose, zoom window and console to reproduce the new images.
 Append `--cardiac` to the seal command. To inspect the sealed study, serve
 it with `qualification serve --inputs "$LESSONS" --volume "$STUDY/sealed"`.
 Open `#/volumetric?view=pregnancy-mid-normal--four-chamber` for the chamber
-comparison or `#/volumetric?view=pregnancy-mid-normal--3vt` for the guided
-sweep. The new study has its own saved image and sweep expectations.
+view or `#/volumetric?view=pregnancy-mid-normal--3vt` for the saved plane.
+For sweep playback and comparison controls, [upgrade the sealed cardiac
+study](../../../sites/workbench/guides/README.md#build-and-serve) and serve
+the resulting v2 directory with `--volume`.
 
 Use the [paired controls](#check-the-sealed-scanner-controls) and
 [complete physics report](#recompute-the-complete-physics-report) against
 the new sealed study. Append `--cardiac` to `physics-controls.mjs` and
 `verify_regional_physics.py`. The complete report includes the paired checks.
-Use the same flag after the existing arguments for the Workbench
-`fidelity.mjs`, `probe-sweep.mjs` and `selected-settings.mjs` checks.
+Append the same flag to the [Workbench checks](../../../sites/workbench/README.md#read-only-qualification).
+Run `selected-settings.mjs` and `probe-sweep.mjs` on either version.
+Run `fidelity.mjs` on v2 only.
 The unflagged comparison commands keep their original pins.

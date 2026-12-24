@@ -1,6 +1,10 @@
 # Ultrasound Workbench
 
-Open the [local Workbench](http://127.0.0.1:8874/development/) to see which sweeps reuse a mesh and what the saved assessment supports for the selected sweep. The [pregnancy torso comparison](http://127.0.0.1:8874/development/assets.html?panel=review&batch=asset-reviews%2Fpregnancy-torsos-wave-5a%2Freviews.json&compare=1#sweep/pregnancy-early//torso/1) has three shapes and eleven separate teaching uses. The [right internal jugular vein review](http://127.0.0.1:8874/development/assets.html?panel=review#sweep/carotid-right//internal_jugular_vein_right/1) opens directly to its saved evidence.
+Use **Development** to inspect assets and their evidence, **Scanner** to review acquisitions and **[Guides](guides/README.md)** to teach a selected sequence. Local trials stay separate from the [GitHub PR that promotes a guide](../../docs/adr/0008-promote-ultrasound-guides-by-pr.md).
+
+## Development
+
+After starting the [Development server](#build-and-serve), open the [local Workbench](http://127.0.0.1:8874/development/) to see which sweeps reuse a mesh and what the saved assessment supports for the selected sweep. The [pregnancy torso comparison](http://127.0.0.1:8874/development/assets.html?panel=review&batch=asset-reviews%2Fpregnancy-torsos-wave-5a%2Freviews.json&compare=1#sweep/pregnancy-early//torso/1) has three shapes and eleven separate teaching uses. The [right internal jugular vein review](http://127.0.0.1:8874/development/assets.html?panel=review#sweep/carotid-right//internal_jugular_vein_right/1) opens directly to its saved evidence.
 
 - **Review** groups teaching uses by verified mesh digest and physical scale. Expand a group or step through one use at a time. Each use retains its exact export, task, frame and witness. Compare keeps one physical scale across the shapes. The centered overlay aligns bounding-box centers. Read any recorded substitution evidence before drawing conclusions about reuse across stages.
 - **Assets** opens a governed owner, revision, export and its declared uses. Follow the links to the recipe, exact acquisition and saved comparison where supplied. Case-local models and unmet geometry requirements stay visible in the same inventory.
@@ -9,7 +13,9 @@ Open the [local Workbench](http://127.0.0.1:8874/development/) to see which swee
 
 Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review) defines the assessments. The [sealed review packages](../../experiments/ultrasound-sweep/development/asset-reviews/) retain their authored paths and evidence.
 
-The [guided player](guides/README.md) and the Workbench scanner use the same regional format. Choose a scan region, then play the sweep for a preset or scrub to its saved plane. All nine regions have sweeps. The four exploratory controls remain separate from the 116 standard presets. Only the scanner exposes those controls.
+## Regional scanner
+
+Version 1 studies open at their saved presets. For motion and guided comparisons, [prepare a version 2 study](#prepare-a-guided-study). Scanner and Guides share the [station calculation](app/src/regional-sweep.ts) for all nine regions. Only Scanner exposes the four exploratory controls alongside the 116 standard presets.
 
 ## Open a prepared Workbench on macOS
 
@@ -78,9 +84,9 @@ To check the mounted baseline, serve it with `--baseline` and run `node sites/wo
 
 To compare the two versions, serve the adopted installation with `--baseline` and the sealed study separately with `--volume`. Run `node sites/workbench/tests/selected-settings.mjs "$BASELINE_URL" "$STUDY_URL"` with the printed addresses in that order. This checks the saved presets and rerenders the three accepted pilot settings in the candidate engine, including the selected renal variant. It compares the images in memory. The decisions stay attached to the original evidence.
 
-To verify the combined v0.3 study, serve it with `--volume`. With Playwright and Chrome available, run `node sites/workbench/tests/fidelity.mjs "$URL" "$NEW_OUTPUT"` using the printed URL and a fresh local directory. The test replays the registered comparisons, verifies full-sector and close-up behavior and checks the return to the starting image. Keep its screenshots and timing report local.
+To verify the guided comparisons, serve the upgraded v2 study with `--volume`. With Playwright and Chrome available, run `node sites/workbench/tests/fidelity.mjs "$URL" "$NEW_OUTPUT"` using the printed URL and a fresh local directory. The test replays the registered comparisons, verifies full-sector and close-up behavior and checks the return to the starting image. Keep its screenshots and timing report local.
 
-On the new study, run `node sites/workbench/tests/regional-sweeps.mjs "$URL"` to replay every sweep and compare each interpolated target to its saved B-mode. Use `node sites/workbench/tests/probe-sweep.mjs "$URL"` for the two original paths on either the sealed source or the upgrade. It verifies the 49 chest and 41 pelvic stations in order, the reduced-motion opening, the pelvic full-sector view and closer inspection, and the return to the saved preset. It also checks that switching views stops playback and releases the scanner resources. The test keeps frames in memory.
+Run `node sites/workbench/tests/probe-sweep.mjs "$URL"` against each study. On a sealed v1 source it checks saved images and the absence of playback and guided comparisons. On v2 it verifies the 49 chest and 41 pelvic stations in order, reduced-motion opening, full-sector and close-up views, return to the saved preset and resource release. Run `node sites/workbench/tests/regional-sweeps.mjs "$URL"` on v2 to replay every sweep and compare each interpolated target with its saved B-mode.
 
 ## Fork the baseline selection
 

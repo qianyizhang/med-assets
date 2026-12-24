@@ -692,34 +692,35 @@ function bindSheets() {
   }
   $('target').onclick = () => panel(false, true)
 
-  for (const [id, trigger] of [
-    ['views', 'viewButton'],
-    ['tools', 'dragButton'],
-    ['angles', 'angleButton'],
-  ]) {
-    const sheet = $(id),
-      button = $(trigger)
-    // Anchor to the stage even after the rail or workspace changes size.
-    const place = () => {
-      if (!sheet.matches(':popover-open')) return
-      const rect = button.getBoundingClientRect()
-      const stageRect = $('world').getBoundingClientRect()
-      sheet.style.left =
-        clamp(
-          rect.left + (rect.width - sheet.offsetWidth) / 2,
-          stageRect.left + 8,
-          stageRect.right - sheet.offsetWidth - 8,
-        ) + 'px'
-      sheet.style.maxHeight = Math.max(160, rect.top - 24) + 'px'
-      sheet.style.bottom = innerHeight - rect.top + 10 + 'px'
+  const triggers = [...document.querySelectorAll('[popovertarget]')]
+  function positionOpenSheet() {
+    const button = triggers.find((item) => item.popoverTargetElement.matches(':popover-open'))
+    if (!button) return
+    const sheet = button.popoverTargetElement
+    const rect = button.getBoundingClientRect()
+    if (sheet === $('regionMenu')) {
+      sheet.style.left = clamp(rect.left, 8, innerWidth - sheet.offsetWidth - 8) + 'px'
+      sheet.style.top = clamp(rect.top, 8, innerHeight - sheet.offsetHeight - 8) + 'px'
+      return
     }
+    const world = $('world').getBoundingClientRect()
+    const center = rect.left + (rect.width - sheet.offsetWidth) / 2
+    sheet.style.left = clamp(center, world.left + 8, world.right - sheet.offsetWidth - 8) + 'px'
+    sheet.style.maxHeight = Math.max(160, rect.top - 24) + 'px'
+    sheet.style.bottom = innerHeight - rect.top + 10 + 'px'
+  }
+  const observer = new ResizeObserver(positionOpenSheet)
+  observer.observe($('world'))
+  for (const button of triggers) {
+    const sheet = button.popoverTargetElement
     sheet.addEventListener('beforetoggle', (e) => {
       if (e.newState === 'open') pause()
     })
-    sheet.addEventListener('toggle', place)
-    new ResizeObserver(place).observe($('world'))
-    window.addEventListener('scroll', place, true)
+    sheet.addEventListener('toggle', positionOpenSheet)
+    observer.observe(sheet)
   }
+  window.addEventListener('scroll', positionOpenSheet, true)
+  window.addEventListener('resize', positionOpenSheet)
   for (const key of ['tilt', 'rock', 'rotate'])
     $(key).oninput = () => {
       angles[key] = $(key).valueAsNumber
@@ -732,14 +733,6 @@ function bindSheets() {
 }
 function bind() {
   bindSheets()
-  $('regionMenu').addEventListener('beforetoggle', (e) => {
-    if (e.newState === 'open') {
-      pause()
-      const rect = $('regionButton').getBoundingClientRect()
-      $('regionMenu').style.left = rect.left + 'px'
-      $('regionMenu').style.top = Math.max(8, Math.min(rect.top, innerHeight - 565)) + 'px'
-    }
-  })
   $('echoPhase').onchange = echoPhase
   $('collapse').onclick = () => {
     const closed = document.body.classList.toggle('slim')

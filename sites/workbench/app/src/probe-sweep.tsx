@@ -1,27 +1,17 @@
 import { useEffect, useId, useState } from 'react';
 import guided from './guided-studies.json';
 import type { ProbeSweep as AssetSweep, VolumetricPreset, VolumetricSettings } from '@med-assets/contracts';
-import cardiac from './cardiac.json';
-import paths from './probe-paths.json';
+import { station, type Scan } from './regional-sweep';
 import consolidated from './consolidated.json';
 
-type Scan = Pick<VolumetricSettings, 'pose' | 'windowMm' | 'console'>;
-type Step = Pick<Scan['pose'], 'contact' | 'width' | 'beam'> & Pick<Scan, 'windowMm'>;
-type Sweep = {
-  kind?: AssetSweep['kind'];
-  target: number;
-  console: Partial<Scan['console']>;
-  steps: Step[];
-  opening: string;
-};
-const pathsByView: Record<string, Omit<Sweep, 'opening'>> = paths.views;
+export type ScannerSweep = AssetSweep & { opening: string };
 const openings: Record<string, string> = consolidated.sweepOpenings;
 type Landmarks = { label: string; materials: Record<string, number> };
 const chest: Landmarks = {
   label: 'Arch channels and airway',
   materials: { 'cardiac-blood-space': 68, 'thorax-trachea': 77 },
 };
-const articulated: Landmarks = {
+const returnStudy: Landmarks = {
   label: 'Fetal heart and airway',
   materials: {
     'left-ventricle': 100,
@@ -37,12 +27,6 @@ const articulated: Landmarks = {
     'moderator-band': 104,
     'ventricular-septum': 69,
     'thorax-trachea': 77,
-  },
-};
-const returnStudy: Landmarks = {
-  label: articulated.label,
-  materials: {
-    ...articulated.materials,
     'left-superior-pulmonary-vein': 108,
     'left-inferior-pulmonary-vein': 109,
     'right-superior-pulmonary-vein': 110,
@@ -56,13 +40,7 @@ const returnStudy: Landmarks = {
   },
 };
 export function isGuidedStudy(bundle: string | undefined) {
-  return (
-    bundle === guided.cardiac ||
-    bundle === guided.combined ||
-    bundle === consolidated.bundle ||
-    bundle === cardiac.bundle ||
-    bundle === cardiac.previousBundle
-  );
+  return bundle === guided.cardiac || bundle === guided.combined;
 }
 const pelvis: Landmarks = {
   label: 'Bladder, vessels and ilia',
@@ -70,35 +48,22 @@ const pelvis: Landmarks = {
 };
 
 export function landmarkGroup(bundle: string | undefined, id: string) {
-  if (!registeredPath(bundle, id)) return undefined;
-  if (!id.endsWith('--3vt')) return pelvis;
-  if (bundle === cardiac.previousBundle) return articulated;
-  return bundle === cardiac.bundle || bundle === guided.cardiac ? returnStudy : chest;
+  if (!isGuidedStudy(bundle)) return undefined;
+  if (id === 'pregnancy-mid-normal--bladder') return pelvis;
+  if (id === 'pregnancy-mid-normal--3vt') return bundle === guided.cardiac ? returnStudy : chest;
 }
 
-export function registeredPath(
-  bundle: string | undefined,
-  id: string,
-  asset?: AssetSweep,
-): Sweep | undefined {
-  if (asset) return { ...asset, opening: asset.kind === 'registered' ? (openings[id] ?? 'saved') : 'saved' };
-  const path = pathsByView[id];
-  const opening = openings[id];
-  if (!isGuidedStudy(bundle) || !path || !opening) return;
-  return { ...path, opening };
+export function scannerSweep(asset: AssetSweep): ScannerSweep {
+  const opening = asset.kind === 'registered' ? openings[asset.id] : undefined;
+  return { ...asset, opening: opening ?? 'saved' };
 }
 
-function station(preset: VolumetricPreset, path: Sweep, { windowMm, ...pose }: Step): Scan {
-  return { pose: { ...preset.pose, ...pose }, windowMm, console: { ...preset.console, ...path.console } };
-}
-
-function fullSector(preset: VolumetricPreset, path: Sweep) {
+function fullSector(preset: VolumetricPreset, path: ScannerSweep) {
   const step = path.steps[path.target];
   if (step) return station(preset, path, { ...step, windowMm: preset.windowMm });
 }
 
-export function sweepOpening(bundle: string | undefined, preset: VolumetricPreset, sweep?: AssetSweep) {
-  const path = registeredPath(bundle, preset.id, sweep);
+export function sweepOpening(preset: VolumetricPreset, path?: ScannerSweep) {
   if (path?.opening === 'full-sector') return fullSector(preset, path);
   if (path?.opening === 'guided' && path.steps[0]) return station(preset, path, path.steps[0]);
 }
@@ -114,7 +79,7 @@ export function ProbeSweep({
   moved,
   apply,
 }: {
-  path: Sweep;
+  path: ScannerSweep;
   preset: VolumetricPreset;
   settings: VolumetricSettings;
   disabled: boolean;

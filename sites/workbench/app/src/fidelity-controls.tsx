@@ -1,16 +1,12 @@
 import guided from './guided-studies.json';
-import type { ProbeSweep as AssetSweep, VolumetricPreset, VolumetricSettings } from '@med-assets/contracts';
-import cardiac from './cardiac.json';
-import { ProbeSweep, registeredPath, isGuidedStudy } from './probe-sweep';
+import type { VolumetricPreset, VolumetricSettings } from '@med-assets/contracts';
+import { ProbeSweep, type ScannerSweep, isGuidedStudy } from './probe-sweep';
 import consolidated from './consolidated.json';
 
 export function previewName(bundle?: string) {
   if (bundle === guided.cardiac) return 'Guided study · Fetal heart';
   if (bundle === guided.combined) return 'Guided study · Combined';
-  if (bundle === cardiac.previousBundle) return 'Fetal heart · First study';
-  if (bundle === cardiac.bundle) return 'Fetal heart · Development study';
-  if (bundle === consolidated.bundle) return 'v0.3 · Candidate 2 · Combined';
-  return 'v0.3 · Unregistered preview';
+  return 'Regional study';
 }
 
 type Comparison = { windowMm: number[]; limit: string };
@@ -57,7 +53,7 @@ export function FidelityControls({
   apply,
 }: {
   bundle?: string;
-  sweep?: AssetSweep;
+  sweep: ScannerSweep;
   preset: VolumetricPreset;
   settings: VolumetricSettings;
   moved: boolean;
@@ -65,10 +61,9 @@ export function FidelityControls({
   drawn: boolean;
   apply: (values: Pick<VolumetricSettings, 'pose' | 'windowMm' | 'console'>) => void;
 }) {
-  const path = registeredPath(bundle, preset.id, sweep);
-  const timeline = path && <ProbeSweep {...{ path, preset, settings, moved, disabled, drawn, apply }} />;
+  const timeline = <ProbeSweep path={sweep} {...{ preset, settings, moved, disabled, drawn, apply }} />;
   const entry = comparison(bundle, preset.id);
-  if (!entry || (path && path.opening !== 'saved')) return timeline ?? null;
+  if (!entry || sweep.opening !== 'saved') return timeline;
   const active = moved
     ? undefined
     : options.find(([arm]) => {

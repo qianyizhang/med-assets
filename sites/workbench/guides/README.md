@@ -4,6 +4,8 @@ Explore four pregnancy stages and the adult abdomen, heart, breast and axilla,
 carotid and thyroid in one read-only player. The [glossary](../../../GLOSSARY.md#ultrasound-acquisition)
 defines scan region, guided action, guide step, Protocol View and sweep.
 
+[Promoting a guide](../../../docs/adr/0008-promote-ultrasound-guides-by-pr.md) requires an explicit GitHub PR. Local review sessions never change the teaching selection.
+
 ## Try a guide
 
 Choose the region and guide in the left sidebar. Each region remembers its
@@ -118,7 +120,9 @@ The [Workbench scanner](../README.md#prepare-a-guided-study) also exposes
 four exploratory controls. The version 2 study supplies all sweeps, including
 two tracks from the [authoring registry](../app/src/probe-paths.json).
 
-With Chrome and Playwright configured as for the Workbench tests, run
+The offline gate runs the [source-only catalog checks](../tests/guides.test.mjs)
+and compiles this player without private data. For playback verification
+with Chrome and Playwright configured as for the Workbench tests, run
 `node sites/workbench/tests/guides.mjs http://127.0.0.1:8866/`. The test
 interrupts one load in its own browser, checks recovery, free manipulation,
 phase changes, return to the guide and reference availability, then

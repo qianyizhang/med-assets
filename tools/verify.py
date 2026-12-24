@@ -193,7 +193,8 @@ def check_workbench(root):
     subprocess.run(['ty', 'check'], cwd=root, check=True)
     subprocess.run([sys.executable, 'tools/generate_workbench_contracts.py', '--check'], cwd=root, check=True)
     subprocess.run(['npm', '--offline', 'test', '--workspace', '@med-assets/contracts'], cwd=root, check=True)
-    for script in ('workbench:check', 'workbench:build'):
+    subprocess.run(['node', '--test', 'sites/workbench/tests/guides.test.mjs'], cwd=root, check=True)
+    for script in ('workbench:check', 'workbench:build', 'guides:build'):
         subprocess.run(['npm', '--offline', 'run', script], cwd=root, check=True)
     raster = 'experiments/ultrasound-sweep/volumetric/test_raster.py'
     subprocess.run(['uv', 'run', '--offline', '--script', raster], cwd=root, check=True)
@@ -220,7 +221,7 @@ def offline(root):
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
-    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; review deck, Workbench type check and build, native raster tests; accepted teaching, '
+    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; review deck, Workbench type check and build, guide catalog and build, native raster tests; accepted teaching, '
           f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; {metadata}; '
           f'backup-stage ledger; {len(pointers)} LFS pointer identities and indexed repository hygiene.',
           flush=True)
