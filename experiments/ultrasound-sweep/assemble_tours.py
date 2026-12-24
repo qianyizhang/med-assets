@@ -367,7 +367,7 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
         ))
     development = destination / 'development'
     development.mkdir(exist_ok=True)
-    for name in ('index.html', 'review.css', 'review.js', 'comparison.js', 'assets.html', 'assets.css',
+    for name in ('index.html', 'assets.html', 'assets.css',
                  'assets.js', 'assets-data.js', 'assets-identity.js', 'assets-scene.js', 'assets-tour-chooser.js',
                  'assets-abdomen.js', 'assets-exams.js', 'assets-provenance.js', 'assets-illustrations.js'):
         shutil.copyfile(WORKBENCH_FRONTEND / name, development / name)

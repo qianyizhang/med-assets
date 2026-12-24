@@ -1,13 +1,13 @@
 // Capture the built standalone study with its own timeline, pose renderer and scans.
-// Usage: node capture_motion.mjs http://127.0.0.1:PORT/index.html OUTPUT_DIR [SWEEP_ID ...]
+// Usage: node capture_motion.mjs http://127.0.0.1:PORT/index.html OUTPUT_DIR SWEEP_ID ...
 // Requires Playwright, an installed Chromium browser and ffmpeg.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const [studyURL, outputDir, ...requestedIds] = process.argv.slice(2);
-assert.ok(studyURL && outputDir, 'Usage: node capture_motion.mjs STUDY_URL OUTPUT_DIR [SWEEP_ID ...]');
+const [studyURL, outputDir, ...ids] = process.argv.slice(2);
+assert.ok(studyURL && outputDir && ids.length, 'Usage: node capture_motion.mjs STUDY_URL OUTPUT_DIR SWEEP_ID ...');
 execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' });
 const url = new URL(studyURL);
 assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname), 'Serve the built study on loopback.');
@@ -72,7 +72,6 @@ try {
   await page.goto(url.href);
   const catalogue = await page.evaluate(() => abdomenTours.map(({ id }) => id));
   assert.ok(catalogue.length, 'The assembled sweep catalogue is empty.');
-  const ids = requestedIds.length ? requestedIds : catalogue;
   for (const id of ids) {
     assert.ok(catalogue.includes(id) && /^[a-z0-9-]+$/.test(id), 'Unknown sweep ' + id);
   }

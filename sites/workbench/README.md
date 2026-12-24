@@ -9,7 +9,8 @@ After starting the [Development server](#build-and-serve), open the [local Workb
 - **Review** groups teaching uses by verified mesh digest and physical scale. Expand a group or step through one use at a time. Each use retains its exact export, task, frame and witness. Compare keeps one physical scale across the shapes. The centered overlay aligns bounding-box centers. Read any recorded substitution evidence before drawing conclusions about reuse across stages.
 - **Assets** opens a governed owner, revision, export and its declared uses. Follow the links to the recipe, exact acquisition and saved comparison where supplied. Case-local models and unmet geometry requirements stay visible in the same inventory.
 - **Coverage** follows the verified Wave 5 checkpoint. Standalone sweeps meet the gate, need task assessment, or have structural gaps. Approved exceptions name the part, reason and approver. Worked, duplex and standalone cardiac have their own wave denominators.
-- **Motion**, **B-mode** and **Worked tours** open the standalone playback, matched acquisitions and frozen case visits. Duplex and standalone cardiac counts also cover routes outside the packed player.
+
+Use **Standalone sweeps** for motion, matched B-mode frames and cardiac playback. **Worked tours** opens the saved visits. **Carotid duplex** appears when the release includes it. For a batch, use the [offline comparison deck](../../experiments/ultrasound-sweep/README.md#review-a-renderer-change). Its keyboard controls, marks and private notes work without a running server.
 
 Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review) defines the assessments. The [sealed review packages](../../experiments/ultrasound-sweep/development/asset-reviews/) retain their authored paths and evidence.
 
@@ -128,13 +129,16 @@ With `--strict`, unresolved selected checks exit 1 after printing the report. Pa
 
 ## Build and serve
 
-Use Python 3.12 with the installed `med-assets` package and Pillow, plus Node 24, ffmpeg and Playwright. Set `WORKBENCH_PYTHON` to that interpreter when needed. The browser checks accept `MODEL_SURVEY_PLAYWRIGHT_MODULE` and `MODEL_SURVEY_BROWSER` for external installations. The [replay environment](../../experiments/ultrasound-sweep/README.md#replay) also supports regenerating the underlying acquisitions.
+To open an already verified build, run `sites/workbench/workbench serve` from the repository root and follow the printed [Development link](http://127.0.0.1:8874/development/). Press Ctrl-C when finished. Guides and Scanner run independently.
+
+For a refresh use Python 3.12 with the installed `med-assets` package and Pillow, plus Node 24 and Playwright. Set `WORKBENCH_PYTHON` to that interpreter when needed. The browser checks accept `MODEL_SURVEY_PLAYWRIGHT_MODULE` and `MODEL_SURVEY_BROWSER` for external installations. The [replay environment](../../experiments/ultrasound-sweep/README.md#replay) also supports regenerating the underlying acquisitions.
 
 From the repository root, select a packed release with its independently recorded manifest SHA-256 and the matching committed Wave 5 checkout. The builder verifies the release, current pins and reviews, and every Worked route.
 
 ```sh
 sites/workbench/workbench build "$GALLERY_RELEASE" --manifest-sha256 "$MANIFEST_SHA256"
 sites/workbench/workbench serve
+# In another terminal
 sites/workbench/workbench check
 sites/workbench/workbench check-assets
 ```
@@ -163,7 +167,7 @@ bytes.
 
 On macOS, a successful refresh keeps one pristine player export under the output directory's `.player-cache`. Refreshes with the same manifest clone that export into a private build tree and verify its files. A new manifest or a damaged cache triggers a fresh export. The cache can be removed when no build is running.
 
-The server binds to loopback on port 8874. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.artifacts/ultrasound-development/`. A failed refresh leaves the available builds intact. A successful refresh keeps the current build, the previous current build as rollback, and builds linked by other files under the output directory. A top-level reload follows the current build. Imports and subframes resolve against their pinned build while that build is retained.
+The on-demand server binds to loopback on port 8874. It routes the standalone player to local comparison images and the packed Worked, cardiac and duplex players. The release stays unchanged. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.artifacts/ultrasound-development/`. A failed refresh leaves the available builds intact. A successful refresh keeps the current build, the previous current build as rollback, and builds linked by other files under the output directory. A top-level reload follows the current build. Imports and subframes resolve against their pinned build while that build is retained.
 
 ## Worked coverage
 
@@ -177,4 +181,4 @@ The [snapshot](ultrasound/snapshot.py) joins verified delivery inputs into the W
 
 The [Workbench builder](build.py) stages the frontend and writes the final inventory for the `/development/` routes after verifying the Worked playback bytes. The Wave 5B batch gates recorded the 15 former source compatibility links separately from the 85 frozen Worked inputs. Worked packaging excludes Development files, and its replay verifies the frozen player routes.
 
-Use the [render comparison helper](ultrasound/compare_renders.py) and [Motion capture](ultrasound/capture_motion.mjs) for a renderer review. [Renderer comparison procedure](../../experiments/ultrasound-sweep/README.md#review-a-renderer-change)
+Refresh generates no clips or review decks. [Renderer review and optional captures](../../experiments/ultrasound-sweep/README.md#review-a-renderer-change)

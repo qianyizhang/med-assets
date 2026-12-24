@@ -1,6 +1,6 @@
 # Ultrasound Anatomy · Tour specification
 
-The local sweeps and cardiac cycle study let visitors explore ultrasound anatomy. Visitors can follow a probe through an authored sweep, inspect the corresponding section, and compare a modeled image with a named acquired view from another case. The collection calls for linked Teaching and Development pages. Teaching offers standalone sweeps and composed exam tours. Development gives authors collection-wide Motion and B-mode rendering views, with a direct path to the sweep and keyframe behind each observation. [Use Cases requirements](README.md) · [Local tour and replay](../../../experiments/ultrasound-sweep/README.md) · [Campaign](../../../records/campaigns/ultrasound-gallery.md)
+The local sweeps and cardiac cycle study let visitors explore ultrasound anatomy. Visitors can follow a probe through an authored sweep, inspect the corresponding section, and compare a modeled image with a named acquired view from another case. The collection calls for linked Teaching and Development pages. Teaching offers standalone sweeps and composed exam tours. Development links asset reviews and coverage to the source players. Authors can compare selected renders in an offline deck. [Use Cases requirements](README.md) · [Local tour and replay](../../../experiments/ultrasound-sweep/README.md) · [Campaign](../../../records/campaigns/ultrasound-gallery.md)
 
 For new or changed acquisitions, start with the [3D modeling standard](#3d-modeling-standard-for-sweeps-and-tours). For an exam tour, also apply [exam acceptance](#acceptance).
 
@@ -218,13 +218,11 @@ For available geometry, **Unrated** means no current assessment covers that part
 
 A **qualification review** names one learner task and binds its evidence to the part and geometry revision. Use the [canonical four-axis rubric](../../guides/asset-quality.md). The workbench assessment filter and Gallery ultrasound progress counter apply the [Wave 5 qualification rule](../../ultrasound/refinement-spec.md#qualification-and-acceptance). Retain unrated and below-target results so the coverage is visible. An inventory entry, a fitted exterior, or a qualified part for a different task carries no qualification for the current acquisition.
 
-In the standalone study, Development opens on the sweep collection so a reviewer can spot an outlier before opening an individual frame. See [batch replay and verification](../../../experiments/ultrasound-sweep/README.md#review-a-renderer-change).
+Start [Development on demand](../../../sites/workbench/README.md#build-and-serve). Review opens the queue. Assets and Coverage link each use to its acquisition.
 
-| View | Review unit | What the reviewer sees |
-| --- | --- | --- |
-| Asset qualification | One source asset per shelf card, with its parts, geometry variants and uses | Compare the reviewed baseline and candidate at matched scale. Inspect the relevant source surface and see which rubric axes still need evidence. |
-| Motion | One short, replayable clip per sweep | The probe on the patient, imaging field and synchronized B-mode through the movement. Use a stable camera for a review pass so a camera orbit cannot disguise a jump or loss of contact. Link to the sweep for interactive inspection. |
-| B-mode rendering | One row per named comparison keyframe, grouped by sweep | The synthetic B-mode beside the identified acquired frame, with view name, case or plane differences and source credit. Show missing pairs explicitly. Open the exact sweep frame to inspect its anatomy and pose. |
+- Compare geometry at matched scale and inspect each rubric axis against its witnesses.
+- Play motion in the source sweep or Worked visit. Keep the camera steady to see jumps or loss of contact between the probe, patient and imaging field.
+- At a named frame, compare simulated B-mode with the credited acquisition. Record missing evidence and differences in case, plane or scale. Link the exact sweep and frame so the reviewer can inspect the pose.
 
 For a renderer change, use the [batch comparison procedure](../../../experiments/ultrasound-sweep/README.md#review-a-renderer-change) to hold the case, pose, field, reference, crop and scale fixed. Report anatomy or acquisition changes with their own evidence.
 

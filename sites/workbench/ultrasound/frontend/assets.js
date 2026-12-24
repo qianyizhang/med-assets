@@ -2062,6 +2062,11 @@ async function start() {
   declaredAssets = manifest.declaredAssets;
   setDelivery(manifest);
   $('worked-tours-link').href = workedURL('tours/index.html');
+  const duplex = manifest.workedAcquisitions?.standalone?.duplex;
+  if (duplex) {
+    $('duplex-link').href = studyURL(duplex);
+    $('duplex-link').hidden = false;
+  }
   const build = manifest.preview;
   $('build-identity').textContent = build ? 'Source ' + build.revision + (build.modified ? ' (working tree)' : '') +
     ' · Player ' + build.manifestSha256.slice(0,12) : 'Locally assembled study';

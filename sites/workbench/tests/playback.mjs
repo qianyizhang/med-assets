@@ -1,4 +1,4 @@
-// Exercise a fully assembled local study with generated motion clips.
+// Exercise a fully assembled local study through the source players.
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -23,77 +23,73 @@ try {
   await page.goto(entry.href);
   const base = new URL('./', page.url());
   await page.getByRole('link', { name: 'Development reviews', exact: true }).click();
-  await page.locator('#motion-link').click();
-  const sweeps = await page.evaluate(() => abdomenTours.length);
-  assert.ok(sweeps > 0);
-  assert.equal(await page.locator('.motion-card').count(), sweeps);
-  await page.locator('.motion-card video').first().waitFor();
-  const video = page.locator('.motion-card video').first();
-  await video.evaluate(async video => {
-    await video.play();
-    await new Promise(resolve => video.requestVideoFrameCallback(resolve));
-    video.pause();
+  const panels = page.locator('#panels a');
+  await panels.first().waitFor();
+  assert.deepEqual(await panels.allTextContents(), ['Review', 'Assets', 'Coverage']);
+  await page.getByRole('link', { name: 'Standalone sweeps', exact: true }).click();
+  await page.waitForURL(new URL('index.html', base).href);
+  await page.waitForFunction(() => typeof abdomenTours !== 'undefined' && typeof abdomenReferences !== 'undefined');
+  const expected = await page.evaluate(async () => {
+    const pairs = abdomenTours.flatMap(sweep => sweep.keyframes.map(key => {
+      const reference = abdomenReferences[key.referenceId];
+      if (!reference?.credit || !reference.path) throw Error('Missing reference ' + key.referenceId);
+      return {
+        id: sweep.id, frame: key.frame,
+        scan: sweep.assetRoot + 'media/scan-' + String(key.frame).padStart(2, '0') + '.webp',
+        reference: reference.path,
+      };
+    }));
+    await Promise.all(pairs.flatMap(pair => [pair.scan, pair.reference]).map(async path => {
+      const image = new Image();
+      image.src = path;
+      await image.decode().catch(() => { throw Error('Cannot decode ' + path); });
+    }));
+    return pairs;
   });
-  await capture('motion');
-  await page.locator('#bmode-link').click();
-  const expected = await page.evaluate(() => abdomenTours.flatMap(sweep =>
-    sweep.keyframes.map(key => ({
-      id: sweep.id, frame: key.frame,
-      scan: sweep.assetRoot + 'media/scan-' + String(key.frame).padStart(2, '0') + '.webp',
-      reference: abdomenReferences[key.referenceId].path,
-    }))));
-  const rows = page.locator('.comparison');
-  assert.equal(await rows.count(), expected.length);
-  const displayed = await rows.evaluateAll(items => items.map(item => ({
-    images: [...item.querySelectorAll('figure img')].map(img => img.src),
-    frame: item.querySelector('.open-sweep').href,
-  })));
-  for (const [index, key] of expected.entries()) {
-    const actual = displayed[index];
-    assert.deepEqual(actual.images, [key.scan, key.reference].map(file => new URL(file, base).href));
-    assert.equal(new URL(actual.frame).searchParams.get('sweep'), key.id);
-    assert.equal(Number(new URL(actual.frame).searchParams.get('frame')), key.frame);
-  }
-  await rows.first().locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
-  await capture('bmode-collection');
-  await page.locator('#region').selectOption('Abdomen');
-  await page.locator('#sweep').selectOption('gallbladder');
-  await rows.first().locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
-  await capture('bmode');
-  await rows.nth(1).getByRole('link', { name: 'Open keyframe' }).click();
-  await page.waitForFunction(() => document.querySelector('#scan')?.src.endsWith('scan-48.webp')
-    && document.querySelector('#position')?.value === '48');
-  await page.goBack();
-  await page.locator('#bmode-link[aria-current=page]').waitFor();
-  assert.equal(await page.locator('#sweep').inputValue(), 'gallbladder');
-  await page.route(await rows.nth(1).locator('figure img').last().getAttribute('src'), route => route.fulfill({ status: 404 }));
+  const key = expected.find(row => row.id === 'gallbladder' && row.frame === 48);
+  const frame = new URL('?sweep=' + key.id + '&frame=' + key.frame, entry);
+  await page.goto(frame.href);
+  await page.waitForFunction(() => document.querySelector('#position')?.value === '48'
+    && document.querySelector('#scan')?.src.endsWith('scan-48.webp') && document.querySelector('#ref'));
+  assert.equal(await page.locator('#ref').evaluate(image => image.src), new URL(key.reference, base).href);
+  await capture('keyframe');
+  const missing = new URL(key.reference, base).href;
+  await page.route(missing, route => route.fulfill({ status: 404 }));
   await page.reload();
-  await rows.nth(1).scrollIntoViewIfNeeded();
-  await rows.nth(1).getByText('Acquired reference unavailable').waitFor();
-  assert.ok(await rows.nth(1).locator('figure img').first().evaluate(img => img.decode().then(() => true)));
-  assert.ok(await rows.nth(1).locator('.source-credit a').count());
-  if (process.argv[4]) {
-    const batchStudy = new URL(process.argv[4]);
-    await page.goto(new URL('development/?view=bmode&renders=batch', batchStudy).href);
-    await page.locator('#batch-filter').waitFor();
-    const samples = await page.evaluate(() => Object.keys(ultrasoundRenderComparison.rows).length);
-    assert.ok(samples > 0);
-    assert.equal(await rows.filter({ hasNotText: 'Outside this batch' }).count(), samples);
-    const sample = rows.filter({ hasNotText: 'Outside this batch' }).first();
-    assert.equal(await sample.locator('figure').count(), 3);
-    await sample.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
-    await capture('render-batch');
-  }
+  await page.getByText('Clinical reference unavailable.', { exact: true }).waitFor();
+  await page.locator('#scan').evaluate(image => image.decode());
+  assert.ok(await page.locator('#referenceSources a').count());
+  await page.unroute(missing);
+  await page.goto(entry.href);
+  await page.locator('#play:enabled').waitFor();
+  const initial = await page.locator('#position').inputValue();
+  await page.locator('#play').click();
+  await page.waitForFunction(start => {
+    const position = document.querySelector('#position').value;
+    return position !== start && document.querySelector('#scan')?.src.endsWith('scan-' + position.padStart(2, '0') + '.webp');
+  }, initial);
+  await page.locator('#play').click();
+  await capture('sweep');
   if (base.pathname.startsWith('/_preview/')) {
-    const legacy = new URL('development/?view=bmode&region=Abdomen&sweep=gallbladder', entry);
-    await page.goto(legacy.href);
-    await page.locator('#bmode-link[aria-current=page]').waitFor();
-    assert.equal(await page.locator('#sweep').inputValue(), 'gallbladder');
-    assert.equal(new URL(page.url()).search, legacy.search);
-
+    for (const path of ['tours/index.html', 'cases/index.html', 'tours/aaa/index.html', 'tours/aaa/aaa-positive.html']) {
+      const response = await page.request.get(new URL(path, base).href);
+      assert.equal(response.status(), 200);
+      assert.equal(response.url(), new URL('worked/' + path, base).href);
+    }
+    const manifest = await (await page.request.get(new URL('development/asset-inventory.json', base).href)).json();
+    const { cardiac, duplex } = manifest.workedAcquisitions?.standalone ?? {};
+    if (cardiac) {
+      await page.locator('#sweepPicker').selectOption('cardiac-a4c');
+      await page.waitForURL(new URL(cardiac + '?view=plax', base).href);
+    }
     const review = new URL('development/', entry);
     await page.goto(review.href);
-    const manifest = await (await page.request.get(new URL('asset-inventory.json', page.url()).href)).json();
+    if (duplex) {
+      await page.locator('#duplex-link').click();
+      await page.waitForURL(new URL(duplex, base).href);
+      await page.goto(review.href);
+    }
+    await page.locator('#worked-tours-link[href*="worked/"]').waitFor();
     const registered = manifest.workedAcquisitions?.visits['aaa-negative']?.['mid-aorta'];
     await page.getByRole('link', {name: 'Worked tours', exact: true}).click();
     assert.match(new URL(page.url()).pathname, /\/worked\/tours\/index\.html$/);
@@ -126,7 +122,7 @@ try {
   }
   assert.deepEqual(errors, []);
   const worked = base.pathname.startsWith('/_preview/') ? ' and isolated Worked playback' : '';
-  console.log('PASS Motion playback, ' + expected.length + ' exact scan/reference pairs, filters, keyframe return, missing-reference recovery' + worked + '.');
+  console.log('PASS Standalone sweep, ' + expected.length + ' exact scan/reference pairs, saved frame, missing-reference recovery' + worked + '.');
 } finally {
   await browser.close();
 }

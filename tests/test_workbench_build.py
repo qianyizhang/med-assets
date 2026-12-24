@@ -262,7 +262,6 @@ class WorkbenchBuildTests(unittest.TestCase):
             patch.object(build.subprocess, "run", side_effect=run),
             patch.object(build, "assemble", side_effect=assemble),
             patch.object(build, "staging_server", return_value=nullcontext("http://test/")),
-            patch.object(build, "capture_motion"),
         ):
             build.refresh(self.release, digest, self.output)
 

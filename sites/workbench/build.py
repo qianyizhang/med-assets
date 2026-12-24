@@ -97,39 +97,6 @@ def local_references(player):
     (player / "development/references.js").write_text(
         "const abdomenReferences = " + json.dumps(refs) + ";"
     )
-    page = player / "development/index.html"
-    page.write_text(page.read_text().replace('src="../references.js"', 'src="references.js"'))
-
-
-def capture_motion(player, previous, digest, url):
-    clips = player / "development/clips"
-    old = previous / "development/clips"
-    receipt = old / "receipt.json"
-    recipe = sha256((ULTRASOUND / "capture_motion.mjs").read_bytes()).hexdigest()
-    ids = [tour["id"] for tour in standalone_sweeps(REPO, player)]
-    names = [f"{key}.{ext}" for key in ids for ext in ("mp4", "webp")]
-    if receipt.is_file():
-        record = json.loads(receipt.read_text())
-        if (
-            record.get("manifest") == digest
-            and record.get("recipe") == recipe
-            and set(record["files"]) == set(names)
-        ):
-            clips.mkdir()
-            for name in names:
-                raw = (old / name).read_bytes()
-                if sha256(raw).hexdigest() != record["files"][name]:
-                    raise ValueError("Corrupt retained motion capture: " + name)
-                (clips / name).write_bytes(raw)
-            shutil.copyfile(receipt, clips / "receipt.json")
-            return
-    subprocess.run(
-        ["node", str(ULTRASOUND / "capture_motion.mjs"), url + "index.html", str(clips)], check=True
-    )
-    identities = {name: sha256((clips / name).read_bytes()).hexdigest() for name in names}
-    (clips / "receipt.json").write_text(
-        json.dumps(dict(manifest=digest, recipe=recipe, files=identities))
-    )
 
 
 def annotate_gallery_donor_refs(player):
@@ -348,7 +315,6 @@ def refresh(release, digest, output):
             )
         )
         with staging_server(output, player) as url:
-            capture_motion(player, current, digest, url)
             for test in ("review.mjs", "playback.mjs"):
                 subprocess.run(["node", str(SITE / "tests" / test), url], check=True)
         link = stage / "next"

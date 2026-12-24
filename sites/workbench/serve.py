@@ -7,11 +7,11 @@ import re
 import subprocess
 import sys
 import threading
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit
 
 from sites.workbench.checkpoint import CHECKPOINT_URL, committed_checkpoint
 
@@ -72,20 +72,8 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             self.headers.get("Sec-Fetch-Dest") == "document" and version != build.name
         ):
             if path in ("/development", "/development/"):
-                params = parse_qs(request.query, keep_blank_values=True)
-                reviews = {"panel", "batch", "status", "search", "compare"}
-                playback = {"view", "sweep", "region", "renders"}
-                path = "/development/" + (
-                    "index.html"
-                    if playback.intersection(params) and not reviews.intersection(params)
-                    else "assets.html"
-                )
-            location = urlunsplit(("", "", PREFIX + build.name + path, request.query, ""))
-            self.send_response(HTTPStatus.TEMPORARY_REDIRECT)
-            self.send_header("Location", location)
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return None
+                path = "/development/assets.html"
+            return self.redirect(build.name, path, request.query)
 
         root = self.output / version
         if (
@@ -95,8 +83,28 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         ):
             self.send_error(HTTPStatus.NOT_FOUND, "Preview build unavailable")
             return None
-        self.directory = str(root / "portable/ultrasound-player")
+        # The packed standalone player uses flat links. Keep its bytes intact and
+        # resolve only its entry points within the same private preview build.
+        player = root / "portable/ultrasound-player"
+        target = {
+            "/references.js": "/development/references.js",
+            "/development/index.html": "/development/assets.html",
+            "/cardiac/": "/wave5e/cardiac/",
+            "/carotid-survey/": "/wave5c/carotid-survey/",
+        }.get(path)
+        if re.fullmatch(r"/(?:cases|tours)(?:/[a-z0-9-]+)*/(?:[a-z0-9-]+\.html)?", path):
+            target = "/worked" + path
+        if target and (player / target.lstrip("/")).exists():
+            return self.redirect(version, target, request.query)
+        self.directory = str(player)
         return super().send_head()
+
+    def redirect(self, version, path, query):
+        location = urlunsplit(("", "", PREFIX + version + path, query, ""))
+        self.send_response(HTTPStatus.TEMPORARY_REDIRECT)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def translate_path(self, path):
         # Keep the public URL on the request so directory redirects retain its prefix.
@@ -138,4 +146,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     handler = functools.partial(DashboardHandler, output=args.output.resolve())
     with WorkbenchServer(("127.0.0.1", args.port), handler) as server:
-        server.serve_forever()
+        print(
+            f"Open http://127.0.0.1:{server.server_port}/development/ (Ctrl-C to stop)", flush=True
+        )
+        with suppress(KeyboardInterrupt):
+            server.serve_forever()

@@ -9,10 +9,14 @@
   <script type="module" src="assets.js"></script>
 </head>
 <body data-panel="review">
-  <header class="top"><nav aria-label="Breadcrumbs"><ol><li><a href="../index.html">Ultrasound anatomy</a></li><li><a href="assets.html" aria-current="page">Workbench</a></li></ol></nav></header>
+  <header class="top"><nav aria-label="Playback">
+    <a href="../index.html">Standalone sweeps</a>
+    <a href="../tours/index.html" id="worked-tours-link">Worked tours</a>
+    <a id="duplex-link" hidden>Carotid duplex</a>
+  </nav></header>
   <main>
     <header class="intro"><h1>Ultrasound Workbench</h1><p id="build-identity"></p><p id="build-freshness" role="status" hidden></p>
-      <nav id="panels" aria-label="Qualification views"><a href="?panel=review">Review</a><a href="?panel=assets">Assets</a><a href="?panel=coverage">Coverage</a><a href="index.html?view=motion">Motion</a><a href="index.html?view=bmode">B-mode</a><a href="../tours/index.html" id="worked-tours-link">Worked tours</a></nav></header>
+      <nav id="panels" aria-label="Qualification views"><a href="?panel=review">Review</a><a href="?panel=assets">Assets</a><a href="?panel=coverage">Coverage</a></nav></header>
     <section id="review-queue" class="review-queue" aria-labelledby="review-queue-title">
       <header class="queue-header">
         <div>
