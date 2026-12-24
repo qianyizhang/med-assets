@@ -33,8 +33,8 @@ class LaunchTest(unittest.TestCase):
         baseline.assert_not_called()
 
     def test_combined_opens_four_chambers_without_baseline_proofs(self):
-        pin = launch.read((ROOT / "sites/workbench/app/src/consolidated.json").read_bytes())[
-            "bundle"
+        pin = launch.read((ROOT / "sites/workbench/app/src/guided-studies.json").read_bytes())[
+            "combined"
         ]
         volume = Mock(digest=pin, presets={launch.CHAMBER: {}})
         with (

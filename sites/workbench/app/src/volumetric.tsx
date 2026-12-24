@@ -1,7 +1,7 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {parseContract} from '@med-assets/contracts';
 import type {
-  PreviewSelection, VolumetricManifest, VolumetricPreset, VolumetricRegion, VolumetricSettings,
+  PreviewSelection, VolumetricPreset, VolumetricRegion, VolumetricSettings,
 } from '@med-assets/contracts';
 import {
   AcousticEngine, AnatomyScene, ContactSurface, cartesian, gelThickness,
@@ -12,7 +12,8 @@ import type {
 } from '../../../../packages/ultrasound-runtime/volumetric/index.js';
 import {fetchContract, reviewSession} from './runtime';
 import {workspaceUrl} from './routes';
-import {contactLimit, regionalManifest, regionalURL} from './volumetric-data';
+import {alignScene,overview} from './regional-camera';
+import {type MountedStudy,contactLimit, regionalManifest, regionalURL} from './volumetric-data';
 import {FidelityControls, openingConsole, previewName} from './fidelity-controls';
 import consolidated from './consolidated.json';
 import {isGuidedStudy, landmarkGroup, sweepOpening} from './probe-sweep';
@@ -77,7 +78,10 @@ function inspectSurfaces(displays: Surfaces, role: string, region: VolumetricReg
       .find(t => t.id === focus.materials[item.role]);
     return {...item, color: material?.color ?? item.color};
   }) : role ? displays.filter(item => item.role === role) : [];
-  if (!matches.length) return {meshes: displays, center: vec(region.cameraCenter), distance: region.cameraDistance};
+  if (!matches.length) {
+    const [center,distance]=overview(region);
+    return {meshes:displays,center:vec(center),distance};
+  }
   const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   for (const mesh of matches) mesh.positions.forEach((x, i) => {
     min[i%3] = Math.min(min[i%3]!, x);
@@ -103,12 +107,13 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   const live = useRef<Viewer | undefined>(undefined);
   const lastDraw = useRef<(() => void) | undefined>(undefined);
   const limit = contactLimit(preset.registration);
+  const sweep=region.sweeps.find(item=>item.id===preset.id);
   const [settings, setSettings] = useState(() => {
     if (saved) return saved;
     const initial = defaultSettings(preset);
     if (!fidelity) return initial;
     const bundle = reviewSession?.volumetric;
-    const opening = sweepOpening(bundle, preset) ?? {console: openingConsole(bundle, preset)};
+    const opening = sweepOpening(bundle, preset,sweep) ?? {console: openingConsole(bundle, preset)};
     return {...initial, ...opening};
   });
   const [angles, setAngles] = useState({tilt: 0, rock: 0, rotate: 0});
@@ -165,6 +170,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
         const show = inspectSurfaces(assets.displays, part, region, landmarks);
         scene.install(runId, show.meshes, new ContactSurface(assets.skins), show.center, show.distance);
         scene.select(runId);
+        alignScene(scene,region);
         setStatus('');
         setReady(true);
       } catch (error) {
@@ -321,7 +327,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
         onChange={e => { setDrawn(false); setReceiver(e.target.checked); }}/> Air interruption correction</label>
       <span>Local preview · measurements withheld</span>
     </div>}
-    {fidelity && <FidelityControls bundle={reviewSession?.volumetric} preset={preset} drawn={drawn}
+    {(fidelity || sweep) && <FidelityControls sweep={sweep} bundle={reviewSession?.volumetric} preset={preset} drawn={drawn}
       settings={settings} moved={Boolean(angles.tilt || angles.rock || angles.rotate)}
       disabled={benchmarking || !ready} apply={next => {
         setDrawn(false);
@@ -415,7 +421,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
 }
 
 function Mounted({manifest, params, navigate}: {
-  manifest: VolumetricManifest; params: URLSearchParams; navigate: (url: URL) => void;
+  manifest: MountedStudy; params: URLSearchParams; navigate: (url: URL) => void;
 }) {
   const [files] = useState(regionalAssets);
   useEffect(() => () => files.clear(), [files]);
@@ -495,7 +501,7 @@ function Mounted({manifest, params, navigate}: {
 export default function Volumetric({params, navigate}: {params: URLSearchParams; navigate: (url: URL) => void}) {
   const [failure, setFailure] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [manifest, setManifest] = useState<VolumetricManifest | null>();
+  const [manifest, setManifest] = useState<MountedStudy | null>();
   useEffect(() => {
     let current = true;
     void regionalManifest().then(bundle => {

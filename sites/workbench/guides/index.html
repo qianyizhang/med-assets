@@ -21,8 +21,12 @@
         ></button>
       </div>
       <div class="browse">
-        <h2>Scan regions</h2>
-        <nav id="regions" aria-label="Scan regions"></nav>
+        <h2>Scan region</h2>
+        <button id="regionButton" popovertarget="regionMenu" aria-label="Choose scan region"></button>
+        <div id="regionMenu" popover>
+          <h2>Scan regions</h2>
+          <nav id="regions" aria-label="Scan regions"></nav>
+        </div>
         <div class="guideList">
           <h2>Guides</h2>
           <nav id="guides" aria-label="Guides"></nav>
@@ -41,8 +45,8 @@
         </div>
         <div class="switch modes" aria-label="Learning mode">
           <button id="watch" data-icon="play">Watch</button
-          ><button id="practice" data-icon="target">Practice</button
-          ><button id="explore" data-icon="orbit">Explore</button>
+          ><button id="practice" data-icon="target" title="Reproduce a saved probe angle">Match angle</button
+          ><button id="explore" data-icon="move" title="Free scan from this position">Explore</button>
         </div>
         <button
           title="Expand workspace"
@@ -53,11 +57,7 @@
       </header>
       <div id="studio">
         <section id="world" aria-label="Interactive 3D anatomy">
-          <canvas
-            id="twin"
-            tabindex="0"
-            aria-label="3D anatomy and probe. Drag, or use arrows with the selected tool."
-          ></canvas>
+          <canvas id="twin" tabindex="0" aria-label="3D anatomy and probe" aria-describedby="hint"></canvas>
           <div class="intro">
             <div class="eyebrow" id="step"></div>
             <h1 id="heading"></h1>
@@ -79,35 +79,85 @@
             ></button>
           </div>
           <div id="names"></div>
+          <div id="hover" hidden></div>
+          <div id="pin" hidden aria-hidden="true"></div>
+          <div id="pivot" hidden></div>
+          <button id="focus" title="Swap views">
+            <canvas id="locator" width="360" height="360" aria-hidden="true"></canvas
+            ><span id="focusLabel"><span id="swapLabel"></span><span data-icon="expand"></span></span>
+          </button>
           <div id="lower">
             <div id="picked" hidden>
-              <strong id="part"></strong><button id="isolate">Isolate</button
-              ><button
+              <strong id="part"></strong>
+              <button id="framePart">Frame</button><button id="isolate">Isolate</button>
+              <button
                 id="clear"
                 data-icon="close"
                 title="Clear selection"
                 aria-label="Clear selection"
               ></button>
             </div>
-            <div id="views">
+            <div id="dock">
+              <button id="viewButton" class="disclosure" popovertarget="views" data-icon="layers">
+                Anatomy
+              </button>
               <button
-                id="focus"
-                title="Focus anatomy"
+                id="dragButton"
+                class="disclosure"
+                popovertarget="tools"
+                title="Choose what dragging does"
+              ></button>
+            </div>
+            <div id="contextRow">
+              <span id="hint"></span>
+              <button
+                id="angleButton"
+                popovertarget="angles"
+                aria-keyshortcuts="F"
+                title="Probe angles · Press F to change orientation"
                 hidden
-                data-icon="target"
-                aria-label="Focus anatomy"
-              ></button
-              ><select id="scope" aria-label="Anatomy view"></select
-              ><select id="inspect" aria-label="Inspect a structure"></select
-              ><button id="plane" aria-pressed="true" data-icon="layers">Plane</button>
+              >
+                <span id="orientationName"></span><kbd>F</kbd>
+              </button>
             </div>
-            <div id="tools" class="switch">
-              <button id="orbit" data-icon="orbit">Orbit</button
-              ><button id="move" data-icon="move">Move probe</button
-              ><button id="tilt" data-icon="tilt">Tilt</button
-              ><button id="roll" data-icon="rotate">Rotate</button>
-            </div>
-            <div id="hint">Drag to orbit · Scroll to zoom · Shift-drag to pan</div>
+          </div>
+          <div id="tools" class="sheet" popover aria-label="Drag controls" role="group">
+            <strong>Drag to</strong>
+            <div id="actions"></div>
+            <small>Choose a tool or hold its key while dragging. Scroll to zoom.</small>
+            <button id="shortcuts">All shortcuts <kbd>?</kbd></button>
+          </div>
+          <div id="views" class="sheet" popover aria-label="Anatomy" role="group">
+            <label id="highlight">Highlight<select id="scope" aria-label="Highlight anatomy"></select></label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Find a part…"
+              aria-label="Find a part"
+              autocomplete="off"
+            />
+            <div id="inspect"></div>
+            <button id="plane" role="switch" aria-checked="true">Scan plane</button>
+          </div>
+          <div id="angles" class="sheet" popover aria-label="Probe angles" role="group">
+            <label
+              >While sliding<select id="orientation" aria-label="Probe orientation">
+                <option value="skin">Follow skin</option>
+                <option value="world">Fixed in space</option>
+              </select></label
+            >
+            <small id="orientationHint"></small>
+            <div><strong>Probe angle</strong><button id="neutral">Reset</button></div>
+            <label
+              >Tilt<output for="tilt"></output><input id="tilt" type="range" min="-55" max="55" value="0"
+            /></label>
+            <label
+              >Rock<output for="rock"></output><input id="rock" type="range" min="-55" max="55" value="0"
+            /></label>
+            <label
+              >Rotate<output for="rotate"></output
+              ><input id="rotate" type="range" min="-180" max="180" value="0"
+            /></label>
           </div>
           <div id="notice" role="status" hidden></div>
         </section>
@@ -126,11 +176,16 @@
           </div>
           <div class="panelbar">
             <div class="switch">
-              <button id="reference" aria-pressed="true">Reference</button
+              <button id="target" hidden>Target</button
+              ><button id="reference" aria-pressed="true">Reference</button
               ><button id="anatomy">Anatomy</button>
             </div>
             <a id="source" target="_blank" rel="noopener">Source ↗</a>
           </div>
+          <figure id="goal" hidden>
+            <canvas id="targetScan" width="500" height="350" aria-label="Saved simulated target"></canvas>
+            <figcaption>Saved simulation · Match the scan above</figcaption>
+          </figure>
           <button id="still" aria-label="Enlarge reference and compare with simulation">
             <img id="ref" alt="" /><span id="refCaption"></span>
           </button>

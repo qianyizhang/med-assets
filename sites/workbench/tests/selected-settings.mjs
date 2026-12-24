@@ -1,3 +1,4 @@
+import guided from '../app/src/guided-studies.json' with {type:'json'};
 // Replay accepted settings in the candidate engine without moving decisions across bundles.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -26,7 +27,8 @@ async function volume(url) {
 
 const issued = await volume(baseline);
 const {manifest, session} = await volume(candidate);
-assert.equal(session.volumetric, (process.argv[4] === '--cardiac' ? cardiac : registered).bundle, 'Mount the registered combined volume');
+const heartStudy=process.argv[4]==='--cardiac';
+assert.ok((heartStudy?[cardiac.bundle,guided.cardiac]:[registered.bundle,guided.combined]).includes(session.volumetric),'Mount the registered combined volume');
 const report = JSON.parse(await read(baseline, '/api/qualification'));
 assert.equal(report.reviewWritable, false);
 assert.equal(report.bundle, issued.session.volumetric);
@@ -42,7 +44,7 @@ for (const item of manifest.presets) {
   const prior = old.get(item.id);
   assert.ok(prior, item.id);
   const expected = {...prior};
-  if (session.volumetric === cardiac.bundle && /^pregnancy-mid-normal--(lvot|rvot)$/.test(item.id)) {
+  if (heartStudy && /^pregnancy-mid-normal--(lvot|rvot)$/.test(item.id)) {
     const {displayZoomWindowMm, ...axes} = cardiac.outflows[item.id.split('--')[1]];
     assert.deepEqual(axes.contact, old.get('pregnancy-mid-normal--lvot').pose.contact);
     expected.pose = {...prior.pose, ...axes};

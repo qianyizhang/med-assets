@@ -1,0 +1,11 @@
+{
+  "abdomen-s1233": {"up": [0, 0, 1], "front": [0, 1, 0]},
+  "breast-left-hra": {"up": [0, 0, 1], "front": [0, 1, 0]},
+  "carotid-neck": {"up": [0, 0, 1], "front": [0, 1, 0]},
+  "echo-thorax": {"up": [0.435239, 0.383824, -0.8144], "front": [-0.264164, -0.810314, -0.523075]},
+  "pregnancy-early": {"up": [0, 0, 1], "front": [0, 1, 0]},
+  "pregnancy-first": {"up": [0, 0, 1], "front": [0, 1, 0]},
+  "pregnancy-late": {"up": [0, 0, 1], "front": [0, 1, 0]},
+  "pregnancy-mid": {"up": [0, 0, 1], "front": [0, 1, 0]},
+  "thyroid-neck": {"up": [0, 0, 1], "front": [0, 1, 0]}
+}

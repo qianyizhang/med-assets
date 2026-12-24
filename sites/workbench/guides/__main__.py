@@ -1,9 +1,9 @@
-"""Serve the three-region prototype on loopback with a verified, read-only study."""
+"""Serve the regional guide player on loopback with a verified, read-only study."""
 
 import argparse
 from pathlib import Path
 
-from med_assets.artifacts import repo_file
+from med_assets.artifacts import POINTER_PREFIX, repo_file
 from med_assets.ultrasound.qualification.assembly import assemble
 from med_assets.ultrasound.qualification.ledger import digest, encode, read
 from med_assets.ultrasound.qualification.report import qualify
@@ -11,14 +11,14 @@ from sites.workbench.qualification import REPO, VIEWER, Workbench, image_type, s
 from sites.workbench.volumetric import RegionalBundle
 
 HERE = Path(__file__).parent
-REGIONS = {"abdomen-s1233", "echo-thorax", "pregnancy-mid"}
 
 
 def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) -> Workbench:
     volume = RegionalBundle(study)
     registration = read((HERE.parent / "app/src/cardiac.json").read_bytes())
-    if volume.digest != registration["bundle"] or REGIONS - volume.regions.keys():
-        raise ValueError("Use the registered cardiac study with all three regions")
+    guided = read((HERE.parent / "app/src/guided-studies.json").read_bytes())
+    if volume.digest != guided["cardiac"]:
+        raise ValueError("Use the registered version 2 cardiac study")
     snapshot, paths = assemble(REPO, inputs)
     app = Workbench.mount(build, inputs / VIEWER, encode(qualify(snapshot)), paths, volume)
     raw = repo_file(filling, "filling.json").read_bytes()
@@ -36,8 +36,6 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
     sources = read(catalog.read_bytes())["sources"]
     refs = {}
     for view, preset in volume.presets.items():
-        if preset["regionId"] not in REGIONS:
-            continue
         reference = preset["registration"].get("reference")
         if not isinstance(reference, dict):
             continue
@@ -47,8 +45,14 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
             continue
         # A source can be a ZIP or contact sheet. Use the pinned individual frame.
         pin = record["blobSha256"]
-        path = repo_file(media, pin) if pin != record["sha256"] else repo_file(REPO, record["path"])
+        path = (
+            repo_file(media, pin)
+            if pin != record["sha256"] or (media / pin).is_file()
+            else repo_file(REPO, record["path"])
+        )
         data = path.read_bytes()
+        if data.startswith(POINTER_PREFIX):
+            raise ValueError(f"Hydrate {path} or supply the verified reference at {media / pin}")
         if digest(data) != record["blobSha256"]:
             raise ValueError("Reference image changed for " + view)
         resource = "refs/" + view + "." + image_type(data).split("/")[1]
@@ -61,10 +65,41 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
     return app
 
 
-if __name__ == "__main__":
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("build", "inputs", "study", "filling", "media"):
-        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--build", type=Path, default=HERE / "dist")
+    parser.add_argument(
+        "--data", type=Path, help="Prepared root with inputs, study, filling and media"
+    )
+    names = ("inputs", "study", "filling", "media")
+    for name in names:
+        parser.add_argument("--" + name, type=Path, help=f"Override the {name} directory")
     parser.add_argument("--port", type=int, default=8866)
+    parser.add_argument("--check", action="store_true", help="Verify inputs without serving")
     args = parser.parse_args()
-    serve(mount(args.build, args.inputs, args.study, args.filling, args.media), args.port)
+    folders = []
+    for name in names:
+        folder = getattr(args, name)
+        if folder is None:
+            if args.data is None:
+                parser.error(f"Supply --data or --{name} (see sites/workbench/guides/README.md)")
+            folder = args.data / name
+        if not folder.is_dir():
+            parser.error(
+                f"Missing {name} directory: {folder} (see sites/workbench/guides/README.md)"
+            )
+        folders.append(folder.resolve())
+    if not (args.build / "index.html").is_file():
+        parser.error("Missing guide build. Run npm run guides:build or specify --build.")
+    try:
+        app = mount(args.build.resolve(), *folders)
+    except (ValueError, OSError, KeyError, RuntimeError) as error:
+        parser.error(str(error))
+    if args.check:
+        print("Verified guide study", read(app.assets["api/session"])["volumetric"])
+        return
+    serve(app, args.port)
+
+
+if __name__ == "__main__":
+    main()

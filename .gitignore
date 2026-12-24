@@ -9,6 +9,7 @@ __pycache__/
 .venv/
 node_modules/
 /sites/workbench/app/dist/
+/sites/workbench/guides/dist/
 .env*
 
 # Body-systems teaching backup and generated dental experiment outputs

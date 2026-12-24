@@ -9,13 +9,27 @@ Open the [local Workbench](http://127.0.0.1:8874/development/) to see which swee
 
 Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review) defines the assessments. The [sealed review packages](../../experiments/ultrasound-sweep/development/asset-reviews/) retain their authored paths and evidence.
 
-The separate [guided player](guides/README.md) uses the registered cardiac study for local scanning across mid-trimester pregnancy, adult abdomen and adult heart.
+The [guided player](guides/README.md) and the Workbench scanner use the same regional format. Choose a scan region, then play the sweep for a preset or scrub to its saved plane. All nine regions have sweeps. The four exploratory controls remain separate from the 116 standard presets. Only the scanner exposes those controls.
 
 ## Open a prepared Workbench on macOS
 
-After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the four-chamber full sector. **Closer inspection** zooms in on the same plane. Both sessions are read-only. The registered combined study and the separate [articulated fetal heart study](../../experiments/ultrasound-sweep/volumetric/README.md#rebuild-the-articulated-fetal-heart) enable paired comparisons and guided sweeps. The launcher keeps the frozen combined study. The previous registered heart study retains its original guided paths. Other unregistered previews lack these controls. Stop the server with Control–C.
+After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the four-chamber full sector. **Closer inspection** zooms in on the same plane. Both sessions are read-only. Stop the server with Control–C.
 
-The launchers use this checkout’s `.artifacts` directory. To use another prepared directory, pass `--data /absolute/path/to/.artifacts` or set `WORKBENCH_DATA`. Keep the installation at `ultrasound-workbench/0.2.0-candidate.1` and the study at `ultrasound-regional-volumes/v03-consolidation/0.3.0-candidate.2`. Prepare the two input directories described below as `inputs/baseline` and `inputs/review` beside the study.
+The launchers use this checkout’s `.artifacts` directory. To use another prepared directory, pass `--data /absolute/path/to/.artifacts` or set `WORKBENCH_DATA`. Keep the installation at `ultrasound-workbench/0.2.0-candidate.1`. Prepare `inputs/baseline` and `inputs/review` under `ultrasound-regional-volumes/v03-consolidation` as described below.
+
+### Prepare a guided study
+
+The current combined launcher expects `guided-v2` alongside the original sealed combined volume. From the repository root, use Node 24 and the repository Python environment. Run once with a fresh destination.
+
+```sh
+ROOT="${WORKBENCH_DATA:-$PWD/.artifacts}/ultrasound-regional-volumes/v03-consolidation"
+uv run --offline --no-sync python -m sites.workbench.regional_study "$ROOT/0.3.0-candidate.2" "$ROOT/guided-v2"
+sites/workbench/launch-v03.command --check
+```
+
+The [authoring command](regional_study.py) checks the source, copies verified payloads, adds orientation and [probe paths](author-sweeps.mjs), validates the complete manifest and installs a separate directory. Keep the input for historical replay. The [study pins](app/src/guided-studies.json) bind the combined and [cardiac](guides/README.md#build-and-serve) builds independently. An upgrade does not transfer approvals, change the adopted baseline or generate new evidence images.
+
+For each new sweep, the saved preset is frame 13 of 25. The builder samples a small elevational slide with tilt, projects onto that preset's own skin, checks bounds and coupling, and reduces travel or uses a stationary fan if needed. Each frame is rendered from the original volume. The two registered fetal paths retain their 49 and 41 stations and original opening policies. These interpolated movements are local simulation exercises. They do not establish a clinically correct acquisition trajectory.
 
 Use `--check` to verify the selected installation, inputs and viewer without opening a browser or listening on a port. Use `--no-open` to print the local address and run the server. Set `WORKBENCH_PYTHON` to an installed interpreter with Pillow or prepare the offline uv cache with Pillow 13.0.0. A missing or mismatched study stops startup.
 
@@ -66,7 +80,7 @@ To compare the two versions, serve the adopted installation with `--baseline` an
 
 To verify the combined v0.3 study, serve it with `--volume`. With Playwright and Chrome available, run `node sites/workbench/tests/fidelity.mjs "$URL" "$NEW_OUTPUT"` using the printed URL and a fresh local directory. The test replays the registered comparisons, verifies full-sector and close-up behavior and checks the return to the starting image. Keep its screenshots and timing report local.
 
-On the same sealed study, run `node sites/workbench/tests/probe-sweep.mjs "$URL"` to check both guided probe paths. It verifies the 49 chest and 41 pelvic stations in order, the reduced-motion opening, the pelvic full-sector view and closer inspection, and the return to the saved preset. It also checks that switching views stops playback and releases the scanner resources. The test keeps frames in memory.
+On the new study, run `node sites/workbench/tests/regional-sweeps.mjs "$URL"` to replay every sweep and compare each interpolated target to its saved B-mode. Use `node sites/workbench/tests/probe-sweep.mjs "$URL"` for the two original paths on either the sealed source or the upgrade. It verifies the 49 chest and 41 pelvic stations in order, the reduced-motion opening, the pelvic full-sector view and closer inspection, and the return to the saved preset. It also checks that switching views stops playback and releases the scanner resources. The test keeps frames in memory.
 
 ## Fork the baseline selection
 

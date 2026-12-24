@@ -43,6 +43,49 @@ class RegionalBundleTest(unittest.TestCase):
         (self.root / "manifest.json").write_text(json.dumps(self.manifest))
         return RegionalBundle(self.root)
 
+    def test_patient_orientation(self):
+        for front in ([0, 0, 1], [0, 0, 0], [0, 2, 0]):
+            self.region["orientation"]["front"] = front
+            with self.assertRaisesRegex(ValueError, "patient orientation"):
+                self.load()
+
+    def test_sweep_must_cover_its_region_and_preserve_the_anchor(self):
+        sweep = self.region["sweeps"][0]
+        self.region["sweeps"] = []
+        with self.assertRaisesRegex(ValueError, "probe sweeps"):
+            self.load()
+        self.region["sweeps"] = [sweep, sweep]
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            self.load()
+        self.region["sweeps"] = [sweep]
+        sweep["target"] = 3
+        with self.assertRaisesRegex(ValueError, "sweep target"):
+            self.load()
+        sweep["target"] = 1
+        sweep["steps"][1]["beam"] = [0, 0, 1]
+        with self.assertRaisesRegex(ValueError, "saved pose"):
+            self.load()
+
+    def test_probe_sweep_rejects_stalls_jumps_and_off_grid_contacts(self):
+        path = self.region["sweeps"][0]
+        start = path["steps"][0]
+        start["contact"] = [1, 0, 0]
+        with self.assertRaisesRegex(ValueError, "outside regional grid"):
+            self.load()
+        start["contact"] = [0, 0, 0]
+        for beam in ([0, 1, 0], [0, 0, 1]):
+            start["beam"] = beam
+            with self.assertRaisesRegex(ValueError, "Discontinuous"):
+                self.load()
+
+    def test_legacy_mount_preserves_manifest(self):
+        self.manifest = self.examples["LegacyVolumetricManifest"]
+        self.manifest["regions"][0]["payloads"] = self.region["payloads"]
+        self.assertEqual(self.load().manifest, self.manifest)
+        self.manifest["schemaVersion"] = 2
+        with self.assertRaises(ValueError):
+            self.load()
+
     def test_recheck_on_read(self):
         bundle = self.load()
         self.assertEqual(bundle.read("skin.mesh"), b"data")

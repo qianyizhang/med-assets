@@ -42,7 +42,15 @@ export type DetailTissue = { id: number; name: string; impedance: number; attenu
 
 export type AnatomicalDetail = { id: ViewId; path: string; encoding: "labels-deflate" | "rgba-deflate"; sha256: Digest; dims: Array<number>; origin: VolumetricVector; center: VolumetricVector; spacing: VolumetricVector; axes: Array<VolumetricVector>; tissues: Array<DetailTissue> };
 
-export type VolumetricRegion = { id: ViewId; title: string; volumeStem: string; dims: Array<number>; spacing: VolumetricVector; origin: VolumetricVector; cameraCenter: VolumetricVector; cameraDistance: number; skinMeshes: Array<string>; displayMeshes: Array<VolumetricMesh>; patches: Array<VolumetricPatch>; variants: Array<VolumetricVariant>; payloads: Record<string, VolumetricClaim>; fine?: boolean; gland?: boolean; details?: Array<AnatomicalDetail> };
+export type PatientOrientation = { up: VolumetricVector; front: VolumetricVector };
+
+export type ProbeStation = { contact: VolumetricVector; width: VolumetricVector; beam: VolumetricVector; windowMm: VolumetricWindow; seatingMm?: number };
+
+export type ProbeSweep = { id: ViewId; kind: "registered" | "slide" | "fan"; target: number; console: VolumetricConsole; steps: Array<ProbeStation> };
+
+export type LegacyVolumetricRegion = { id: ViewId; title: string; volumeStem: string; dims: Array<number>; spacing: VolumetricVector; origin: VolumetricVector; cameraCenter: VolumetricVector; cameraDistance: number; skinMeshes: Array<string>; displayMeshes: Array<VolumetricMesh>; patches: Array<VolumetricPatch>; variants: Array<VolumetricVariant>; payloads: Record<string, VolumetricClaim>; fine?: boolean; gland?: boolean; details?: Array<AnatomicalDetail> };
+
+export type VolumetricRegion = { id: ViewId; title: string; volumeStem: string; dims: Array<number>; spacing: VolumetricVector; origin: VolumetricVector; cameraCenter: VolumetricVector; cameraDistance: number; skinMeshes: Array<string>; displayMeshes: Array<VolumetricMesh>; patches: Array<VolumetricPatch>; variants: Array<VolumetricVariant>; payloads: Record<string, VolumetricClaim>; fine?: boolean; gland?: boolean; details?: Array<AnatomicalDetail>; orientation: PatientOrientation; sweeps: Array<ProbeSweep> };
 
 export type VolumetricImage = { path: string; sha256: Digest };
 
@@ -50,7 +58,11 @@ export type VolumetricFinding = { cue: string; mismatch: string; next: string; a
 
 export type VolumetricPreset = { reviewOpening?: VolumetricImage; interruptedReceiver?: boolean; id: ViewId; regionId: ViewId; title: string; family: string; probe: string; disposition: string; openCue: string; pose: VolumetricPose; console: VolumetricConsole; seed: number; windowMm: VolumetricWindow; purpose: string; expected: Array<string>; registration: Record<string, unknown>; patchId?: ViewId; variantId?: ViewId; displayZoomWindowMm?: VolumetricWindow; phase?: number; prior?: VolumetricImage; capture?: VolumetricImage; finding?: VolumetricFinding };
 
-export type VolumetricManifest = { schemaVersion: 1; generatorRevision: string; renderer: Digest; regions: Array<VolumetricRegion>; presets: Array<VolumetricPreset>; exploratory?: Array<VolumetricPreset>; fidelity?: 3 };
+export type LegacyVolumetricManifest = { schemaVersion: 1; generatorRevision: string; renderer: Digest; regions: Array<LegacyVolumetricRegion>; presets: Array<VolumetricPreset>; exploratory?: Array<VolumetricPreset>; fidelity?: 3 };
+
+export type VolumetricManifest = { schemaVersion: 2; generatorRevision: string; renderer: Digest; regions: Array<VolumetricRegion>; presets: Array<VolumetricPreset>; exploratory?: Array<VolumetricPreset>; fidelity?: 3 };
+
+export type VolumetricDocument = LegacyVolumetricManifest | VolumetricManifest;
 
 export type StudyPlane = { pose: VolumetricPose; windowMm: VolumetricWindow };
 
@@ -228,11 +240,17 @@ export interface Contracts {
   VolumetricVariant: VolumetricVariant;
   DetailTissue: DetailTissue;
   AnatomicalDetail: AnatomicalDetail;
+  PatientOrientation: PatientOrientation;
+  ProbeStation: ProbeStation;
+  ProbeSweep: ProbeSweep;
+  LegacyVolumetricRegion: LegacyVolumetricRegion;
   VolumetricRegion: VolumetricRegion;
   VolumetricImage: VolumetricImage;
   VolumetricFinding: VolumetricFinding;
   VolumetricPreset: VolumetricPreset;
+  LegacyVolumetricManifest: LegacyVolumetricManifest;
   VolumetricManifest: VolumetricManifest;
+  VolumetricDocument: VolumetricDocument;
   StudyPlane: StudyPlane;
   StudyDraft: StudyDraft;
   StudyLayer: StudyLayer;

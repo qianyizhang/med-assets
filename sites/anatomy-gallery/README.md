@@ -21,6 +21,12 @@ and [imported Blender scenes](../../transport/README.md#editable-blender-sources
 
 ### Ultrasound Anatomy
 
+In a [local preview](#recover-a-release-or-export-the-player), open
+**Use Cases → Ultrasound Anatomy** at `/#/use-cases` for the Gallery lessons
+or `/ultrasound-player/` for standalone playback. The packed Gallery
+uses its own release and media. For free scanning with the live regional
+engine, use the [guided player setup](../workbench/guides/README.md#build-and-serve).
+
 [Standalone sweeps](../../experiments/ultrasound-sweep/gallery-discovery/README.md)
 and [Worked exams](../../experiments/ultrasound-sweep/gallery-worked/README.md)
 share the [packed preview](#packed-ultrasound-checks) and [portable player](#recover-a-release-or-export-the-player).

@@ -19,10 +19,12 @@ def prepare(data: Path, combined: bool) -> tuple[Workbench, str]:
     folder = data / "ultrasound-regional-volumes/v03-consolidation"
     inputs = folder / "inputs" / ("review" if combined else "baseline")
     if combined:
-        volume = RegionalBundle(folder / "0.3.0-candidate.2")
-        registration = read((REPO / "sites/workbench/app/src/consolidated.json").read_bytes())
-        if volume.digest != registration["bundle"] or CHAMBER not in volume.presets:
-            raise ValueError("Expected the registered combined v0.3 study")
+        volume = RegionalBundle(folder / "guided-v2")
+        registration = read((REPO / "sites/workbench/app/src/guided-studies.json").read_bytes())
+        if volume.digest != registration["combined"] or CHAMBER not in volume.presets:
+            raise ValueError(
+                "Expected the registered combined version 2 guided study (see sites/workbench/README.md)"
+            )
         store = media = None
         route = "#/volumetric?view=" + CHAMBER
     else:

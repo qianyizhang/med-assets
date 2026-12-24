@@ -1,3 +1,4 @@
+import guided from '../app/src/guided-studies.json' with {type:'json'};
 // Exercise candidate controls against the mounted Workbench, with the real case loader.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -13,7 +14,7 @@ const manifest=await (await fetch(new URL('/api/volumetric',url))).json();
 const session=await (await fetch(new URL('/api/session',url))).json();
 assert.equal(manifest.fidelity,3);
 assert.equal(session.writable,false);
-assert.equal(session.volumetric,heartStudy ? cardiac.bundle : consolidated.bundle,'Mount the registered combined study');
+assert.ok([heartStudy ? cardiac.bundle : consolidated.bundle,heartStudy?guided.cardiac:guided.combined].includes(session.volumetric),'Mount the registered combined study');
 assert.equal(session.player,manifest.renderer);
 await mkdir(out);
 const browser=await chromium.launch({executablePath:process.env.MODEL_SURVEY_BROWSER,chromiumSandbox:true,args:['--use-angle=metal']});

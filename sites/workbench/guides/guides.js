@@ -1,4 +1,3 @@
-import paths from '../app/src/probe-paths.json'
 import cardiac from '../app/src/cardiac.json'
 
 const fetal = 'pregnancy-mid-normal--'
@@ -9,10 +8,9 @@ function stations(title, steps) {
   return { title, steps: steps.map((step, index) => ({ ...step, index })), last: steps.length - 1 }
 }
 function sweep(title, view, steps) {
-  const path = paths.views[fetal + view]
   return {
     title,
-    path,
+    registered: true,
     steps: steps.map(([index, label, cue, scope, related]) => ({
       index,
       label,
@@ -21,7 +19,6 @@ function sweep(title, view, steps) {
       id: fetal + view,
       related: fetal + related,
     })),
-    last: path.steps.length - 1,
   }
 }
 
@@ -227,16 +224,191 @@ export const regions = {
   },
 }
 
+// Independent acquisitions keep distinct paths. The timeline joins them
+// at named stops, never by blending images, anatomy variants or lesions.
+function collection(key, title, prefix, scope, rows) {
+  regions[key].guides.push(
+    stations(
+      title,
+      rows.map(([suffix, label]) => stop(prefix + suffix, label, '', scope)),
+    ),
+  )
+}
+
+Object.assign(regions, {
+  breast: { id: 'breast-left-hra', name: 'Breast & axilla', subtitle: 'Adult', guides: [] },
+  carotid: { id: 'carotid-neck', name: 'Carotid', subtitle: 'Adult', guides: [] },
+  thyroid: { id: 'thyroid-neck', name: 'Thyroid', subtitle: 'Adult', guides: [] },
+  early: { id: 'pregnancy-early', name: 'Pregnancy', subtitle: 'Early', guides: [] },
+  first: { id: 'pregnancy-first', name: 'Pregnancy', subtitle: 'First trimester', guides: [] },
+  late: { id: 'pregnancy-late', name: 'Pregnancy', subtitle: 'Late', guides: [] },
+})
+collection('pregnancy', 'Chest survey', fetal, 'chambers', [
+  ['mid-overview', 'Overview'],
+  ['chest-diaphragm', 'Diaphragm'],
+  ['four-chamber', 'Chambers'],
+  ['3vv', 'Three vessels'],
+])
+collection('pregnancy', 'Facial planes', fetal, 'head', [
+  ['orbits', 'Orbits'],
+  ['upper-lip', 'Upper lip'],
+  ['profile', 'Profile'],
+])
+collection('pregnancy', 'Cord insertion', '', 'abdomen', [
+  [fetal + 'insertion', 'Insertion'],
+  ['pregnancy-mid-abnormal--omphalocele-sagittal', 'Omphalocele'],
+])
+collection('pregnancy', 'Spine', fetal, 'survey', [
+  ['long-spine', 'Long axis'],
+  ['axial-spine', 'Axial'],
+])
+collection('pregnancy', 'Extremities', fetal, 'survey', [
+  ['limb-0', 'Long bones'],
+  ['right-hand', 'Hand'],
+  ['right-foot', 'Foot'],
+])
+collection('pregnancy', 'Placenta and fluid', fetal, 'survey', [
+  ['mid-placenta', 'Placenta'],
+  ['mid-cervix', 'Cervix'],
+  ['placental-insertion', 'Insertion'],
+  ['fluid', 'Fluid pocket'],
+])
+collection('heart', 'Subcostal short axis', echo, 'heart', [['subcostal-sax-section', 'Short axis']])
+collection('abdomen', 'Biliary stone', 'abdomen-biliary-stone--', 'biliary', [
+  ['biliary-stone-transverse', 'Transverse'],
+])
+collection('abdomen', 'Limited pancreas', 'abdomen-limited-pancreas--', 'pancreas', [
+  ['abd-pancreas-limited', 'Bowel gas'],
+])
+collection('abdomen', 'Splenic survey', belly, 'spleen', [['abd-spleen', 'Long axis']])
+collection('abdomen', 'Renal obstruction', 'abdomen-renal-obstruction--', 'renal', [
+  ['renal-right-hydro', 'Long axis'],
+  ['renal-right-hydro-trans', 'Transverse'],
+  ['renal-bladder', 'Bladder'],
+  ['renal-bladder-sagittal', 'Sagittal'],
+])
+collection('abdomen', 'Distal vessels', '', 'vessels', [
+  ['aaa-indeterminate--anterior-distal-attempt', 'Distal aorta'],
+  ['aaa-negative--right-iliac-short', 'Iliac short'],
+  ['aaa-positive--right-iliac-long', 'Iliac long'],
+])
+collection('breast', 'Retroareolar cyst', '', 'survey', [
+  ['breast-cyst-radial', 'Radial'],
+  ['breast-retroareolar-cyst--breast-cyst-anti', 'Antiradial'],
+])
+collection('breast', 'Compression', 'breast-limited--', 'survey', [
+  ['breast-retro-limited', 'Anterior'],
+  ['breast-retro-limited-repeat', 'Peripheral'],
+])
+collection('breast', 'Breast survey', 'breast-supplemental-screening--breast-screen-right-', 'survey', [
+  ['0', 'Upper field'],
+  ['1', 'Central field'],
+  ['2', 'Lower field'],
+])
+collection('breast', 'Axillary node', 'breast-axillary-node--axillary-node-', 'survey', [
+  ['long', 'Long axis'],
+  ['short', 'Short axis'],
+  ['opposite', 'Comparison'],
+])
+collection('carotid', 'Right carotid', 'carotid-normal--right-', 'survey', [
+  ['transverse', 'Transverse'],
+  ['cca-gray', 'Common'],
+  ['bifurcation-gray', 'Bifurcation'],
+  ['ica-gray', 'Internal'],
+])
+collection('carotid', 'Carotid plaque', 'carotid-plaque--right-', 'survey', [
+  ['transverse', 'Transverse'],
+  ['bifurcation-gray', 'Bifurcation'],
+])
+collection('thyroid', 'Thyroid lobes', 'thyroid-normal--thyroid-', 'survey', [
+  ['axial', 'Axial'],
+  ['right-long', 'Right lobe'],
+  ['left-long', 'Left lobe'],
+])
+collection('thyroid', 'Thyroid nodule', '', 'survey', [
+  ['thyroid-nodule-trans', 'Transverse'],
+  ['thyroid-nodule--thyroid-nodule-long', 'Long axis'],
+])
+collection('thyroid', 'Cervical nodes', 'thyroid-normal--thyroid-', 'survey', [
+  ['node', 'Lateral'],
+  ['node-central', 'Central'],
+])
+collection('early', 'Gestational sac', 'pregnancy-early-normal--', 'survey', [
+  ['ta-orientation', 'Orientation'],
+])
+const first = 'pregnancy-first-normal--'
+collection('first', 'Early survey', first, 'survey', [
+  ['plurality', 'Fetal number'],
+  ['crl', 'Crown–rump'],
+  ['first-placenta', 'Placenta'],
+])
+collection('first', 'Nuchal views', '', 'survey', [
+  [first + 'nt', 'Baseline'],
+  ['pregnancy-first-abnormal--nt', 'Increased NT'],
+])
+collection('first', 'Head and spine', first, 'survey', [
+  ['axial-head', 'Head'],
+  ['first-profile', 'Profile'],
+  ['first-spine', 'Spine'],
+])
+collection('first', 'Abdomen and limb', first, 'survey', [
+  ['first-abdomen', 'Abdomen'],
+  ['first-bladder', 'Bladder'],
+  ['first-cord', 'Cord'],
+  ['limb-0', 'Limb'],
+])
+const late = 'pregnancy-late-normal--'
+collection('late', 'Late survey', late, 'survey', [
+  ['presentation', 'Presentation'],
+  ['late-placenta', 'Placenta'],
+  ['fluid', 'Fluid'],
+])
+collection('late', 'Biometry planes', late, 'survey', [
+  ['biometry-head', 'Head'],
+  ['biometry-abdomen', 'Abdomen'],
+  ['biometry-femur', 'Femur'],
+])
+
+export function bindGuides(manifest) {
+  const covered = new Set()
+  for (const r of Object.values(regions)) {
+    const region = manifest.regions.find((v) => v.id === r.id)
+    const paths = new Map(region.sweeps.map((p) => [p.id, p]))
+    for (const g of r.guides) {
+      let next = 0
+      if (g.registered) g.path = paths.get(g.steps[0].id)
+      for (const step of g.steps) {
+        const path = paths.get(step.id)
+        if (!path) throw Error('Missing sweep ' + step.id)
+        covered.add(step.id)
+        if (g.registered) continue
+        step.start = next
+        step.path = step.plane ? undefined : path
+        step.index = next + (step.path?.target ?? 0)
+        next += step.path?.steps.length ?? 1
+      }
+      g.last = g.path ? g.path.steps.length - 1 : next - 1
+      g.opening = g.steps[0].index
+    }
+  }
+  const missing = manifest.presets.filter((p) => !covered.has(p.id))
+  if (missing.length) throw Error('Missing guide ' + missing.map((p) => p.id).join())
+}
+
 export function target(guide, position, presets) {
-  const step = guide.steps.findLast((s) => s.index <= position)
+  const step = guide.steps.findLast((s) => (s.start ?? s.index) <= position)
   const preset = presets.get(step.id)
-  const station = guide.path?.steps[position] ?? step.plane
+  const path = guide.path ?? step.path
+  const station = path?.steps[position - (step.start ?? 0)] ?? step.plane
   const { windowMm, displayZoomWindowMm, ...axes } = station || {}
+  const detail = path?.kind === 'registered' || step.plane
   return {
     step,
     preset,
     pose: { ...preset.pose, ...axes },
-    windowMm: windowMm ?? displayZoomWindowMm ?? preset.displayZoomWindowMm ?? preset.windowMm,
-    console: { ...preset.console, ...guide.path?.console },
+    windowMm: detail
+      ? (windowMm ?? displayZoomWindowMm ?? preset.windowMm)
+      : (preset.displayZoomWindowMm ?? windowMm ?? preset.windowMm),
+    console: path?.console ?? preset.console,
   }
 }

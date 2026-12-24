@@ -1,20 +1,13 @@
 import './style.css'
 import { icon } from './icons.js'
 import { createStage } from './stage.js'
-import { regions, target } from './guides.js'
+import { regions, target, bindGuides } from './guides.js'
 import { loadSession } from '../app/src/runtime.ts'
 import { regionalManifest } from '../app/src/volumetric-data.ts'
 import { regionalAssets } from '../app/src/volumetric-assets.ts'
-import registration from '../app/src/cardiac.json'
+import registration from '../app/src/guided-studies.json'
 import { cartesian, orient, parsePackedMesh } from '../../../packages/ultrasound-runtime/volumetric/index.js'
-import {
-  clamp,
-  dot,
-  unit,
-  scale,
-  sub,
-  cross,
-} from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
+import { clamp, dot, sub } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
 import {
   FidelityEngine,
   loadDetail,
@@ -81,13 +74,25 @@ function menu() {
   $('regions').replaceChildren()
   for (const [key, r] of Object.entries(regions)) {
     const button = document.createElement('button')
-    button.innerHTML = icon(key) + '<span>' + r.name + '<small>' + r.subtitle + '</small></span>'
+    button.innerHTML =
+      icon(['early', 'first', 'late'].includes(key) ? 'pregnancy' : key) +
+      '<span>' +
+      r.name +
+      '<small>' +
+      r.subtitle +
+      '</small></span>'
     button.title = r.name + ' · ' + r.subtitle
     button.setAttribute('aria-label', button.title)
     button.setAttribute('aria-current', String(key === kind))
+    if (key === kind) {
+      $('regionButton').innerHTML = button.innerHTML + icon('next')
+      $('regionButton').title = button.title
+    }
+    button.dataset.region = key
     button.onclick = () => {
+      $('regionMenu').hidePopover()
       if (key === kind && !busy) return
-      const [id, n] = locations.get(key) || [0, 0]
+      const [id, n] = locations.get(key) || [0, r.guides[0].opening]
       select(key, id, n, 'watch')
     }
     $('regions').append(button)
@@ -99,12 +104,34 @@ function menu() {
     b.setAttribute('aria-label', g.title)
     b.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span>' + g.title + '</span>'
     b.setAttribute('aria-current', String(i === guideID))
-    b.onclick = () => select(kind, i, 0, mode)
+    b.onclick = () => select(kind, i, g.opening, mode)
     $('guides').append(b)
   })
   $('area').textContent = regions[kind].name + ' · ' + regions[kind].subtitle
   $('guide').textContent = guide.title
   $('slider').max = guide.last
+  const cuts = guide.path ? [] : guide.steps.slice(1).map((s) => ((s.start - 0.5) * 100) / guide.last)
+  $('slider').style.setProperty(
+    '--cuts',
+    cuts.length
+      ? 'linear-gradient(to right,' +
+          cuts
+            .map(
+              (n) =>
+                'transparent calc(' +
+                n +
+                '% - 2px),#10121a calc(' +
+                n +
+                '% - 2px) calc(' +
+                n +
+                '% + 2px),transparent calc(' +
+                n +
+                '% + 2px)',
+            )
+            .join(',') +
+          ')'
+      : 'none',
+  )
   $('stops').replaceChildren()
   for (const step of guide.steps) {
     const b = document.createElement('button')
@@ -118,12 +145,37 @@ function sync() {
   for (const tool of ['watch', 'practice', 'explore']) press(tool, mode === tool)
   const index = guide.steps.indexOf(frame.step)
   const special = mode === 'explore'
-  $('position').textContent = index + 1 + ' / ' + guide.steps.length
+  $('angleButton').hidden = !special
+  $('target').hidden = mode !== 'practice'
+  if (mode !== 'practice' && !$('goal').hidden) panel(!!receipt)
+
+  const path = guide.path ?? frame.step.path
+  $('position').textContent = path
+    ? position - (frame.step.start ?? 0) + 1 + ' / ' + path.steps.length
+    : 'Still'
+  $('position').title = path ? 'Frame within this sweep' : 'Separate saved plane'
   $('step').textContent = special
-    ? 'Free scan'
-    : (guide.path ? 'Guided sweep' : 'Guide') + '  ·  ' + (index + 1) + ' / ' + guide.steps.length
+    ? 'Free scan · Start view'
+    : mode === 'practice'
+      ? 'Match angle'
+      : (guide.path
+          ? 'Guided sweep'
+          : frame.step.plane
+            ? 'Saved plane'
+            : frame.step.path.kind === 'fan'
+              ? 'Fan sweep'
+              : 'Slide sweep') +
+        '  ·  ' +
+        (index + 1) +
+        ' / ' +
+        guide.steps.length
   $('heading').textContent = frame.step.label
-  $('cue').textContent = special ? 'Explore freely. The reference stays at your guide stop.' : frame.step.cue
+  $('cue').textContent =
+    mode === 'practice'
+      ? 'Recreate the saved scan by adjusting the probe angle.'
+      : special
+        ? 'Free scan from the saved pose.'
+        : frame.step.cue || frame.preset.openCue
   $('slider').value = position
   $('slider').style.setProperty('--pct', (position / guide.last) * 100 + '%')
   $('slider').setAttribute(
@@ -145,10 +197,12 @@ function sync() {
           ? 'Replay'
           : 'Play guide'
   $('play').innerHTML = icon(playing ? 'pause' : special ? 'reset' : 'play') + playText
-  $('phase').hidden =
-    kind !== 'pregnancy' || !['chambers', 'arches', 'veins', 'valves', 'cut'].includes(frame.step.scope)
+  $('phase').hidden = !phases || !['chambers', 'arches', 'veins', 'valves', 'cut'].includes(frame.step.scope)
   locations.set(kind, [guideID, position])
-  const hash = '#' + kind + '/' + guideID + '/' + position
+  const address = guide.path
+    ? position
+    : index + (position === frame.step.index ? '' : '/' + (position - frame.step.start))
+  const hash = '#' + kind + '/' + guideID + '/' + address
   if (location.hash !== hash) history.replaceState(null, '', hash)
 }
 function stopCycle() {
@@ -221,7 +275,7 @@ async function load(key, preset) {
     labels = new Map(
       [...data.body.meta.tissues, ...data.details.flatMap((d) => d.meta.tissues)].map((t) => [t.id, t]),
     )
-    if (key === 'pregnancy') {
+    if (key === 'pregnancy' && data.details.some((d) => d.meta.id === 'mid-chest')) {
       phases = await valveStates()
       press('eject', true)
       press('fill', false)
@@ -232,11 +286,7 @@ async function load(key, preset) {
       pause,
       notice,
       scope: () => frame.step.scope,
-      scan: () => {
-        detach()
-        full = true
-        draw()
-      },
+      base: () => manual || frame.pose,
       angles: () => ({ ...angles }),
     })
     stage.install(key, r, data)
@@ -251,6 +301,7 @@ function reference() {
   const { step, preset } = frame
   const id = step.related || preset.id
   const ref = refs[id]
+  const recovered = !receipt && ref
   receipt = ref
   $('source').hidden = !ref
   $('reference').disabled = !ref
@@ -258,6 +309,7 @@ function reference() {
     panel(false)
     return
   }
+  if (recovered && mode !== 'practice') panel(true)
   if ($('ref').dataset.id !== id) {
     $('ref').dataset.id = id
     $('ref').src = ref.image
@@ -267,7 +319,7 @@ function reference() {
   const related =
     mode === 'explore' ||
     step.plane ||
-    (!guide.path && step.related) ||
+    (!guide.path && (step.related || step.index !== position)) ||
     (guide.path && position !== guide.path.target && !(position === 0 && guide.title === 'Fetal heart'))
   $('refCaption').textContent =
     (related ? 'Related view' : 'Independent scan') +
@@ -275,12 +327,15 @@ function reference() {
     ref.credit.split(' · ')[0].split(',')[0].slice(0, 39)
   $('still').title = ref.title + ' · ' + ref.license + ' · Enlarge to compare'
 }
-function panel(show) {
+function panel(show, target = false) {
+  $('goal').hidden = !target
+  press('target', target)
+
   $('still').hidden = !show
-  $('section').hidden = show
+  $('section').hidden = show || target
   $('source').hidden = !show || !receipt
   press('reference', show)
-  press('anatomy', !show)
+  press('anatomy', !show && !target)
 }
 function echoControls() {
   $('echoPhase').hidden = kind !== 'heart'
@@ -315,22 +370,24 @@ async function echoPhase() {
     failure(error)
   }
 }
+function practiceGesture() {
+  return guide.steps.indexOf(frame.step) % 3 === 2 ? 'roll' : 'tilt'
+}
 async function select(key, id, n, how, autoplay = false) {
   if (!manifest) return location.reload()
   clearTimeout(timer)
+  closeSheets()
   stopCycle()
   stage?.cancel()
   notice('')
   playing = autoplay
   const g = regions[key].guides[id],
     next = target(g, n, presets)
-  const changed = key !== kind || guideID !== id
-  const reset =
-    changed ||
-    manual ||
-    mode !== how ||
-    next.step.scope !== frame?.step.scope ||
-    stage?.scope() !== next.step.scope
+  const sameSweep = frame?.step === next.step || (g === guide && g.path)
+  const regionChanged = key !== kind || !stage
+  const camera = regionChanged ? null : stage.camera()
+  const switching = mode !== how
+  const changed = regionChanged || guideID !== id
   $('retry').onclick = () => select(key, id, n, how)
   try {
     const loaded = await load(key, next.preset)
@@ -344,22 +401,23 @@ async function select(key, id, n, how, autoplay = false) {
     echoControls()
     manual = null
     angles = zero()
-    full = false
+    if (!sameSweep || switching) full = false
     if (phase) phaseTo(0)
-    if (loaded || reset) stage.configure(next.step.scope)
+    if (loaded || changed || next.step.scope !== stage.scope())
+      stage.configure(next.step.scope, regionChanged)
+    if (loaded && camera) stage.restore(camera)
+    stage.explore(mode === 'explore', switching)
     if (mode === 'practice') {
       const task = guide.steps.indexOf(frame.step) % 3
       angles[['tilt', 'rock', 'rotate'][task]] = [10, -9, 18][task]
     }
-    if (loaded || !autoplay || reset)
-      stage.setTool(
-        mode === 'practice' ? (angles.rotate ? 'roll' : 'tilt') : mode === 'explore' ? 'move' : 'orbit',
-      )
-    if (mode === 'explore') full = true
+    if (mode === 'practice' || regionChanged || switching)
+      stage.setTool(mode === 'practice' ? practiceGesture() : mode === 'explore' ? 'move' : 'orbit')
     if (changed) panel(true)
     loading('')
     sync()
     reference()
+    if (mode === 'practice') panel(false, true)
     draw()
     if (autoplay) schedule()
   } catch (e) {
@@ -367,21 +425,22 @@ async function select(key, id, n, how, autoplay = false) {
   }
 }
 function go(n) {
-  return select(kind, guideID, n, mode === 'explore' ? 'watch' : mode)
+  return select(kind, guideID, n, mode)
 }
 function step(direction) {
   const next =
     direction > 0
       ? guide.steps.find((s) => s.index > position)
       : guide.steps.findLast((s) => s.index < position)
-  if (next) go(next.index)
+  go(next?.index ?? (direction > 0 ? guide.last : 0))
 }
 function schedule() {
   if (!playing || position === guide.last) {
     pause()
     return
   }
-  const hold = guide.path ? (guide.steps.some((s) => s.index === position) ? 1250 : 160) : 3000
+  const boundary = !guide.path && guide.steps.some((s) => s.start === position + 1)
+  const hold = position === frame.step.index ? 1250 : boundary ? 540 : guide.path ? 160 : 95
   timer = setTimeout(() => {
     if (playing) select(kind, guideID, position + 1, 'watch', true)
   }, hold)
@@ -396,7 +455,7 @@ function togglePlay() {
     return
   }
   stopCycle()
-  if (position === guide.last) {
+  if (position === guide.last || (!guide.path && position === guide.opening)) {
     select(kind, guideID, 0, 'watch', true)
     return
   }
@@ -404,29 +463,25 @@ function togglePlay() {
   sync()
   schedule()
 }
-function detach() {
+function detach(openBody = false) {
   if (playing) pause()
-  if (mode === 'watch') {
+  if (mode !== 'explore') {
     mode = 'explore'
+    stage.explore(true, openBody)
     sync()
     reference()
   }
 }
-function move(hit) {
+function move(pose) {
   if (alternate) stopCycle()
-  const beam = scale(hit.normal, -1)
-  const width = frame.pose.width,
-    remain = sub(width, scale(beam, dot(width, beam)))
-  const axis = Math.hypot(...remain) > 0.05 ? remain : cross(beam, frame.pose.beam)
-  if (Math.hypot(...axis) < 0.01) return
   detach()
-  if (!manual) full = true
-  manual = { ...frame.pose, contact: hit.contact, width: unit(axis), beam, free: false, valid: true }
+  manual = pose
   draw()
 }
 function steer(tool, base, x, y) {
-  detach()
-  if (tool === 'roll') angles.rotate = clamp(base.rotate + Math.round(x * 0.46), -180, 180)
+  if (mode !== 'practice') detach()
+  if (tool === 'roll')
+    angles.rotate = ((((base.rotate + Math.round(x * 0.46) + 180) % 360) + 360) % 360) - 180
   else {
     angles.tilt = clamp(base.tilt + Math.round(y * 0.13), -55, 55)
     angles.rock = clamp(base.rock + Math.round(x * 0.13), -55, 55)
@@ -435,28 +490,17 @@ function steer(tool, base, x, y) {
 }
 function practice(pose) {
   if (mode !== 'practice') return
-  const angle = (axis) =>
-    Math.round((Math.acos(clamp(dot(pose[axis], frame.pose[axis]), -1, 1)) * 180) / Math.PI)
-  const offset = Math.hypot(...sub(pose.contact, frame.pose.contact))
+  const angle = (axis) => (Math.acos(clamp(dot(pose[axis], frame.pose[axis]), -1, 1)) * 180) / Math.PI
   const d = Math.max(angle('beam'), angle('width'))
-  const coaching =
-    offset > 2
-      ? 'Slide back toward the guide contact'
-      : manual
-        ? 'Match the target orientation'
-        : angles.tilt
-          ? 'Tilt ' + (angles.tilt > 0 ? 'up' : 'down')
-          : angles.rock
-            ? 'Rock ' + (angles.rock > 0 ? 'left' : 'right')
-            : 'Rotate ' + (angles.rotate > 0 ? 'left' : 'right')
+  const turn = angles.tilt
+    ? ['T', angles.tilt > 0 ? 'up' : 'down', 'tilt']
+    : angles.rock
+      ? ['T', angles.rock > 0 ? 'left' : 'right', 'rock']
+      : ['R', angles.rotate > 0 ? 'left' : 'right', 'rotate']
   $('practiceHint').textContent =
-    d <= 2 && offset <= 2
-      ? 'Target pose reached · Compare the image with the reference'
-      : coaching +
-        ' · ' +
-        d +
-        '° from target' +
-        (manual ? ' · ' + Math.round(offset) + ' mm from contact' : '')
+    d <= 2.000001
+      ? 'Angle matched within 2° · Compare the two scans'
+      : 'Hold ' + turn[0] + ' and drag ' + turn[1] + ' to ' + turn[2] + ' · ' + Math.round(d) + '° to go'
 }
 function inspectSlice() {
   const {
@@ -521,6 +565,7 @@ function inspectSlice() {
     return groups[k].reduce((n, id) => n + (counts.get(id) || 0), 0)
   }
 }
+let goalKey
 function draw() {
   const pose = orient(manual || frame.pose, angles)
   if (manual || angles.tilt || angles.rock || angles.rotate) delete pose.seatingMm
@@ -530,12 +575,22 @@ function draw() {
     : off
   engine.interruptedReceiver = !!frame.preset.interruptedReceiver
   engine.setSeed(frame.preset.seed)
-  const windowMm = full ? cartesian(pose) : frame.windowMm
-  const seated = engine.draw(run, pose, { ...frame.console, mode: display }, lesion, {
-    fine: region.fine,
-    gland: region.gland,
-    windowMm,
-  })
+  const windowMm = full ? (manual ? cartesian(pose) : frame.preset.windowMm) : frame.windowMm
+  const render = (p) =>
+    engine.draw(run, p, { ...frame.console, mode: display }, lesion, {
+      fine: region.fine,
+      gland: region.gland,
+      windowMm,
+    })
+  if (mode === 'practice') {
+    const key = [run, guideID, position, display, phase, full].join('/')
+    if (goalKey !== key) {
+      render(orient(frame.pose, zero()))
+      $('targetScan').getContext('2d').drawImage($('scan'), 0, 0)
+      goalKey = key
+    }
+  }
+  const seated = render(pose)
   const groups = kind === 'pregnancy' || !$('section').hidden ? inspectSlice() : []
   stage.update(seated, engine.profile, lesion, windowMm, groups)
   practice(pose)
@@ -546,24 +601,29 @@ function draw() {
       : kind === 'heart'
         ? 'Phase ' + echoState
         : frame.preset.variantId || 'Live'
-  $('context').textContent =
-    engine.profile.apertureFraction === 0
-      ? 'No contact'
-      : mode === 'explore' && stage.tool() === 'roll'
-        ? 'Rotation ' + angles.rotate + '°'
-        : mode === 'explore' && stage.tool() === 'tilt'
-          ? 'Tilt ' + angles.tilt + '° · Rock ' + angles.rock + '°'
-          : context
-  $('zoom').hidden = frame.windowMm === frame.preset.windowMm
+  $('context').textContent = engine.profile.apertureFraction === 0 ? 'No contact' : context
+  for (const key of ['tilt', 'rock', 'rotate']) {
+    $(key).value = angles[key]
+    $(key).previousElementSibling.value = angles[key] + '°'
+    $(key).setAttribute('aria-valuetext', angles[key] + ' degrees')
+  }
+  $('zoom').hidden = frame.windowMm.every((value, i) => value === frame.preset.windowMm[i])
   $('zoom').textContent = full ? 'Detail' : 'Full sector'
-  if (manual) {
-    $('heading').textContent =
-      kind === 'pregnancy' && groups.length ? viewsText(groups[0]) : regions[kind].name
+  if (mode === 'explore') {
+    const mm = Math.round(Math.hypot(...sub(pose.contact, frame.pose.contact)))
     $('cue').textContent =
-      'Move across the skin. The reference stays at ' + frame.step.label.toLowerCase() + '.'
+      mm +
+      ' mm from guide\nTilt ' +
+      angles.tilt +
+      '° · Rock ' +
+      angles.rock +
+      '° · Turn ' +
+      angles.rotate +
+      '°'
+    orientationLabel()
   }
   if (manual && !groups.includes('chambers')) $('phase').hidden = true
-  if (manual && groups.includes('chambers')) $('phase').hidden = false
+  if (phases && manual && groups.includes('chambers')) $('phase').hidden = false
 }
 function viewsText(group) {
   return { chambers: 'Fetal chest', abdomen: 'Fetal abdomen', pelvis: 'Fetal pelvis', thigh: 'Fetal thigh' }[
@@ -574,7 +634,8 @@ function dialog(compare) {
   pause()
   stopCycle()
   const area = $('dialogContent')
-  $('dialogTitle').textContent = compare ? 'Compare scans' : 'How to scan'
+  $('dialogTitle').textContent = compare ? 'Compare scans' : 'Shortcuts'
+  $('dialog').classList.toggle('shortcuts', !compare)
   if (compare && receipt) {
     area.innerHTML =
       '<div class="pair"><div>Simulation<img alt="Simulated view"></div><div>Independent clinical reference<img alt="Clinical reference"></div></div>'
@@ -595,15 +656,90 @@ function dialog(compare) {
     license.rel = 'noopener'
     area.append(link, ' · ', license)
   } else {
-    area.innerHTML = `<p><strong>Watch</strong> plays the selected guide. A sweep follows a continuous path. Other guides pause at separate saved positions. Use the timeline to revisit any stop.</p>
-  <p><strong>Practice</strong> starts with the probe tilted away from a target. Drag up or down to tilt and sideways to rock. Follow the pose hints, then compare images. Reaching a pose only checks the controls.</p>
-  <p><strong>Explore</strong> opens the body surface. Drag the probe or slide on the visible skin to scan. Right-drag to orbit, shift-drag to pan and scroll to zoom. With the 3D view focused, arrow keys operate the active tool. Resume guide restores your saved stop.</p>
-  <p>Choose an anatomy view, click a part and select Isolate. The colored section follows the beam. The clinical reference stays attached to the named stop. Click the reference to see its source and credits.</p>
-  <p>Local simulation draft · Synthetic anatomy. The fetal valve controls alternate two positions with fixed walls. Adult heart phases are saved configurations. Independent scans can differ in orientation, phase and scale. No clinical grading, diagnostic use or flow simulation.</p>`
+    area.innerHTML = `<div class="keyHelp">
+    <strong>Hold + drag</strong>
+    <kbd>C</kbd> Orbit camera
+    <kbd>Shift</kbd> Pan camera
+    <kbd>M</kbd> Slide probe
+    <kbd>T</kbd> Tilt ↕ · Rock ↔
+    <kbd>R</kbd> Rotate probe
+    <strong>Other controls</strong>
+    <kbd>F</kbd> Follow skin / Fixed in space
+    <kbd>Click inset</kbd> Swap views
+    <kbd>Scroll</kbd> Zoom
+    <kbd>Arrows</kbd> Nudge focused tool
+    <kbd>Esc</kbd> Close
+    </div><small>Simulation only · No clinical grading</small>`
   }
   $('dialog').showModal()
 }
+function closeSheets() {
+  for (const sheet of document.querySelectorAll('.sheet:popover-open')) sheet.hidePopover()
+}
+function orientationLabel() {
+  const menu = $('orientation')
+  $('orientationName').textContent = menu.selectedOptions[0].text
+  $('orientationHint').textContent =
+    menu.value === 'skin'
+      ? 'Keep the angle relative to the skin.'
+      : 'Keep the same direction as the surface curves.'
+}
+function bindSheets() {
+  $('orientation').onchange = orientationLabel
+  $('shortcuts').onclick = () => {
+    closeSheets()
+    dialog(false)
+  }
+  $('target').onclick = () => panel(false, true)
+
+  for (const [id, trigger] of [
+    ['views', 'viewButton'],
+    ['tools', 'dragButton'],
+    ['angles', 'angleButton'],
+  ]) {
+    const sheet = $(id),
+      button = $(trigger)
+    // Anchor to the stage even after the rail or workspace changes size.
+    const place = () => {
+      if (!sheet.matches(':popover-open')) return
+      const rect = button.getBoundingClientRect()
+      const stageRect = $('world').getBoundingClientRect()
+      sheet.style.left =
+        clamp(
+          rect.left + (rect.width - sheet.offsetWidth) / 2,
+          stageRect.left + 8,
+          stageRect.right - sheet.offsetWidth - 8,
+        ) + 'px'
+      sheet.style.maxHeight = Math.max(160, rect.top - 24) + 'px'
+      sheet.style.bottom = innerHeight - rect.top + 10 + 'px'
+    }
+    sheet.addEventListener('beforetoggle', (e) => {
+      if (e.newState === 'open') pause()
+    })
+    sheet.addEventListener('toggle', place)
+    new ResizeObserver(place).observe($('world'))
+    window.addEventListener('scroll', place, true)
+  }
+  for (const key of ['tilt', 'rock', 'rotate'])
+    $(key).oninput = () => {
+      angles[key] = $(key).valueAsNumber
+      draw()
+    }
+  $('neutral').onclick = () => {
+    angles = zero()
+    draw()
+  }
+}
 function bind() {
+  bindSheets()
+  $('regionMenu').addEventListener('beforetoggle', (e) => {
+    if (e.newState === 'open') {
+      pause()
+      const rect = $('regionButton').getBoundingClientRect()
+      $('regionMenu').style.left = rect.left + 'px'
+      $('regionMenu').style.top = Math.max(8, Math.min(rect.top, innerHeight - 565)) + 'px'
+    }
+  })
   $('echoPhase').onchange = echoPhase
   $('collapse').onclick = () => {
     const closed = document.body.classList.toggle('slim')
@@ -645,19 +781,20 @@ function bind() {
       display = n
       press('gray', !n)
       press('overlay', n)
-      engine.present(n)
-      stage.refresh()
+      if (mode === 'practice') draw()
+      else {
+        engine.present(n)
+        stage.refresh()
+      }
     }
   for (const how of ['watch', 'practice', 'explore'])
     $(how).onclick = () => {
       if (how === 'explore') {
-        pause()
-        mode = how
-        reference()
+        if (mode === 'explore') return
+        closeSheets()
+        detach(true)
         stage.setTool('move')
-        full = true
         draw()
-        sync()
       } else select(kind, guideID, position, how)
     }
   for (const [i, id] of ['eject', 'fill'].entries())
@@ -689,12 +826,23 @@ function bind() {
       e.defaultPrevented ||
       busy ||
       $('dialog').open ||
+      document.querySelector(':popover-open') ||
       e.target.matches('input,select') ||
       e.metaKey ||
       e.ctrlKey ||
       e.altKey
     )
       return
+    if (e.key === '?' && !e.repeat) return dialog(false)
+    if (e.key.toLowerCase() === 'f') {
+      if (e.repeat) return
+      const select = $('orientation')
+      select.value = select.value === 'skin' ? 'world' : 'skin'
+      orientationLabel()
+      if (mode !== 'explore') notice(select.selectedOptions[0].text)
+      return
+    }
+    if (stage?.shortcut(e.key, true)) return
     if (e.code === 'Space' && !e.target.matches('button,a')) {
       e.preventDefault()
       togglePlay()
@@ -712,12 +860,13 @@ async function boot() {
   const session = await loadSession()
   if (
     session.writable ||
-    session.volumetric !== registration.bundle ||
+    session.volumetric !== registration.cardiac ||
     session.player !== import.meta.env.VITE_FIDELITY_RENDERER
   )
     throw Error('A matching read-only cardiac study is required.')
   refs = await json('/api/references')
   manifest = await regionalManifest()
+  bindGuides(manifest)
   presets = new Map(manifest.presets.map((p) => [p.id, p]))
   engine = new FidelityEngine($('scan'))
   bind()
@@ -732,10 +881,17 @@ async function boot() {
 }
 
 async function openLocation() {
-  const [key, index, n] = location.hash.slice(1).split('/')
+  const [key, index, n, subframe] = location.hash.slice(1).split('/')
   const start = Object.hasOwn(regions, key) ? key : 'pregnancy'
   const id = Number.isInteger(+index) && regions[start].guides[+index] ? +index : 0
-  const at = Number.isInteger(+n) ? clamp(+n, 0, regions[start].guides[id].last) : 0
+  const selected = regions[start].guides[id]
+  const saved = Number.isInteger(+n) ? +n : 0
+  const step = selected.steps[clamp(saved, 0, selected.steps.length - 1)]
+  const at = selected.path
+    ? clamp(saved, 0, selected.last)
+    : Number.isInteger(+subframe) && step.path
+      ? step.start + clamp(+subframe, 0, step.path.steps.length - 1)
+      : step.index
   await select(start, id, at, 'watch')
 }
 boot().catch(failure)

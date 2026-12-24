@@ -16,6 +16,12 @@ The [maintained 3D family list](docs/gallery/maintained-models.md) identifies ea
 
 Open the [live Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/) to browse Asset Library or explore a teaching collection under Use Cases. Compare and 3D Stage are available under Tools. For the Gallery’s organization and authoring contracts, see the [product requirements](docs/gallery/README.md) and [design guide](docs/gallery/design.md). For local builds and replay, see the [Gallery source](sites/anatomy-gallery/) and [Body Systems lesson](lessons/body-systems/).
 
+### Ultrasound entry points
+
+- [Gallery lessons and standalone playback](sites/anatomy-gallery/README.md#ultrasound-anatomy) use a packed Gallery release.
+- [Interactive guided player](sites/workbench/guides/README.md#build-and-serve) uses a local read-only server with a cardiac study, viewer files, filling control and references.
+- [Workbench scanner](sites/workbench/README.md#prepare-a-guided-study) uses the combined study for preset review.
+
 ## Local checkout
 
 Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`), the [pinned Node.js version](.nvmrc) with npm and a C11 compiler available as `cc`. With nvm, run `nvm use` in the checkout before installing dependencies or running checks. The first check runs on LFS pointers.

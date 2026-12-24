@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": ["packages/*", "sites/workbench/app"],
   "scripts": {
+    "guides:build": "vite build sites/workbench/guides --config sites/workbench/app/vite.config.js",
     "workbench:build": "npm run build --workspace @med-assets/workbench",
     "workbench:check": "npm run check --workspace @med-assets/workbench"
   }

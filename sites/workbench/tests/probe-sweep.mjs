@@ -1,3 +1,4 @@
+import guided from '../app/src/guided-studies.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import paths from '../app/src/probe-paths.json' with {type:'json'};
@@ -15,7 +16,7 @@ const read = async path => {
   return Buffer.from(await response.arrayBuffer());
 };
 const session = JSON.parse(await read('/api/session'));
-assert.equal(session.volumetric,heartStudy ? cardiac.bundle : consolidated.bundle);
+assert.ok([heartStudy ? cardiac.bundle : consolidated.bundle,heartStudy?guided.cardiac:guided.combined].includes(session.volumetric));
 assert.equal(session.writable, false);
 const raw = await read('/api/volumetric');
 assert.equal(createHash('sha256').update(raw).digest('hex'),session.volumetric);
@@ -191,13 +192,13 @@ try {
     assert.equal(await hash(),opening);
     await button('Play sweep').click();
     await open('pregnancy-mid-normal--biometry-femur');
-    assert.equal(await position.count(),0);
+    assert.equal(await position.count(),volume.schemaVersion===2 ? 1 : 0);
     const control=await hash();
     await page.waitForTimeout(350);
     assert.equal(await hash(), control);
   }
   await open('pregnancy-mid-abnormal--omphalocele-sagittal');
-  assert.equal(await position.count(),0);
+  assert.equal(await position.count(),volume.schemaVersion===2 ? 1 : 0);
   await page.goto(new URL('#/qualification',origin).href);
   await page.locator('.volume-scanner').waitFor({state:'detached'});
   await page.waitForFunction(()=>Object.values(window.scanResources).every(v=>v===0));
