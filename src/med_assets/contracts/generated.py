@@ -219,6 +219,46 @@ class AnatomicalDetail(TypedDict):
     tissues: list[DetailTissue]
 
 
+class PatientOrientation(TypedDict):
+    up: VolumetricVector
+    front: VolumetricVector
+
+
+class ProbeStation(TypedDict):
+    contact: VolumetricVector
+    width: VolumetricVector
+    beam: VolumetricVector
+    windowMm: VolumetricWindow
+    seatingMm: NotRequired[float]
+
+
+class ProbeSweep(TypedDict):
+    id: ViewId
+    kind: Literal['registered', 'slide', 'fan']
+    target: int
+    console: VolumetricConsole
+    steps: list[ProbeStation]
+
+
+class LegacyVolumetricRegion(TypedDict):
+    id: ViewId
+    title: str
+    volumeStem: str
+    dims: list[int]
+    spacing: VolumetricVector
+    origin: VolumetricVector
+    cameraCenter: VolumetricVector
+    cameraDistance: float
+    skinMeshes: list[str]
+    displayMeshes: list[VolumetricMesh]
+    patches: list[VolumetricPatch]
+    variants: list[VolumetricVariant]
+    payloads: dict[str, VolumetricClaim]
+    fine: NotRequired[bool]
+    gland: NotRequired[bool]
+    details: NotRequired[list[AnatomicalDetail]]
+
+
 class VolumetricRegion(TypedDict):
     id: ViewId
     title: str
@@ -236,6 +276,8 @@ class VolumetricRegion(TypedDict):
     fine: NotRequired[bool]
     gland: NotRequired[bool]
     details: NotRequired[list[AnatomicalDetail]]
+    orientation: PatientOrientation
+    sweeps: list[ProbeSweep]
 
 
 class VolumetricImage(TypedDict):
@@ -276,14 +318,27 @@ class VolumetricPreset(TypedDict):
     finding: NotRequired[VolumetricFinding]
 
 
-class VolumetricManifest(TypedDict):
+class LegacyVolumetricManifest(TypedDict):
     schemaVersion: Literal[1]
+    generatorRevision: str
+    renderer: Digest
+    regions: list[LegacyVolumetricRegion]
+    presets: list[VolumetricPreset]
+    exploratory: NotRequired[list[VolumetricPreset]]
+    fidelity: NotRequired[Literal[3]]
+
+
+class VolumetricManifest(TypedDict):
+    schemaVersion: Literal[2]
     generatorRevision: str
     renderer: Digest
     regions: list[VolumetricRegion]
     presets: list[VolumetricPreset]
     exploratory: NotRequired[list[VolumetricPreset]]
     fidelity: NotRequired[Literal[3]]
+
+
+type VolumetricDocument = LegacyVolumetricManifest | VolumetricManifest
 
 
 class StudyPlane(TypedDict):
@@ -1288,6 +1343,70 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                    'axes',
                                    'tissues'],
                       'additionalProperties': False},
+ 'PatientOrientation': {'type': 'object',
+                        'properties': {'up': {'$ref': '#/$defs/VolumetricVector'},
+                                       'front': {'$ref': '#/$defs/VolumetricVector'}},
+                        'required': ['up', 'front'],
+                        'additionalProperties': False},
+ 'ProbeStation': {'type': 'object',
+                  'properties': {'contact': {'$ref': '#/$defs/VolumetricVector'},
+                                 'width': {'$ref': '#/$defs/VolumetricVector'},
+                                 'beam': {'$ref': '#/$defs/VolumetricVector'},
+                                 'windowMm': {'$ref': '#/$defs/VolumetricWindow'},
+                                 'seatingMm': {'type': 'number', 'minimum': 0}},
+                  'required': ['contact', 'width', 'beam', 'windowMm'],
+                  'additionalProperties': False},
+ 'ProbeSweep': {'type': 'object',
+                'properties': {'id': {'$ref': '#/$defs/ViewId'},
+                               'kind': {'enum': ['registered', 'slide', 'fan']},
+                               'target': {'type': 'integer', 'minimum': 0},
+                               'console': {'$ref': '#/$defs/VolumetricConsole'},
+                               'steps': {'type': 'array',
+                                         'items': {'$ref': '#/$defs/ProbeStation'},
+                                         'minItems': 3}},
+                'required': ['id', 'kind', 'target', 'console', 'steps'],
+                'additionalProperties': False},
+ 'LegacyVolumetricRegion': {'type': 'object',
+                            'properties': {'id': {'$ref': '#/$defs/ViewId'},
+                                           'title': {'type': 'string', 'minLength': 1},
+                                           'volumeStem': {'type': 'string', 'minLength': 1},
+                                           'dims': {'type': 'array',
+                                                    'items': {'type': 'integer', 'minimum': 1},
+                                                    'minItems': 3,
+                                                    'maxItems': 3},
+                                           'spacing': {'$ref': '#/$defs/VolumetricVector'},
+                                           'origin': {'$ref': '#/$defs/VolumetricVector'},
+                                           'cameraCenter': {'$ref': '#/$defs/VolumetricVector'},
+                                           'cameraDistance': {'type': 'number'},
+                                           'skinMeshes': {'type': 'array',
+                                                          'items': {'type': 'string', 'minLength': 1}},
+                                           'displayMeshes': {'type': 'array',
+                                                             'items': {'$ref': '#/$defs/VolumetricMesh'}},
+                                           'patches': {'type': 'array',
+                                                       'items': {'$ref': '#/$defs/VolumetricPatch'}},
+                                           'variants': {'type': 'array',
+                                                        'items': {'$ref': '#/$defs/VolumetricVariant'}},
+                                           'payloads': {'type': 'object',
+                                                        'additionalProperties': {'$ref': '#/$defs/VolumetricClaim'}},
+                                           'fine': {'type': 'boolean'},
+                                           'gland': {'type': 'boolean'},
+                                           'details': {'type': 'array',
+                                                       'items': {'$ref': '#/$defs/AnatomicalDetail'},
+                                                       'minItems': 1}},
+                            'required': ['id',
+                                         'title',
+                                         'volumeStem',
+                                         'dims',
+                                         'spacing',
+                                         'origin',
+                                         'cameraCenter',
+                                         'cameraDistance',
+                                         'skinMeshes',
+                                         'displayMeshes',
+                                         'patches',
+                                         'variants',
+                                         'payloads'],
+                            'additionalProperties': False},
  'VolumetricRegion': {'type': 'object',
                       'properties': {'id': {'$ref': '#/$defs/ViewId'},
                                      'title': {'type': 'string', 'minLength': 1},
@@ -1314,7 +1433,10 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                      'gland': {'type': 'boolean'},
                                      'details': {'type': 'array',
                                                  'items': {'$ref': '#/$defs/AnatomicalDetail'},
-                                                 'minItems': 1}},
+                                                 'minItems': 1},
+                                     'orientation': {'$ref': '#/$defs/PatientOrientation'},
+                                     'sweeps': {'type': 'array',
+                                                'items': {'$ref': '#/$defs/ProbeSweep'}}},
                       'required': ['id',
                                    'title',
                                    'volumeStem',
@@ -1327,7 +1449,9 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                    'displayMeshes',
                                    'patches',
                                    'variants',
-                                   'payloads'],
+                                   'payloads',
+                                   'orientation',
+                                   'sweeps'],
                       'additionalProperties': False},
  'VolumetricImage': {'type': 'object',
                      'properties': {'path': {'type': 'string', 'minLength': 1},
@@ -1382,8 +1506,26 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                    'expected',
                                    'registration'],
                       'additionalProperties': False},
+ 'LegacyVolumetricManifest': {'type': 'object',
+                              'properties': {'schemaVersion': {'const': 1},
+                                             'generatorRevision': {'type': 'string',
+                                                                   'pattern': '^[a-f0-9]{40}$'},
+                                             'renderer': {'$ref': '#/$defs/Digest'},
+                                             'regions': {'type': 'array',
+                                                         'items': {'$ref': '#/$defs/LegacyVolumetricRegion'}},
+                                             'presets': {'type': 'array',
+                                                         'items': {'$ref': '#/$defs/VolumetricPreset'}},
+                                             'exploratory': {'type': 'array',
+                                                             'items': {'$ref': '#/$defs/VolumetricPreset'}},
+                                             'fidelity': {'const': 3}},
+                              'required': ['schemaVersion',
+                                           'generatorRevision',
+                                           'renderer',
+                                           'regions',
+                                           'presets'],
+                              'additionalProperties': False},
  'VolumetricManifest': {'type': 'object',
-                        'properties': {'schemaVersion': {'const': 1},
+                        'properties': {'schemaVersion': {'const': 2},
                                        'generatorRevision': {'type': 'string',
                                                              'pattern': '^[a-f0-9]{40}$'},
                                        'renderer': {'$ref': '#/$defs/Digest'},
@@ -1400,6 +1542,8 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                      'regions',
                                      'presets'],
                         'additionalProperties': False},
+ 'VolumetricDocument': {'anyOf': [{'$ref': '#/$defs/LegacyVolumetricManifest'},
+                                  {'$ref': '#/$defs/VolumetricManifest'}]},
  'StudyPlane': {'type': 'object',
                 'properties': {'pose': {'$ref': '#/$defs/VolumetricPose'},
                                'windowMm': {'$ref': '#/$defs/VolumetricWindow'}},

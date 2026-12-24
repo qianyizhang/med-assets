@@ -1,0 +1,1512 @@
+{
+  "assets": {
+    "anatomy:s1233:ribs@r01:gallbladder-right-6-10": {
+      "sha256": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:gallbladder@r01:gallbladder": {
+      "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:liver-window@r02:liver": {
+      "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "group": "Abdomen"
+    },
+    "anatomy:bp3d:skin@s1233-shared-r01:torso": {
+      "sha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:ivc@r01:abdominal": {
+      "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein": {
+      "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:pancreas@r02:pancreas": {
+      "sha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen": {
+      "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:ribs@r01:spleen-left-7-12": {
+      "sha256": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:spleen@r01:spleen": {
+      "sha256": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:kidney-left@r01:kidney-left": {
+      "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:ribs@r01:kidney-right-9-12": {
+      "sha256": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:kidney-right@r01:kidney-right": {
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:liver-window@right-renal-r01:liver": {
+      "sha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:ribs@r01:kidney-left-9-12": {
+      "sha256": "05d0e99126081f753987fe3ba94868afa7b7d0f4584ebd17006b30fa0c780c38",
+      "group": "Abdomen"
+    },
+    "anatomy:bp3d:skin@s1127-shared-r01:torso": {
+      "sha256": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062",
+      "group": "Neck"
+    },
+    "anatomy:s1127:carotid-left@r01:carotid": {
+      "sha256": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
+      "group": "Neck"
+    },
+    "anatomy:s1127:carotid-right@r01:carotid": {
+      "sha256": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
+      "group": "Neck"
+    },
+    "anatomy:s1127:thyroid@r04:thyroid": {
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "group": "Neck"
+    },
+    "anatomy:s1127:trachea@r01:thyroid": {
+      "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+      "group": "Neck"
+    },
+    "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right": {
+      "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+      "group": "Neck"
+    },
+    "anatomy:s1127:carotid-right@r01:neck": {
+      "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+      "group": "Neck"
+    },
+    "anatomy:s1127:trachea@r01:carotid": {
+      "sha256": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+      "group": "Neck"
+    },
+    "anatomy:s1127:carotid-left@r01:neck": {
+      "sha256": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d",
+      "group": "Neck"
+    },
+    "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis": {
+      "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall": {
+      "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes": {
+      "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@areola-focused-r01:areola": {
+      "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat": {
+      "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone": {
+      "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@torso-shared-r01:torso": {
+      "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple": {
+      "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts": {
+      "sha256": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@r02:nipple": {
+      "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "group": "Breast"
+    },
+    "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts": {
+      "sha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
+      "group": "Breast"
+    },
+    "anatomy:authored:axilla-ultrasound@muscle-r01:axillary-muscle": {
+      "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+      "group": "Breast"
+    },
+    "anatomy:authored:axilla-ultrasound@r02:axillary-node": {
+      "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+      "group": "Breast"
+    },
+    "anatomy:authored:axilla-ultrasound@r02:fatty-hilum": {
+      "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+      "group": "Breast"
+    },
+    "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-artery": {
+      "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+      "group": "Breast"
+    },
+    "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein": {
+      "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+      "group": "Breast"
+    },
+    "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim": {
+      "sha256": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early@r02:torso": {
+      "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+      "export": "anatomy:authored:pregnancy-first@r03:torso",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early-context@r01:cardiac-region": {
+      "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early-context@r02:maternal-bladder": {
+      "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early@r01:uterus": {
+      "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early@r01:embryo": {
+      "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early@r01:gestational-sac": {
+      "sha256": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early@r01:yolk-sac": {
+      "sha256": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-early@r01:amnion": {
+      "sha256": "4a2b4cdb6c2f61f6009b36731b732bcea519a85df7c81d9f3207bd06a5a70754",
+      "group": "Pregnancy · About 7 weeks"
+    },
+    "anatomy:authored:pregnancy-first@calvarium-r01:calvarium": {
+      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus": {
+      "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx": {
+      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder": {
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone": {
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space": {
+      "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes": {
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder": {
+      "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@r03:torso": {
+      "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@r02:umbilical-cord": {
+      "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@r01:placenta": {
+      "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@r01:fetus": {
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@r01:uterus": {
+      "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-first@r01:amniotic-fluid": {
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "group": "Pregnancy · 11–14 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:ventricles": {
+      "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:choroid": {
+      "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:falx": {
+      "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum": {
+      "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:cerebellum": {
+      "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:cisterna-magna": {
+      "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:orbits": {
+      "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:nares": {
+      "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:upper-lip": {
+      "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:nasal-bone": {
+      "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@thalami-r01:thalami": {
+      "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r06:uterus": {
+      "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r06:amniotic-cavity": {
+      "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@torso-fit-r01:torso": {
+      "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r01:calvarium": {
+      "sha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r01:fetus": {
+      "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r01:placenta": {
+      "sha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow": {
+      "sha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm": {
+      "sha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium": {
+      "sha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle": {
+      "sha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs": {
+      "sha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:pulmonary-outflow": {
+      "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium": {
+      "sha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle": {
+      "sha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava": {
+      "sha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea": {
+      "sha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r02:heart": {
+      "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r01:spine": {
+      "sha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder": {
+      "sha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r05:cord": {
+      "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r04:kidneys": {
+      "sha256": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r04:renal-pelves": {
+      "sha256": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r04:stomach": {
+      "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r04:umbilical-arteries": {
+      "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r04:umbilical-vein": {
+      "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@feet-q12-r01:feet": {
+      "sha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r04:hands": {
+      "sha256": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r01:femur": {
+      "sha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-late@maternal-context-r01:uterus": {
+      "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r06:torso": {
+      "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r05:cervical-canal": {
+      "sha256": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r05:maternal-bladder": {
+      "sha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r03:fetus": {
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r01:amniotic-cavity": {
+      "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r04:placenta": {
+      "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r01:cord": {
+      "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r02:calvarium": {
+      "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@fetal-tail-r01:falx": {
+      "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@fetal-tail-r01:femur": {
+      "sha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r05:cavum": {
+      "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r05:spine": {
+      "sha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r05:stomach": {
+      "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r05:thalami": {
+      "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-late@r05:umbilical-vein": {
+      "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "group": "Pregnancy · 32–36 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r06:maternal-bladder": {
+      "sha256": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:authored:pregnancy-mid@r03:cervical-canal": {
+      "sha256": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+      "group": "Pregnancy · 18–22 weeks"
+    },
+    "anatomy:s1233:screening-vertebrae@r01:vertebrae": {
+      "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:iliac-arteries@r01:iliac-artery-left": {
+      "sha256": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:iliac-arteries@r01:iliac-artery-right": {
+      "sha256": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:aorta@ultrasound-r01:aorta-screening": {
+      "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:ivc@screening-r01:screening": {
+      "sha256": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+      "group": "Abdomen"
+    },
+    "anatomy:s1233:liver-window@r01:liver": {
+      "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+      "group": "Ultrasound"
+    }
+  },
+  "workedAssets": {
+    "anatomy:authored:s1233-aaa-thrombus@r01:aaa-outer-wall": {
+      "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+      "reviewSlug": "aaa-thrombus-wave-4a",
+      "uses": [
+        {
+          "case": "aaa-positive",
+          "chapter": "sac-maximum",
+          "title": "Aneurysm sac, lumen and mural thrombus",
+          "visit": "AAA screening · positive with diagnostic views",
+          "group": "Abdominal aortic aneurysm",
+          "label": "Aneurysm outer wall",
+          "part": "aaa-outer-wall",
+          "chapterSha256": "17546ff39aafe7f3691752b0d0d849d9fead4ba6c82b28651a98a1f2bc9df48a"
+        },
+        {
+          "case": "aaa-positive",
+          "chapter": "sac-long-axis",
+          "title": "Aneurysm sac, lumen and mural thrombus",
+          "visit": "AAA screening · positive with diagnostic views",
+          "group": "Abdominal aortic aneurysm",
+          "label": "Aneurysm outer wall",
+          "part": "aaa-outer-wall",
+          "chapterSha256": "edb05eacd1d4517e1b0385f40a8044ebec9b2973e1d241fe4a2a2eeb3d241f5f"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-aaa-thrombus@r01:aaa-lumen": {
+      "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+      "reviewSlug": "aaa-thrombus-wave-4a",
+      "uses": [
+        {
+          "case": "aaa-positive",
+          "chapter": "sac-maximum",
+          "title": "Aneurysm sac, lumen and mural thrombus",
+          "visit": "AAA screening · positive with diagnostic views",
+          "group": "Abdominal aortic aneurysm",
+          "label": "Patent lumen",
+          "part": "aaa-lumen",
+          "chapterSha256": "1d27a778ddd804abb302d9d07747ecf7d124c4cd7d3ffce6d4b2b369bf35355e"
+        },
+        {
+          "case": "aaa-positive",
+          "chapter": "sac-long-axis",
+          "title": "Aneurysm sac, lumen and mural thrombus",
+          "visit": "AAA screening · positive with diagnostic views",
+          "group": "Abdominal aortic aneurysm",
+          "label": "Patent lumen",
+          "part": "aaa-lumen",
+          "chapterSha256": "ec07ecdaecdcfde4f789106ba7c9fcf2efe2f392325aaf71dd33e26d7179ae08"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-aaa-thrombus@r01:mural-thrombus": {
+      "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+      "reviewSlug": "aaa-thrombus-wave-4a",
+      "uses": [
+        {
+          "case": "aaa-positive",
+          "chapter": "sac-maximum",
+          "title": "Aneurysm sac, lumen and mural thrombus",
+          "visit": "AAA screening · positive with diagnostic views",
+          "group": "Abdominal aortic aneurysm",
+          "label": "Mural thrombus",
+          "part": "mural-thrombus",
+          "chapterSha256": "d56a312ccc821b430aff9774d0d8cba9167098860a5dc14d6211343fc381f384"
+        },
+        {
+          "case": "aaa-positive",
+          "chapter": "sac-long-axis",
+          "title": "Aneurysm sac, lumen and mural thrombus",
+          "visit": "AAA screening · positive with diagnostic views",
+          "group": "Abdominal aortic aneurysm",
+          "label": "Mural thrombus",
+          "part": "mural-thrombus",
+          "chapterSha256": "b1d0da8b8e327d7cfe71207377f85aa4b15b88c4102db3a0b03b7066e9cf1fa1"
+        }
+      ]
+    },
+    "anatomy:authored:atrioventricular-leaflets@r01:mitral-annulus": {
+      "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+      "reviewSlug": "atrioventricular-leaflets-wave-4b",
+      "uses": [
+        {
+          "case": "echo-normal",
+          "chapter": "psax-mv-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Mitral annulus",
+          "part": "mitral-annulus",
+          "chapterSha256": "b29a57b63a9723eb5bedf90e45d8f713b292d6febc6cca559517fccd5e4104d5"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "plax-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Mitral annulus",
+          "part": "mitral-annulus",
+          "chapterSha256": "ecefa871833b12041ee5c9c900a6e7ca6f886f6957e70677a9a895d6f8b35615"
+        },
+        {
+          "case": "echo-aortic-stenosis",
+          "chapter": "plax-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "Aortic stenosis across two Doppler windows",
+          "group": "Adult transthoracic echo",
+          "label": "Mitral annulus",
+          "part": "mitral-annulus",
+          "chapterSha256": "ed4b56a663f28dfd4f1c66f95579b65a0d2c5efe0cc38024e76d70c9b2ffb87b"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "a4c-section",
+          "title": "Mitral and tricuspid leaflet orientation",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Mitral annulus",
+          "part": "mitral-annulus",
+          "chapterSha256": "048a4c21c1fdd1eb6ce9a675f50cfc77b2fa6d1881cfce28e2599258db2eaeab"
+        }
+      ]
+    },
+    "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-annulus": {
+      "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+      "reviewSlug": "atrioventricular-leaflets-wave-4b",
+      "uses": [
+        {
+          "case": "echo-normal",
+          "chapter": "rv-inflow-section",
+          "title": "Tricuspid annulus and three leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Tricuspid annulus",
+          "part": "tricuspid-annulus",
+          "chapterSha256": "a1c2e4b74479b109d07debbcd54377febb8f2d065be6e1e48e2db26f6ad95b2f"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "a4c-section",
+          "title": "Mitral and tricuspid leaflet orientation",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Tricuspid annulus",
+          "part": "tricuspid-annulus",
+          "chapterSha256": "1d96f6107c9d724dabfc1a8cef4db50dc2b88f3603e9260a8db3018b940b0195"
+        }
+      ]
+    },
+    "anatomy:authored:atrioventricular-leaflets@r01:mitral-anterior-leaflet": {
+      "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+      "reviewSlug": "atrioventricular-leaflets-wave-4b",
+      "uses": [
+        {
+          "case": "echo-normal",
+          "chapter": "psax-mv-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Anterior mitral leaflet",
+          "part": "mitral-anterior-leaflet",
+          "chapterSha256": "f60404f14ce561bde1e84c0459ff16a48aebd3c60341e83f4afa63827bc406f3"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "plax-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Anterior mitral leaflet",
+          "part": "mitral-anterior-leaflet",
+          "chapterSha256": "9e2c3a0368b3bdf160f061c74294315079052b484e43f6aa02dfc983716548a2"
+        },
+        {
+          "case": "echo-aortic-stenosis",
+          "chapter": "plax-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "Aortic stenosis across two Doppler windows",
+          "group": "Adult transthoracic echo",
+          "label": "Anterior mitral leaflet",
+          "part": "mitral-anterior-leaflet",
+          "chapterSha256": "567aa4081c4f8f79a983100d48c552de309d430378825ddba75842ad8da96986"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "a4c-section",
+          "title": "Mitral and tricuspid leaflet orientation",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Anterior mitral leaflet",
+          "part": "mitral-anterior-leaflet",
+          "chapterSha256": "95d3641a9a1df8b21469c4351132c3edff7e82ae327604f12cd8736b59a72c72"
+        }
+      ]
+    },
+    "anatomy:authored:atrioventricular-leaflets@r01:mitral-posterior-leaflet": {
+      "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+      "reviewSlug": "atrioventricular-leaflets-wave-4b",
+      "uses": [
+        {
+          "case": "echo-normal",
+          "chapter": "psax-mv-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Posterior mitral leaflet",
+          "part": "mitral-posterior-leaflet",
+          "chapterSha256": "d5ee29acbdb77b943dfe85635067467266d49289857416a72d9924c89c36d149"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "plax-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Posterior mitral leaflet",
+          "part": "mitral-posterior-leaflet",
+          "chapterSha256": "a982599dfc8970f0a95f29a7d60e0dfa0ca30112261c80e8c48aecfe0cd6309f"
+        },
+        {
+          "case": "echo-aortic-stenosis",
+          "chapter": "plax-section",
+          "title": "Mitral annulus and two leaflets",
+          "visit": "Aortic stenosis across two Doppler windows",
+          "group": "Adult transthoracic echo",
+          "label": "Posterior mitral leaflet",
+          "part": "mitral-posterior-leaflet",
+          "chapterSha256": "87023f68818c2881f923e7b4bee6e7d681d97e08b8e0dab776bc12712e804e14"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "a4c-section",
+          "title": "Mitral and tricuspid leaflet orientation",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Posterior mitral leaflet",
+          "part": "mitral-posterior-leaflet",
+          "chapterSha256": "f69e6d9fd59909be95389be191bf5ecdfc704aae078e4388d0c615acc710177f"
+        }
+      ]
+    },
+    "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-anterior-leaflet": {
+      "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+      "reviewSlug": "atrioventricular-leaflets-wave-4b",
+      "uses": [
+        {
+          "case": "echo-normal",
+          "chapter": "rv-inflow-section",
+          "title": "Tricuspid annulus and three leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Anterior tricuspid leaflet",
+          "part": "tricuspid-anterior-leaflet",
+          "chapterSha256": "f12b241ed16bca7b0072d1e781fcbabfdaca14173264c699f812d85590b0ec9e"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "a4c-section",
+          "title": "Mitral and tricuspid leaflet orientation",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Anterior tricuspid leaflet",
+          "part": "tricuspid-anterior-leaflet",
+          "chapterSha256": "3c4d2b1396f5d41c96fb8afbb3b523da30c379d391cc90568c29333d8f7f14ff"
+        }
+      ]
+    },
+    "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-posterior-leaflet": {
+      "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+      "reviewSlug": "atrioventricular-leaflets-wave-4b",
+      "uses": [
+        {
+          "case": "echo-normal",
+          "chapter": "rv-inflow-section",
+          "title": "Tricuspid annulus and three leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Posterior tricuspid leaflet",
+          "part": "tricuspid-posterior-leaflet",
+          "chapterSha256": "ef5ace428b6f0f3980f156362846113118badc016e16652f65fc94c4d1b7940c"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "a4c-section",
+          "title": "Mitral and tricuspid leaflet orientation",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Posterior tricuspid leaflet",
+          "part": "tricuspid-posterior-leaflet",
+          "chapterSha256": "d25dc7e2b6d1e8f22571e37b6e72bb9e98f356337e3ff1632456d1229b0fb07e"
+        }
+      ]
+    },
+    "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-septal-leaflet": {
+      "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+      "reviewSlug": "atrioventricular-leaflets-wave-4b",
+      "uses": [
+        {
+          "case": "echo-normal",
+          "chapter": "rv-inflow-section",
+          "title": "Tricuspid annulus and three leaflets",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Septal tricuspid leaflet",
+          "part": "tricuspid-septal-leaflet",
+          "chapterSha256": "ddf06cd6260ffb3a1905e5b1ecf1f7e2d051b676f3e18e07665ecb58aa401c54"
+        },
+        {
+          "case": "echo-normal",
+          "chapter": "a4c-section",
+          "title": "Mitral and tricuspid leaflet orientation",
+          "visit": "A baseline adult echocardiogram",
+          "group": "Adult transthoracic echo",
+          "label": "Septal tricuspid leaflet",
+          "part": "tricuspid-septal-leaflet",
+          "chapterSha256": "63344ec14c845f03309cf5ef6150f6f7146828cd4eec9bb02718bee252d828e6"
+        }
+      ]
+    },
+    "anatomy:authored:s1127-carotid-plaque@r01:carotid-bifurcation": {
+      "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+      "reviewSlug": "carotid-bifurcation-wave-4a",
+      "uses": [
+        {
+          "case": "carotid-plaque",
+          "chapter": "right-bifurcation-gray",
+          "title": "Right carotid bulb and plaque",
+          "visit": "Bilateral carotid duplex · right ICA stenosis",
+          "group": "Bilateral carotid duplex",
+          "label": "Common carotid, bulb and branches",
+          "part": "carotid-bifurcation",
+          "chapterSha256": "b81e486f1960fea229bce854ee03b007a36206641b4930b30d20de2af6bb4a64"
+        },
+        {
+          "case": "carotid-plaque",
+          "chapter": "right-ica-gray",
+          "title": "Right carotid bulb and plaque",
+          "visit": "Bilateral carotid duplex · right ICA stenosis",
+          "group": "Bilateral carotid duplex",
+          "label": "Common carotid, bulb and branches",
+          "part": "carotid-bifurcation",
+          "chapterSha256": "37d92a43257d36f6fd98adb7fb94ddf162392317e1175e1daf25bf8697ae7c3a"
+        },
+        {
+          "case": "carotid-normal",
+          "chapter": "right-bifurcation-gray",
+          "title": "Right carotid bifurcation",
+          "visit": "Bilateral carotid duplex · normal",
+          "group": "Bilateral carotid duplex",
+          "label": "Common carotid, bulb and branches",
+          "part": "carotid-bifurcation",
+          "chapterSha256": "48ea927b8688026a27d9fe6acf6244d9780b628f5f7fa2c2cfdd8dac36804ffd"
+        }
+      ]
+    },
+    "anatomy:authored:s1127-carotid-plaque@r01:vessel-lumen": {
+      "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+      "reviewSlug": "carotid-bifurcation-wave-4a",
+      "uses": [
+        {
+          "case": "carotid-plaque",
+          "chapter": "right-bifurcation-gray",
+          "title": "Right carotid bulb and plaque",
+          "visit": "Bilateral carotid duplex · right ICA stenosis",
+          "group": "Bilateral carotid duplex",
+          "label": "Residual lumen",
+          "part": "vessel-lumen",
+          "chapterSha256": "1737a14d254276b0714470ab4eaff436a6f174c61866f4b3e3ff51089463d62d"
+        },
+        {
+          "case": "carotid-plaque",
+          "chapter": "right-ica-gray",
+          "title": "Right carotid bulb and plaque",
+          "visit": "Bilateral carotid duplex · right ICA stenosis",
+          "group": "Bilateral carotid duplex",
+          "label": "Residual lumen",
+          "part": "vessel-lumen",
+          "chapterSha256": "cbeb950f09111ae54389651a692f0ebeaae9b1cbcadcb6f100320d1c0c60e290"
+        }
+      ]
+    },
+    "anatomy:authored:s1127-carotid-plaque@r01:carotid-plaque": {
+      "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+      "reviewSlug": "carotid-bifurcation-wave-4a",
+      "uses": [
+        {
+          "case": "carotid-plaque",
+          "chapter": "right-bifurcation-gray",
+          "title": "Right carotid bulb and plaque",
+          "visit": "Bilateral carotid duplex · right ICA stenosis",
+          "group": "Bilateral carotid duplex",
+          "label": "Focal plaque",
+          "part": "carotid-plaque",
+          "chapterSha256": "4000129def8fd5d27766020bc6eac4f614feb196050fbb80131d9407ddc02e9c"
+        },
+        {
+          "case": "carotid-plaque",
+          "chapter": "right-ica-gray",
+          "title": "Right carotid bulb and plaque",
+          "visit": "Bilateral carotid duplex · right ICA stenosis",
+          "group": "Bilateral carotid duplex",
+          "label": "Focal plaque",
+          "part": "carotid-plaque",
+          "chapterSha256": "64aff959c976b91b32554d3fcaf88f3220bddebda4d179793757737796844c60"
+        }
+      ]
+    },
+    "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-ovary": {
+      "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+      "reviewSlug": "ectopic-pregnancy-wave-4b",
+      "uses": [
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "right-adnexa",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Right ovary",
+          "part": "right-ovary",
+          "chapterSha256": "b0decceb348e8b7b6695b09abba07909e01395a2af6e2114ed7e68aa937b4164"
+        },
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "tubal-measure",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Right ovary",
+          "part": "right-ovary",
+          "chapterSha256": "a5e46921d7b0a8acdcc9fb99458d53ea274c6ad50221e04970b7a047b0401c76"
+        }
+      ]
+    },
+    "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-uterine-tube": {
+      "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+      "reviewSlug": "ectopic-pregnancy-wave-4b",
+      "uses": [
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "right-adnexa",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Right tube · widened ampulla",
+          "part": "right-uterine-tube",
+          "chapterSha256": "88f8a901cbf3610d98cab644811c27df99673557bca6d8ca6490d036ad42ff15"
+        },
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "tubal-measure",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Right tube · widened ampulla",
+          "part": "right-uterine-tube",
+          "chapterSha256": "bc68342201e0336b60dada3800c46e66e91dd0e717418e5351db6a09736b15de"
+        }
+      ]
+    },
+    "anatomy:authored:ectopic-pregnancy-ultrasound@r01:tubal-gestational-sac": {
+      "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+      "reviewSlug": "ectopic-pregnancy-wave-4b",
+      "uses": [
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "right-adnexa",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Tubal gestational sac",
+          "part": "tubal-gestational-sac",
+          "chapterSha256": "d913b439ed14e96d7dcd1fbbaeeaba262e61e010a9a9aa981b70602cb0953e89"
+        },
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "tubal-measure",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Tubal gestational sac",
+          "part": "tubal-gestational-sac",
+          "chapterSha256": "dc986a4129d470897d2e5daa63832a110e19aa18a27407cb8cdfb6dbdee9280c"
+        }
+      ]
+    },
+    "anatomy:authored:ectopic-pregnancy-ultrasound@r01:yolk-sac": {
+      "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+      "reviewSlug": "ectopic-pregnancy-wave-4b",
+      "uses": [
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "right-adnexa",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Yolk sac",
+          "part": "yolk-sac",
+          "chapterSha256": "e5baaefe09c8d1a730f3651c00e0098051d01d32263f24f0029180a13871d155"
+        },
+        {
+          "case": "pregnancy-early-abnormal",
+          "chapter": "tubal-measure",
+          "title": "Extraovarian tubal sac and separate right ovary",
+          "visit": "Tubal ectopic pregnancy",
+          "group": "Early pregnancy",
+          "label": "Yolk sac",
+          "part": "yolk-sac",
+          "chapterSha256": "f5cf8b8ae280ddc5a4ede89e47e55eb337f5b54d92e1b8b336208c6c79be15ec"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-wall": {
+      "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+      "reviewSlug": "gallbladder-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-supine",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Wall with viewing window",
+          "part": "gallbladder-wall",
+          "chapterSha256": "150a91931b74cf4c0059808aac5d52c481ef13e3764c5de9f2f1b94b15eb95e7"
+        },
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-roll",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Wall with viewing window",
+          "part": "gallbladder-wall",
+          "chapterSha256": "0eaf9a81a907a44245f717f648d41a8afddb2e9a518da6422b3a6748f83e50fe"
+        },
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-transverse",
+          "title": "Calculus at the gallbladder neck",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Wall with viewing window",
+          "part": "gallbladder-wall",
+          "chapterSha256": "6a9aac8d779fca46e787ccdda494266c8cd66f447ae19fd9a604611f6252c1d3"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-lumen": {
+      "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+      "reviewSlug": "gallbladder-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-supine",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Lumen",
+          "part": "gallbladder-lumen",
+          "chapterSha256": "a21b7363eeb1d97b55b33910e80989169b4b3dc2290adec7fefef5a9a8e6fc71"
+        },
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-roll",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Lumen",
+          "part": "gallbladder-lumen",
+          "chapterSha256": "68d6869b40b3528c5f9be54d657924108a42956c18f3929e2d06a9ac111f8cf9"
+        },
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-transverse",
+          "title": "Calculus at the gallbladder neck",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Lumen",
+          "part": "gallbladder-lumen",
+          "chapterSha256": "78999abe010013ce9ad21fb336ffc6a6c2bd32a9882ca11e88cff0c4f2ae288a"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-gallbladder-calculus@r01:calculus-supine": {
+      "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+      "reviewSlug": "gallbladder-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-supine",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Calculus",
+          "part": "calculus-supine",
+          "chapterSha256": "d506c1d27f69b6b39fe300116b508f88593100ea1ac0fceae960453ef9d0b839"
+        },
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-roll",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Calculus",
+          "part": "calculus-supine",
+          "chapterSha256": "80c0c3fc7c4548725549d154607ae94a6de152999213a17c93d351a45b881ad0"
+        },
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-transverse",
+          "title": "Calculus at the gallbladder neck",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Calculus",
+          "part": "calculus-supine",
+          "chapterSha256": "f7ea214247a8e8309359275c94d35267cd6adaa9c0e499764e2d077c02d41203"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-gallbladder-calculus@r01:calculus-decubitus": {
+      "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+      "reviewSlug": "gallbladder-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-supine",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Calculus",
+          "part": "calculus-decubitus",
+          "chapterSha256": "c68f1bdf7a8350b1b8561b9db681a5a8141e396e56a964c7f1a653aeba16014a"
+        },
+        {
+          "case": "abdomen-biliary-stone",
+          "chapter": "biliary-stone-roll",
+          "title": "Gallbladder calculus and dependent position",
+          "visit": "Focused biliary exam · mobile stone",
+          "group": "Abdomen and urinary tract",
+          "label": "Calculus",
+          "part": "calculus-decubitus",
+          "chapterSha256": "670e91e089e0fc47354e2cb872f75822e85d429762aafc7ae348a70be9579e09"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-hepatic-veins@r01:hepatic-veins-caval-junction": {
+      "sha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "reviewSlug": "hepatic-veins-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-survey",
+          "chapter": "abd-hepatic-vein-doppler",
+          "title": "Hepatic veins and caval junction",
+          "visit": "Comprehensive abdominal survey",
+          "group": "Abdomen and urinary tract",
+          "label": "Authored hepatic veins and caval junction",
+          "part": "hepatic-veins-caval-junction",
+          "chapterSha256": "7709bcf71faf1c3acfe94ab03260f497bb905ad660c5dbce0069d8174de0e30a"
+        },
+        {
+          "case": "abdomen-survey",
+          "chapter": "ivc-long",
+          "title": "IVC long axis and hepatic confluence",
+          "visit": "Comprehensive abdominal survey",
+          "group": "Abdomen and urinary tract",
+          "label": "Authored hepatic veins and caval junction",
+          "part": "hepatic-veins-caval-junction",
+          "chapterSha256": "bed4e2dacc53fec98e6867acf6e56c4b534961b1e097853ec53ad8de14e8e532"
+        },
+        {
+          "case": "abdomen-limited-pancreas",
+          "chapter": "ivc-long",
+          "title": "IVC long axis and hepatic confluence",
+          "visit": "Abdominal survey · pancreas obscured",
+          "group": "Abdomen and urinary tract",
+          "label": "Authored hepatic veins and caval junction",
+          "part": "hepatic-veins-caval-junction",
+          "chapterSha256": "8cd7e8250931a2f240546c33cf31e5179498fb211b4596dbe794d3129210f642"
+        }
+      ]
+    },
+    "anatomy:authored:nuchal-translucency@r01:posterior-neck-fluid": {
+      "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+      "reviewSlug": "nuchal-translucency-wave-4b",
+      "uses": [
+        {
+          "case": "pregnancy-first-abnormal",
+          "chapter": "nt",
+          "title": "Posterior fetal neck fluid and amnion",
+          "visit": "Increased nuchal translucency",
+          "group": "11–14-week scan",
+          "label": "Posterior neck fluid",
+          "part": "posterior-neck-fluid",
+          "chapterSha256": "9fcf3ba265d528763e0ee7e594dafdaf77bebb1b84c4d6167155cdbb39ea3220"
+        }
+      ]
+    },
+    "anatomy:authored:nuchal-translucency@r01:amnion-window": {
+      "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+      "reviewSlug": "nuchal-translucency-wave-4b",
+      "uses": [
+        {
+          "case": "pregnancy-first-abnormal",
+          "chapter": "nt",
+          "title": "Posterior fetal neck fluid and amnion",
+          "visit": "Increased nuchal translucency",
+          "group": "11–14-week scan",
+          "label": "Amnion surface patch",
+          "part": "amnion-window",
+          "chapterSha256": "2854d77f17d9825b919c5c846cb874717359381c4eadc20ef8195a5378f42e3f"
+        }
+      ]
+    },
+    "anatomy:authored:nuchal-translucency@r01:fetal-profile": {
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "export": "anatomy:authored:pregnancy-first@r01:fetus",
+      "reviewSlug": "nuchal-translucency-wave-4b",
+      "uses": [
+        {
+          "case": "pregnancy-first-abnormal",
+          "chapter": "nt",
+          "title": "Posterior fetal neck fluid and amnion",
+          "visit": "Increased nuchal translucency",
+          "group": "11–14-week scan",
+          "label": "Fetal exterior",
+          "part": "fetal-profile",
+          "chapterSha256": "11c85309afcc3738c222368a9a146c5f1e257fa31335ef5c8d39cbdd9fcf0b4a"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-renal-obstruction@renal-r01:dilated-collecting-system": {
+      "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+      "reviewSlug": "renal-obstruction-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-right-hydro",
+          "title": "Dilated right renal collecting system",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Dilated collecting system",
+          "part": "dilated-collecting-system",
+          "chapterSha256": "262071f3c09a3893d7861e22bd3a4f9f670e4f93e8c2f906100a40d8a1506ecc"
+        },
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-right-postvoid",
+          "title": "Dilated right renal collecting system",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Dilated collecting system",
+          "part": "dilated-collecting-system",
+          "chapterSha256": "e8fa108f40b3e271b633fe2ce9fdfc44c57b9986b4f9d94944815941c5a8f6b6"
+        },
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-right-hydro-trans",
+          "title": "Right renal collecting system in short-axis context",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Dilated collecting system",
+          "part": "dilated-collecting-system",
+          "chapterSha256": "62805da207b08aa433e2c5d9695cc2b15b1c7fcbaa976b341afb7b68fbb90e47"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-renal-obstruction@renal-r01:kidney-cortex-shell": {
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "export": "anatomy:s1233:kidney-right@r01:kidney-right",
+      "reviewSlug": "renal-obstruction-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-right-hydro",
+          "title": "Dilated right renal collecting system",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Cortical exterior",
+          "part": "kidney-cortex-shell",
+          "chapterSha256": "488d518178af18f50e381e5cb0e17205932d897acb7f1da0255f5debd5b45f0d"
+        },
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-right-postvoid",
+          "title": "Dilated right renal collecting system",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Cortical exterior",
+          "part": "kidney-cortex-shell",
+          "chapterSha256": "aab4d9fc99f20df69be6f70b766b5a3a9ce7638d890fdc6efac04e27b224d15b"
+        },
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-right-hydro-trans",
+          "title": "Right renal collecting system in short-axis context",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Cortical exterior",
+          "part": "kidney-cortex-shell",
+          "chapterSha256": "52a4f12d5d4ec21ea1c66f5eee891ee11780c3239ddb03fb27a258232078f7e4"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-renal-obstruction@bladder-r01:bladder-prevoid": {
+      "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+      "reviewSlug": "renal-obstruction-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-bladder",
+          "title": "Bladder filling and emptying",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Distended bladder",
+          "part": "bladder-prevoid",
+          "chapterSha256": "6c644609627bc56aca64a650e2c8cfb0d5e34b8d7bf8f85c9bc39346b345b507"
+        },
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "bladder-postvoid",
+          "title": "Bladder filling and emptying",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Distended bladder",
+          "part": "bladder-prevoid",
+          "chapterSha256": "34254fb0a34013848bea6c0eb97402bdfac6ac884c78fa9e4fdbb721ab3ece92"
+        },
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-bladder-sagittal",
+          "title": "Distended bladder in sagittal view",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Distended bladder",
+          "part": "bladder-prevoid",
+          "chapterSha256": "100e55091c17d05e497c5d36826c4e23d46ad8a999f12914b5b951f00e1226e1"
+        }
+      ]
+    },
+    "anatomy:authored:s1233-renal-obstruction@bladder-r01:bladder-postvoid": {
+      "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+      "reviewSlug": "renal-obstruction-wave-4a",
+      "uses": [
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "renal-bladder",
+          "title": "Bladder filling and emptying",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Emptied bladder",
+          "part": "bladder-postvoid",
+          "chapterSha256": "a6bc17bbff51d2bc34dcae5be669b4bdf5030d5475a1f367ba86080a127a3a65"
+        },
+        {
+          "case": "abdomen-renal-obstruction",
+          "chapter": "bladder-postvoid",
+          "title": "Bladder filling and emptying",
+          "visit": "Focused renal and bladder exam · right hydronephrosis",
+          "group": "Abdomen and urinary tract",
+          "label": "Emptied bladder",
+          "part": "bladder-postvoid",
+          "chapterSha256": "ffc86aec659934f92a9b1b0a61f681d3702292d6a5754b4136931f2431f7afc0"
+        }
+      ]
+    },
+    "anatomy:authored:s1127-thyroid-nodule@worked-r01:worked-nodule": {
+      "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+      "reviewSlug": "thyroid-nodule-wave-4a",
+      "uses": [
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-trans",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Smooth nodule",
+          "part": "worked-nodule",
+          "chapterSha256": "7e931cd2aaf3560218a9fa938891f4169c7261d385a0ebcf5e6be6d2967636df"
+        },
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-long",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Smooth nodule",
+          "part": "worked-nodule",
+          "chapterSha256": "2a65a216cd88f664f14d2527bb090721e3c11ac623c5bc2fc55b0bc6c9c328f6"
+        },
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-right-long-nodule",
+          "title": "Smooth nodule in the right thyroid lobe",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Smooth nodule",
+          "part": "worked-nodule",
+          "chapterSha256": "50fc63be4fcb4f3f30f378bcc7ae3e90b3b0c6d982555b00ec0b257e8b341072"
+        }
+      ]
+    },
+    "anatomy:authored:s1127-thyroid-nodule@r01:tr5-nodule": {
+      "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+      "reviewSlug": "thyroid-nodule-wave-4a",
+      "uses": [
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-trans",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Irregular nodule",
+          "part": "tr5-nodule",
+          "chapterSha256": "01f3738e205dd8fc715860003307e1df12b1e189ff88b7d967bb486f99b5a2d3"
+        },
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-long",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Irregular nodule",
+          "part": "tr5-nodule",
+          "chapterSha256": "158cf055f3cafa7cfd92a394064892e0c0ba88d3aca20725f4fd47047c6d5567"
+        }
+      ]
+    },
+    "anatomy:authored:s1127-thyroid-nodule@r01:echogenic-foci": {
+      "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+      "reviewSlug": "thyroid-nodule-wave-4a",
+      "uses": [
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-trans",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Punctate echogenic foci",
+          "part": "echogenic-foci",
+          "chapterSha256": "e56c8951769657d1a32ba6ecdfaadc79093d1a6168a50a9347b1eb81fdcf26fb"
+        },
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-long",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Punctate echogenic foci",
+          "part": "echogenic-foci",
+          "chapterSha256": "48336067164705f46fdb01d34edb70b1e8f064313d9feae04622a1826ee6d38b"
+        }
+      ]
+    },
+    "anatomy:authored:s1127-thyroid-nodule@r01:thyroid-lobe-shell": {
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "export": "anatomy:s1127:thyroid@r04:thyroid",
+      "reviewSlug": "thyroid-nodule-wave-4a",
+      "uses": [
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-trans",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Thyroid exterior",
+          "part": "thyroid-lobe-shell",
+          "chapterSha256": "4d69e09cff4955d243a307493e136dc46367d100ddb61505dbc71563f39de53e"
+        },
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-nodule-long",
+          "title": "Right mid-lobe thyroid nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Thyroid exterior",
+          "part": "thyroid-lobe-shell",
+          "chapterSha256": "408b11f1f490a963a8003a97b5283cd4aee1c8d5b40a2eeb9a9e41840b72f2d1"
+        },
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-axial-superior",
+          "title": "Superior thyroid overview above the nodule",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Thyroid exterior",
+          "part": "thyroid-lobe-shell",
+          "chapterSha256": "3b094406c2b6b4142be660b20c07aeecad2b3ed8a821bd704cca819848139692"
+        },
+        {
+          "case": "thyroid-nodule",
+          "chapter": "thyroid-right-long-nodule",
+          "title": "Smooth nodule in the right thyroid lobe",
+          "visit": "Right thyroid nodule · TR5",
+          "group": "Thyroid and cervical nodes",
+          "label": "Thyroid exterior",
+          "part": "thyroid-lobe-shell",
+          "chapterSha256": "1fb42decfef63a03861f57cbb808fe29d66ff8f5b431a4b1d7f4a22b18a7d947"
+        }
+      ]
+    }
+  }
+}

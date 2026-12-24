@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { createPayloadReader, sha256 } from './gallery_payloads.mjs';
+import { createPayloadReader } from './gallery_payloads.mjs';
 
 const site = fileURLToPath(new URL('../', import.meta.url));
 const repo = await realpath(path.resolve(site, '../..'));
@@ -28,21 +28,15 @@ const release = hasProject ? await projectJson('assets/gallery-release.json') : 
 const manifest = packed ? { assets: [] } : await projectJson('assets/delivery-index.json');
 const serve = packed?.serve ?? await legacyHandler();
 async function legacyHandler() {
-  const playerFiles = await playerIndex();
   if (await exists(path.join(content, 'shared/release-delivery.js'))) {
     const { createGalleryDelivery } = await import(pathToFileURL(path.join(content, 'shared/release-delivery.js')));
-    return createGalleryDelivery(manifest, async () => false, release, playerFiles);
+    return createGalleryDelivery(manifest, async () => false, release);
   }
   const { createAssetDelivery } = await import(pathToFileURL(path.join(content, 'shared/r2-assets.js')));
   return createAssetDelivery(manifest, async () => false);
 }
 const port = Number(process.argv[3] || 8858);
 const readPayload = await createPayloadReader(repo, packed ? undefined : release.previewSnapshotSha256);
-
-async function playerIndex() {
-  try { return await projectJson('assets/ultrasound-player.json'); }
-  catch (error) { if (error.code === 'ENOENT') return {}; throw error; }
-}
 
 const indexed = new Map();
 const optional = new Map();
@@ -52,27 +46,8 @@ for (const asset of [...manifest.assets, ...release.resources]) {
   map.get(asset.sha256).push(asset);
 }
 
-// Rehearse candidate object storage from the exact bytes in this build's dist.
-const playerByHash = new Map();
-if (!packed) {
-  for (const [url, file] of Object.entries(await playerIndex())) {
-    if (!url.startsWith('/ultrasound-player/')) throw Error('Unexpected player asset route');
-    playerByHash.set(file.sha256, { url, bytes: file.bytes });
-  }
-}
-
 async function payload(key, index) {
   const hash = key.split('/').at(-1);
-  const built = index === indexed && playerByHash.get(hash);
-  if (built) {
-    const root = path.join(project, 'dist/ultrasound-player');
-    const file = path.join(project, 'dist', built.url);
-    if (file.startsWith(root + path.sep) && await realpath(file) === file) {
-      const raw = await readFile(file);
-      if (raw.length === built.bytes && sha256(raw) === hash) return raw;
-    }
-    return null;
-  }
   const entries = index.get(hash);
   if (!entries) return null;
   return readPayload(entries, { allowLfs: release.selection === 'published', allowCache: index === indexed });

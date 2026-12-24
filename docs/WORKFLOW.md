@@ -7,7 +7,7 @@
 | Owner | Scope |
 | --- | --- |
 | [Models](../models/), [assemblies](../assemblies/), [diagrams](../diagrams/) | Editable inputs, exports, recipes, parts and registration. |
-| [Body](../body/) and [heart](../heart/) | Imported packages with stable coordinates and public identities. [Atlas relocation is deferred](../records/work-items/items/AG-ATL-001-rehome-imported-atlases.md). |
+| [Body](../body/) and [heart](../heart/) | Imported packages with stable coordinates and public identities. [Keep both original atlas roots](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-ATL-001-rehome-imported-atlases.md). |
 | [Lessons](../lessons/), [experiments](../experiments/), [reviews](../reviews/) | Teaching sequences, bounded trials and their findings, limitations and evidence. |
 | [Sources](../sources/) and [transport](../transport/) | Shared inputs, licenses, provenance, delivery and recovery. |
 | [Gallery](../sites/anatomy-gallery/) and [Workbench](../sites/workbench/) | Published and local experiences respectively. Keep publishing checkouts and inline media ignored. |
@@ -155,7 +155,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | --- | --- |
 | Offline PR CI | [Workflow](../.github/workflows/offline-verification.yml). Every PR runs the read-only offline gate. |
 | Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
-| Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check the slicer and B-mode renderer. Gallery and Workbench browser checks cover assembled playback, including runtime imports and visit-owned scripts. |
+| Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check the slicer and B-mode renderer. The shared Workbench check compares both regional screens. Gallery verifies Library exports and review figures. Frozen playback has a separate [on-demand check](../sites/workbench/README.md#build-and-serve). |
 | Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
 | Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. |
@@ -181,7 +181,7 @@ tests and policy exemptions. Keep shared checks and stable paths used by active
 readers. Check live delivery before retiring an externally used address.
 
 - **Audit dumps** · Keep a deterministic audit generator, a compact decision/summary ledger (counts, denominators, dispositions and open gaps), and the SHA-256 and byte count of the full report in Git. Do not commit multi-megabyte deterministically reproducible JSON or scene-occurrence dumps to plain Git (roughly >0.5 MB) unless a named offline consumer requires those raw bytes without replay; keep the raw dump under ignored `.artifacts/<outcome>/` (or an archived/LFS bundle when independent retention is required).
-- **Ultrasound** · Use the [Wave 5 review workspace and packed checks](ultrasound/wave-5-plan.md) for isolated replays.
+- **Ultrasound** · Use the [regional selection and benchmark](ultrasound/README.md) for new changes. Keep historical checks with their recorded inputs.
 
 Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
 to trace exact repository-relative paths. The report includes AssetKit's indexed

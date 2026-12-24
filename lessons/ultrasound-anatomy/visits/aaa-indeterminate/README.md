@@ -15,7 +15,7 @@ The direct s1233 aorta mask comparison checks the four saved unshadowed contours
 
 ## Replay
 
-Use the exact s1233 case, frozen Wave 5B packed manifest and portable player, and the retained [vascular pretrial bundle](../../../../records/campaigns/ultrasound-refinement/wave-5c/pretrial.md). Run from the repository root with Node and Python 3.12.
+Use the exact s1233 case, frozen Wave 5B packed manifest and portable player, and the retained [vascular pretrial bundle](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-5c/pretrial.md). Run from the repository root with Node and Python 3.12.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep"

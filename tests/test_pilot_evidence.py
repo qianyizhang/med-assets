@@ -1,13 +1,8 @@
 """Adopted pilot evidence stays bound to the selected ledger and measured cuts."""
 
-import sys
 import unittest
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
-from med_assets.ultrasound.protocol_specs import LESSON
-from med_assets.ultrasound.qualification.ledger import digest, encode
+from med_assets.ultrasound.qualification.ledger import digest
 from med_assets.ultrasound.qualification.proofs import (
     CCA,
     RENAL,
@@ -17,33 +12,8 @@ from med_assets.ultrasound.qualification.proofs import (
     visible,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
-with patch.object(sys, "path", [str(ROOT), *sys.path]):
-    from sites.workbench.baseline import checkpoint
-
 
 class PilotEvidenceTest(unittest.TestCase):
-    def test_checkpoint_rejects_replaced_file_or_ledger(self):
-        with TemporaryDirectory() as name:
-            root = Path(name)
-            owner = root / LESSON / "qualification"
-            owner.mkdir(parents=True)
-            ledger = digest("ledger")
-            raw = encode(dict(version="issued", files={"captures/captures.ndjson": ledger}))
-            selected = dict(version="issued", capturesSha256=ledger, manifestSha256=digest(raw))
-            (owner / "candidate-v02.json").write_bytes(raw)
-            (owner / "adoption.json").write_bytes(encode(selected))
-            (root / "manifest.json").write_bytes(raw)
-            self.assertEqual(checkpoint(root, root)["version"], "issued")
-            (owner / "adoption.json").write_bytes(
-                encode(dict(selected, capturesSha256=digest("other")))
-            )
-            with self.assertRaisesRegex(ValueError, "selection"):
-                checkpoint(root, root)
-            (root / "manifest.json").write_bytes(raw + b" ")
-            with self.assertRaisesRegex(ValueError, "checkpoint"):
-                checkpoint(root, root)
-
     @staticmethod
     def files(arm):
         return {ext: digest([arm, ext]) for ext in ("png", "labels", "overlay.png")}

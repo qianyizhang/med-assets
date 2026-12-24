@@ -16,6 +16,11 @@ The [maintained 3D family list](docs/gallery/maintained-models.md) identifies ea
 
 Open the [live Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/) to browse Asset Library or explore a teaching collection under Use Cases. Compare and 3D Stage are available under Tools. For the Gallery’s organization and authoring contracts, see the [product requirements](docs/gallery/README.md) and [design guide](docs/gallery/design.md). For local builds and replay, see the [Gallery source](sites/anatomy-gallery/) and [Body Systems lesson](lessons/body-systems/).
 
+### Ultrasound entry points
+
+- [Guides and Scanner](sites/workbench/README.md) open the same private [regional v1.0 candidate](docs/ultrasound/README.md).
+- [Gallery](sites/anatomy-gallery/README.md#ultrasound-anatomy) retains ultrasound models in Asset Library. The older player is available through [frozen local Development](sites/workbench/README.md#development).
+
 ## Local checkout
 
 Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`), the [pinned Node.js version](.nvmrc) with npm and a C11 compiler available as `cc`. With nvm, run `nvm use` in the checkout before installing dependencies or running checks. The first check runs on LFS pointers.

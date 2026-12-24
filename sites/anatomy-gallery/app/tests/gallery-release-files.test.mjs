@@ -17,14 +17,14 @@ test('restore and export keep cloned files independent and reject linked packs',
     [player + 'a.txt', Buffer.from('first slice'), 'fixture'],
     [player + 'b.txt', Buffer.from('second slice'), 'fixture']];
   const inputs = new Map();
-  const playerFiles = Object.fromEntries(files.map(([url, raw, packOwner]) => {
+  const resources = files.map(([url, raw, packOwner]) => {
     const digest = sha256(raw);
     inputs.set(digest, raw);
-    return [url, { name: url.split('/').at(-1), sha256: digest, bytes: raw.length,
-      mediaType: 'text/html', inline: true, packOwner }];
-  }));
+    return { url, name: url.split('/').at(-1), sha256: digest, bytes: raw.length,
+      mediaType: 'text/html', inline: true, packOwner };
+  });
   const release = await sealRelease(directory, {
-    publicIndex: { assets: [] }, release: { resources: [], studies: {} }, playerFiles, recovery: {},
+    publicIndex: { assets: [] }, release: { resources, studies: {} }, recovery: {},
   }, claim => inputs.get(claim.sha256));
   const hash = sha256(html);
   const pack = packFile(directory, hash);

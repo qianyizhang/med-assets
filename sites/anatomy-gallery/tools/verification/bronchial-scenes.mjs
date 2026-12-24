@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import review from '../../../../reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json' with { type: 'json' };
 import { assetUrl } from '../../app/src/content/gallery/catalog.js';
-import { bronchialExterior, firstForkPath, localModels } from '../../app/src/content/gallery/local-models.js';
+import { bronchialExterior, firstForkPath } from '../../app/src/content/gallery/local-models.js';
 import { localView, stagePath } from '../../app/src/content/gallery/presets.js';
 
 function identity(bytes) {
@@ -112,24 +112,18 @@ export async function checkBronchialScenes({ browser, base, capture }) {
   await page.goto(url('library/bronchial_tree'));
   await heading(bronchialExterior.title).waitFor();
 
-  await page.getByRole('link', { name: 'Compare the original r13' }).click();
-  await heading('Bronchial tree · central junction r13').waitFor();
-  await page.reload();
-  await page.getByRole('link', { name: 'Open this exact revision in Asset Library' }).click();
-  assert.equal(new URL(page.url()).hash, '#/' + original);
+  await page.goto(url(original));
   await page.getByText(/Rating · 11\/16/).waitFor();
   const exact = await page.getByRole('link', { name: 'bronchial_central_fairing.glb ↓' }).getAttribute('href');
   const retained = identity(await (await page.request.get(base + exact)).body());
   assert.deepEqual(retained, { bytes: review.original.bytes, sha256: review.original.sha256, triangles: 443892 });
   assert.equal(await page.getByRole('link', { name: candidate.name + ' ↓', exact: true }).count(), 0);
 
-  for (const [bookmark, revision, filename, sha256] of [
-    ['compare/bronchial-r09', 'authored-lobar-fairing-r09', 'bronchial_lobar_fairing.glb', '8820a14b820239c0ea53a3597ad7731b7c66eb41f05b197fde2e90ee08fb47e4'],
-    ['compare/polish-appendix/bronchial', 'authored-junction-repair-r07', 'bronchial_authored_junction_repair.glb', '3408ca8e8f394dd268b1dbeafdc59fdc8cc104c0976628e455dbc070ae0a7993'],
+  for (const [revision, filename, sha256] of [
+    ['authored-lobar-fairing-r09', 'bronchial_lobar_fairing.glb', '8820a14b820239c0ea53a3597ad7731b7c66eb41f05b197fde2e90ee08fb47e4'],
+    ['authored-junction-repair-r07', 'bronchial_authored_junction_repair.glb', '3408ca8e8f394dd268b1dbeafdc59fdc8cc104c0976628e455dbc070ae0a7993'],
   ]) {
-    await page.goto(url(bookmark));
-    const library = 'library/bronchial_tree/' + revision;
-    await page.locator('a[href="#/' + library + '"]').first().click();
+    await page.goto(url('library/bronchial_tree/' + revision));
     const link = await page.getByRole('link', { name: filename + ' ↓' }).getAttribute('href');
     assert.equal(link, '/assets/' + sha256 + '/' + filename);
     assert.equal(digest(await (await page.request.get(base + link)).body()), sha256);
@@ -142,21 +136,11 @@ export async function checkBronchialScenes({ browser, base, capture }) {
   const r14 = identity(await (await page.request.get(base + await r14Download.getAttribute('href'))).body());
   assert.deepEqual(r14, { bytes: review.updated.bytes, sha256: review.updated.sha256, triangles: 308288 });
   assert.ok(await page.getByText('Earlier first-fork teaching edition · Local preview', { exact: true }).isVisible());
-  const r14Model = localModels.find((model) => model.scene.version === 'bronchial-first-fork-v1');
-  const legacy = url(stagePath({ ...localView(r14Model), material: 'Tissue' }, firstForkPath));
-  const legacyUrl = base + assetUrl(r14Model.exports[0]);
-  const legacyPayload = page.waitForResponse((response) => response.url() === legacyUrl && response.ok());
-  await page.goto(legacy);
-  assert.deepEqual(identity(await (await legacyPayload).body()), r14);
-  await loaded();
-  await page.getByRole('heading', { name: r14Model.title, exact: true }).waitFor();
-  assert.equal(await page.getByLabel('Material', { exact: true }).inputValue(), 'Tissue');
-  await page.reload();
-  await loaded();
-  await page.getByRole('link', { name: 'Return to first-fork lesson' }).click();
-  await heading(bronchialExterior.useCase).waitFor();
-  await page.getByRole('link', { name: 'Open the reviewed fork in Asset Library' }).click();
-  await heading(bronchialExterior.title).waitFor();
+  for (const route of ['compare/bronchial-r09', 'compare/polish-appendix/bronchial',
+    'compare/bronchial-r13', 'stage/bronchial-first-fork-v1']) {
+    await page.goto(url(route));
+    await heading('View unavailable').waitFor();
+  }
 
   const currentPoster = await readFile(new URL('../../../../' + bronchialExterior.scene.posterPath, import.meta.url));
   await page.route(modelUrl, (route) => route.fulfill({ status: 503 }), { times: 1 });
@@ -186,10 +170,10 @@ export async function checkBronchialScenes({ browser, base, capture }) {
 
   await writeFile(path.join(capture, 'bronchial-exterior.json'), JSON.stringify({
     browser: browser.version(), lesson: url(firstForkPath), library: url(bronchialExterior.library), shared,
-    candidate: delivered, original: retained, legacy: { preset: legacy, ...r14 },
+    candidate: delivered, original: retained, r14,
     retry: '503, same-size corrupt response, successful exact-model retry',
     alternateOrigin: testOrigin,
     visibility: 'Candidate lesson, Library record and saved Stage view on both origins. Public index excludes the candidate asset.',
   }, null, 2) + '\n');
-  console.log('PASS bronchial teaching, verified WebGL and downloads, both preset versions, r07/r09/r13 compatibility, exact failure poster and candidate routes on both origins');
+  console.log('PASS bronchial teaching, verified WebGL and downloads, r15 preset, retired routes, exact failure poster and candidate routes on both origins');
 }

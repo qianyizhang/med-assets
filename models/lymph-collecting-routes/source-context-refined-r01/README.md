@@ -16,7 +16,7 @@
 
 Actual static EN/中文 comparisons and Inkscape-rendered example highlight phases were independently inspected. Nineteen source-bound Node/DOM-double assertions test the controls. The original review stopped at static and simulated checks because its environment could not reach the browser preview.
 
-The 2026-11-21 [Gallery verification](../../../records/work-items/items/AG-GAL-016-integrate-retained-teaching.md#legacy-teaching-supplements) checked both rendered route overlays, cap masks, language controls, reduced motion and laptop layout in disposable Chrome. The regenerated standalone page also opened offline and passed a bilingual play/pause smoke check. Keep this self-contained HTML for offline use and replay.
+The 2026-11-21 [Gallery verification](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-016-integrate-retained-teaching.md#legacy-teaching-supplements) checked both rendered route overlays, cap masks, language controls, reduced motion and laptop layout in disposable Chrome. The regenerated standalone page also opened offline and passed a bilingual play/pause smoke check. Keep this self-contained HTML for offline use and replay.
 
 ## Reproduce and check
 

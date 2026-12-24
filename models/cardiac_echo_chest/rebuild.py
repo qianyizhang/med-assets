@@ -31,8 +31,7 @@ def replay(destination: Path) -> None:
             name = export["id"]
             packed = (rebuilt / f"{name}.raw").read_bytes()
             if (
-                packed != (TORSO / f"{name}.raw").read_bytes()
-                or hashlib.sha256(packed).hexdigest() != export["sha256"]
+                hashlib.sha256(packed).hexdigest() != export["sha256"]
                 or len(packed) != export["bytes"]
             ):
                 raise ValueError(f"BodyParts3D native replay changed for {name}")

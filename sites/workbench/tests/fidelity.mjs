@@ -1,11 +1,12 @@
+import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'};
 // Exercise candidate controls against the mounted Workbench, with the real case loader.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-import cardiac from '../app/src/cardiac.json' with {type:'json'};
-import consolidated from '../app/src/consolidated.json' with {type:'json'};
-const heartStudy = process.argv.includes('--cardiac');
+import {build} from 'vite';
+import comparisons from './comparisons.json' with {type:'json'};
+
 const {chromium}=await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
 const [url,out]=process.argv.slice(2);
 assert.equal(new URL(url).hostname,'127.0.0.1');
@@ -13,24 +14,31 @@ const manifest=await (await fetch(new URL('/api/volumetric',url))).json();
 const session=await (await fetch(new URL('/api/session',url))).json();
 assert.equal(manifest.fidelity,3);
 assert.equal(session.writable,false);
-assert.equal(session.volumetric,heartStudy ? cardiac.bundle : consolidated.bundle,'Mount the registered combined study');
+assert.equal(manifest.schemaVersion, 2, 'Comparison controls require a v2 study');
+assert.equal(session.volumetric, guided.cardiac);
 assert.equal(session.player,manifest.renderer);
-await mkdir(out);
+// Serve only to this Playwright page. Production builds have no diagnostic entry or endpoint.
+const [bundle] = await build({
+  configFile:join(import.meta.dirname,'../guides/vite.config.js'),
+  mode:'diagnostics', logLevel:'error',
+  build:{write:false,lib:{entry:join(import.meta.dirname,'scan-comparison.js'),formats:['es'],fileName:'comparison'}},
+});
+const marker=bundle.output.find(item=>item.fileName==='assets/fidelity-renderer.txt');
+assert.equal(marker.source,session.player);
+const diagnostic=bundle.output.find(item=>item.isEntry).code;
+await mkdir(out,{mode:0o700});
 const browser=await chromium.launch({executablePath:process.env.MODEL_SURVEY_BROWSER,chromiumSandbox:true,args:['--use-angle=metal']});
 const report={openings:{},movement:{},renderer:manifest.renderer,switches:[],timing:{},errors:[]};
 try {
   const page=await browser.newPage({viewport:{width:1440,height:960}});
   page.setDefaultTimeout(15000);
+  await page.route(new URL('/scan-comparison.js',url).href, route =>
+    route.fulfill({contentType:'text/javascript',body:diagnostic}));
   page.on('pageerror',e=>report.errors.push(e.message));
   const wait=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   const read=async()=>{
     const png=await page.locator('.volume-scanner canvas').first().evaluate(c=>c.toDataURL().split(',')[1]);
     return createHash('sha256').update(Buffer.from(png,'base64')).digest('hex');
-  };
-  const toggle=async label=>{
-    await page.getByLabel(label,{exact:true}).click();
-    await page.locator('.volume-scanner[data-drawn="true"]').waitFor();
-    await wait();
   };
   for(const [i,id] of ['pregnancy-mid-normal--four-chamber','pregnancy-mid-normal--biometry-femur',
     'pregnancy-first-normal--first-spine','pregnancy-late-normal--presentation','aaa-indeterminate--anterior-distal-attempt'].entries()){
@@ -40,57 +48,28 @@ try {
     const scanner=page.locator(`.volume-scanner[data-preset="${id}"][data-drawn="true"]`);
     await scanner.waitFor();
     report.switches.push({id,ms:Math.round(performance.now()-start)});
-    const select=page.getByRole('combobox',{name:'Scan comparison',exact:true});
-    if(i<2){
-      assert.ok(Object.hasOwn(consolidated.fullSectorOpenings,id),id);
-      const expected=heartStudy && i===0 ? cardiac.fourChamber : consolidated.fullSectorOpenings[id].images;
-      assert.deepEqual(await select.locator('option').evaluateAll(items=>items.map(item=>item.value)),
-        ['saved','crop','sector','detail']);
-      const check=async mode=>{
-        await scanner.waitFor();
-        await wait();
-        assert.equal(await select.inputValue(),mode);
-        const hash=await read();
-        assert.equal(hash,expected[mode],id+' '+mode);
-        return hash;
-      };
-      const switchTo=async (name,mode)=>{
-        await page.getByRole('button',{name,exact:true}).press('Space');
-        return check(mode);
-      };
-      const sector=await check('sector');
-      await switchTo('Show A · original settings','saved');
-      await switchTo('Show B · 7 MHz','sector');
-      const detail=await switchTo('C · Closer inspection','detail');
-      await switchTo('Compare 4 MHz','crop');
-      await switchTo('Compare 7 MHz','detail');
-      report.openings[id]={sector,detail};
-
-      await page.getByLabel('Tilt',{exact:true}).fill('1');
-      await wait();
-      assert.equal(await select.inputValue(),'adjusted');
-      assert.ok(await page.getByRole('button',{name:/^Show [AB] ·/}).isDisabled());
-      await switchTo('B · Full sector','sector');
-      await select.selectOption('saved');
-      await check('saved');
-    }else{
-      assert.equal(await select.count(),0,'Unregistered comparison: '+id);
-    }
+    await wait();
     const active=await read();
-    if(preset.capture)assert.equal(active,preset.capture.sha256);
-    assert.notEqual(active,preset.prior.sha256);
-    const control=preset.interruptedReceiver?'Air interruption correction':'Original anatomy';
-    await toggle(control);
-    assert.equal(await read(),preset.prior.sha256,'Original control: '+id);
-    await toggle(control);
-    assert.equal(await read(),active);
-    const compare=page.getByLabel('Compare with');
-    for(const option of ['issued',...(preset.reviewOpening?['opening']:[]),'twin']){
-      await compare.selectOption(option);
-      if(option!=='twin')await scanner.locator('.volume-reference').evaluate(img=>img.decode());
-      assert.equal(await read(),active);
+    assert.equal(active,preset.capture.sha256,id+' must open on the saved scan');
+    for (const label of ['Scan comparison','Compare with','Original anatomy','Air interruption correction']) {
+      assert.equal(await page.getByLabel(label,{exact:true}).count(),0,label);
     }
+    assert.equal(await page.getByRole('button',{name:'GPU benchmark'}).count(),0);
     if(i<2){
+      const entry=comparisons.fullSectorOpenings[id];
+      const expected=i===0 ? comparisons.fourChamber : entry.images;
+      const region=manifest.regions.find(item=>item.id===preset.regionId);
+      const result=await page.evaluate(async args=>{
+        const {compare}=await import('/scan-comparison.js');
+        return compare(...args);
+      },[region,preset,entry.windowMm,comparisons.comparisonConsole]);
+      const hashes=Object.fromEntries(Object.entries(result.frames).map(([arm,png])=>
+        [arm,createHash('sha256').update(Buffer.from(png,'base64')).digest('hex')]));
+      assert.deepEqual(hashes,expected,id+' comparison');
+      report.openings[id]=hashes;
+      report.timing[id]=result.timing;
+      console.log(id, 'matched four images, GPU timing',result.timing.status);
+      assert.equal(await read(),active,'Diagnostic changed the mounted scan');
       const role=i===0?'fetal-heart-wall':'bio-normal-femur';
       await page.getByLabel('3D anatomy').selectOption(role);
       await scanner.waitFor();
@@ -116,8 +95,6 @@ try {
       assert.equal(frames[5],active);
       assert.ok(new Set(frames).size>=10);
       report.movement[id]=frames;
-      await page.getByRole('button',{name:'GPU benchmark'}).click();
-      report.timing[id]=JSON.parse(await page.locator('[data-gpu]').getAttribute('data-gpu'));
     }
   }
   assert.deepEqual(report.errors,[]);

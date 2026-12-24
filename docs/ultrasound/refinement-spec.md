@@ -1,67 +1,15 @@
-# Ultrasound Anatomy asset refinement and qualification
+# Ultrasound anatomy review method
 
-**Wave 5 targets governed anatomy in the primary acquisition.** Every standalone sweep already uses at least one native export. Wave 4 established 59 scoped worked-chapter companion bindings and an offline Gallery delivery for 32 worked visits. The [asset map](asset-map.md) records primary-scene, companion and context coverage separately. The [Wave 5 plan](wave-5-plan.md) defines the migration order.
+Start from the [current study](README.md) and name the learner task. Use the [asset map](asset-map.md) to locate a source or check a prior decision. The historical examples below have specific views and limits. Repeat the matched checks for any changed use.
 
-The campaign aims to improve anatomy where it changes what a learner can see, identify or measure in a specific sweep or exam chapter. AssetKit owns reusable 3D exports, provenance and coordinate frames. The lesson owns acquisition, display, placement, saved poses and teaching claims. The ultrasound workbench owns the evidence for its task ratings. Gallery presents accepted work through its own maintained surfaces.
-
-At the 2026-11-29 closeout, the disposable pretrial and Wave 0–3A staging, delivery and capture trees were pruned. Filesystem free space increased by 24.6 GB. The [Wave 0 audit](../../records/campaigns/ultrasound-refinement/wave-0/README.md#historical-replay), downloaded breast atlas and CT source caches passed before-and-after hash checks. Historical scratch paths in the receipts identify the original runs. Rebuild those trees from the recorded revisions and inputs for replay.
-
-## Local liver pretrial
-
-The learner task was to distinguish the broad right lobe from the narrower left extension. The experiment asked whether the superior dome could lose its stepped appearance while preserving the inferior cleft. The source was the pinned TotalSegmentator s1233 liver mask on its 1.5 mm grid. The comparison used the half-label surface, three neighboring axial slices through the visible cleft, and the actual imaged sectors at liver sweep frames 12 and 13. The axial mark identifies a surface indentation. There is no separate structure label for it. [Owning package](../../models/liver_s1233/README.md) · [Decision and tolerances fixed before shaping](../../records/campaigns/ultrasound-refinement/pretrial/decision-before-candidate.md)
-
-| Measurement | Active r01 | Candidate | Decision |
-| --- | ---: | ---: | --- |
-| Dome roughness, RMS height residual | 0.357 mm | 0.123 mm | 66% reduction, above the 20% target. Terraces softened under matched lighting. |
-| Worst contour error across the three cleft slices | 1.115 mm | 1.115 mm | Both p95 and maximum held on each slice. |
-| Imaged sector p95 / maximum, frame 12 | 1.590 / 7.870 mm | 1.590 / 7.870 mm | Within the relative tolerance. |
-| Imaged sector p95 / maximum, frame 13 | 1.595 / 9.105 mm | 1.595 / 9.105 mm | Existing local discrepancy remains. |
-| Whole surface, sampled bidirectional p95 / maximum | 0.661 / 3.236 mm | 0.872 / 3.236 mm | p95 rose 0.212 mm, within the predeclared 0.30 mm margin. |
-| Newly reversed triangle normals | 0 | 42 | Failed the zero-reversal gate. Connectivity and triangle count matched. |
-| Largest vertex displacement | 0 mm | 1.000008 mm | Serialized coordinates also narrowly exceeded the 1.0 mm cap. |
-
-The original recipe reproduced the active bytes. A disposable native revision reproduced the candidate bytes and passed AssetKit identity verification. Each built player fetched its intended liver mesh once. Both decoded the B-mode and tissue overlay at frames 12 and 13 and the acquired comparison at frame 12. All 49 poses, 49 scan images and 49 tissue overlays matched across deliveries. The player samples the case CT and masks for these images. A new mesh can improve the 3D view while those images legitimately stay identical. The acquired comparison is a different case. It cannot establish millimetre agreement for s1233.
-
-**Disposition · Keep r01 at its existing 3/3/4/4 for this task.** The failed candidate earns no new rating or consumer pin. A future attempt should first locate the reversed faces and address local folding, then repeat the same comparison. A smoother dome alone does not establish better lobe identification. The two worst section errors lie about 59 mm inside the sector and persist on the unclipped planes. Their anatomical significance is open. [Measurements, identities and matched views](../../records/campaigns/ultrasound-refinement/pretrial/README.md)
-
-## Regional pretrial baseline
-
-At source revision `199d2836`, the local assembly from the retained regional staging tree emitted **17 standalone sweep entries, 32 case tours with 410 chapters, and 34 teaching tours including two composed tours**. The 17 are the sweeps present in this delivery. Standalone tracks supplied by other staging inputs need their own recorded inventory. Detailed geometry tracing in this pretrial covered the liver only. [Emitted sweep IDs and review audit](../../records/campaigns/ultrasound-refinement/pretrial/audit.json)
-
-| Retained review family | Authored rows | Four evidenced top scores in retained rows | Rows matching this delivery | Matching rows with four top scores |
-| --- | ---: | ---: | ---: | ---: |
-| CT originals | 7 | 1 | 7 | 1 |
-| Echo | 1 | 0 | 1 | 0 |
-| Organs | 19 | 1 | 0 | 0 |
-| Vascular | 26 | 0 | 0 | 0 |
-| Pregnancy | 18 | 13 | 0 | 0 |
-| **Total** | **71** | **15** | **8** | **1** |
-
-At Wave 0, seven original reviews matched emitted mesh digests and echo matched its family recipe. The other 63 rows retained earlier family recipe hashes. Eleven organ rows lacked a readability observation. Organ and vascular reviews also listed 45 and 35 additional uses respectively. Wave 3A refreshed those 11 assessments across 56 uses in 14 worked chapters using exact worked-recipe and part bindings. Count each authored assessment once, then report uses separately. A prior review can guide inspection. A new claim requires the emitted geometry or recipe, task, witnesses and applicable rubric to agree. Refresh an observation against the current delivery before changing its fingerprint. [Review loader](../../src/med_assets/ultrasound/review.py) · [Workbench reader](../../sites/workbench/ultrasound/frontend/assets.js)
-
-## Phase 0 · Audit before dispatch
-
-The final local assembly contains 28 standalone sweeps, 32 case tours with 410 chapters, and the separate bilateral carotid survey. **All 71 authored reviews match the emitted identities.** Fifteen have four evidenced top scores, 44 are fully scored below that target, and 12 have an unrated axis. The 17-sweep pretrial matched eight reviews. Restoring the pregnancy sweeps raised that to 26. Restoring the bilateral survey brought the organ and vascular family fingerprints back into date while the 410 chapter bindings and standalone mesh digests stayed identical. The bilateral survey is a dependency of those fingerprints and adds zero standalone sweeps to this count. [Assembly and review evidence](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/assembly.json) · [Wave 0 ledger](../../records/campaigns/ultrasound-refinement/wave-0/README.md)
-
-To repeat the audit, reconcile the expected sweep IDs with the emitted IDs: 17 regional sweeps plus 11 early, first-, mid- and late-pregnancy sweeps. Reconcile the 32 case tour IDs and their 410 chapter IDs independently. Record source revision, staging inputs, inventory digest and every missing or unexpected ID. Report a partial audit if any expected route is absent. Trace each proposed packet from the learner task through its chapter or standalone sweep, runtime geometry source, rendered part and review binding. The [abdominal](../../sites/workbench/ultrasound/frontend/assets-abdomen.js) and [exam](../../sites/workbench/ultrasound/frontend/assets-exams.js) workbench lists supply leads. Confirm each one against the current reader. The pretrial count alone cannot establish chapter coverage.
-
-The lead owns the campaign ledger under `records/campaigns/ultrasound-refinement/`. Key each use by case and chapter (or standalone sweep), part and task. Keep the deterministic generator (`audit.mjs`), compact decision/summary ledger, assembly receipt and the full audit's SHA-256 and byte count in Git; keep multi-megabyte raw per-frame occurrence dumps in ignored `.artifacts/` per [retention](../WORKFLOW.md#retention) unless a named offline reader requires the raw file directly. Retain the following independent facts so a governed mesh with a stale review and a procedural acquisition state both have clear dispositions.
-
-| Ledger field | Record |
-| --- | --- |
-| Geometry and source | Actual renderer, part and source identity. Record primitive or coarse voxel explicitly, alongside case-derived mesh, reusable external mesh, other procedural geometry, volume-derived image, acquisition state and missing structure. Name the reader for each claim. One chapter may use several representations. |
-| Consumer and placement | Exact native export key and emitted digest where present, or the recipe-backed reader. Record subject, coordinate frame, registration evidence and saved frame. |
-| Review currency | Current, earlier identity, missing evidence or unrated. Record task, rubric, identity, observations, witnesses and any additional uses. |
-| Decision and owner | Keep, refine, reuse with evidenced placement, source/rebuild, or hold. Give the blocker, owner and the observation that would resolve it. |
-
-Before authoring, query `uv run assetkit find <structure>`, inspect `uv run assetkit gaps --prefix ultrasound:`, and check the owning workbench and actual scene. An empty gap query can coexist with declared workbench gaps. Use the delivered slot inventory for structural gaps and scoped exception decisions. [AssetKit migration and reader dispositions](../../records/campaigns/assetkit-migration.md)
+## Before a mesh change
 
 ### Wave 5 mesh preflight
 
 Before dispatching a standalone mesh trial, run the preflight on the current packed mesh and captures from the saved scene. Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay).
 
 ```sh
-python experiments/ultrasound-sweep/survey_chapter_assets.py mesh-preflight "$PLAN" > "$REPORT"
+python experiments/ultrasound-sweep/mesh_preflight.py "$PLAN" > "$REPORT"
 ```
 
 The JSON plan has `schemaVersion: 1`, a `visibility` receipt pin (`path`, `sha256`, `bytes`), and a `uses` array. Paths in the plan resolve from the plan's directory. Each use names `sweep`, `part`, `frame`, `cameras`, the packed `mesh` path, `mmPerUnit`, and the expected `topology` (`components`, `euler`, `openEdges`). Choose the `budget` class `small-subpart` or `static-organ-or-context` using the named role. Set `economyTarget` to 4 to require a comparison even within budget (default 3). The `mode` is `default` or `optIn`. Specify a distinct visible `control` with its `part`, `frame` and `camera` on the same sweep.
@@ -72,7 +20,7 @@ The report lists exact bytes, triangles, topology findings, and the count of pix
 
 ## Qualification and acceptance
 
-Use the [four-axis rubric](../guides/asset-quality.md) and [ultrasound review contract](../gallery/use-cases/ultrasound-anatomy.md#development-review). For Wave 5, a task is **Qualified** when fidelity, form, readability and economy each score at least 3 with current evidence on the exact part, geometry and task. Four evidenced 4s can be highlighted as an **Exemplar**. Keep zero distinct from unrated. An axis below 3 requires remediation or a defined exception to the AssetKit requirement. Missing, prior, or mismatched evidence leaves the task unqualified. The historic pancreas orientation adoption retains its exact scope and score. It earns no tracing or measurement approval. The workbench assessment filter and Gallery ultrasound progress counter use this rule with the retained review scores. The general Gallery teaching register keeps its own admission policy.
+Use the [four-axis rubric](../guides/asset-quality.md) and [ultrasound review contract](../gallery/use-cases/ultrasound-anatomy.md#development-review). For Wave 5, a task is **Qualified** when fidelity, form, readability and economy each score at least 3 with current evidence on the exact part, geometry and task. Four evidenced 4s can be highlighted as an **Exemplar**. Keep zero distinct from unrated. An axis below 3 requires remediation or a defined exception to the AssetKit requirement. Missing, prior, or mismatched evidence leaves the task unqualified. The historic pancreas orientation adoption retains its exact scope and score. It earns no tracing or measurement approval. The workbench assessment filter and frozen Workbench review use this rule with the retained review scores. The general Gallery teaching register keeps its own admission policy.
 
 | Axis | Evidence for the packet |
 | --- | --- |
@@ -122,9 +70,9 @@ Dynamic Doppler, M-mode and kinematic signals can remain procedural on registere
 
 ### Review binding before parallel mesh work
 
-The [workbench](../../sites/workbench/ultrasound/frontend/assets.js) matches standalone reviews to individual mesh digests and keeps the [family recipe](../../src/med_assets/ultrasound/review.py) for earlier modeled reviews. Changing only the liver in the disposable trial changed the organ-family fingerprint. The baseline mismatches alone cannot identify which input changed historically.
+The [frozen Workbench](../../sites/workbench/README.md#development) matched standalone reviews to individual mesh digests and keeps the [family recipe](../../src/med_assets/ultrasound/review.py) for earlier modeled reviews. Changing only the liver in the disposable trial changed the organ-family fingerprint. The baseline mismatches alone cannot identify which input changed historically.
 
-For an upgraded chapter, the emitted chapter evidence declares each reviewed part in `reviewMeshes`. The part's declaration carries the actual emitted `path`, applied `placement` and the delivered `inputs` that control the claim. Include the saved pose, acquisition, scan, overlay and render inputs when the claim depends on them. Assembly computes `meshSha256` from the packed file and `chapterSha256` from those scoped inputs, the saved frame, observation and measurement. The workbench checks both digests, the rubric and the served mesh bytes. An authored review applies to one case, chapter and part and keeps its own task and witnessed evidence. Earlier procedural and acquisition reviews retain their recipe binding until their observations are checked against a fresh delivery. [Wave 1 regression evidence](../../records/campaigns/ultrasound-refinement/wave-1/README.md#verification)
+For an upgraded chapter, the emitted chapter evidence declares each reviewed part in `reviewMeshes`. The part's declaration carries the actual emitted `path`, applied `placement` and the delivered `inputs` that control the claim. Include the saved pose, acquisition, scan, overlay and render inputs when the claim depends on them. Assembly computes `meshSha256` from the packed file and `chapterSha256` from those scoped inputs, the saved frame, observation and measurement. The workbench checks both digests, the rubric and the served mesh bytes. An authored review applies to one case, chapter and part and keeps its own task and witnessed evidence. Earlier procedural and acquisition reviews retain their recipe binding until their observations are checked against a fresh delivery. [Wave 1 regression evidence](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-1/README.md#verification)
 
 ### Adopt an exterior for a narrower task
 
@@ -137,49 +85,6 @@ For an exterior derived from a mask with enclosed gaps, compare both the raw hal
 For an adopted reusable 3D asset, record its canonical package, three-segment asset ID, revision, export, path, SHA-256, bytes, triangles, parts, frame, source, license and replay inputs. A packed single-part mesh can identify its part without a named node selector. A CT voxel export needs its `voxelGrid.case`, `shape` and `rasMmFromVoxel` checked against the owning case. An `authored-sweep` frame identifies the modeled case, right-handed RAS axes, and millimetres per scene unit. When a route has its own placement, name that sweep on the export frame. Pin the analytical field or high-resolution authored recipe and record its limits in the package. [Record contract](../../src/assetkit/DESIGN.md#record-contract) · [Registration guide](../../src/assetkit/README.md#register-a-package)
 
 Replay into a fresh output, obtain the expected identity independently, then prove that the owning consumer fetches those bytes. Bind mesh-backed observations to the emitted mesh digest and recipe-backed observations to their actual recipe. Pin decisive review images using the owning review format. Keep the accepted export, editable source or deterministic recipe, owner record, credit and decision evidence. Use ignored scratch for exploratory meshes, screenshots and staging trees. Preserve superseded bytes or evidence while a release, reader or rollback depends on them. Check `uv run python tools/verify.py retained <path>` before retirement. [Retention](../WORKFLOW.md#retention)
-
-## Wave plan
-
-The lead owns shared readers, track manifests, review registries, final ratings and integration. Each worker owns one scoped package and its candidate evidence. Wave 0 ends with an audited inventory and a brief. Starting any geometry comparison, changing the chapter renderer or building a Gallery progress card requires Wave 1 authorization.
-
-### Worker brief
-
-Freeze these fields in the packet before authoring or running candidate comparisons.
-
-| Field | Record |
-| --- | --- |
-| Learner claim | Exact case, route, chapter or standalone sweep, part, acquisition and saved frame. State the learner action, what the learner must see or measure, and what the result means. Include the existing valid schematic use where applicable. |
-| Delivered baseline and source | Pin the prior delivery, route, exact export, digest, bytes, and recipe for fresh recovery. When a prior route uses procedural geometry, pin its recipe and saved state. If the candidate also replaces an existing standalone export, pin that export as its geometry baseline. Identify the case reference separately and record its units, frame, placement, source rights and limitations. |
-| Anatomy and intended operations | Identify the observed defect, protected structures, anticipated boundaries or openings, and the refinements justified by that anatomy. List the affected readers and uses. |
-| Decisive gates | Name each required check, the protected feature, the algorithm and inputs, the limit and units, and the exact command. Include the frozen reference, clean-reimported mesh, comparison against the exact baseline and the observable saved learner action. Mark diagnostic measurements separately. |
-| Receipt and stop condition | Record the replay revision and input identities, output digest, bytes and triangles, measurements and matched witnesses, each required gate result, limits and proposed disposition. Report a held candidate with the failing evidence and the still-valid baseline use. |
-
-### Dispatch and exit decisions
-
-| Wave | Scope | Exit decision |
-| --- | --- | --- |
-| 0 · Audit | Reconcile intended stages, reviews and chapter uses. Existing native curation already exposes the HRA, s1233 liver and echo pilots. Demonstrate an actual missing reader before extending it. | Lead presents an evidence-backed first brief, baseline and stop condition for approval. |
-| 1 · First chapter replacement | Evaluate the sculpted s1233 right kidney for the named learner action in `abdomen-survey / abd-right-kidney`. For adoption, prove exact replay, AssetKit admission, per-chapter `meshSha256` review binding and the offline Gallery Development comparison. | The lead adopted the orientation use. The frozen long-axis measurement remains held. A chapter replacement requires a clear teaching and visual improvement for the approved action through the actual readers, with every decisive gate complete. |
-| 2A · Existing abdominal exteriors | Five s1233 exterior trials against the previous sweep exports and raw CT labels. | Four adopted at wave close. Pancreas r01 stayed held. The subsequent r02 decision accepts only the 3D orientation task. [Lead receipt](../../records/campaigns/ultrasound-refinement/wave-2a/README.md) |
-| 2B · Existing CT sweep exteriors | Seven TotalSegmentator structures across the remaining eight `s1233` and `s1127` sweeps. One source reconstruction can supply multiple display extents. | Complete (`14 / 14` CT sweeps native, `15 / 410` governed chapters), including smooth [thyroid r04](../../records/campaigns/ultrasound-refinement/wave-2b/thyroid/surface-r04/README.md). [Wave 2B decisions](../../records/campaigns/ultrasound-refinement/wave-2b/README.md) |
-| 3A · Modeled sweeps and legacy retirement | Six modeled packages across 14 breast, axilla and pregnancy sweeps. Add scoped reference companions to the primary worked chapters. | Native coverage reached `28 / 28` and unpinned sweep discovery retired. Sixteen modeled companions bind served digests. The initial 15 got a new anterior-placenta companion after the anatomy upgrades. The 14 flagged breast chapters have refreshed observations. Both duct trials remain held. [Wave 3A decisions](../../records/campaigns/ultrasound-refinement/wave-3a/README.md) |
-| 3B · Shared props and Gallery discovery | Surface admitted standalone sweeps and their exact reusable exports. Probe placement stays with the acquisition. | AG-GAL-032 complete locally at `ea61e0a3`. With the study server stopped, the Gallery verified 73 named keyframes across 28 sweeps and 41 exact exports across 19 owners. Governed chapter coverage remains `31 / 410`. [Gallery work item](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) |
-| 4A · Core clinical pathology and internal anatomy | Six replayable packages for gallbladder calculus, right renal dilation and bladder filling, hepatic veins at the cava, AAA mural thrombus, right carotid bifurcation and plaque, and an authored thyroid nodule variant. | The 14 locally bound chapters retain their acquisition exercises. Each companion pins the exact meshes and scoped chapter inputs. Gallery Development holds the associated reviews, witnesses and downloads. [Wave 4A receipt](../../records/campaigns/ultrasound-refinement/wave-4a/README.md) |
-| 4B · Echo, abnormal pregnancy and worked-exam Gallery playback | The static mitral and tricuspid leaflets, right tubal ectopic complex and posterior fetal neck fluid add exact 3D teaching context to eight worked chapters. | The local Gallery plays all 32 worked visits through two digest-bound LFS archives and a Worker manifest. Restricted comparisons remain citation-only. [Wave 4B receipt](../../records/campaigns/ultrasound-refinement/wave-4b/README.md) |
-
-The [Wave 4 follow-up](../../records/campaigns/ultrasound-refinement/wave-4-review/README.md) adds worked sibling views and admits all nine Wave 4 packages to the local Asset Library. The 4A and 4B rows above describe the original deliveries.
-
-The [Wave 5 plan](wave-5-plan.md) owns the follow-up dispatch and exit decisions.
-
-The [held and deferred 3D tasks](asset-map.md#held-and-deferred-3d-tasks) cover breast ducts, pancreas raw-section and right-kidney caliper evidence, left carotid/ECA/VA, cervical node levels and normal organ subdivisions. The worked acquisitions retain the bowel-gas shadow, cyst and omphalocele exercises.
-
-For the hepatic-vein/IVC junction, the s1233 liver exterior cannot supply a separate vein label. Require an evidenced source and registration, or keep the junction open. HRA and other subjects can serve as anatomical references with their own provenance. For a mobile calculus, pre/postvoid state, ectopic pregnancy, nuchal translucency, Doppler or valve motion, first identify whether the evidence gap is geometry, state change, acquisition or a measurement. A static mesh covers only the claim its reader demonstrates.
-
-## Visual progress and counters
-
-Expose the matched overview and detail, protected section, saved acquisition and review on the workbench and Gallery Development view. The local Wave 1B card reflects the adopted pole and recess orientation task and the lead scores of 4/3/3/4. The saved view needs isolation or a reverse angle and the overlay to make the recess clear. Each card names the task, exact revisions, frame, observations and measured deltas. Retain a static witness for the built Gallery. An acquired comparison carries its source, rights and relationship to the study. Keep held trials visibly distinct from adopted work. [Gallery collection pages](../gallery/use-cases/README.md#collection-pages)
-
-Generate counters from the same dated delivery and ledger. Gallery progress requires the frozen fingerprint of the exact worked chapter and part, including sweep-based chapters. The fingerprint binds the saved frame, task, placement and rendering inputs. Report native chapter coverage against audited chapters. For Gallery progress, count qualified current card tasks across all reviewed cards, including retained historical cards in the denominator. Track pending or prior reviews across all in-scope tasks. Publish the numerator, denominator and unaudited count. Track confirmed rebuilds and remaining description-only readers separately. The 15 historical top scores and the 410 emitted chapters are different populations.
 
 ## Verification gates
 
@@ -199,21 +104,6 @@ uv run assetkit economy
 uv run assetkit bundle <consumer>
 ```
 
-**Per affected lesson.** Rebuild from the named staging inputs. Validate the owning review package against the emitted identity. Exercise its family playable test, saved frames and actual browser requests. Use the registered AAA acquisition checks when AAA is in scope. `assetkit review check` validates the maintained teaching register and scorecard. The ultrasound workbench validator and delivery comparison establish ultrasound review currency.
+**Per affected lesson.** Use the [regional benchmark](README.md#make-a-change) for new scan work. Check exact export and figure identities with `uv run python -m assetkit.ultrasound.gallery`. For earlier acquisitions, reopen the saved frame in [Development](../../sites/workbench/README.md#development). Historical assembly and campaign checks are documented at [their source revision](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/docs/ultrasound/refinement-spec.md#verification-gates).
 
-**At an authorized wave close.** Run the repository checks below and the gates for each changed family. Supply the prepared staging tree to `verify_assembly.py`, the assembled delivery directory to the geometry check, and its served URL to browser tests. Record revision, staging coverage, failed or skipped checks and remaining blockers. Verify the built Gallery with the study server stopped when a packet changes Gallery discovery or evidence.
-
-```sh
-uv run ruff check src/assetkit
-uv run ruff format --check src/assetkit
-uv run ty check src/assetkit
-uv run pytest src/assetkit/tests -q
-uv run assetkit review check
-uv run python tools/verify.py offline
-uv run python tools/verify.py payload-integrity
-python3.12 experiments/ultrasound-sweep/cases/verify_cases.py
-python3.12 experiments/ultrasound-sweep/verify_assembly.py "$STUDY_STAGE"
-node experiments/ultrasound-sweep/tours/verify-case-geometry.mjs "$STUDY_DELIVERY"
-node experiments/ultrasound-sweep/tours/verify-case-tours.mjs "$STUDY_URL" "$EXAM_CAPTURES"
-node experiments/ultrasound-sweep/cases/verify-browser.mjs "$STUDY_URL" "$REVIEW_CAPTURES"
-```
+Follow the [repository verification gates](../WORKFLOW.md#verification) and [promotion decision](../adr/0008-promote-ultrasound-guides-by-pr.md). Keep unique contrary evidence and unresolved holds with the assessed export. Share permitted comparison captures on the PR at the tested commit.

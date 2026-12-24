@@ -1,6 +1,6 @@
 # s1233 portal and splenic vein exterior
 
-R02 represents the course and visible joins of the combined TotalSegmentator vein label as one source-supported part in the s1233 voxel frame. The package supports 3D orientation. Flow, patency, wall thickness and caliber belong to acquisition and measurement evidence. Named branch labels would need separate anatomical evidence. See the [package record](asset.record.json) and [candidate evidence](../../records/campaigns/ultrasound-refinement/wave-2b/portal-vein/README.md).
+R02 represents the course and visible joins of the combined TotalSegmentator vein label as one source-supported part in the s1233 voxel frame. The package supports 3D orientation. Flow, patency, wall thickness and caliber belong to acquisition and measurement evidence. Named branch labels would need separate anatomical evidence. See the [package record](asset.record.json) and [candidate evidence](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2b/portal-vein/README.md).
 
 ## Replay
 

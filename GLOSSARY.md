@@ -42,7 +42,8 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 
 | Canonical term | Meaning |
 | --- | --- |
-| Object Library | The public cold-archive and independent disaster-recovery Site (`r2-object-library.landy123007.chatgpt.site`) holding immutable collection archives and standalone Gallery release backup archives. Avoid *r2-object-storage*, *R2 backup*, *Gallery R2* or *storage site*. |
+| Object Library | The public Site (`r2-object-library.landy123007.chatgpt.site`) holding immutable collection archives, standalone Gallery backups and the authoritative staged files for public distribution. Avoid *r2-object-storage*, *R2 backup*, *Gallery R2* or *storage site*. |
+| Public distribution mirror | A temporary Vercel Blob copy of selected public Object Library files. A [verified publication receipt](transport/README.md#public-distribution-mirror) supplies direct browser URLs. |
 | Gallery Site R2 | The serving R2 bucket bound to the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`) holding immutable content-addressed release packs and indexed public assets. Avoid *Object Library*, *R2 backup*, *backup bucket* or *storage site*. |
 | Local recovery cache | Ignored repository-local storage (such as `.local/recovery/` and `.artifacts/recovery-cache/`) holding verified copies for offline builds, delivery-only artifacts or restricted local-only media. |
 | Collection archive | A pinned ZIP archive in Object Library preserving cold source inputs or playback inputs outside normal Git LFS checkouts, indexed in `transport/collection-archives.json`. |
@@ -100,6 +101,11 @@ arm abduction, or supine flattening.
 | Term | Meaning |
 | --- | --- |
 | Adverse control | A deliberate change used to test whether verification catches a problem. For example, replace an image while keeping its old receipt and check that verification rejects it. For a protected comparison, change the simulation and check that the protected pixels stay identical. |
+| Scan region | A scannable anatomical area or pregnancy stage in the player. A **regional volume** supplies its coordinate frame, contact surfaces, acoustic field and display meshes. Several guides can share the same volume. |
+| Patient orientation | A regional volume stores orthogonal unit vectors for headward (**up**) and anterior (**front**) in its native coordinates. Both viewers use these directions to orient the body. |
+| Guided action | A learning task with an objective and one or more steps. A step can use a sweep, a saved probe position or an anatomy comparison. The player calls a guided action a **guide**. |
+| Guide step | A named stop with a cue and a target, such as a protocol view. The same step supports demonstration (**Watch**), a probe orientation exercise with a simulated target (**Match angle**) and free scanning (**Explore**). Moving independently retains the selected stop for return. |
+| Protocol View | A reusable acquisition target with its required landmarks. Different cases and probe poses can illustrate the same target. A saved preset records one specific acquisition. |
 | Probe pose | Position and orientation of the transducer relative to the patient, including its contact point and indicator direction. Orbiting the viewing camera preserves the probe pose. |
 | Scan plane | The two-dimensional slice through the anatomy defined by the beam direction and the lateral axis of the probe. |
 | Imaging field | The part of the scan plane sampled by the probe. In the thyroid tour a linear array samples parallel lines across a rectangle of specified width and depth. |
@@ -111,6 +117,7 @@ arm abduction, or supine flattening.
 | Scenario | A teaching context such as AAA screening. A **case** is one modeled visit within that context, with its own anatomy, referral, findings and limits. |
 | Tour | A teaching sequence with one timeline. Each named section uses a frame range from a sweep with the case parameters for that visit. Several sections can use the same sweep. An **exam tour** follows one case from referral through acquisitions to an impression. |
 | Sweep | An ordered movement through probe poses. A **keyframe** identifies a named view in the sweep. A phase describes a portion of the movement, such as finding the acoustic window or rotating the probe. |
+| Interpolated sweep | A local series of simulated probe poses around one saved acquisition. A **slide** moves the contact along the skin. A **fan** pivots at a fixed contact. The saved plane anchors the sweep. A guide may link separate sweeps without implying continuous motion between them. |
 | Primary acquisition | The case-specific pose, scan, tissue overlay and measurements used to teach the chapter itself. |
 | Anatomy companion | A secondary anatomy view for a chapter, such as a separate subject or a comparison variant. |
 | Reference keyframe | A named pose in a sweep with a corresponding acquired ultrasound for comparison. A reference from another case illustrates the view and retains its own scale and anatomy. |

@@ -8,7 +8,6 @@ import { PathwayLinks } from './Pathways.jsx';
 import { oralSpacesPath, regionalPath } from './teaching-data.js';
 import { SkeletalLessonLink } from './SkeletalLesson.jsx';
 import { dentalLayersPath, heartSlicePath, oneBreathPath } from './SpecialistStills.jsx';
-import { ultrasoundCollection } from './ultrasound-data.js';
 
 import './use-cases.css';
 import checks from './teaching-inputs/use-case-checks.json';
@@ -34,10 +33,6 @@ export function UseCases() {
         <Link to="use-cases/airway">Airway Review →</Link>
         <p>Follow nasal airspace, the open trachea and the bronchial junction.</p>
       </section>
-      <div className="ga-collection-link">
-        <Link to={ultrasoundCollection}>Ultrasound Anatomy →</Link>
-        <p>Open a sweep at a named probe view and find the exact anatomy behind the modeled scan.</p>
-      </div>
       <div className="ga-related">
         <Link to="use-cases/lessons">Lessons →</Link>
         <Link to="archive">Experiments &amp; Archive →</Link>

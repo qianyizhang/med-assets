@@ -22,7 +22,7 @@ from sites.workbench.volumetric import RegionalBundle
 ROOT = Path(__file__).resolve().parents[3]
 OWNER = ROOT / "models/pregnancy_mid_ultrasound"
 REV = "cardiac-parts-r02"
-PINS = json.loads((ROOT / "sites/workbench/app/src/cardiac.json").read_bytes())
+PINS = json.loads((ROOT / "packages/ultrasound-runtime/regional/cardiac.json").read_bytes())
 BASE = PINS["baseline"]
 # (display role, acoustic parent, color). Different labels share the issued
 # acoustic parameters of the matching material rather than inventing new settings.

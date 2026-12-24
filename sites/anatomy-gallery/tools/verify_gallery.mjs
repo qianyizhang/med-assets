@@ -9,10 +9,8 @@ import { checkGalleryAuthoring, checkGalleryCollections, checkGalleryOvary } fro
 import { checkLayerLessons } from './verification/layer-lessons.mjs';
 import { checkLessonPlates } from './verification/lesson-plates.mjs';
 import { checkLibrary } from './verification/library.mjs';
-import { checkRefinementPlates } from './verification/refinement-plates.mjs';
 import { checkRefinementScenes } from './verification/refinement-scenes.mjs';
 import { checkStaticReviews } from './verification/static-reviews.mjs';
-import { checkTeachingTargets } from './verification/teaching-targets.mjs';
 import { checkUltrasound } from './verification/ultrasound.mjs';
 
 const cases = {
@@ -26,15 +24,13 @@ const cases = {
   ovary: checkGalleryOvary,
   'lesson-plates': checkLessonPlates,
   'static-reviews': checkStaticReviews,
-  'refinement-plates': checkRefinementPlates,
-  'teaching-targets': checkTeachingTargets,
   ultrasound: checkUltrasound,
 };
 const suites = {
   catalog: ['authoring', 'collections', 'library'],
   scenes: ['cardiac-scenes', 'bronchial-scenes', 'refinement-scenes'],
   lessons: ['layer-lessons', 'ovary', 'lesson-plates'],
-  evidence: ['static-reviews', 'refinement-plates', 'teaching-targets'],
+  evidence: ['static-reviews', 'ultrasound'],
 };
 const { values } = parseArgs({ options: {
   all: { type: 'boolean' },

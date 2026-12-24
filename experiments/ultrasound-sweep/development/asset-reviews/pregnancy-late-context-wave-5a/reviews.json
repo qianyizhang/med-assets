@@ -42,6 +42,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        12
       ]
     },
     {
@@ -84,6 +87,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        12
       ]
     },
     {
@@ -126,6 +132,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        30
       ]
     },
     {
@@ -168,6 +177,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        30
       ]
     },
     {
@@ -214,6 +226,10 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        30,
+        48
       ]
     },
     {
@@ -256,6 +272,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        12
       ]
     },
     {
@@ -298,6 +317,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        12
       ]
     },
     {
@@ -340,6 +362,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        12
       ]
     }
   ],

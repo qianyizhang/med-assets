@@ -1,3 +1,4 @@
+import { createPayloadReader } from './gallery_payloads.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -46,7 +47,6 @@ async function prepareProject(project) {
 async function release(project, { archive = [], reviews = {} } = {}) {
   const resources = compileResources({ publicIndex: delivery,
     localDelivery, archive, reviews });
-  await writeFile(path.join(project, 'src/content/assets/ultrasound-player.json'), '{}');
   await writeFile(path.join(project, 'src/content/assets/gallery-release.json'),
     JSON.stringify({ selection: 'candidate', resources, studies: {} }));
 }
@@ -101,29 +101,6 @@ test('a disconnect during verification cancels the unread response body', async 
     await assert.rejects(waiting, { name: 'AbortError' });
     const response = await fetch(origin + '/release', { signal: AbortSignal.timeout(5000) });
     assert.equal(await response.text(), 'cancelled');
-  });
-});
-
-test('a real build reached through a symlink still serves verified player files', async (t) => {
-  const { checkout, script } = await fixtureCheckout(t, 'preview-player-test-');
-  await release(checkout);
-  const url = '/ultrasound-player/index.html';
-  const bytes = Buffer.from('<div id="scan">retained player fixture</div>');
-  const entry = { name: 'index.html', bytes: bytes.length, inline: true, mediaType: 'text/html',
-    sha256: createHash('sha256').update(bytes).digest('hex') };
-  await writeFile(path.join(checkout, 'src/content/assets/ultrasound-player.json'),
-    JSON.stringify({ [url]: entry }));
-  const file = path.join(checkout, 'dist', url);
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, bytes);
-  const linkedProject = path.join(checkout, 'preview-link');
-  await symlink(checkout, linkedProject, 'dir');
-  await withPreview(script, linkedProject, async (origin) => {
-    const response = await fetch(origin + url + '?embed=1');
-    assert.equal(response.status, 200);
-    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
-    await writeFile(file, Buffer.alloc(bytes.length));
-    assert.equal((await fetch(origin + url)).status, 503);
   });
 });
 
@@ -212,6 +189,7 @@ test('a frozen index resolves an older font path from the verified shared font',
 test('local model delivery rejects missing or corrupt bytes and retains exact routes after recovery', async (t) => {
   const { checkout, script } = await fixtureCheckout(t, 'model-preview-restore-test-');
   const { retainedFiles } = JSON.parse(await readFile(path.join(repo, 'reviews/teaching-assessments/current-assessments.json')));
+  const read = await createPayloadReader(repo, undefined, Object.fromEntries(Object.entries(retainedFiles).map(([key, value]) => [key, value.path])));
 
   await release(checkout);
   await withPreview(script, checkout, async (origin) => {
@@ -236,7 +214,7 @@ test('local model delivery rejects missing or corrupt bytes and retains exact ro
       await writeFile(restored, Buffer.alloc(asset.bytes));
       assert.equal((await fetch(url)).status, 503);
       // The fixture restores the issued name from its verified location in this checkout.
-      const bytes = await readFile(path.join(repo, retainedFiles[asset.path]?.path ?? asset.path));
+      const bytes = await read([asset], { allowLfs: true });
       assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256);
       await writeFile(restored, bytes);
       const response = await fetch(url);

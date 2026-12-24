@@ -51,7 +51,7 @@ def registered(root, *, cardiac=False):
     volume = RegionalBundle(root)
     pin = read(
         HERE.parents[2]
-        / "sites/workbench/app/src"
+        / "packages/ultrasound-runtime/regional"
         / ("cardiac.json" if cardiac else "consolidated.json")
     )["bundle"]
     if volume.digest != pin:

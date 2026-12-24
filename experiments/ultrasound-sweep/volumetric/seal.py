@@ -54,7 +54,9 @@ def seal(bundle, scans, output, *, cardiac=False):
     revision = clean_revision()
     registration = read(
         (
-            ROOT / "sites/workbench/app/src" / ("cardiac.json" if cardiac else "consolidated.json")
+            ROOT
+            / "packages/ultrasound-runtime/regional"
+            / ("cardiac.json" if cardiac else "consolidated.json")
         ).read_bytes()
     )
     source = RegionalBundle(bundle)

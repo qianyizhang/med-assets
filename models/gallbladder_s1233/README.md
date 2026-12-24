@@ -1,6 +1,6 @@
 # s1233 gallbladder exterior
 
-The adopted r01 survey exterior preserves the broad fundus, body, and taper toward the neck at the saved s1233 long-axis acquisition. Packed positions use the original 265 × 265 × 401 s1233 voxel-index grid at 1.5 mm spacing in RAS. The [AssetKit record](asset.record.json) pins the affine, source label and 1,940-triangle export. [Wave 2A receipt](../../records/campaigns/ultrasound-refinement/wave-2a/gallbladder/README.md)
+The adopted r01 survey exterior preserves the broad fundus, body, and taper toward the neck at the saved s1233 long-axis acquisition. Packed positions use the original 265 × 265 × 401 s1233 voxel-index grid at 1.5 mm spacing in RAS. The [AssetKit record](asset.record.json) pins the affine, source label and 1,940-triangle export. [Wave 2A receipt](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2a/gallbladder/README.md)
 
 ## Rebuild
 

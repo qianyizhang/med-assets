@@ -1,20 +1,16 @@
 // Seal the verified route declarations before the framework builds the client.
 import { createHash } from 'node:crypto';
-import { isDeepStrictEqual } from 'node:util';
 import { mkdir, mkdtemp, open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assetRoute, assetsByRoute, HASH } from '../app/src/content/shared/asset-index.mjs';
+import { assetsByRoute, HASH } from '../app/src/content/shared/asset-index.mjs';
 import { packKey } from '../app/src/content/shared/packed-release.mjs';
 import { createPayloadReader, sha256 } from './gallery_payloads.mjs';
-import { buildWorkedDelivery } from './worked_delivery.mjs';
 import { checkManifest, clonePack, verifyPack, routeParts, readJson } from '../../../transport/tools/gallery_release_files.mjs';
 
 export const PACK_LIMIT = 32 * 1024 * 1024;
 const LARGE_MEMBER = 8 * 1024 * 1024;
-const PLAYER = '/ultrasound-player/';
 const compare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
-const total = entries => entries.reduce((sum, entry) => sum + entry.bytes, 0);
 const ordered = map => Object.fromEntries([...map].sort(([left], [right]) => compare(left, right)));
 
 function independentlyVersioned(claim) {
@@ -27,30 +23,9 @@ function classify(url, claim, independent) {
     return { owner: 'member/' + claim.sha256 };
   }
   if (claim.packOwner) return { owner: claim.packOwner };
-  const relative = url.slice(PLAYER.length);
-  if (url.startsWith(PLAYER)) {
-    const standalone = /^(?:(sweeps\/[^/]+)\/)?media\/[^/]+-(\d+)\.webp$/u.exec(relative);
-    const worked = /^worked\/(.+)\/([^/]+?)[-_](\d+)\.webp$/u.exec(relative);
-    if (standalone) return { owner: 'frames/' + (standalone[1] ?? 'fixed'), frame: Number(standalone[2]) };
-    if (worked) return { owner: 'frames/worked/' + worked[1], frame: Number(worked[3]) };
-    if (claim.bytes >= LARGE_MEMBER) return { owner: 'member/' + claim.sha256 };
-    if (relative.startsWith('worked/')) return { owner: 'player/' + relative.split('/').slice(0, 3).join('/') };
-    if (relative.startsWith('sweeps/')) return { owner: 'player/' + relative.split('/').slice(0, 2).join('/') };
-    return { owner: 'player/runtime' };
-  }
   if (claim.bytes >= LARGE_MEMBER) return { owner: 'member/' + claim.sha256 };
   const source = claim.path ?? claim.paths?.[0] ?? url.slice(1);
   return { owner: source.split('/').slice(0, 2).join('/') };
-}
-
-function splitFrames(entries, start, width) {
-  if (total(entries) <= PACK_LIMIT) return entries.length ? [entries] : [];
-  if (width === 1) return splitFiles(entries);
-  const half = width / 2;
-  return [
-    ...splitFrames(entries.filter(entry => entry.frame < start + half), start, half),
-    ...splitFrames(entries.filter(entry => entry.frame >= start + half), start + half, half),
-  ];
 }
 
 function splitFiles(entries) {
@@ -67,14 +42,6 @@ function splitFiles(entries) {
   }
   if (group.length) groups.push(group);
   return groups;
-}
-
-function groupsFor(entries) {
-  if (total(entries) <= PACK_LIMIT || entries.length === 1) return [entries];
-  if (entries[0].frame === undefined) return splitFiles(entries);
-  // Fixed 32-frame windows keep a change or overflow inside its own window.
-  const windows = Map.groupBy(entries, entry => Math.floor(entry.frame / 32) * 32);
-  return [...windows].flatMap(([start, members]) => splitFrames(members, start, 32));
 }
 
 function routeMetadata(claim) {
@@ -122,11 +89,11 @@ async function rememberPack(cache, key, digest, file) {
   }
 }
 
-export async function sealRelease(directory, { publicIndex, release, playerFiles, recovery, cache }, readPayload) {
+export async function sealRelease(directory, { publicIndex, release, recovery, cache }, readPayload) {
   const routes = new Map(), inputs = new Map(), optional = new Set();
-  const independent = new Set([...publicIndex.assets, ...release.resources, ...Object.values(playerFiles)]
+  const independent = new Set([...publicIndex.assets, ...release.resources]
     .filter(independentlyVersioned).map(claim => claim.sha256));
-  function add(url, claim, source) {
+  function add(url, claim) {
     routeParts(url);
     if (url === '/assets/index.json' || url === '/api/gallery/v1/studies' || url === '/rubric') {
       throw Error('Resource conflicts with a reserved route: ' + url);
@@ -149,23 +116,13 @@ export async function sealRelease(directory, { publicIndex, release, playerFiles
       inputs.set(claim.sha256, entry);
     }
     if (entry.bytes !== claim.bytes) throw Error('Conflicting member sizes: ' + claim.sha256);
-    entry.sources.push({ claim, source, url });
+    entry.sources.push({ claim, url });
   }
-  // Indexed (write-admitted) bytes win, then standalone owners before worked aliases.
+  // Indexed (write-admitted) bytes win over aliases.
   for (const [url, claim] of [...assetsByRoute(publicIndex)].sort(([a], [b]) => compare(a, b))) {
-    add(url, { ...claim, indexed: true }, 'repo');
+    add(url, { ...claim, indexed: true });
   }
-  for (const [url, file] of Object.entries(playerFiles).sort(([a], [b]) =>
-    Number(a.startsWith(PLAYER + 'worked/')) - Number(b.startsWith(PLAYER + 'worked/')) || compare(a, b))) {
-    if (!url.startsWith(PLAYER) || url.endsWith('/')) throw Error('Invalid player file route: ' + url);
-    add(url, file, 'player');
-    if (url.endsWith('/index.html')) {
-      const alias = url.slice(0, -'index.html'.length);
-      if (routes.has(alias)) throw Error('Conflicting player alias: ' + alias);
-      routes.set(alias, routeMetadata(file));
-    }
-  }
-  for (const claim of [...release.resources].sort((a, b) => compare(a.url, b.url))) add(claim.url, claim, 'repo');
+  for (const claim of [...release.resources].sort((a, b) => compare(a.url, b.url))) add(claim.url, claim);
   for (const digest of optional) {
     if (inputs.has(digest)) throw Error('Conflicting public and local-only members: ' + digest);
   }
@@ -180,8 +137,8 @@ export async function sealRelease(directory, { publicIndex, release, playerFiles
     if (await realpath(cache) !== cache) throw Error('Linked Gallery pack cache: ' + cache);
   }
   for (const [, entries] of [...groups].sort(([a], [b]) => compare(a, b))) {
-    entries.sort((a, b) => (a.frame ?? 0) - (b.frame ?? 0) || compare(a.url, b.url));
-    for (const group of groupsFor(entries)) {
+    entries.sort((a, b) => compare(a.url, b.url));
+    for (const group of splitFiles(entries)) {
       const temporary = join(directory, '.pack-building');
       const layout = packLayout(group);
       const saved = await cachedPack(cache, layout);
@@ -238,54 +195,11 @@ async function installManifest(project, manifest) {
   await writeFile(join(project, 'src/content/assets/packed-release.json'), JSON.stringify(delivery) + '\n');
 }
 
-async function readWorkedCatalogFile(packageRoot, name, identity) {
-  const raw = await readFile(join(packageRoot, name));
-  if (raw.length !== identity.bytes || sha256(raw) !== identity.sha256) {
-    throw Error('Worked-exam ownership catalog differs from its receipt: ' + name);
-  }
-  return JSON.parse(raw);
-}
-
-async function bindWorkedModelOwnership(repo, playerFiles) {
-  const packageRoot = join(repo, 'experiments/ultrasound-sweep/gallery-worked');
-  const receipt = await readJson(join(packageRoot, 'receipt.json'));
-  const catalog = await readWorkedCatalogFile(packageRoot, 'catalog.json', receipt.catalog);
-  const objects = new Map(Object.entries(catalog.objects ?? {}));
-  for (const [name, identity] of Object.entries(catalog.catalogShards?.objects ?? {})) {
-    if (!/^catalog-objects-[0-9]+\.json$/u.test(name)) throw Error('Invalid Worked catalog shard: ' + name);
-    const entries = await readWorkedCatalogFile(packageRoot, name, identity);
-    for (const [digest, claim] of Object.entries(entries)) {
-      if (objects.has(digest)) throw Error('Duplicate Worked catalog object: ' + digest);
-      objects.set(digest, claim);
-    }
-  }
-  for (const file of Object.values(playerFiles)) {
-    if (objects.get(file.sha256)?.native) file.packOwner = 'independent';
-  }
-  return catalog.visits;
-}
-
-async function build(project, player, site, cache) {
+async function build(project, site, cache) {
   const repo = await realpath(resolve(site, '../..'));
   const assets = join(project, 'src/content/assets');
   const release = await readJson(join(assets, 'gallery-release.json'));
   const publicIndex = await readJson(join(assets, 'delivery-index.json'));
-  const playerFiles = player ? await readJson(join(assets, 'ultrasound-player.json')) : {};
-  async function readPlayer(url) {
-    const file = join(player, ...routeParts(url).slice(1));
-    if (file !== await realpath(file)) throw Error('Unsafe staged player path: ' + url);
-    return readFile(file);
-  }
-  let delivery;
-  if (player) {
-    const visits = await bindWorkedModelOwnership(repo, playerFiles);
-    delivery = await buildWorkedDelivery(visits, playerFiles, readPlayer);
-    const lock = await readJson(join(site, 'worked-delivery.lock.json'));
-    if (!isDeepStrictEqual(lock, delivery.pins)) {
-      throw Error('Review changed Worked delivery before sealing:\n' + JSON.stringify(delivery.pins, null, 2));
-    }
-    Object.assign(playerFiles, delivery.claims);
-  }
   const bindings = await readJson(join(project, 'src/content/gallery/teaching-inputs/assetkit-exports.json'));
   const read = await createPayloadReader(repo, release.previewSnapshotSha256, bindings.checkoutPaths);
   const recovery = {
@@ -293,16 +207,10 @@ async function build(project, player, site, cache) {
     sourceSeedSha256: release.previewSnapshotSha256,
     snapshotSha256: sha256(await readFile(join(project, 'src/data.json'))),
   };
-  const manifest = await sealRelease(join(project, 'release'), { publicIndex, release, playerFiles, recovery, cache }, async entry => {
-    const claims = [];
-    for (const { claim, source, url } of entry.sources) {
-      if (source === 'repo') claims.push(claim);
-      else return delivery.bodies.get(url) ?? readPlayer(url);
-    }
-    return read(claims, { allowLfs: true });
-  });
+  const manifest = await sealRelease(join(project, 'release'),
+    { publicIndex, release, recovery, cache },
+    entry => read(entry.sources.map(({claim}) => claim), { allowLfs: true }));
   await installManifest(project, manifest);
-  if (player) await rm(join(assets, 'ultrasound-player.json'));
 }
 
 async function finish(project) {
@@ -321,8 +229,11 @@ async function finish(project) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [project, player, cache] = process.argv.slice(2);
-  if (player === '--finish') await finish(resolve(project));
-  else await build(resolve(project), player && resolve(player), fileURLToPath(new URL('../', import.meta.url)),
-    cache && resolve(cache));
+  const [project, option, cache, ...extra] = process.argv.slice(2);
+  if (!project || extra.length || (option !== undefined && option !== '--finish' && option !== '--cache')
+    || (option === '--cache') !== (cache !== undefined) || cache === '') {
+    throw Error('Usage: pack_gallery.mjs PROJECT [--cache DIRECTORY | --finish]');
+  }
+  if (option === '--finish') await finish(resolve(project));
+  else await build(resolve(project), fileURLToPath(new URL('../', import.meta.url)), cache && resolve(cache));
 }

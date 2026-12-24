@@ -37,7 +37,7 @@ async function checkCompiledCatalog(project, candidate) {
     : libraryRows(await read('../../data.json'), rawReview, { localPreview: false });
   if (candidate) {
     const { addSweepRevisions } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
-    addSweepRevisions(expected, await read('teaching-inputs/ultrasound-discovery.json'));
+    addSweepRevisions(expected, await read('teaching-inputs/ultrasound-library.json'));
   }
   const projection = rows => rows.map(({ id, path, history, recommended, lessons }) => ({
     id, path, recommended: recommended?.library, lessons: lessons?.map(record => record.library),
@@ -111,16 +111,19 @@ async function checkWorker(project, origin, expected, candidate) {
   const packed = JSON.parse(await readFile(join(directory, 'manifest.json')));
   const { publicIndex, recovery, ...delivery } = packed;
   assert.deepEqual(delivery, JSON.parse(await readFile(resolve(project, 'src/content/assets/packed-release.json'))));
-  const stop = '/ultrasound-player/sweeps/pregnancy-late-presentation/media/section-30.webp';
-  const exams = '/ultrasound-player/worked/tours/';
+  const mesh = release.resources.find(file => file.name.endsWith('.mesh'));
+  const figure = release.resources.find(file => file.path?.includes('/asset-reviews/')
+    && file.name.endsWith('.webp') && memberSlice(packed, packed.routes[file.url]).offset > 0);
+  assert.ok(mesh && figure, 'Expected native Library geometry and a packed assessment figure');
   const model = release.resources.find(file => file.url === address(candidateFile));
   const evidence = release.resources.find(file =>
     file.sha256 === '25f4c42dd5bd378dc9a2fbcd90758f65d17e4d006de9aedad8eaaa202d0d9281');
   const receipt = release.resources.find(file =>
     file.path === 'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json');
-  assert.deepEqual(packed.routes[exams], packed.routes[exams + 'index.html']);
-  assert.ok(memberSlice(packed, packed.routes[stop]).offset > 0);
-  assert.equal((await request('/ultrasound-player/unknown')).status, 404);
+  assert.ok(!Object.keys(packed.routes).some(url => url.startsWith('/ultrasound-player/')));
+  for (const url of ['/ultrasound-player/', '/ultrasound-player/worked/tours/']) {
+    assert.equal((await request(url)).status, 404);
+  }
 
   const archive = JSON.parse(await readFile(resolve(project, 'src/content/gallery/teaching-inputs/image26-media.json')));
   const localOnly = release.resources.filter(file => file.localOnly);
@@ -137,7 +140,7 @@ async function checkWorker(project, origin, expected, candidate) {
   const largest = index.assets.filter(asset => asset.mediaType === 'model/gltf-binary')
     .sort((a, b) => b.bytes - a.bytes)[0];
   const primary = index.assets.find(file => file.paths?.length > 1) ?? index.assets[0];
-  const paths = [stop, exams, model.url, evidence.url, receipt.url, address(largest), address(primary)];
+  const paths = [figure.url, mesh.url, model.url, evidence.url, receipt.url, address(largest), address(primary)];
   for (const url of paths) {
     const entry = packed.routes[url];
     assert.ok(entry, url);
@@ -200,24 +203,24 @@ async function checkWorker(project, origin, expected, candidate) {
     assert.equal((await read('GET', { Range: 'bytes=' + entry.bytes + '-' })).status, 416);
     assert.equal((await request(url, 'PUT')).status, entry.indexed ? 403 : 405);
     const query = await read('HEAD', {}, url + '?fixture=1');
-    assert.equal(query.status, url.startsWith('/ultrasound-player/') ? 200 : 400);
+    assert.equal(query.status, 400);
     if (entry.indexed) assert.deepEqual(slice, { sha256: entry.sha256, bytes: entry.bytes, offset: 0 });
   }
 
   const runtimeManifest = await import(pathToFileURL(resolve(project, 'src/content/assets/packed-release.json')),
     { with: { type: 'json' } });
-  const frameSlice = runtimeManifest.default.members[packed.routes[stop].sha256];
-  const originalOffset = frameSlice.offset;
+  const figureSlice = runtimeManifest.default.members[packed.routes[figure.url].sha256];
+  const originalOffset = figureSlice.offset;
   let reads = 0;
   try {
-    frameSlice.offset = packed.packs[frameSlice.pack].bytes;
-    const response = await worker.fetch(new Request(origin + stop), {
+    figureSlice.offset = packed.packs[figureSlice.pack].bytes;
+    const response = await worker.fetch(new Request(origin + figure.url), {
       BUCKET: { get: async () => { reads += 1; } },
     });
     assert.equal(response.status, 503);
     assert.equal(reads, 0, 'An out-of-bounds slice reached object storage');
   } finally {
-    frameSlice.offset = originalOffset;
+    figureSlice.offset = originalOffset;
   }
 
   const raw = await readFile(packFile(directory, primary.sha256));
@@ -273,6 +276,7 @@ async function checkDownload(browser, origin, path, file, html) {
     assert.equal(saved.suggestedFilename(), file.name);
     assertIdentity(await readFile(await saved.path()), file);
   } finally {
+    await context.unrouteAll({ behavior: "wait" });
     await context.close();
   }
 }
@@ -413,6 +417,7 @@ async function checkRelease(browser, origin, upstream, candidate, candidateStage
     return { studies, assets: index.assets.length, fork: candidate ? firstFork : sourceFork, score, evidence: checked,
       download: file, elbow, trachea, stage: stageLink, archive: candidate ? 'playback and retry' : 'transcript fallback' };
   } finally {
+    await context.unrouteAll({ behavior: "wait" });
     await context.close();
   }
 }

@@ -10,8 +10,8 @@ import {BEAT_SECONDS} from '../../experiments/ultrasound-sweep/cardiac/measure/p
 import {chapters, sample} from '../../experiments/ultrasound-sweep/cases/echo/playable.js';
 import {apical, flowCase} from '../../experiments/ultrasound-sweep/cases/echo/playable-signals.js';
 
-const [baselineDir, signedDir, output] = process.argv.slice(2);
-assert.ok(baselineDir && signedDir && output, 'usage: node verify-windows.mjs BASELINE SIGNED RESULT.json');
+const [baselineDir, signedDir, rebuiltDir, output] = process.argv.slice(2);
+assert.ok(baselineDir && signedDir && output, 'usage: node verify-windows.mjs BASELINE SIGNED REBUILT_MESHES RESULT.json');
 const root = new URL('../../', import.meta.url);
 const readJson = path => JSON.parse(readFileSync(path));
 const sha = raw => createHash('sha256').update(raw).digest('hex');
@@ -128,8 +128,7 @@ for (const [name, pin] of Object.entries(ports.assets)) {
     if (path.href === file) raw[8] ^= 1;
     return raw;
   }), /packed digest/);
-  const original = readFileSync(new URL(pin.nativeConsumer, root));
-  assert.equal(sha(original), pin.sha256);
+  assert.deepEqual(readFileSync(join(rebuiltDir, name + '.mesh')), readFileSync(new URL(pin.path, root)));
   controls[name] = {missingRejected: true, sameSizeWrongBytesRejected: true, exactRecovery: true};
 }
 

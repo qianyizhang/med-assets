@@ -1,4 +1,4 @@
-"""Exercise the Wave 5 mesh preflight through the survey command."""
+"""Exercise the mesh preflight directly."""
 
 import json
 import struct
@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-SURVEY = Path(__file__).resolve().parents[1] / "survey_chapter_assets.py"
+SURVEY = Path(__file__).resolve().parents[1] / "mesh_preflight.py"
 POINTS = (0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
 FACES = (0, 2, 1, 0, 1, 3, 1, 2, 3, 2, 0, 3)
 
@@ -79,7 +79,7 @@ class TestMeshPreflight(unittest.TestCase):
             )
         )
         return subprocess.run(
-            [sys.executable, str(SURVEY), "mesh-preflight", str(plan)],
+            [sys.executable, str(SURVEY), str(plan)],
             capture_output=True,
             text=True,
             check=False,

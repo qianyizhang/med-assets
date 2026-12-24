@@ -1,6 +1,6 @@
 # s1127 bilateral thyroid exterior
 
-The paired lobes and their connecting isthmus share one anatomical label and one registered CT-frame surface. R04 is the active bilateral long-axis teaching surface. The continuous left superior shoulder replaces the ridged r03 form at the same 5,900 triangles. R01 and r03 supply the exact comparison controls for the current r04 neighbor check. The [package record](asset.record.json) pins these three revisions and the s1127 voxel grid. [Matched shoulder comparison and r04 checks](../../records/campaigns/ultrasound-refinement/wave-2b/thyroid/surface-r04/README.md) · [Original Wave 2B evidence](../../records/campaigns/ultrasound-refinement/wave-2b/thyroid/README.md)
+The paired lobes and their connecting isthmus share one anatomical label and one registered CT-frame surface. R04 is the active bilateral long-axis teaching surface. The continuous left superior shoulder replaces the ridged r03 form at the same 5,900 triangles. R01 and r03 supply the exact comparison controls for the current r04 neighbor check. The [package record](asset.record.json) pins these three revisions and the s1127 voxel grid. [Matched shoulder comparison and r04 checks](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2b/thyroid/surface-r04/README.md) · [Original Wave 2B evidence](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2b/thyroid/README.md)
 
 ## Replay
 

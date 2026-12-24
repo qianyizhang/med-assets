@@ -12,6 +12,7 @@ from med_assets.ultrasound.receipt import anatomy_pins
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
+    from sites.workbench.regional_study import retire_comparisons
     from sites.workbench.volumetric import RegionalBundle
 
 
@@ -42,6 +43,49 @@ class RegionalBundleTest(unittest.TestCase):
     def load(self):
         (self.root / "manifest.json").write_text(json.dumps(self.manifest))
         return RegionalBundle(self.root)
+
+    def test_patient_orientation(self):
+        for front in ([0, 0, 1], [0, 0, 0], [0, 2, 0]):
+            self.region["orientation"]["front"] = front
+            with self.assertRaisesRegex(ValueError, "patient orientation"):
+                self.load()
+
+    def test_sweep_must_cover_its_region_and_preserve_the_anchor(self):
+        sweep = self.region["sweeps"][0]
+        self.region["sweeps"] = []
+        with self.assertRaisesRegex(ValueError, "probe sweeps"):
+            self.load()
+        self.region["sweeps"] = [sweep, sweep]
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            self.load()
+        self.region["sweeps"] = [sweep]
+        sweep["target"] = 3
+        with self.assertRaisesRegex(ValueError, "sweep target"):
+            self.load()
+        sweep["target"] = 1
+        sweep["steps"][1]["beam"] = [0, 0, 1]
+        with self.assertRaisesRegex(ValueError, "saved pose"):
+            self.load()
+
+    def test_probe_sweep_rejects_stalls_jumps_and_off_grid_contacts(self):
+        path = self.region["sweeps"][0]
+        start = path["steps"][0]
+        start["contact"] = [1, 0, 0]
+        with self.assertRaisesRegex(ValueError, "outside regional grid"):
+            self.load()
+        start["contact"] = [0, 0, 0]
+        for beam in ([0, 1, 0], [0, 0, 1]):
+            start["beam"] = beam
+            with self.assertRaisesRegex(ValueError, "Discontinuous"):
+                self.load()
+
+    def test_legacy_mount_preserves_manifest(self):
+        self.manifest = self.examples["LegacyVolumetricManifest"]
+        self.manifest["regions"][0]["payloads"] = self.region["payloads"]
+        self.assertEqual(self.load().manifest, self.manifest)
+        self.manifest["schemaVersion"] = 2
+        with self.assertRaises(ValueError):
+            self.load()
 
     def test_recheck_on_read(self):
         bundle = self.load()
@@ -115,3 +159,49 @@ class RegionalBundleTest(unittest.TestCase):
         self.region["variants"] *= 2
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             anatomy_pins(self.region, settings)
+
+
+class ReviewRetirementTest(unittest.TestCase):
+    def setUp(self):
+        self.region = {
+            "volumeStem": "live",
+            "skinMeshes": ["skin"],
+            "displayMeshes": [{"path": "live.mesh"}],
+            "variants": [
+                {
+                    "id": "issued-control",
+                    "volumeStem": "old",
+                    "skinMeshes": ["skin"],
+                    "displayMeshes": [{"path": "shared.mesh"}, {"path": "old.mesh"}],
+                },
+                {"id": "phase", "volumeStem": "phase", "displayMeshes": [{"path": "shared.mesh"}]},
+            ],
+            "payloads": dict.fromkeys(
+                [
+                    "old.bin",
+                    "old.json",
+                    "old.mesh",
+                    "skin",
+                    "live.mesh",
+                    "shared.mesh",
+                    "live.png",
+                    "old.png",
+                ]
+            ),
+        }
+
+    def test_retirement_keeps_shared_meshes_and_saved_images(self):
+        presets = [
+            {"prior": {"path": "live.png"}, "reviewOpening": {"path": "old.png"}},
+            {"variantId": "phase", "capture": {"path": "live.png"}},
+        ]
+        retire_comparisons(self.region, presets)
+        self.assertEqual(
+            set(self.region["payloads"]), {"live.png", "shared.mesh", "skin", "live.mesh"}
+        )
+        self.assertEqual([v["id"] for v in self.region["variants"]], ["phase"])
+        self.assertEqual(presets, [{}, {"variantId": "phase", "capture": {"path": "live.png"}}])
+
+    def test_a_selected_control_blocks_retirement(self):
+        with self.assertRaisesRegex(ValueError, "requires the issued control"):
+            retire_comparisons(self.region, [{"variantId": "issued-control"}])

@@ -1,7 +1,10 @@
 {
   "name": "med-assets-workspace",
   "private": true,
-  "workspaces": ["packages/*", "sites/workbench/app"],
+  "workspaces": [
+    "packages/*",
+    "sites/workbench/guides"
+  ],
   "scripts": {
     "workbench:build": "npm run build --workspace @med-assets/workbench",
     "workbench:check": "npm run check --workspace @med-assets/workbench"

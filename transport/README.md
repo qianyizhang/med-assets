@@ -13,15 +13,39 @@ See the [glossary](../GLOSSARY.md) for storage terms.
 | New or updated Gallery release packs (`assets/sha256/<pack-sha256>`) | **Gallery Site R2** | Authorized Gallery staging allowlist | [Gallery release recovery](#gallery-release-recovery) |
 | Public-index `/assets/<sha256>/<name>` writes (`delivery-index.json`) | **Gallery Site R2** | Gallery owner session or upload token | [Upload acceptance](#upload-acceptance) |
 | Independent offline snapshot of a Gallery release (manifest + packs + offline HTML) | **Object Library** (`library/med-assets/gallery/`) | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Gallery release recovery](#gallery-release-recovery) |
+| Selected public files for an authorized GitHub Pages mirror | **Object Library** staging → **Vercel Blob** | Object Library upload credential | [Public distribution mirror](#public-distribution-mirror) |
 | Private, restricted or `localOnly` media (e.g., Image 2.6 films, retired dental originals) | **Local Recovery Cache** or approved private storage only | Never upload to Object Library or Gallery Site R2 | [Archive media](../sites/anatomy-gallery/README.md#archive-media) |
 
 ### Credentials and `.env.local`
 
 - **Check `.env.local` first for Object Library uploads.** Read `OBJECT_LIBRARY_UPLOAD_PASSWORD` from the ignored repository-root `.env.local` (or the current process environment) before asking the user. Pass it only via stdin or request header (`x-upload-password`), with shell tracing off (`set +x`) and verbose output disabled; keep secrets out of argv, shell history, logs and Git. Ask the user only when `.env.local` does not define it or the endpoint rejects it with `403`.
 - **Keep destination and action credentials separate.** Object Library and Gallery Site R2 are separate Sites with separate buckets and credentials:
-  - `OBJECT_LIBRARY_UPLOAD_PASSWORD` uploads to **Object Library** only; it cannot delete objects and does not apply to **Gallery Site R2**.
+  - Send `OBJECT_LIBRARY_UPLOAD_PASSWORD` only to **Object Library** for uploads and explicit mirror publication. It cannot delete objects or authorize **Gallery Site R2** writes. Keep it out of Pages and Blob requests.
   - **Object Library deletion** requires its separate owner-generated **Delete API key** (issued once under `/setup` → Owner settings) or the owner UI Delete action.
   - **Gallery Site R2 writes and deletions** require Gallery owner authorization, a Gallery upload token, or a freshly authorized Gallery staging allowlist.
+
+### Public distribution mirror
+
+For an approved Pages release, follow the **Public distribution** procedure
+in the shared `r2-object-backup` skill and the
+[Object Library API guide](https://r2-object-library.landy123007.chatgpt.site/api-guide.md).
+Use the canonical Site host in that link. Stage only selected, licensed public
+exports under `mirror/med-assets/<release>`. Exclude patient data, private
+inputs, recovery archives and local-only media. Preserve original licenses,
+paths and digests. Keep the returned R2 keys, publication manifest and verified
+receipt with the release. Object Library R2 remains authoritative for these
+staged files. The temporary Hong Kong Blob copy provides delivery only.
+
+Check the consuming page against the receipt URLs with the original host
+blocked. Require correct media types, cross-origin reads, matching bytes and
+successful rendering. Keep existing routes until deployment is authorized
+separately. Mirror publication leaves Gallery Site R2, the delivery index
+and the backup catalog unchanged. Check all active readers before proposing
+any separate, exact-key cleanup.
+
+The [Echo Atlas trial](mirror-trials/echo-atlas-20261224.json) covers two
+simulated WebPs in a browser session with a temporary URL override. It
+establishes neither mainland network reachability nor large-volume performance.
 
 ### Git LFS lifecycle governance
 

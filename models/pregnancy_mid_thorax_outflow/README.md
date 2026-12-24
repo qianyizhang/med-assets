@@ -10,7 +10,7 @@ export OMP_NUM_THREADS=1
 uv run python models/pregnancy_mid_thorax_outflow/rebuild.py "$FRESH_EXPORT_DIRECTORY"
 ```
 
-The recipe verifies source identities and packs a closed shell with consistent outward winding. The [Worked thorax comparison](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-thorax/README.md) tests raw registered contours and acoustic visibility independently. The export represents the modeled anatomic course and cross-sectional landmarks.
+The recipe verifies source identities and packs a closed shell with consistent outward winding. The [Worked thorax comparison](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-thorax/README.md) tests raw registered contours and acoustic visibility independently. The export represents the modeled anatomic course and cross-sectional landmarks.
 
 ## Wave 2 placement audit
 

@@ -2,7 +2,7 @@
 
 From the repository root run `uv run assetkit serve`. Open [the local library](http://127.0.0.1:8891/) or choose another port with `--port`. Stop it with Ctrl+C. It binds IPv4 loopback and serves reviewed local files by digest. No remote payloads are fetched.
 
-Use the [repository setup](../../README.md#local-checkout) and hydrate the desired models. Interactive 3D reuses the pinned module files in `sites/anatomy-gallery/.local/recovery/viewer-inputs/vendor/`. Restore them through [Gallery recovery](../anatomy-gallery/README.md#restore-and-build-locally) using the [viewer lock](../anatomy-gallery/viewer.lock.json). A running Gallery or ultrasound player is unnecessary.
+Use the [repository setup](../../README.md#local-checkout) and hydrate the desired models. Interactive 3D reuses the pinned module files in `.local/viewer-inputs/vendor/`. Restore them through [Gallery recovery](../anatomy-gallery/README.md#restore-and-build-locally) using the [viewer lock](../anatomy-gallery/viewer.lock.json). A running Gallery or ultrasound player is unnecessary.
 
 Search matches declared items and undeclared file paths together. File cards show their role and availability and let you copy the path. Selecting a revision state limits results to declared entries. The viewer serves only verified media. A file search result gives no extra access to the filesystem.
 

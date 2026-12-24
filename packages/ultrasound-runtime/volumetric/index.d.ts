@@ -101,6 +101,10 @@ export class AcousticEngine {
 }
 export type ThreeModule = Record<string, unknown>;
 export class AnatomyScene {
+  yaw: number;
+  pitch: number;
+  camera: {up: {fromArray(values: number[]): unknown}};
+  draw(): void;
   constructor(three: ThreeModule, canvas: HTMLCanvasElement, onDrag: (hit: SkinHit) => void);
   install(id: string, meshes: DisplayMesh[], surface: ContactSurface, cameraCenter: Vec3, cameraDistance: number): void;
   select(id: string): void;

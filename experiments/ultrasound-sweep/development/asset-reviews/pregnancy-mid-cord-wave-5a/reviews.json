@@ -38,6 +38,9 @@
           "label": "Source, joined geometry and saved view checks",
           "href": "asset-reviews/pregnancy-mid-cord-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        48
       ]
     },
     {
@@ -76,6 +79,9 @@
           "label": "Source, joined geometry and saved view checks",
           "href": "asset-reviews/pregnancy-mid-cord-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        48
       ]
     }
   ],

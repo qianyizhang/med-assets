@@ -34,7 +34,7 @@ try {
   for (const item of volume.presets) {
     assert.match(item.id, /^[a-z0-9-]+$/);
     const params = new URLSearchParams({region:item.regionId,view:item.id});
-    await page.goto(new URL('/#/volumetric?' + params, origin).href, {waitUntil:'domcontentloaded'});
+    await page.goto(new URL('/scanner/#/volumetric?' + params, origin).href, {waitUntil:'domcontentloaded'});
     const scanner = page.locator(`.volume-scanner[data-preset="${item.id}"][data-drawn=true]`);
     await scanner.waitFor({timeout:25000});
     assert.equal(await scanner.getAttribute('data-patch'), item.patchId ?? 'off');

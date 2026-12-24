@@ -3,22 +3,23 @@
 import hashlib
 import json
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, cast
 
 from med_assets.artifacts import repo_file, source_path, unique_keys, verify_bytes, verify_payload
 from med_assets.contracts import validate
 from med_assets.contracts.generated import (
+    LegacyVolumetricRegion,
     VolumetricClaim,
-    VolumetricManifest,
+    VolumetricDocument,
     VolumetricPreset,
     VolumetricRegion,
 )
 from med_assets.ultrasound.receipt import check_region_selection, check_scan_geometry
 
 
-def keyed[T: Mapping[str, Any]](rows: list[T]) -> dict[str, T]:
+def keyed[T: Mapping[str, Any]](rows: Sequence[T]) -> dict[str, T]:
     result = {row["id"]: row for row in rows}
     if len(result) != len(rows):
         raise ValueError("Duplicate regional volume identifier")
@@ -30,20 +31,83 @@ class RegionalBundle:
         self.root = root.resolve(strict=True)
         raw = repo_file(self.root, "manifest.json").read_bytes()
         data = json.loads(raw, object_pairs_hook=unique_keys)
-        validate("VolumetricManifest", data)
-        self.manifest = cast(VolumetricManifest, data)
+        validate(
+            "LegacyVolumetricManifest"
+            if isinstance(data, dict) and data.get("schemaVersion") == 1
+            else "VolumetricManifest",
+            data,
+        )
+        self.manifest = cast(VolumetricDocument, data)
         self.digest = hashlib.sha256(raw).hexdigest()
-        self.regions: dict[str, VolumetricRegion] = keyed(self.manifest["regions"])
+        self.regions: dict[str, VolumetricRegion | LegacyVolumetricRegion] = keyed(
+            self.manifest["regions"]
+        )
         self.presets: dict[str, VolumetricPreset] = keyed(self.manifest["presets"])
         self.claims: dict[str, VolumetricClaim] = {}
         for region in self.regions.values():
             self.check_region(region)
         for preset in [*self.presets.values(), *self.manifest.get("exploratory", [])]:
             self.check_preset(preset)
+        if self.manifest["schemaVersion"] == 2:
+            stations = keyed([*self.manifest["presets"], *self.manifest.get("exploratory", [])])
+            for region in self.manifest["regions"]:
+                self.check_paths(region, stations)
         for name, claim in self.claims.items():
             verify_payload(repo_file(self.root, name), dict(claim, path=name))
 
-    def check_region(self, region: VolumetricRegion) -> None:
+    @staticmethod
+    def check_paths(region: VolumetricRegion, presets: dict[str, VolumetricPreset]) -> None:
+        up, front = (region["orientation"][k] for k in ("up", "front"))
+        if (
+            abs(math.hypot(*up) - 1) > 1e-5
+            or abs(math.hypot(*front) - 1) > 1e-5
+            or abs(math.sumprod(up, front)) > 1e-5
+        ):
+            raise ValueError(f"Invalid patient orientation: {region['id']}")
+        paths = keyed(region["sweeps"])
+        expected = {key for key, p in presets.items() if p["regionId"] == region["id"]}
+        if paths.keys() != expected:
+            raise ValueError(f"Incomplete or misplaced probe sweeps: {region['id']}")
+        for name, path in paths.items():
+            steps, target = path["steps"], path["target"]
+            if type(target) is not int or target >= len(steps):
+                raise ValueError(f"Invalid sweep target: {name}")
+            preset = presets[name]
+            pose = preset["pose"]
+            if path["kind"] != "registered":
+                anchor = steps[target]
+                if (
+                    target in (0, len(steps) - 1)
+                    or path["console"] != preset["console"]
+                    or anchor["windowMm"] != preset["windowMm"]
+                    or anchor.get("seatingMm") != pose.get("seatingMm")
+                    or any(anchor[k] != pose[k] for k in ("beam", "width", "contact"))
+                ):
+                    raise ValueError(f"Missing saved pose in sweep: {name}")
+            for index, step in enumerate(steps):
+                check_scan_geometry({**pose, **step}, step["windowMm"])
+                if any(
+                    x < o or x > o + (n - 1) * d
+                    for x, o, n, d in zip(
+                        step["contact"],
+                        region["origin"],
+                        region["dims"],
+                        region["spacing"],
+                        strict=True,
+                    )
+                ):
+                    raise ValueError(f"Probe outside regional grid: {name}")
+                if not index:
+                    continue
+                last = steps[index - 1]
+                if (
+                    math.dist(last["contact"], step["contact"]) > 4
+                    or any(math.dist(last[k], step[k]) > 0.2 for k in ("width", "beam"))
+                    or all(last[k] == step[k] for k in ("contact", "width", "beam"))
+                ):
+                    raise ValueError(f"Discontinuous or static probe sweep: {name}")
+
+    def check_region(self, region: VolumetricRegion | LegacyVolumetricRegion) -> None:
         payloads = region["payloads"]
         extensions = (".usvol.bin", ".usvol.json", ".patch.bin", ".patch.json", ".mesh", ".png")
         if self.manifest.get("fidelity") == 3:
@@ -120,7 +184,7 @@ class RegionalBundle:
                 raise ValueError(f"Unpinned preset image: {preset['id']}")
 
     @staticmethod
-    def check_settings(region: VolumetricRegion, settings) -> None:
+    def check_settings(region: VolumetricRegion | LegacyVolumetricRegion, settings) -> None:
         check_scan_geometry(settings["pose"], settings["windowMm"])
         check_region_selection(region, settings)
 

@@ -11,13 +11,13 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from med_assets.artifacts import unique_keys
+from med_assets.viewer import VIEWER, viewer_lock
 
 from .blobs import DigestCache, indexing, read_verified
 from .errors import AssetKitError
-from .library import Media, Row, inspect_library, read
+from .library import Media, Row, inspect_library
 from .similarity import Entry, Submission, apply_presentations, detail, entries, queue, save
 
-THREE = "sites/anatomy-gallery/.local/recovery/viewer-inputs"
 STATIC = (
     "inspection.js",
     "similar.js",
@@ -47,10 +47,7 @@ class Library:
         self.checks: dict[tuple[str, str], Row] = {}
         self.media: dict[str, Media] = {}
         self.payload = b""
-        self.vendor = {
-            "/" + r["path"]: r
-            for r in read(repo / "sites/anatomy-gallery/viewer.lock.json")["resources"]
-        }
+        self.vendor = {"/" + r["path"]: r for r in viewer_lock(repo)["resources"]}
 
     def snapshot(self, refresh: bool = False) -> bytes:
         with self.lock:
@@ -131,7 +128,7 @@ class Library:
         if path in self.vendor:
             r = self.vendor[path]
             return "text/javascript", read_verified(
-                self.repo, THREE + "/" + r["path"], r["sha256"], r["bytes"]
+                self.repo, VIEWER.as_posix() + "/" + r["path"], r["sha256"], r["bytes"]
             )
         if path == "/mesh.js":
             return "text/javascript", (
@@ -221,7 +218,7 @@ def server(repo: Path, port: int) -> ThreadingHTTPServer:
 def serve(repo: Path, port: int) -> None:
     with server(repo, port) as http:
         print(f"AssetKit · http://127.0.0.1:{http.server_port}/", flush=True)
-        if not (repo / THREE / "vendor/build/three.module.js").is_file():
+        if not (repo / VIEWER / "vendor/build/three.module.js").is_file():
             print(
                 "3D viewer unavailable. Restore the pinned Gallery viewer inputs to enable 3D.",
                 flush=True,

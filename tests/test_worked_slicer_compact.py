@@ -16,7 +16,7 @@ STUDY = REPO / 'experiments/ultrasound-sweep'
 VISITS = REPO / 'lessons/ultrasound-anatomy/visits'
 with patch.object(sys, 'path', [str(STUDY), *sys.path]):
     from exam_sweep import sweep_page
-    from worked_slicer import compact, schema
+    from assetkit.ultrasound import compact, schema
 
 
 def chapters(visit):

@@ -142,23 +142,8 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
         gallery = staged / 'src/content/gallery'
         if gallery.is_dir():
             from gallery_runtime import prepare_gallery
-            if (gallery / 'UltrasoundDevelopment.jsx').is_file():
-                from ultrasound_progress import prepare_ultrasound_progress
-
-                prepare_ultrasound_progress(site.parents[1], gallery / 'ultrasound-progress')
-            inputs = viewer_inputs or site / '.local/recovery/viewer-inputs'
+            inputs = viewer_inputs or site.parents[1] / '.local/viewer-inputs'
             prepare_gallery(site, inputs, gallery, offline=offline)
-            player = None
-            if (gallery / 'UltrasoundDiscovery.jsx').is_file():
-                from ultrasound_discovery import prepare_discovery, prepare_fetal_exterior_control
-                from ultrasound_worked import prepare_worked
-
-                player = Path(temporary) / 'ultrasound-player'
-                routes = gallery.parent / 'assets/ultrasound-player.json'
-                prepare_discovery(site.parents[1], inputs, player, routes)
-                prepare_worked(site.parents[1], player, routes,
-                               gallery / 'teaching-inputs/ultrasound-worked.json')
-                prepare_fetal_exterior_control(site.parents[1], player, routes)
             # The protected Worker at the pinned framework revision still imports this filename.
             index = gallery.parent / 'assets/delivery-index.json'
             shutil.copyfile(index, index.with_name('r2-trial.json'))
@@ -170,8 +155,8 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
             compile_library(site, staged, offline=offline)
             packer = site / 'tools/pack_gallery.mjs'
             if (gallery.parent / 'shared/r2-assets.js').is_file():
-                pack_cache = [str(build_cache(site) / 'packs')] if use_pack_cache else []
-                subprocess.run(['node', str(packer), str(staged), str(player) if player else '', *pack_cache],
+                pack_cache = ['--cache', str(build_cache(site) / 'packs')] if use_pack_cache else []
+                subprocess.run(['node', str(packer), str(staged), *pack_cache],
                                check=True)
                 # Sites source collection honors Git ignores. Only the Worker manifest is source.
                 with (staged / '.gitignore').open('a', encoding='utf-8') as ignores:

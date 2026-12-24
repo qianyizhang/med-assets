@@ -1,4 +1,4 @@
-import { teachingReview, rows } from './selected-library.js';
+import { rows } from './selected-library.js';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   route, libraryId, studyId, reviewId, bodyPartsAdrenal, comparePath, bodyPartsReviewPath, assetUrl, byPath, portrait,
@@ -12,12 +12,8 @@ import { firstForkPath } from './local-models.js';
 import { UseCases, LessonsIndex, Lesson } from './UseCases.jsx';
 import { ArmLessons } from './ArmLessons.jsx';
 import { Systems } from './Systems.jsx';
-import { UltrasoundAssetReview, UltrasoundCollection, UltrasoundTour } from './Ultrasound.jsx';
-import { DiscoverySweep, isSweepFamily, SweepFamilyLinks, SweepRevision } from './UltrasoundDiscovery.jsx';
-import { hasUltrasoundProgressRevision, UltrasoundDevelopment } from './UltrasoundDevelopment.jsx';
-import { abdomenTourPath, ultrasoundAssets, ultrasoundCollection, ultrasoundDevelopment } from './ultrasound-data.js';
+import { isSweepFamily, SweepFamilyLinks, SweepRevision } from './UltrasoundLibrary.jsx';
 import { Compare } from './Compare.jsx';
-import { Refinements, TeachingTarget } from './Refinements.jsx';
 import { BodyPartsReview } from './BodyPartsReview.jsx';
 import { SalivaryLesson, SalivaryReview } from './Salivary.jsx';
 import { Archive, Image26Films, image26ArchivePath } from './Archive.jsx';
@@ -181,13 +177,6 @@ export function Gallery() {
       page = id ? <Lesson stop={revision || adrenalLesson.stops[0].id} /> : <UseCases />;
     else if (surface === 'use-cases' && id === 'right-arm') page = <ArmLessons id={revision || 'elbow'} />;
     else if (surface === 'use-cases' && id === 'systems') page = <Systems id={revision} query={query} />;
-    else if (surface === 'use-cases' && id?.startsWith('sweep-'))
-      page = <DiscoverySweep id={id.slice(6)} frameId={revision} />;
-    else if (path === '/' + ultrasoundCollection) page = <UltrasoundCollection />;
-    else if (surface + '/' + id === ultrasoundDevelopment && (!revision || hasUltrasoundProgressRevision(revision)))
-      page = <UltrasoundDevelopment revision={revision} />;
-    else if (surface + '/' + id === abdomenTourPath) page = <UltrasoundTour stopId={revision} />;
-    else if (surface + '/' + id === ultrasoundAssets) page = <UltrasoundAssetReview partId={revision} query={query} />;
     else if (surface === 'use-cases' && id === 'head-and-neck') page = <SalivaryLesson stop={revision} query={query} />;
     else if (surface === 'use-cases' && id === 'airway' && !revision) page = <AirwayLesson />;
     else if (path === '/' + firstForkPath) page = <FirstForkLesson />;
@@ -201,17 +190,13 @@ export function Gallery() {
       page = <DentalArch arch={revision} />;
     else if (surface === 'use-cases' && Object.hasOwn(pathways, id))
       page = <PathwayLesson key={id} id={id} lang={revision} query={query} />;
-    else if (path === '/compare/teaching-target')
-      page = <TeachingTarget assessments={teachingReview.campaign} query={query} />;
-    else if (path === '/compare/teaching-refinements')
-      page = <Refinements assessments={teachingReview.campaign} query={query} />;
     else if (surface === 'compare' && staticReview) page = <StaticReview key={path} study={staticReview} chapter={revision} />;
     else if (surface === 'compare' && !revision && airwayReview) page = <AirwayReview study={airwayReview} />;
     else if (surface === 'compare' && !revision && id === 'salivary-native-r02') page = <SalivaryReview />;
     else if (surface === 'compare' && !revision && id === bodyPartsAdrenal.id)
       page = <BodyPartsReview />;
     else if (surface === 'compare' && !revision && (!id || id === reviewId))
-      page = <Compare detail={!!id} query={query} refinements={teachingReview.campaign.some((row) => row.refinement)} />;
+      page = <Compare detail={!!id} query={query} />;
     else if (surface === 'stage' && !revision) page = <Stage key={raw} id={id} query={query} />;
     else if (surface === 'rubric' && !id) page = <Rubric />;
     else if (surface === 'archive' && !id) page = <Archive />;

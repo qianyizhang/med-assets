@@ -1,6 +1,6 @@
 # Maintain teaching collections and reusable 3D assets
 
-[Body Systems](../gallery/use-cases/body-systems.md) and [Ultrasound Anatomy](../gallery/use-cases/ultrasound-anatomy.md) are the maintained teaching collections. Their owners maintain the lesson sequence, exact asset bindings, learner checks and evidence. The [Asset Library](../gallery/asset-library.md) is the discovery surface for independently reusable assets, including 3D models used by either collection.
+[Body Systems](../gallery/use-cases/body-systems.md) and the local [Ultrasound Anatomy candidate](../ultrasound/README.md) are the maintained teaching collections. Their owners maintain the lesson sequence, exact asset bindings, learner checks and evidence. The [Asset Library](../gallery/asset-library.md) is the discovery surface for independently reusable assets, including 3D models used by either collection.
 
 ## Teaching use and asset reuse
 

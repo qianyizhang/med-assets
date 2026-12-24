@@ -69,10 +69,6 @@
       "maxBytes": 250000,
       "maxLines": 8629
     },
-    "records/campaigns/ultrasound-refinement/wave-5-metadata.json": {
-      "maxBytes": 250000,
-      "maxLines": 3288
-    },
     "reviews/endocrine-locator/adrenal-study-r05/geometry.json": {
       "maxBytes": 250000,
       "maxLines": 4772
@@ -135,7 +131,7 @@
     },
     "sites/anatomy-gallery/app/src/content/gallery/library-packages.json": {
       "maxBytes": 250000,
-      "maxLines": 3278
+      "maxLines": 3247
     },
     "sources/datasets/bp3d-4.0-body-studies/external-source-map.json": {
       "maxBytes": 250000,

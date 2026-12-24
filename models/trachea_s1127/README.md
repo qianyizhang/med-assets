@@ -1,6 +1,6 @@
 # s1127 tracheal air column
 
-Choose the `thyroid` export to locate the air column deep to the thyroid isthmus in the separate s1127 teaching exemplar. The two thyroid sweep routes use this crop. The `carotid` crop shows a shorter context segment in both carotid sweeps. Both retain the original voxel-index frame. The historical full exterior and distal bifurcation remain documented in the comparison packet. The exterior represents the labeled air column. The source does not identify wall thickness, cartilage, obstruction or clinical dimensions. [Asset record](asset.record.json) · [Comparison packet](../../records/campaigns/ultrasound-refinement/wave-2b/trachea/README.md)
+Choose the `thyroid` export to locate the air column deep to the thyroid isthmus in the separate s1127 teaching exemplar. The two thyroid sweep routes use this crop. The `carotid` crop shows a shorter context segment in both carotid sweeps. Both retain the original voxel-index frame. The historical full exterior and distal bifurcation remain documented in the comparison packet. The exterior represents the labeled air column. The source does not identify wall thickness, cartilage, obstruction or clinical dimensions. [Asset record](asset.record.json) · [Comparison packet](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2b/trachea/README.md)
 
 ## Replay
 

@@ -174,12 +174,22 @@ async function build(project, previewSnapshotSha256, mode = '--offline', planInp
   const resources = compileResources({
     publicIndex, reviews: review, localDelivery, archive: await readTeaching('image26-media.json'),
   });
-  const discovery = await readTeaching('ultrasound-discovery.json');
-  const { addSweepRevisions, sweepLesson } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
+  const discovery = await readTeaching('ultrasound-library.json');
+  const { addSweepRevisions, meshUrl } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
   addSweepRevisions(rows, discovery);
-  const studyCatalog = { ...studies, lessons: [...studies.lessons, ...discovery.tours.map(tour => ({
-    id: sweepLesson(tour.id), title: tour.title, stops: tour.stops.map(stop => stop.id),
-  }))] };
+  const native = new Map();
+  for (const model of [...Object.values(discovery.assets), ...Object.values(discovery.workedAssets)]) {
+    const url = meshUrl(model);
+    native.set(url, { url, path: model.path, name: model.path.split('/').at(-1),
+      bytes: model.bytes, sha256: model.sha256, mediaType: 'application/octet-stream' });
+    for (const use of model.workedUses ?? []) {
+      if (!use.review) continue;
+      const { url, path, sha256, bytes } = use.review.figure;
+      native.set(url, { url, path, sha256, bytes, name: path.split('/').at(-1),
+        mediaType: 'image/webp', sandbox: true, inline: true });
+    }
+  }
+  resources.push(...native.values());
   const selected = compileLibrary(rows, review);
   selected.lessonFiles = selectLessonFiles(review.campaign);
   checkMembership(selected, publicIndex, resources);
@@ -189,7 +199,7 @@ async function build(project, previewSnapshotSha256, mode = '--offline', planInp
   await writeFile(join(gallery, 'selected-library.json'), JSON.stringify({ candidate: true, ...selected }));
   const changelog = await readFile(new URL('../changelog.md', import.meta.url), 'utf8');
   await writeFile(join(gallery, '../assets/gallery-release.json'),
-    JSON.stringify({ selection: 'candidate', studies: studyCatalog, previewSnapshotSha256, resources, changelog }));
+    JSON.stringify({ selection: 'candidate', studies, previewSnapshotSha256, resources, changelog }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

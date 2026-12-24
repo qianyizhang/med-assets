@@ -48,7 +48,11 @@
             "candidateLabel": "Neutral light, matched 320 mm horizontal field"
           }
         ]
-      }
+      },
+      "evidenceFrames": [
+        12,
+        48
+      ]
     },
     {
       "source": "sweep",
@@ -96,7 +100,11 @@
             "candidateLabel": "Neutral light, matched 320 mm horizontal field"
           }
         ]
-      }
+      },
+      "evidenceFrames": [
+        12,
+        48
+      ]
     },
     {
       "source": "sweep",
@@ -144,7 +152,11 @@
             "candidateLabel": "Neutral light, matched 320 mm horizontal field"
           }
         ]
-      }
+      },
+      "evidenceFrames": [
+        12,
+        48
+      ]
     },
     {
       "source": "sweep",
@@ -192,7 +204,11 @@
             "candidateLabel": "Neutral light, matched 320 mm horizontal field"
           }
         ]
-      }
+      },
+      "evidenceFrames": [
+        12,
+        48
+      ]
     }
   ],
   "evidenceSha256": {

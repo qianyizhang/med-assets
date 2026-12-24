@@ -192,7 +192,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   assert.equal(await page.locator('.ga-asset[href="#/' + r13Route + '"]').count(), 0);
   for (const term of [sourcePath, indexed.get(sourcePath).file.sha256]) {
     const r13 = await search(term, r13Route);
-    assert.equal(await r13.locator('.ga-asset-status').innerText(), 'Reviewed for teaching task');
+    assert.equal(await r13.locator('.ga-asset-status').innerText(), 'Historical export');
     assert.equal(await r13.locator('.ga-rating').innerText(), '11/16');
   }
   const historical = 'models/bronchial_tree/exports/metadata-cleanup-r01/bronchial_tree.glb';

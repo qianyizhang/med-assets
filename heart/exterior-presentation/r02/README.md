@@ -15,4 +15,4 @@ Use `git lfs checkout heart/exterior-presentation/r02/exports/static-opaque-exte
 
 The model depicts the project-authored analytic Cardiac Atlas. The [r01 attribution and limits](../README.md#attribution-and-limits) still apply. Vessel joins, surface gaps and internal anatomy have the same presentation limits. Use the source recipe for the two retired r01 files. The separate fitted animation retains its own historical identity.
 
-The r02 route is local-only. Public delivery requires publication of the exact Git LFS object, authorized R2 upload and verification, and a Gallery release with public route and browser readback. [AG-GAL-020](../../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md)
+The r02 route is local-only. Public delivery requires publication of the exact Git LFS object, authorized R2 upload and verification, and a Gallery release with public route and browser readback. [AG-GAL-020](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md)

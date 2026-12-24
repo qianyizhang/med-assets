@@ -4,27 +4,24 @@ import argparse
 import functools
 import json
 import re
-import subprocess
-import sys
-import threading
-from contextlib import contextmanager
+from contextlib import suppress
 from http import HTTPStatus
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit
 
-from sites.workbench.checkpoint import CHECKPOINT_URL, committed_checkpoint
+from sites.workbench.loopback import WorkbenchServer
 
+CHECKPOINT_URL = "/_workbench/checkpoint.json"
 REPO = Path(__file__).resolve().parents[2]
-OUTPUT = REPO / ".artifacts/ultrasound-development"
+OUTPUT = REPO / ".local/ultrasound/development"
 PREFIX = "/_preview/"
 BUILD_NAME = re.compile(r"build-[a-zA-Z0-9_-]+")
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, output, selected=None, **kwargs):
+    def __init__(self, *args, output, **kwargs):
         self.output = output
-        self.selected = selected
         super().__init__(*args, directory=output / "current", **kwargs)
 
     def end_headers(self):
@@ -34,9 +31,16 @@ class DashboardHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if urlsplit(self.path).path != CHECKPOINT_URL:
             return super().do_GET()
+        # Playback is bound to the sealed snapshot, independent of the active checkout.
         try:
-            payload = json.dumps(committed_checkpoint(REPO)).encode()
-        except (OSError, subprocess.CalledProcessError):
+            source = (self.output / "current").resolve().parent.parent / "source.json"
+            if source.parent.parent != self.output or source.is_symlink():
+                raise ValueError("Invalid snapshot")
+            checkpoint = json.loads(source.read_bytes())["checkpoint"]
+            payload = json.dumps(
+                {"revision": checkpoint["revision"], "sha256": checkpoint["sha256"]}
+            ).encode()
+        except (OSError, ValueError, KeyError, TypeError):
             self.send_error(HTTPStatus.SERVICE_UNAVAILABLE, "Checkpoint status unavailable")
             return
         self.send_response(HTTPStatus.OK)
@@ -47,7 +51,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
     def send_head(self):
         request = urlsplit(self.path)
-        current = self.selected or (self.output / "current").resolve()
+        current = (self.output / "current").resolve()
         build = current.parent.parent
         if (
             build.parent != self.output
@@ -72,20 +76,8 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             self.headers.get("Sec-Fetch-Dest") == "document" and version != build.name
         ):
             if path in ("/development", "/development/"):
-                params = parse_qs(request.query, keep_blank_values=True)
-                reviews = {"panel", "batch", "status", "search", "compare"}
-                playback = {"view", "sweep", "region", "renders"}
-                path = "/development/" + (
-                    "index.html"
-                    if playback.intersection(params) and not reviews.intersection(params)
-                    else "assets.html"
-                )
-            location = urlunsplit(("", "", PREFIX + build.name + path, request.query, ""))
-            self.send_response(HTTPStatus.TEMPORARY_REDIRECT)
-            self.send_header("Location", location)
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return None
+                path = "/development/assets.html"
+            return self.redirect(build.name, path, request.query)
 
         root = self.output / version
         if (
@@ -95,40 +87,33 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         ):
             self.send_error(HTTPStatus.NOT_FOUND, "Preview build unavailable")
             return None
-        self.directory = str(root / "portable/ultrasound-player")
+        # The packed standalone player uses flat links. Keep its bytes intact and
+        # resolve only its entry points within the same private preview build.
+        player = root / "portable/ultrasound-player"
+        target = {
+            "/references.js": "/development/references.js",
+            "/development/index.html": "/development/assets.html",
+            "/cardiac/": "/wave5e/cardiac/",
+            "/carotid-survey/": "/wave5c/carotid-survey/",
+        }.get(path)
+        if re.fullmatch(r"/(?:cases|tours)(?:/[a-z0-9-]+)*/(?:[a-z0-9-]+\.html)?", path):
+            target = "/worked" + path
+        if target and (player / target.lstrip("/")).exists():
+            return self.redirect(version, target, request.query)
+        self.directory = str(player)
         return super().send_head()
+
+    def redirect(self, version, path, query):
+        location = urlunsplit(("", "", PREFIX + version + path, query, ""))
+        self.send_response(HTTPStatus.TEMPORARY_REDIRECT)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def translate_path(self, path):
         # Keep the public URL on the request so directory redirects retain its prefix.
         relative = path[len(PREFIX) :].partition("/")[2]
         return super().translate_path("/" + relative)
-
-
-class WorkbenchServer(ThreadingHTTPServer):
-    request_queue_size = 32
-
-    def handle_error(self, request, client_address):
-        # A browser can cancel an in-flight asset when its document reloads.
-        if not isinstance(sys.exception(), (BrokenPipeError, ConnectionResetError)):
-            super().handle_error(request, client_address)
-
-
-class StagingHandler(DashboardHandler):
-    def log_message(self, format, *args):
-        pass
-
-
-@contextmanager
-def staging_server(output, player):
-    handler = functools.partial(StagingHandler, output=output, selected=player)
-    with WorkbenchServer(("127.0.0.1", 0), handler) as server:
-        thread = threading.Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        try:
-            yield f"http://127.0.0.1:{server.server_port}/"
-        finally:
-            server.shutdown()
-            thread.join()
 
 
 if __name__ == "__main__":
@@ -138,4 +123,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     handler = functools.partial(DashboardHandler, output=args.output.resolve())
     with WorkbenchServer(("127.0.0.1", args.port), handler) as server:
-        server.serve_forever()
+        print(
+            f"Open http://127.0.0.1:{server.server_port}/development/ (Ctrl-C to stop)", flush=True
+        )
+        with suppress(KeyboardInterrupt):
+            server.serve_forever()

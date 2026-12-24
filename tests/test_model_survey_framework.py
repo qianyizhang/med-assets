@@ -147,11 +147,11 @@ class FrameworkTests(unittest.TestCase):
             (assets / 'delivery-index.json', {'assets': []}),
             (assets / 'local-delivery.json', {'assets': [], 'receipts': []}),
             (teaching / 'image26-media.json', []),
-            (teaching / 'ultrasound-discovery.json', {'tours': []}),
+            (teaching / 'ultrasound-library.json', {'assets': {}, 'workedAssets': {}}),
         ):
             file.write_text(json.dumps(data))
         (gallery / 'catalog.js').write_text('export const studies = {lessons: []};')
-        (gallery / 'sweep-library.js').write_text('export function addSweepRevisions() {}\nexport const sweepLesson = null;')
+        (gallery / 'sweep-library.js').write_text('export function addSweepRevisions() {}\nexport const meshUrl = null;')
         (gallery / 'library-compiler.js').write_text('''
 export function selectLessonFiles() { return {}; }
 export function resolveExport(ref, catalog) {

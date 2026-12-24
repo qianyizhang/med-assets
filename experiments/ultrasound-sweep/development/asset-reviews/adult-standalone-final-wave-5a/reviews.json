@@ -94,6 +94,10 @@
           "label": "Exact browser readback through the B6 player with the B7 descriptor",
           "href": "asset-reviews/adult-standalone-final-wave-5a/merged-native-browser.json"
         }
+      ],
+      "evidenceFrames": [
+        12,
+        48
       ]
     },
     {

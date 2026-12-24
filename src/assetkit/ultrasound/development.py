@@ -15,7 +15,7 @@ from med_assets.ultrasound import (
 from med_assets.ultrasound.review_archives import ReviewArchives
 from med_assets.ultrasound.sweep import validate_mesh
 
-from .receipts import STUDY
+from .study_paths import STUDY
 
 
 class OrientationSections(HTMLParser):
