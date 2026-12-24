@@ -92,15 +92,19 @@ try {
     await page.locator('#worked-tours-link[href*="worked/"]').waitFor();
     const registered = manifest.workedAcquisitions?.visits['aaa-negative']?.['mid-aorta'];
     await page.getByRole('link', {name: 'Worked tours', exact: true}).click();
-    assert.match(new URL(page.url()).pathname, /\/worked\/tours\/index\.html$/);
+    await page.waitForURL(new URL('worked/tours/index.html', base).href);
     await page.getByRole('link', {name: 'AAA screening', exact: true}).click();
     await page.getByRole('link', {name: 'Negative screen', exact: true}).click();
+    // Wait for the initial iframe to size itself above the report before clicking.
+    await page.locator('#playTour:enabled').waitFor();
     const saved = page.locator('#reportEvidence a').filter({hasText: 'Mid aorta at the renal level'});
     await saved.click();
-    if (registered) assert.equal(page.url(), new URL(registered.url, base).href);
+    // The mounted tour updates browser history and acknowledges the iframe seek separately.
+    if (registered) await page.waitForURL(new URL(registered.url, base).href);
     await page.locator('#mid-aorta').waitFor();
     const standalone = page.locator('#openSweep[href*="chapter=mid-aorta"]');
     await standalone.waitFor();
+    await page.locator('#playTour:enabled').waitFor();
     const iframe = page.locator('#player iframe');
     const acquisition = iframe.contentFrame();
     await acquisition.locator(registered ? '#scan' : '#scanCanvas').waitFor();
