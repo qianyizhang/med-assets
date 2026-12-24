@@ -1,6 +1,6 @@
-import frames from './frames.json' with { type: 'json' }
+import delivery from './frames.json?v=96d43ce8' with { type: 'json' }
 
-const base = 'https://med-assets-model-survey.landy123007.chatgpt.site/ultrasound-player/'
+const { pack, frames } = delivery
 const studies = [
   {
     title: 'Fetal heart', icon: 'heart', region: '20 weeks', path: 'sweeps/pregnancy-mid-heart/',
@@ -38,7 +38,52 @@ let study, view, request
 let mode = 'section'
 let detail = false
 
-// Only request the selected variant. Cache verified images for this page's lifetime.
+// Keep the first two images independent. Other WebPs occupy exact ranges in one pack.
+let wholePack
+async function verify(blob, expected) {
+  if (blob.size !== expected.size) throw Error('Unexpected byte count')
+  const hash = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())
+  if (btoa(String.fromCharCode(...new Uint8Array(hash))) !== expected.sha256) {
+    throw Error('Frame verification failed')
+  }
+}
+
+async function readFrame(frame, signal) {
+  const { offset, size, url } = frame
+  const options = { credentials: 'omit', redirect: 'error', signal }
+  let image
+  if (url) {
+    const response = await fetch(url, options)
+    if (response.status !== 200 || response.headers.get('content-type') !== 'image/webp') {
+      throw Error('Invalid frame response')
+    }
+    image = await response.blob()
+  } else {
+    if (!wholePack) {
+      const response = await fetch(pack.url, {
+        ...options, headers: { Range: `bytes=${offset}-${offset + size - 1}` },
+      })
+      if (response.headers.get('content-type') !== 'application/octet-stream') {
+        throw Error('Invalid pack response')
+      }
+      if (response.status === 206) {
+        image = new Blob([await response.arrayBuffer()], { type: 'image/webp' })
+      } else if (response.status === 200) {
+        // Some networks ignore Range. Verify and keep that one response for later views.
+        const full = await response.blob()
+        await verify(full, pack)
+        wholePack = full
+      } else {
+        throw Error('Pack unavailable')
+      }
+    }
+    if (!image) image = wholePack.slice(offset, offset + size, 'image/webp')
+  }
+  await verify(image, frame)
+  return image
+}
+
+
 async function load(path, alt) {
   request?.abort()
   const controller = new AbortController()
@@ -54,12 +99,7 @@ async function load(path, alt) {
   try {
     if (!cached) {
       if (!Object.hasOwn(frames, path)) throw Error('Unknown frame')
-      const response = await fetch(base + path, {
-        credentials: 'omit', redirect: 'error', signal: controller.signal,
-        integrity: 'sha256-' + frames[path],
-      })
-      if (!response.ok || response.headers.get('content-type') !== 'image/webp') throw Error('Invalid image')
-      const blob = await response.blob()
+      const blob = await readFrame(frames[path], controller.signal)
       if (request !== controller) return
       cache.set(path, { url: URL.createObjectURL(blob), size: blob.size })
     }
