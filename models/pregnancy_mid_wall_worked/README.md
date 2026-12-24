@@ -14,7 +14,7 @@ Run from the repository root with the study’s Python 3.12 dependencies and PyM
 python models/pregnancy_mid_wall_worked/rebuild.py "$FRESH_EXPORTS"
 ```
 
-Compare the generated identities with the [owner record](asset.record.json). The [worked slice replay](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-wall/README.md) checks the saved contours, individual caliper tips, tissue anchors and model relationships. These exports model teaching anatomy in the named acquisitions.
+Compare the generated identities with the [owner record](asset.record.json). The [worked slice replay](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-wall/README.md) checks the saved contours, individual caliper tips, tissue anchors and model relationships. These exports model teaching anatomy in the named acquisitions.
 
 ## Wave 2 placement audit
 

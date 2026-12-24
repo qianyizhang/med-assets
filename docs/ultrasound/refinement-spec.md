@@ -9,7 +9,7 @@ Start from the [current study](README.md) and name the learner task. Use the [as
 Before dispatching a standalone mesh trial, run the preflight on the current packed mesh and captures from the saved scene. Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay).
 
 ```sh
-python experiments/ultrasound-sweep/survey_chapter_assets.py mesh-preflight "$PLAN" > "$REPORT"
+python experiments/ultrasound-sweep/mesh_preflight.py "$PLAN" > "$REPORT"
 ```
 
 The JSON plan has `schemaVersion: 1`, a `visibility` receipt pin (`path`, `sha256`, `bytes`), and a `uses` array. Paths in the plan resolve from the plan's directory. Each use names `sweep`, `part`, `frame`, `cameras`, the packed `mesh` path, `mmPerUnit`, and the expected `topology` (`components`, `euler`, `openEdges`). Choose the `budget` class `small-subpart` or `static-organ-or-context` using the named role. Set `economyTarget` to 4 to require a comparison even within budget (default 3). The `mode` is `default` or `optIn`. Specify a distinct visible `control` with its `part`, `frame` and `camera` on the same sweep.
@@ -70,7 +70,7 @@ Dynamic Doppler, M-mode and kinematic signals can remain procedural on registere
 
 ### Review binding before parallel mesh work
 
-The [workbench](../../sites/workbench/ultrasound/frontend/assets.js) matches standalone reviews to individual mesh digests and keeps the [family recipe](../../src/med_assets/ultrasound/review.py) for earlier modeled reviews. Changing only the liver in the disposable trial changed the organ-family fingerprint. The baseline mismatches alone cannot identify which input changed historically.
+The [frozen Workbench](../../sites/workbench/README.md#development) matched standalone reviews to individual mesh digests and keeps the [family recipe](../../src/med_assets/ultrasound/review.py) for earlier modeled reviews. Changing only the liver in the disposable trial changed the organ-family fingerprint. The baseline mismatches alone cannot identify which input changed historically.
 
 For an upgraded chapter, the emitted chapter evidence declares each reviewed part in `reviewMeshes`. The part's declaration carries the actual emitted `path`, applied `placement` and the delivered `inputs` that control the claim. Include the saved pose, acquisition, scan, overlay and render inputs when the claim depends on them. Assembly computes `meshSha256` from the packed file and `chapterSha256` from those scoped inputs, the saved frame, observation and measurement. The workbench checks both digests, the rubric and the served mesh bytes. An authored review applies to one case, chapter and part and keeps its own task and witnessed evidence. Earlier procedural and acquisition reviews retain their recipe binding until their observations are checked against a fresh delivery. [Wave 1 regression evidence](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-1/README.md#verification)
 
@@ -104,21 +104,6 @@ uv run assetkit economy
 uv run assetkit bundle <consumer>
 ```
 
-**Per affected lesson.** Rebuild from the named staging inputs. Validate the owning review package against the emitted identity. Exercise its family playable test, saved frames and actual browser requests. Use the registered AAA acquisition checks when AAA is in scope. `assetkit review check` validates the maintained teaching register and scorecard. The ultrasound workbench validator and delivery comparison establish ultrasound review currency.
+**Per affected lesson.** Use the [regional benchmark](README.md#make-a-change) for new scan work. Check exact export and figure identities with `uv run python -m assetkit.ultrasound.gallery`. For earlier acquisitions, reopen the saved frame in [Development](../../sites/workbench/README.md#development). Historical assembly and campaign checks are documented at [their source revision](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/docs/ultrasound/refinement-spec.md#verification-gates).
 
-**At an authorized wave close.** Run the repository checks below and the gates for each changed family. Supply the prepared staging tree to `verify_assembly.py`, the assembled delivery directory to the geometry check, and its served URL to browser tests. Record revision, staging coverage, failed or skipped checks and remaining blockers. Verify the built Gallery with the study server stopped when a packet changes Gallery discovery or evidence.
-
-```sh
-uv run ruff check src/assetkit
-uv run ruff format --check src/assetkit
-uv run ty check src/assetkit
-uv run pytest src/assetkit/tests -q
-uv run assetkit review check
-uv run python tools/verify.py offline
-uv run python tools/verify.py payload-integrity
-python3.12 experiments/ultrasound-sweep/cases/verify_cases.py
-python3.12 experiments/ultrasound-sweep/verify_assembly.py "$STUDY_STAGE"
-node experiments/ultrasound-sweep/tours/verify-case-geometry.mjs "$STUDY_DELIVERY"
-node experiments/ultrasound-sweep/tours/verify-case-tours.mjs "$STUDY_URL" "$EXAM_CAPTURES"
-node experiments/ultrasound-sweep/cases/verify-browser.mjs "$STUDY_URL" "$REVIEW_CAPTURES"
-```
+Follow the [repository verification gates](../WORKFLOW.md#verification) and [promotion decision](../adr/0008-promote-ultrasound-guides-by-pr.md). Keep unique contrary evidence and unresolved holds with the assessed export. Share permitted comparison captures on the PR at the tested commit.

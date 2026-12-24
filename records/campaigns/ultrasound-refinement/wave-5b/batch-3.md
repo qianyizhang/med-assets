@@ -58,7 +58,7 @@ A provisional fat binding altered the frozen standalone AssetKit record and the 
 
 ## Rebuild and controls
 
-Use the [pinned slicer environment](../../../../experiments/ultrasound-sweep/worked_slicer/README.md), hydrated governed exports and the preserved packed Wave 5A seal. Set `S1233_CASE` and `HRA_SKIN` to their digest-matching native sources. The [HRA freeze recipe](../../../../experiments/ultrasound-sweep/worked_slicer/prepare_hra_inputs.py) validates the focused and survey source identities and common scale. Specific placements and tissue profiles are pinned in the individual declarations. The new fat owner preserves the frozen standalone breast record. [Worked fat recipe and economy trial](../../../../models/breast_worked_fat/README.md)
+Use the [pinned slicer environment](../../../../experiments/ultrasound-sweep/worked_slicer/README.md), hydrated governed exports and the preserved packed Wave 5A seal. Set `S1233_CASE` and `HRA_SKIN` to their digest-matching native sources. The [HRA freeze recipe](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/prepare_hra_inputs.py) validates the focused and survey source identities and common scale. Specific placements and tissue profiles are pinned in the individual declarations. The new fat owner preserves the frozen standalone breast record. [Worked fat recipe and economy trial](../../../../models/breast_worked_fat/README.md)
 
 Use the [Batch 1 command pattern](batch-1.md#replay) with all 11 declarations. Pass the common thyroid trial bundle as `--bundle` and `.artifacts/wave-5b-bundles/batch-3` as `--batch-bundle` to both commands. The cumulative bundle contains all prior immutable claims and the new HRA evidence. Add these arguments to verification:
 
@@ -67,7 +67,7 @@ Use the [Batch 1 command pattern](batch-1.md#replay) with all 11 declarations. P
 --regional-controls-sha256 499530b39b1ad72c99672fe5e695c009bf944ae873bd3b0866d19cbdf38d5cba
 ```
 
-The [control request builder](../../../../experiments/ultrasound-sweep/worked_slicer/prepare_control_request.py) verifies a portable Wave 5A export against the independent manifest pin and lists the 21 unselected tours. [Control capture](../../../../experiments/ultrasound-sweep/worked_slicer/freeze_controls.mjs) opens their saved chapter links and freezes the 324 scan identities in pinned Chromium. The regional receipts and decisive browser witnesses stay with the batch through closeout.
+The [control request builder](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/prepare_control_request.py) verifies a portable Wave 5A export against the independent manifest pin and lists the 21 unselected tours. [Control capture](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/freeze_controls.mjs) opens their saved chapter links and freezes the 324 scan identities in pinned Chromium. The regional receipts and decisive browser witnesses stay with the batch through closeout.
 
 ## Lead decision
 

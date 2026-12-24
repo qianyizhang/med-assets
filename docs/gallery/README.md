@@ -11,7 +11,7 @@ Anatomy Gallery brings the maintained public views of med-assets into one Site. 
 
 The [gallery-wide design guide](design.md) owns navigation, view choice and presentation across these surfaces. Asset packages own their exports and credits. Reviews own evidence and decisions. Each surface links back to the identified record.
 
-Use the [glossary](../../GLOSSARY.md#gallery-and-surfaces) for canonical names. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records implemented destinations and retained external viewers. The [route guide](routes-and-api.md#legacy-page-handoffs) owns page compatibility and the [campaign](../../records/campaigns/anatomy-gallery-consolidation.md) records completion and follow-up work.
+Use the [glossary](../../GLOSSARY.md#gallery-and-surfaces) for canonical names. The [collection ledger](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records implemented destinations and retained external viewers. The [route guide](routes-and-api.md#legacy-page-handoffs) owns page compatibility and the [campaign](../../records/campaigns/anatomy-gallery-consolidation.md) records completion and follow-up work.
 
 ## Site and media governance
 
@@ -44,7 +44,7 @@ Build and serve the [ordinary Site locally](../../sites/anatomy-gallery/README.m
 
 ## Milestones
 
-The published Gallery includes both adrenal journeys. The [release readback](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) exercised the s1233 journey through all four surfaces. The s1233 lesson and revision comparison support shareable versioned views and WebP export. The BodyParts3D family opens its exact source review and keeps a return path to the selected family. The [routes and API](routes-and-api.md) describe the compatibility bookmarks. Existing Blender renders, sections and photographs keep their original evidence bindings.
+The published Gallery includes both adrenal journeys. The [release readback](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) exercised the s1233 journey through all four surfaces. The s1233 lesson and revision comparison support shareable versioned views and WebP export. The BodyParts3D family opens its exact source review and keeps a return path to the selected family. The [routes and API](routes-and-api.md) describe the compatibility bookmarks. Existing Blender renders, sections and photographs keep their original evidence bindings.
 
 General two-model comparison and author adoption of a newer lesson revision are product requirements. Schedule them with the first collection that needs them. The [route contract](routes-and-api.md) identifies the authored journeys available today.
 

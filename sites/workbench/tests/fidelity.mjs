@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {build} from 'vite';
 import comparisons from './comparisons.json' with {type:'json'};
-const heartStudy = process.argv.includes('--cardiac');
+
 const {chromium}=await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
 const [url,out]=process.argv.slice(2);
 assert.equal(new URL(url).hostname,'127.0.0.1');
@@ -15,12 +15,12 @@ const session=await (await fetch(new URL('/api/session',url))).json();
 assert.equal(manifest.fidelity,3);
 assert.equal(session.writable,false);
 assert.equal(manifest.schemaVersion, 2, 'Comparison controls require a v2 study');
-assert.equal(session.volumetric, heartStudy ? guided.cardiac : guided.combined);
+assert.equal(session.volumetric, guided.cardiac);
 assert.equal(session.player,manifest.renderer);
 // Serve only to this Playwright page. Production builds have no diagnostic entry or endpoint.
 const [bundle] = await build({
-  configFile:join(import.meta.dirname,'../app/vite.config.js'),
-  logLevel:'error',
+  configFile:join(import.meta.dirname,'../guides/vite.config.js'),
+  mode:'diagnostics', logLevel:'error',
   build:{write:false,lib:{entry:join(import.meta.dirname,'scan-comparison.js'),formats:['es'],fileName:'comparison'}},
 });
 const marker=bundle.output.find(item=>item.fileName==='assets/fidelity-renderer.txt');
@@ -57,7 +57,7 @@ try {
     assert.equal(await page.getByRole('button',{name:'GPU benchmark'}).count(),0);
     if(i<2){
       const entry=comparisons.fullSectorOpenings[id];
-      const expected=heartStudy && i===0 ? comparisons.fourChamber : entry.images;
+      const expected=i===0 ? comparisons.fourChamber : entry.images;
       const region=manifest.regions.find(item=>item.id===preset.regionId);
       const result=await page.evaluate(async args=>{
         const {compare}=await import('/scan-comparison.js');

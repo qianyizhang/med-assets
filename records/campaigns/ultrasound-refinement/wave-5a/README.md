@@ -5,7 +5,7 @@ candidate, packed manifest, inventory changes and strict check. Of 220 standalon
 slots, 215 had exact AssetKit pins and five had procedural exceptions. No structural
 gaps or unreviewed pinned tasks remained. One pin required a quality exception.
 
-The [baseline survey](../wave-5-survey.json) covered 8,971 rows. All 175 changed
+The [baseline survey](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/campaigns/ultrasound-refinement/wave-5-survey.json) covered 8,971 rows. All 175 changed
 adjudicated rows were standalone uses. The packed check verified 8,008 player
 files and preserved all 4,794 Worked routes. The [checkpoint history](https://github.com/qianyizhang/med-assets/blob/46a2ccdececaa5dd943b8c880361efb4645634e7/records/campaigns/ultrasound-refinement/wave-5a/README.md)
 records the intermediate seals, trials, reviewer findings and measurements.

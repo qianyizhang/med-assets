@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 GALLERY_NODE_TESTS = (
     'sites/anatomy-gallery/app/tests/*.test.mjs',
     'sites/anatomy-gallery/tools/pack_gallery.test.mjs',
-    'sites/anatomy-gallery/tools/worked_delivery.test.mjs',
     'packages/ultrasound-runtime/mesh-slicer.test.mjs',
     'packages/ultrasound-runtime/volumetric.test.mjs',
     'packages/ultrasound-runtime/fidelity-codec.test.mjs',
@@ -195,7 +194,7 @@ def check_workbench(root):
     subprocess.run(['npm', '--offline', 'test', '--workspace', '@med-assets/contracts'], cwd=root, check=True)
     subprocess.run(['node', '--test', 'sites/workbench/tests/guides.test.mjs',
                     'sites/workbench/tests/regional-scan.test.mjs'], cwd=root, check=True)
-    for script in ('workbench:check', 'workbench:build', 'guides:build'):
+    for script in ('workbench:check', 'workbench:build'):
         subprocess.run(['npm', '--offline', 'run', script], cwd=root, check=True)
     raster = 'experiments/ultrasound-sweep/volumetric/test_raster.py'
     subprocess.run(['uv', 'run', '--offline', '--script', raster], cwd=root, check=True)
@@ -211,17 +210,14 @@ def offline(root):
     check_backup_stage(root, blobs=False)
     check_asset_recoveries(root)
     subprocess.run([sys.executable, 'tools/format_governance.py'], cwd=root, check=True)
-    # Frozen Library assessments still depend on canonical chapter bindings.
-    # Never downgrade the check when an input is missing.
-    subprocess.run([sys.executable, '-m', 'assetkit.ultrasound.chapter_survey', '--repo', str(root),
-                    'gate-metadata', '--canonical-worked'], cwd=root, check=True)
+    subprocess.run([sys.executable, '-m', 'assetkit.ultrasound.gallery'], cwd=root, check=True)
     count = sum(run_suite(path) for path in suites)
     check_workbench(root)
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
-    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; review deck, Workbench type check and build, regional scan, guide catalog and build, native raster tests; accepted teaching, '
-          f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; regional selection and canonical Library metadata; '
+    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; review deck, Workbench type check and build, regional scan, guide catalog and shared build, native raster tests; accepted teaching, '
+          f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; regional selection and Library geometry and reviewed uses; '
           f'backup-stage ledger; {len(pointers)} LFS pointer identities and indexed repository hygiene.',
           flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '

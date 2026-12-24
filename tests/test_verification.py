@@ -86,8 +86,7 @@ class VerificationTests(unittest.TestCase):
         def run_fixture(command, **kwargs):
             if command[:2] == [sys.executable, '-m']:
                 self.assertEqual(command, [
-                    sys.executable, '-m', 'assetkit.ultrasound.chapter_survey',
-                    '--repo', str(self.root), 'gate-metadata', '--canonical-worked',
+                    sys.executable, '-m', 'assetkit.ultrasound.gallery',
                 ])
                 self.assertEqual(kwargs['cwd'], self.root)
                 self.assertTrue(kwargs['check'])

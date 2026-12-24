@@ -34,7 +34,7 @@ POSE_RUNTIME_SUCCESSORS = {
         "5e21e4eceb2f4bc5e875608e451f3dcd6ec033db025ead2dfb598e5cddeff05e",
     ),
 }
-CAMPAIGN_LOCK = "records/campaigns/ultrasound-refinement/wave-5-metadata.json"
+LIBRARY_SELECTION = "reviews/ultrasound/library.json"
 DESCRIPTOR = "abdomen-tours.js"
 ANATOMY_FIELDS = frozenset({"meshPaths", "meshSha256", "sceneAssets"})
 MESH_ROUTE = re.compile(r"geometry/([0-9a-f]{64})\.mesh")
@@ -68,8 +68,8 @@ class SweepLoadBudgets(AssetModel):
 
     @classmethod
     def read(cls, repo: Path, *, required: bool = False) -> SweepLoadBudgets | None:
-        campaign = (repo / CAMPAIGN_LOCK).is_file()
-        path = repo_file(repo, RECORD, exists=required or campaign)
+        selected = (repo / LIBRARY_SELECTION).is_file()
+        path = repo_file(repo, RECORD, exists=required or selected)
         if not path.exists():
             return None
         raw = path.read_bytes()

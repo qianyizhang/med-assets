@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from hashlib import sha256
 from pathlib import Path
 
-APP_DIST = Path(__file__).resolve().parent / "app/dist"
+APP_DIST = Path(__file__).resolve().parent / "guides/dist"
 
 
 def files_under(directory: Path) -> dict[str, bytes]:
@@ -25,9 +25,12 @@ def file_hashes(files: Mapping[str, bytes]) -> dict[str, str]:
 def compiled_app(distribution: Path) -> dict[str, bytes]:
     app = files_under(distribution)
     receipt = app.pop(".bundle-sha256.json", None)
-    if "index.html" not in app or not receipt:
+    if not {"index.html", "scanner/index.html"} <= app.keys() or not receipt:
         raise ValueError("Build the Workbench app before serving")
-    if any(name != "index.html" and not name.startswith("assets/") for name in app):
+    if any(
+        name not in {"index.html", "scanner/index.html"} and not name.startswith("assets/")
+        for name in app
+    ):
         raise ValueError("Unexpected Workbench bundle path outside assets/")
     if json.loads(receipt) != file_hashes(app):
         raise ValueError("The compiled bundle differs from its build receipt")

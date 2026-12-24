@@ -17,7 +17,7 @@ The packer removes 265 meshes, 25 materials, 898 accessors and 898 buffer views 
 
 Git retains the recipe and evidence digests. Regenerate the static r01 input and r02 candidate in scratch before repeating the paired checks below.
 
-The result supports [AG-GAL-020's separate local Gallery adoption](../../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md). The trial establishes packaging parity. The clinical and geometric limits from the [r01 review](../2026-10-30-native-visibility-r01/README.md) apply to both files.
+The result supports [AG-GAL-020's separate local Gallery adoption](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md). The trial establishes packaging parity. The clinical and geometric limits from the [r01 review](../2026-10-30-native-visibility-r01/README.md) apply to both files.
 
 ## Repeat the paired import and pixel checks
 

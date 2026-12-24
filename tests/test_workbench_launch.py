@@ -26,7 +26,7 @@ class ScannerTest(unittest.TestCase):
         self.assertIs(app.volume, volume)
         selected.assert_called_once_with(ROOT / "study")
         assets.assert_called_once_with(launch.APP_DIST, ROOT / "inputs" / launch.VIEWER, volume)
-        self.assertEqual(route, "#/volumetric?view=" + launch.CHAMBER)
+        self.assertEqual(route, "scanner/#/volumetric?view=" + launch.CHAMBER)
 
     def test_experiment_is_explicit_and_read_only(self):
         with (
@@ -36,7 +36,7 @@ class ScannerTest(unittest.TestCase):
         ):
             app, route = launch.prepare(ROOT, ROOT / "experiment")
         self.assertIs(app.volume, bundle.return_value)
-        self.assertEqual(route, "#/volumetric")
+        self.assertEqual(route, "scanner/#/volumetric")
         selected.assert_not_called()
 
     def test_check_and_invalid_port_never_serve(self):

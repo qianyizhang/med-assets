@@ -24,6 +24,24 @@ rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 | --- | --- |
 | Which compatibility paths were retired? | [Gallery links, Workbench frames and Worked verification](../campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
 | Should imported atlases move? | [Keep the original paths](../campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
-| Which Gallery journeys, bookmarks and downloads survived migration? | [Gallery closeout](../campaigns/anatomy-gallery-consolidation.md#delivery-decisions) and [collection ledger](items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) |
+| Which Gallery journeys, bookmarks and downloads survived migration? | [Gallery closeout](../campaigns/anatomy-gallery-consolidation.md#delivery-decisions) and [collection ledger](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) |
 | Which teaching tasks and models share a source? | [Lesson and model overlap](../campaigns/organ-and-lesson-overlaps.md), [asset reconciliation](../campaigns/asset-reconciliation-wave-2.md) and [teaching review](../campaigns/teaching-asset-review.md#outcome--2026-11-22) |
-| What changed in tooling, storage and recovery? | [AssetKit](../campaigns/asset-toolkit.md), [compaction results](../campaigns/repository-compaction.md#local-slice-results) and [body placement](items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) |
+| What changed in tooling, storage and recovery? | [AssetKit](../campaigns/asset-toolkit.md), [compaction results](../campaigns/repository-compaction.md#local-slice-results) and [body placement](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) |
+
+## Closed decisions
+
+Open an ID for the original acceptance record at `929a0796`. The [current scorecard](../campaigns/teaching-asset-review/current-coverage.md) governs later teaching decisions.
+
+| Record | Outcome |
+| --- | --- |
+| [AG-ATL-001](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-ATL-001-rehome-imported-atlases.md) | Keep imported atlas paths. Regrouping saved no payload bytes. |
+| [AG-GAL-013](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md) | Reconciled Gallery coverage, assigned collection owners and documented retired and retained routes. |
+| [AG-GAL-016](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-016-integrate-retained-teaching.md) | Integrated retained teaching stops and preserved their route, download and evidence contracts. |
+| [AG-GAL-020](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md) | Selected the static heart exterior r02 for its opaque exterior task. Keep its source and exact download. |
+| [AG-GAL-022](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-022-complete-form-assessments.md) | Recorded task-specific ovary and esophagus assessments with neutral-material reimports and matched views. |
+| [AG-GAL-023](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-023-adopt-bronchial-distal-sampling.md) | Adopted distal sampling r14 for tracing the first bronchial fork. The review concerns that task alone. |
+| [AG-GAL-025](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-025-assess-next-teaching-cohort.md) | Scored three localization tasks. Close-up form evidence remained a separate question. |
+| [AG-GAL-036](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-036-gallery-packed-release.md) | Delivered Gallery v14 with immutable packs and independent restore. The frozen v10 rehearsal remains a historical rollback. |
+| [RGC-007](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) | Shared abdomen and neck torsos by subject. Applied qualified HRA posture transforms per use and kept distinct contact surfaces when the shared shell failed. |
+| [RGC-010](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-010-retire-compatibility-paths.md) | Retired superseded Gallery aliases and review paths. Preserved explicit frame IDs and exact chapter evidence. |
+| [TAQ-010](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/TAQ-010-refine-teaching-risks.md) | Refined ten learner views. The lymph node metadata conflict and other evidence limits remain in the exact-export decisions. |

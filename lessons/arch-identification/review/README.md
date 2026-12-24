@@ -69,4 +69,4 @@ Original images are linked, not copied. Other V1/V2 renders remain in the worker
 evidence directory; the capture recipe and hashes retain their identities.
 No model, historical receipt, global ledger, workflow or security setting changed.
 
-The standalone journey passed in disposable Chrome on 2026-11-21, including both orientations, keyboard travel, 320 px layout and image fallback. The [Gallery delivery record](../../../records/work-items/items/AG-GAL-016-integrate-retained-teaching.md#dental-arch-identification) links that check and the separate Gallery verification.
+The standalone journey passed in disposable Chrome on 2026-11-21, including both orientations, keyboard travel, 320 px layout and image fallback. The [Gallery delivery record](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-016-integrate-retained-teaching.md#dental-arch-identification) links that check and the separate Gallery verification.

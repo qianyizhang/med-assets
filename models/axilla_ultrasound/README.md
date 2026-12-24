@@ -72,4 +72,4 @@ Replay with the pinned HRA skin and study Python using `python models/axilla_ult
 
 ## Shared torso and arm pose
 
-The axilla selects the [shared native HRA torso](../breast_ultrasound/recipes/torso-shared-r01/rebuild.py) and its reviewed arm-abduction pose. The mesh and its vertex-indexed weights belong to the breast ultrasound package. The 49 saved probe apertures remain within the 0.20 mm limit. See [RGC-007](../../records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) for the review and the native-frame pivot.
+The axilla selects the [shared native HRA torso](../breast_ultrasound/recipes/torso-shared-r01/rebuild.py) and its reviewed arm-abduction pose. The mesh and its vertex-indexed weights belong to the breast ultrasound package. The 49 saved probe apertures remain within the 0.20 mm limit. See [RGC-007](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) for the review and the native-frame pivot.

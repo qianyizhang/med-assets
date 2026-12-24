@@ -4,33 +4,30 @@
 
 ## Open a prepared Workbench on macOS
 
-From the repository root, use [the supported runtimes](../../README.md#local-checkout). Build both interfaces with Node 24, then run each in its own terminal if the installed jobs are stopped.
+From the repository root use [Node 24 and the locked environment](../../README.md#local-checkout). If the installed service is stopped, run
 
 ```sh
-npm run guides:build
 npm run workbench:build
 sites/workbench/workbench guides --check
-sites/workbench/workbench scanner --check
 sites/workbench/workbench guides
-sites/workbench/workbench scanner --no-open
 ```
 
-Open [Guides](http://127.0.0.1:8866/) or [Scanner](http://127.0.0.1:58026/#/volumetric?view=pregnancy-mid-normal--four-chamber). Double-click [launch.command](launch.command) for Scanner on a free port. Both servers are read-only. Use Control–C to stop a foreground session.
+Open [Guides](http://127.0.0.1:8866/) or [Scanner](http://127.0.0.1:8866/scanner/). Both screens share one read-only server and compiled bundle. Control–C stops a foreground server. Use [launch.command](launch.command) for a separate Scanner session on a free port.
 
 ## Prepare a guided study
 
-Both launchers use `$WORKBENCH_DATA/v1`, defaulting to `.local/ultrasound/v1`. Pass `--data` for the exact folder containing [the four input directories](guides/README.md#build-and-serve). Only authorized local users can supply clinical media. Keep private packages and their checksums outside Git. Use a fresh output path for each command.
+Both screens use `$WORKBENCH_DATA/v1`, defaulting to `.local/ultrasound/v1`. Pass `--data` for the exact folder containing [the four input directories](guides/README.md#build-and-serve). Only authorized local users can supply clinical media. Keep private packages and their checksums outside Git. Use a fresh output path for each command.
 
 ```sh
 WB=sites/workbench/workbench
 "$WB" recovery pack .local/ultrasound/v1 "$NEW_ZIP"
 # Supply the digest recorded at creation, independently of the file under test.
 "$WB" recovery restore "$NEW_ZIP" "$SHA256" "$RESTORED/v1"
-"$WB" guides --data "$RESTORED/v1" --build "$RESTORED/v1/builds/guides" --check
-"$WB" scanner --data "$RESTORED/v1" --build "$RESTORED/v1/builds/scanner" --check
+"$WB" guides --data "$RESTORED/v1" --build "$RESTORED/v1/builds" --check
+"$WB" scanner --data "$RESTORED/v1" --build "$RESTORED/v1/builds" --check
 ```
 
-The package contains the registered v2 study, companion valve control, selected references, locked viewer and both compiled interfaces. The matching checkout and Python environment supply the verifier and loopback servers. [Recovery](recovery.py) checks archive identity before extraction and all selections before installing. An edited study cannot replace the default selection through this command.
+The package contains the registered v2 study, companion valve control, selected references, locked viewer and the shared compiled interface. The matching checkout and Python environment supply the verifier and loopback server. [Recovery](recovery.py) checks archive identity before extraction and all selections before installing. An edited study cannot replace the default selection through this command.
 
 ## Regional scanner
 
@@ -40,24 +37,14 @@ Use the same `--study` override for sealed v1 saved scans. Motion requires a v2 
 
 ## Check both launchers
 
-With Chrome and Playwright configured via `MODEL_SURVEY_BROWSER` and `MODEL_SURVEY_PLAYWRIGHT_MODULE`, run `node sites/workbench/tests/prepared.mjs`. It starts temporary servers and checks both registered sweeps. For matched frequency crops and GPU timings, run `node sites/workbench/tests/fidelity.mjs http://127.0.0.1:58026/ "$FRESH_OUTPUT" --cardiac`. Keep local diagnostics out of the teaching UI.
-
-## Read-only qualification
-
-The old qualification dashboard, browser writes and candidate forks are retired. Use [the CLI](qualification.py) only for historical reports. Set `INPUTS` and `BASELINE` to the original prepared inputs and adopted installation for that report. Historical checks do not qualify the current study.
-
-## Find unresolved checks
-
-Use `--view` for one Protocol View and `--gate` for one gate. The report evaluates the full snapshot first. Filtering keeps the snapshot and selected capture identities. JSON is the default. CSV includes one row per check.
+With Chrome and Playwright configured via `MODEL_SURVEY_BROWSER` and `MODEL_SURVEY_PLAYWRIGHT_MODULE`, run these checks in the repository root. Supply a sealed cardiac study as the optional argument for saved-scan replay. The second command uses the running service.
 
 ```sh
-WB=sites/workbench/workbench
-"$WB" qualification report --list-checks --gate G6
-"$WB" qualification report --inputs "$INPUTS" --baseline "$BASELINE" --only-blocking --csv
-"$WB" qualification report --inputs "$INPUTS" --baseline "$BASELINE" --view carotid-normal--right-cca-gray --gate G6 --strict
+node sites/workbench/tests/prepared.mjs .local/ultrasound/replay/cardiac
+node sites/workbench/tests/fidelity.mjs http://127.0.0.1:8866/scanner/ "$FRESH_OUTPUT"
 ```
 
-With `--strict`, unresolved selected checks exit 1 after printing the report. Passing, exempt and inapplicable checks do not block. Invalid requests exit 2.
+The first check compares registered sweeps on both screens and verifies isolation of the trial session. The second runs frequency comparisons and GPU timing in the test page. For historical qualification reports and preparation commands, use [the prior checkout](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/sites/workbench/README.md#read-only-qualification).
 
 ## Development
 
@@ -81,4 +68,4 @@ With the browser environment above, `sites/workbench/workbench check` exercises 
 
 Coverage opens each canonical Worked visit at its registered frame and labels held chapters as ordinary playback at their saved frames. The standalone scope rows link to any duplex and cardiac indexes included in the canonical release. The [Wave 5B closeout ledger](../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) records the inherited use and hold scopes.
 
-See the [Worked slicer](../../experiments/ultrasound-sweep/worked_slicer/README.md) for assembly and verification.
+The snapshot serves its own recorded checkpoint. The [Library selection](../../reviews/ultrasound/README.md) independently binds model uses to their reviewed geometry. Rebuilding historical tours requires the source revision recorded with that release.

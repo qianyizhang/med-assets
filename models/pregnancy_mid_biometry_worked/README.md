@@ -1,6 +1,6 @@
 # Twenty-week worked biometry and limb ports
 
-The [mid-trimester biometry and landmark fragments](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-biometry/README.md) use 29 exact exports in the authored 20-week maternal frame. The [AssetKit record](asset.record.json) pins each export and its source. The fetal-local points are mapped once to the maternal RAS origin `[-31, 35, 94] mm` with the orthonormalized axes from the frozen worked sampler. The packed exports use 1.5 mm per scene unit.
+The [mid-trimester biometry and landmark fragments](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-biometry/README.md) use 29 exact exports in the authored 20-week maternal frame. The [AssetKit record](asset.record.json) pins each export and its source. The fetal-local points are mapped once to the maternal RAS origin `[-31, 35, 94] mm` with the orthonormalized axes from the frozen worked sampler. The packed exports use 1.5 mm per scene unit.
 
 | Surfaces | Construction |
 | --- | --- |
@@ -10,7 +10,7 @@ The [mid-trimester biometry and landmark fragments](../../experiments/ultrasound
 | Paired distal shafts | Separate closed shafts at the source's ±1.55 mm lateral offsets, restricted to the authored field. Each export contains the pair for one limb. |
 | Hands and feet | The native donor triangles are split by fetal laterality. The Worked left-foot variant replaces one folded toe fan with its oriented boundary triangle. |
 
-The local toe repair removed one vertex and replaced its three incident faces with one. All retained vertex positions and faces outside the patch are identical. The accepted standalone donor and Worked right foot retain their exact bytes. The [repair verifier](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-biometry/verify_foot_repair.py) checks for zero intersections and a worst contour p95 of 0.094 mm across the saved and neighboring cuts.
+The local toe repair removed one vertex and replaced its three incident faces with one. All retained vertex positions and faces outside the patch are identical. The accepted standalone donor and Worked right foot retain their exact bytes. The [repair verifier](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-biometry/verify_foot_repair.py) checks for zero intersections and a worst contour p95 of 0.094 mm across the saved and neighboring cuts.
 
 Native placental and maternal shapes stay in their original frame. The local measurement surfaces are schematic and support the named saved exercise. The shared native fetal surface remains available in orientation chapters.
 

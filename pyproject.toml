@@ -42,7 +42,6 @@ target-version = "py312"
 line-length = 100
 extend-exclude = [
   ".artifacts", "node_modules", "sites/anatomy-gallery",
-  "sites/workbench/build.py", "sites/workbench/ultrasound",
 ]
 
 [tool.ruff.lint]
@@ -100,11 +99,6 @@ include = [
 include = ["experiments/ultrasound-sweep/volumetric"]
 [tool.ty.overrides.analysis]
 allowed-unresolved-imports = ["numpy", "PIL", "scipy.**", "skimage.measure", "trimesh.**"]
-
-[[tool.ty.overrides]]
-include = ["sites/workbench/ultrasound/compare_renders.py"]
-[tool.ty.overrides.analysis]
-allowed-unresolved-imports = ["PIL"]
 
 # Blender and the scientific recipe runtimes provide these external libraries.
 [[tool.ty.overrides]]

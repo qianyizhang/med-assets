@@ -10,8 +10,8 @@ from pathlib import Path
 from med_assets.artifacts import repo_file, source_path, verify_bytes
 from med_assets.viewer import VIEWER, viewer_lock
 from sites.workbench.frontend_bundle import APP_DIST, compiled_app
-from sites.workbench.guides.__main__ import HERE, mount, read, selected_sources
-from sites.workbench.regional_player import REPO, SELECTION, player_assets, selected_study
+from sites.workbench.guides.__main__ import mount, read, selected_sources
+from sites.workbench.regional_player import REPO, SELECTION, selected_study
 
 CATALOG = "lessons/ultrasound-anatomy/protocol-views/references.json"
 
@@ -25,15 +25,12 @@ def members(data: Path, builds: Path | None = None):
     inputs = data / "inputs"
     study = data / "study"
     volume = selected_study(study)
-    guides = builds / "guides" if builds else HERE / "dist"
-    scanner = builds / "scanner" if builds else APP_DIST
-    mount(guides, inputs, study, data / "filling", data / "media")
-    player_assets(scanner, inputs / VIEWER, volume)
+    dist = builds or APP_DIST
+    mount(dist, inputs, study, data / "filling", data / "media")
     for name in ("manifest.json", *volume.claims):
         yield "study/" + name, repo_file(study, name)
-    for name, dist in (("guides", guides), ("scanner", scanner)):
-        for path in (".bundle-sha256.json", *compiled_app(dist)):
-            yield f"builds/{name}/{path}", repo_file(dist, path)
+    for path in (".bundle-sha256.json", *compiled_app(dist)):
+        yield f"builds/{path}", repo_file(dist, path)
     for item in viewer_lock(REPO)["resources"]:
         file = repo_file(inputs / VIEWER, item["path"])
         verify_bytes(file.read_bytes(), item)

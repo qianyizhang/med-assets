@@ -6,7 +6,7 @@ const headers = {
   'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff',
 };
 
-export function createGalleryDelivery(publicIndex, ownerCanEdit, release, playerFiles = {}, packed) {
+export function createGalleryDelivery(publicIndex, ownerCanEdit, release, packed) {
   const readPublic = packed
     ? (request, bucket, asset) => readAsset(request, bucket, asset, memberSlice(packed, asset), true)
     : readAsset;
@@ -31,12 +31,6 @@ export function createGalleryDelivery(publicIndex, ownerCanEdit, release, player
       }
       if (url.pathname === '/rubric') return Response.redirect(new URL('/#/rubric', url), 302);
       return new Response(request.method === 'HEAD' ? null : JSON.stringify(release.studies), { headers });
-    }
-    if (url.pathname.startsWith('/ultrasound-player/')) {
-      const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
-      const file = packed ? resources.get(url.pathname) : playerFiles[path];
-      if (!file) return new Response(null, { status: 404 });
-      return readPublic(request, env.BUCKET, file);
     }
     const resource = resources.get(url.pathname);
     if (!resource || resource.indexed) return serveAsset(request, env);

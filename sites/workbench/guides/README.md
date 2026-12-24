@@ -76,7 +76,7 @@ needs the registered data described below. Keep these inputs outside Git.
 ```sh
 npm ci --ignore-scripts
 uv sync --locked
-npm run guides:build
+npm run workbench:build
 ```
 
 For an [installed local Workbench](../README.md#open-a-prepared-workbench-on-macos), run `sites/workbench/workbench guides`. Both screens use the same [v1 installation](../README.md#prepare-a-guided-study). For a separate guide installation, use the following layout.

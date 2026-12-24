@@ -589,14 +589,14 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
 
 
 def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(monkeypatch):
-    selections = _read(SITE / "app/src/content/gallery/library-packages.json")["workedAnatomy"]
     registry = Workspace.load(REPO).registry
-    study = REPO / "experiments/ultrasound-sweep"
-    models = library.worked_library(REPO, registry, study, selections)
     admitted = gate.read_library_admission(REPO, registry).paths
+    admission = {p: row.to_dict() for p, row in admitted.items()}
+    models = library.library_metadata(REPO, registry, admission)["workedAssets"]
     assert len({m["asset"] for m in models.values()}) == 9
     assert len({(m["asset"], m["revision"]) for m in models.values()}) == 11
     assert len(models) == 33
+    assert sum(len(m["workedUses"]) for m in models.values()) == 80
     shared = {
         "anatomy:authored:nuchal-translucency@r01:fetal-profile": "anatomy:authored:pregnancy-first@r01:fetus",
         "anatomy:authored:s1233-renal-obstruction@renal-r01:kidney-cortex-shell": "anatomy:s1233:kidney-right@r01:kidney-right",
@@ -609,8 +609,15 @@ def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(
         assert path.ref and path.ref.key == shared.get(key, key)
         assert path.sha256 == model["sha256"] and path.bytes == model["bytes"]
         assert any(reader.route.endswith("/" + model["revision"]) for reader in path.readers)
-        assert all(
-            use["url"].startswith("/ultrasound-player/worked/tours/") for use in model["workedUses"]
+        assert all("url" not in use for use in model["workedUses"])
+        for use in model["workedUses"]:
+            figure = use["review"]["figure"]
+            assert figure["url"].startswith(f"/review-evidence/{figure['sha256']}/")
+    assert len(library.library_metadata(REPO, registry, admission)["assets"]) == 126
+    with pytest.raises(ValueError, match="Changed Library geometry"):
+        path = next(iter(models.values()))["path"]
+        library.library_metadata(
+            REPO, registry, {**admission, path: {**admission[path], "sha256": "0" * 64}}
         )
 
     validate = library.validate_reviews
@@ -622,6 +629,4 @@ def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(
 
     monkeypatch.setattr(library, "validate_reviews", stale)
     with pytest.raises(ValueError, match="Stale worked Library assessment"):
-        library.worked_library(
-            REPO, registry, study, {"atrioventricular-leaflets-wave-4b": ["r01"]}
-        )
+        library.library_metadata(REPO, registry, admission)

@@ -55,24 +55,6 @@ test('a selected release combines pin-verified reads while leaving public listin
     localDelivery: { assets: [model], receipts: [{ ...receipt, bytes: undefined }] } }), /verified identity/);
 });
 
-test('a worked-exam directory resolves only an indexed, digest-bound index', async () => {
-  const directory = '/ultrasound-player/worked/tours/';
-  const handle = createGalleryDelivery({ assets: [] }, () => false, { resources: [], studies: {} }, {
-    [directory + 'index.html']: { ...make('index.html', 'text/html'), name: 'index.html', inline: true },
-  });
-  const request = path => new Request('https://fixture.test' + path);
-  const env = { BUCKET: {
-    head: async key => {
-      assert.equal(key, 'assets/sha256/' + sha256);
-      return { size: expected.length, customMetadata: { sha256 } };
-    },
-    get: async () => ({ body: expected }),
-  } };
-  assert.deepEqual(Buffer.from(await (await handle(request(directory), env)).arrayBuffer()), expected);
-  assert.equal((await handle(request(directory), {})).status, 503);
-  assert.equal((await handle(request(directory + 'absent/'), env)).status, 404);
-});
-
 test('packed aliases share a single member and an out-of-bounds slice fails before storage', async () => {
   const alias = { ...older, name: 'alias.glb' };
   const index = { assets: [older, alias] };
@@ -82,7 +64,7 @@ test('packed aliases share a single member and an out-of-bounds slice fails befo
     members: { [sha256]: { pack: sha256, offset: 0, bytes: older.bytes } },
     packs: { [sha256]: { bytes: older.bytes } },
   };
-  const handle = createGalleryDelivery(index, () => true, { studies: {} }, undefined, packed);
+  const handle = createGalleryDelivery(index, () => true, { studies: {} }, packed);
   const request = (url, method) => new Request('https://fixture.test' + url, { method });
   const get = async (key, { range }) => {
     assert.equal(key, 'assets/sha256/' + sha256);

@@ -30,10 +30,10 @@ Procedural exceptions cover diffuse layers or interfaces, acoustic effects, sign
 
 ## Inventory replay and checks
 
-The [frozen study ledger](../../records/campaigns/ultrasound-refinement/README.md) describes the old denominator and exceptions. Run the gate from the repository root. It checks the canonical chapter bindings even when a closeout record goes missing.
+The [frozen study ledger](../../records/campaigns/ultrasound-refinement/README.md) describes the old denominator and exceptions. The [Library check](../../reviews/ultrasound/README.md) verifies admitted meshes and reviewed chapter identities directly. Run from the repository root.
 
 ```sh
-uv run python -m assetkit.ultrasound.chapter_survey --repo . gate-metadata --canonical-worked
+uv run python -m assetkit.ultrasound.gallery
 uv run python tools/verify.py offline
 ```
 
@@ -48,7 +48,7 @@ For the original CSV and playback rehearsal see the [historical instructions](ht
 | **3. Project-authored modeled stages** | Deterministic multi-port meshes for gestational stages where no stage-calibrated patient CT/atlas exists (`7`, `12`, `20`, `32` weeks). | `models/pregnancy_{early,first,mid,late}_ultrasound/` + field recipes in `experiments/ultrasound-sweep/{build_early_pregnancy,pregnancy_anatomy,gestational_anatomy}.py` | **AssetKit** (`authored-sweep` frame + replayable recipes + scoped companion reviews). |
 | **4. Clinical pathology & internal anatomy** | Replayable Blender/Python teaching geometry based on governed normal CT and HRA exports. The worked tours disclose the authored anatomy and the limits of the comparison. | Dedicated multi-part packages under `models/` + scoped `cases/*/consumer.json` companion bindings | **AssetKit** (`sourceIds` pinning the governed normal base + independent 4-axis review). |
 | **5. Worked-case analytic exercises & acquisition states** | Live JS analytic raycasters (`tissue(...)` ellipsoids/tubes), Doppler gates, M-mode, calipers, limited-window retries, and clinical reports across 32 visits (410 chapters). | `experiments/ultrasound-sweep/cases/{organs,vascular,pregnancy,echo}/` (`cases.json`, `playable-*.js`, `consumer.json`) | Wave 5 migrates legacy structural primitives to AssetKit. Lesson recipes own acquisition, scoped signals, calipers and reports. The case, geometry and tour checks verify playback. |
-| **6. Acquired comparisons and Gallery playback packs** | Licensed media, 28 frozen sweep archives, and a worked-exam layer with two digest-bound archives. | [Standalone packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md). | **Gallery delivery and retention** through `ultrasound_discovery.py`, `ultrasound_worked.py` and the Gallery Worker manifest. |
+| **6. Acquired comparisons and Gallery playback packs** | Licensed media, 28 frozen sweep archives, and a worked-exam layer with three digest-bound archives. | [Standalone packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md). | **Gallery delivery and retention** through `ultrasound_discovery.py`, `ultrasound_worked.py` and the Gallery Worker manifest. |
 
 ## Held and deferred 3D tasks
 

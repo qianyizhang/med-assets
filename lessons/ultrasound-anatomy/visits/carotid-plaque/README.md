@@ -15,7 +15,7 @@ The separate right distal cervical ICA at Z 1548.31 mm supplies a farther PW spe
 
 ## Replay
 
-Use the [shared carotid authoring frame](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid_base.py), the verified 5C-2 local bundle and its pinned native extraction. Use repository Python 3.12 with NumPy, SciPy, scikit-image and Pillow. Add the directories to `PYTHONPATH` in the shown order. Use a fresh bundle for comparison evidence.
+Use the [shared carotid authoring frame](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid_base.py), the verified 5C-2 local bundle and its pinned native extraction. Use repository Python 3.12 with NumPy, SciPy, scikit-image and Pillow. Add the directories to `PYTHONPATH` in the shown order. Use a fresh bundle for comparison evidence.
 
 ```sh
 study=experiments/ultrasound-sweep

@@ -111,6 +111,8 @@ class PlayerHandler[T: Player](BaseHTTPRequestHandler):
             return
         try:
             name = unquote(urlsplit(self.path).path).removeprefix("/") or "index.html"
+            if name == "scanner/":
+                name = "scanner/index.html"
             mime, raw = self.workbench.resource(name)
         except (KeyError, OSError):
             self.send_error(404)

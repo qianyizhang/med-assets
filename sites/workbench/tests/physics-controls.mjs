@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with {type:'json'};
-import registered from '../../../packages/ultrasound-runtime/regional/consolidated.json' with {type:'json'};
+import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'};
 
 const [url, out] = process.argv.slice(2);
 assert.equal(new URL(url).protocol, 'http:');
@@ -18,7 +17,7 @@ async function get(path) {
 const session = JSON.parse(await get('/api/session'));
 const manifest = await get('/api/volumetric');
 assert.equal(session.writable,false);
-assert.equal(session.volumetric,(process.argv[4] === '--cardiac' ? cardiac : registered).bundle);
+assert.equal(session.volumetric,guided.cardiac);
 assert.equal(hash(manifest),session.volumetric);
 const volume = JSON.parse(manifest);
 assert.equal(volume.renderer,session.player);
@@ -43,7 +42,7 @@ try {
   for (const id of ids) {
     const item = views.get(id);
     const route = new URLSearchParams({region:item.regionId,view:id});
-    await page.goto(new URL('/#/volumetric?'+route,url).href);
+    await page.goto(new URL('/scanner/#/volumetric?'+route,url).href);
     const scanner = page.locator(`.volume-scanner[data-preset="${id}"][data-drawn=true]`);
     const patch = page.getByLabel('Lesion / Patch',{exact:true});
     const capture = async (value, arm) => {

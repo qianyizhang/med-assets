@@ -6,7 +6,7 @@ import paths from '../../../packages/ultrasound-runtime/regional/probe-paths.jso
 import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with {type:'json'};
 import consolidated from '../../../packages/ultrasound-runtime/regional/consolidated.json' with {type:'json'};
 
-const heartStudy = process.argv.includes('--cardiac');
+
 const {chromium} = await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
 const [origin] = process.argv.slice(2);
 assert.equal(new URL(origin).protocol,'http:');
@@ -17,7 +17,7 @@ const read = async path => {
   return Buffer.from(await response.arrayBuffer());
 };
 const session = JSON.parse(await read('/api/session'));
-assert.ok([heartStudy ? cardiac.bundle : consolidated.bundle,heartStudy?guided.cardiac:guided.combined].includes(session.volumetric));
+assert.equal(session.volumetric, process.argv.includes('--sealed') ? cardiac.bundle : guided.cardiac);
 assert.equal(session.writable, false);
 const raw = await read('/api/volumetric');
 assert.equal(createHash('sha256').update(raw).digest('hex'),session.volumetric);
@@ -25,7 +25,7 @@ const volume = JSON.parse(raw);
 assert.equal(volume.renderer,session.player);
 // Each digest covers the ordered sequence of hex PNG hashes, with no separators.
 const sequences = {
-  "pregnancy-mid-normal--3vt": heartStudy ? cardiac.chestSequence : "b2e8298359a56d6d05bc69b23c342b7c6fb627c738d03ba36baf1c29dcf066cb",
+  "pregnancy-mid-normal--3vt": cardiac.chestSequence,
   "pregnancy-mid-normal--bladder": "b204d439e0cddacba1553fbd161c2fde0f7631c66a12d09f62aeb482f2ed692f"
 };
 assert.deepEqual(Object.keys(paths.views).sort(),Object.keys(sequences).sort());
@@ -142,7 +142,7 @@ try {
     }
     await button('Saved preset').click();
     assert.equal(await hash(),saved);
-    const group = chest ? (heartStudy ? 'Fetal heart and airway' : 'Arch channels and airway') : 'Bladder, vessels and ilia';
+    const group = chest ? 'Fetal heart and airway' : 'Bladder, vessels and ilia';
     assert.equal(await button('Save candidate').count(),0);
     assert.equal(await position.inputValue(),'0');
     await detail.click();

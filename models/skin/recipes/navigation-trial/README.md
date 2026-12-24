@@ -1,6 +1,6 @@
 # BP3D skin envelope navigation trial
 
-This trial tests whether a smaller whole-body locator preserves the shoulder, hand and foot outlines and their depth cues. It starts from the [exact FJ2810 r01 surface](../../exports/bp3d-envelope-r01/README.md), with [BodyParts3D attribution](../../exports/bp3d-envelope-r01/ATTRIBUTION.md). The [Gallery assessment](../../../../records/work-items/items/AG-GAL-025-assess-next-teaching-cohort.md#skin-envelope-refinement-trial) supplies the teaching task and the two display views. Its subpixel counts motivate the trial.
+This trial tests whether a smaller whole-body locator preserves the shoulder, hand and foot outlines and their depth cues. It starts from the [exact FJ2810 r01 surface](../../exports/bp3d-envelope-r01/README.md), with [BodyParts3D attribution](../../exports/bp3d-envelope-r01/ATTRIBUTION.md). The [Gallery assessment](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-025-assess-next-teaching-cohort.md#skin-envelope-refinement-trial) supplies the teaching task and the two display views. Its subpixel counts motivate the trial.
 
 ## Acceptance set before simplification
 

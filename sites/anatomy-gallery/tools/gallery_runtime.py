@@ -367,45 +367,18 @@ def bind_issued_source_rows(discovery, aliases):
 def prepare_library_inputs(repo, index, teaching, *, planning=False):
     from assetkit.gallery import prepare_library_bindings
     from assetkit.registry import AssetRegistry
-    from assetkit.ultrasound.gallery import REVIEW_ROOT, discovery_metadata
+    from assetkit.ultrasound.gallery import library_metadata
     from med_assets.artifacts import declared_identity
     from med_assets.ultrasound.catalog import encode
 
     teaching.mkdir()
     registry = AssetRegistry.load(repo)
     bindings = prepare_library_bindings(repo, registry=registry, planning=planning)
-    packages = json.loads(
-        (repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json').read_bytes(),
-        object_pairs_hook=unique_keys,
-    )
-    discovery = discovery_metadata(repo, registry, bindings['admission'], packages['workedAnatomy'])
+    discovery = library_metadata(repo, registry, bindings['admission'])
     aliases = json.loads((repo / 'sites/anatomy-gallery/issued-source-rows.json').read_bytes(),
                          object_pairs_hook=unique_keys)
     bind_issued_source_rows(discovery, aliases)
 
-    # Keep the verified package metadata intact for the frozen snapshot.
-    for tour in discovery.pop('tours'):
-        for key in tour['exports']:
-            discovery['assets'][key].setdefault('group', tour['group'])
-    pins = {}
-    for slug in packages['workedAnatomy']:
-        package = repo_file(repo, f'{REVIEW_ROOT}/{slug}/reviews.json')
-        pins[slug] = json.loads(package.read_bytes(), object_pairs_hook=unique_keys)['evidenceSha256']
-    for group in ('assets', 'workedAssets'):
-        for model in discovery[group].values():
-            for use in model.get('workedUses', ()):
-                use.pop('url', None)
-                if review := use.get('review'):
-                    figure = review['figure']
-                    slug = model['reviewSlug']
-                    name = figure['file']
-                    figure.update(path=f'{REVIEW_ROOT}/{slug}/{name}', sha256=pins[slug][name])
-                    digest, size = declared_identity(repo, figure['path'])
-                    if digest != figure['sha256']:
-                        raise ValueError('Changed Library figure: ' + figure['path'])
-                    figure.update(bytes=size, url=f"/review-evidence/{digest}/{quote(figure['file'])}")
-    for key in ('references', 'heldTours'):
-        del discovery[key]
     (teaching / 'ultrasound-library.json').write_bytes(encode(discovery))
     accepted_pins = prepare_teaching_assessments(repo, index, teaching)
     digest = hashlib.sha256((teaching / 'teaching-assessments.json').read_bytes())

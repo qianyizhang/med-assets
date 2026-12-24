@@ -28,7 +28,7 @@ Savings from overlapping trials and different storage layers are measured separa
 | RGC-005 | Seven historical GLBs gained exact Gallery recovery. Deduplication and recovery saved about 14.5 MiB of unique LFS bytes. |
 | RGC-006 | Relocated or consolidated 12 script inputs and retired 26 scripts. Both maternal meshes reproduced exactly and all 38 Python exemptions cleared. |
 
-[RGC-007](../work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md)
+[RGC-007](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md)
 retains the shared exterior placement and acquisition evidence.
 
 ### Canonical Gallery route reduction
@@ -134,9 +134,9 @@ fetch verified all 18 sheets against the import ledger.
 
 ## Compatibility retirement · 2026-12-24
 
-[RGC-010](../work-items/items/RGC-010-retire-compatibility-paths.md) applies to the local candidate. Public deployment requires separate authorization.
+[RGC-010](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-010-retire-compatibility-paths.md) applies to the local candidate. Public deployment requires separate authorization.
 
 - Gallery retires `compare/abdomen-label-r01`, `compare/head-label-r01`, `compare/oral-context-rejected-20261023`, `compare/polish-appendix/bronchial`, `compare/bronchial-r09`, `compare/bronchial-r13` and `stage/bronchial-first-fork-v1`. These links show View unavailable. The lesson uses r15. The Library retains exact earlier downloads. The browser checked 15 static reviews, 204 exact evidence and export identities, the current 3D lesson and its failure poster. The prior comparisons are available at `a60384f8`.
 - Workbench `e9b415e6` records 55 inferred frames explicitly in ten review packages. All 215 projected uses, placements and coverage matched the previous installation. Use `view` for Scanner links and `/api/qualification` for the report. Export report still saves local JSON. The ordinary cardiac player receives its three original raw buffers from the governed meshes. A fresh geometry build matched all three exports. The [single-player cusp check](../../experiments/ultrasound-sweep/cases/echo/verify-leaflets.mjs) takes the Worked root.
-- The verified combined catalog supplies a direct metadata pin in the [checkpoint](ultrasound-refinement/wave-5-metadata.json). Check the 11 base and 21 additional visits against the signed decisions and declarations. An ordinary scene inventory uses the original visit paths. Only historical preparation and replay need the actual Wave 5B package. Preserve its rollback branch. The [Worked restore](../../experiments/ultrasound-sweep/gallery-worked/README.md) from the three original ZIPs matched 9,885 pre-compression route claims and 9,874 files. The current packed comparison matched all 9,935 ultrasound route identities. It retained 388 registered chapters and 22 held chapters.
-- [AG-ATL-001](../work-items/items/AG-ATL-001-rehome-imported-atlases.md) closed without moving the imported atlases. A directory rename would save no storage.
+- The verified combined catalog supplies a direct metadata pin in the [checkpoint](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/campaigns/ultrasound-refinement/wave-5-metadata.json). Check the 11 base and 21 additional visits against the signed decisions and declarations. An ordinary scene inventory uses the original visit paths. Only historical preparation and replay need the actual Wave 5B package. Preserve its rollback branch. The [Worked restore](../../experiments/ultrasound-sweep/gallery-worked/README.md) from the three original ZIPs matched 9,885 pre-compression route claims and 9,874 files. The current packed comparison matched all 9,935 ultrasound route identities. It retained 388 registered chapters and 22 held chapters.
+- [AG-ATL-001](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-ATL-001-rehome-imported-atlases.md) closed without moving the imported atlases. A directory rename would save no storage.

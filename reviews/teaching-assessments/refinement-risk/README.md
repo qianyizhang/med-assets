@@ -1,6 +1,6 @@
 # Teaching-risk refinement
 
-[TAQ-010 work item](../../../records/work-items/items/TAQ-010-refine-teaching-risks.md) · [Decisions by exact export](accepted.json)
+[TAQ-010 work item](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/TAQ-010-refine-teaching-risks.md) · [Decisions by exact export](accepted.json)
 
 This follow-up covers the ten exports below 3 for fidelity or teaching readability at `7b07c7d`. The previous campaign's plates were already visible in parts of the Gallery. The follow-up compares with those openings, then uses task-specific visibility, orientation or labels to make the same exercise clearer.
 

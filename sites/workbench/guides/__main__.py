@@ -109,7 +109,7 @@ def main() -> None:
             )
         folders.append(folder.resolve())
     if not (args.build / "index.html").is_file():
-        parser.error("Missing guide build. Run npm run guides:build or specify --build.")
+        parser.error("Missing guide build. Run npm run workbench:build or specify --build.")
     try:
         app = mount(args.build.resolve(), *folders)
     except (ValueError, OSError, KeyError, RuntimeError) as error:

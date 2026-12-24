@@ -10,7 +10,13 @@ from typer.testing import CliRunner
 
 from assetkit import AssetKitError, BudgetPolicy, Workspace, sweep_loads
 from assetkit.cli import app
-from assetkit.sweep_loads import CAMPAIGN_LOCK, RECORD, PackedSweep, SweepLoadBudgets, _fingerprint
+from assetkit.sweep_loads import (
+    LIBRARY_SELECTION,
+    RECORD,
+    PackedSweep,
+    SweepLoadBudgets,
+    _fingerprint,
+)
 from assetkit.ultrasound import TORSO_SLOT
 
 TRACK = "experiments/ultrasound-sweep/pregnancy-tracks.json"
@@ -155,11 +161,11 @@ def test_economy_rejects_expanded_or_unbound_scope(
     assert expected in result.output
 
 
-def test_campaign_economy_requires_the_exact_approved_record(
+def test_library_economy_requires_the_exact_approved_record(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     write_economy_fixture(tmp_path, ROLES)
-    write_json(tmp_path / CAMPAIGN_LOCK, {})
+    write_json(tmp_path / LIBRARY_SELECTION, {})
     expected = budget(ROLES)
     authorize(tmp_path, expected, monkeypatch)
     cli = CliRunner()

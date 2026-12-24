@@ -21,7 +21,8 @@ CHAMBER = "pregnancy-mid-normal--four-chamber"
 def prepare(data: Path, study: Path | None = None, build: Path = APP_DIST) -> tuple[Player, str]:
     volume = RegionalBundle(study) if study else selected_study(data / "study")
     app = Player(player_assets(build, data / "inputs" / VIEWER, volume), volume)
-    route = "#/volumetric"
+    app.assets.pop("index.html", None)
+    route = "scanner/#/volumetric"
     if CHAMBER in volume.presets:
         route += "?view=" + CHAMBER
     return app, route

@@ -10,9 +10,7 @@ import { checkManifest, clonePack, verifyPack, routeParts, readJson } from '../.
 
 export const PACK_LIMIT = 32 * 1024 * 1024;
 const LARGE_MEMBER = 8 * 1024 * 1024;
-const PLAYER = '/ultrasound-player/';
 const compare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
-const total = entries => entries.reduce((sum, entry) => sum + entry.bytes, 0);
 const ordered = map => Object.fromEntries([...map].sort(([left], [right]) => compare(left, right)));
 
 function independentlyVersioned(claim) {
@@ -25,30 +23,9 @@ function classify(url, claim, independent) {
     return { owner: 'member/' + claim.sha256 };
   }
   if (claim.packOwner) return { owner: claim.packOwner };
-  const relative = url.slice(PLAYER.length);
-  if (url.startsWith(PLAYER)) {
-    const standalone = /^(?:(sweeps\/[^/]+)\/)?media\/[^/]+-(\d+)\.webp$/u.exec(relative);
-    const worked = /^worked\/(.+)\/([^/]+?)[-_](\d+)\.webp$/u.exec(relative);
-    if (standalone) return { owner: 'frames/' + (standalone[1] ?? 'fixed'), frame: Number(standalone[2]) };
-    if (worked) return { owner: 'frames/worked/' + worked[1], frame: Number(worked[3]) };
-    if (claim.bytes >= LARGE_MEMBER) return { owner: 'member/' + claim.sha256 };
-    if (relative.startsWith('worked/')) return { owner: 'player/' + relative.split('/').slice(0, 3).join('/') };
-    if (relative.startsWith('sweeps/')) return { owner: 'player/' + relative.split('/').slice(0, 2).join('/') };
-    return { owner: 'player/runtime' };
-  }
   if (claim.bytes >= LARGE_MEMBER) return { owner: 'member/' + claim.sha256 };
   const source = claim.path ?? claim.paths?.[0] ?? url.slice(1);
   return { owner: source.split('/').slice(0, 2).join('/') };
-}
-
-function splitFrames(entries, start, width) {
-  if (total(entries) <= PACK_LIMIT) return entries.length ? [entries] : [];
-  if (width === 1) return splitFiles(entries);
-  const half = width / 2;
-  return [
-    ...splitFrames(entries.filter(entry => entry.frame < start + half), start, half),
-    ...splitFrames(entries.filter(entry => entry.frame >= start + half), start + half, half),
-  ];
 }
 
 function splitFiles(entries) {
@@ -65,14 +42,6 @@ function splitFiles(entries) {
   }
   if (group.length) groups.push(group);
   return groups;
-}
-
-function groupsFor(entries) {
-  if (total(entries) <= PACK_LIMIT || entries.length === 1) return [entries];
-  if (entries[0].frame === undefined) return splitFiles(entries);
-  // Fixed 32-frame windows keep a change or overflow inside its own window.
-  const windows = Map.groupBy(entries, entry => Math.floor(entry.frame / 32) * 32);
-  return [...windows].flatMap(([start, members]) => splitFrames(members, start, 32));
 }
 
 function routeMetadata(claim) {
@@ -120,11 +89,11 @@ async function rememberPack(cache, key, digest, file) {
   }
 }
 
-export async function sealRelease(directory, { publicIndex, release, playerFiles, recovery, cache }, readPayload) {
+export async function sealRelease(directory, { publicIndex, release, recovery, cache }, readPayload) {
   const routes = new Map(), inputs = new Map(), optional = new Set();
-  const independent = new Set([...publicIndex.assets, ...release.resources, ...Object.values(playerFiles)]
+  const independent = new Set([...publicIndex.assets, ...release.resources]
     .filter(independentlyVersioned).map(claim => claim.sha256));
-  function add(url, claim, source) {
+  function add(url, claim) {
     routeParts(url);
     if (url === '/assets/index.json' || url === '/api/gallery/v1/studies' || url === '/rubric') {
       throw Error('Resource conflicts with a reserved route: ' + url);
@@ -147,23 +116,13 @@ export async function sealRelease(directory, { publicIndex, release, playerFiles
       inputs.set(claim.sha256, entry);
     }
     if (entry.bytes !== claim.bytes) throw Error('Conflicting member sizes: ' + claim.sha256);
-    entry.sources.push({ claim, source, url });
+    entry.sources.push({ claim, url });
   }
-  // Indexed (write-admitted) bytes win, then standalone owners before worked aliases.
+  // Indexed (write-admitted) bytes win over aliases.
   for (const [url, claim] of [...assetsByRoute(publicIndex)].sort(([a], [b]) => compare(a, b))) {
-    add(url, { ...claim, indexed: true }, 'repo');
+    add(url, { ...claim, indexed: true });
   }
-  for (const [url, file] of Object.entries(playerFiles).sort(([a], [b]) =>
-    Number(a.startsWith(PLAYER + 'worked/')) - Number(b.startsWith(PLAYER + 'worked/')) || compare(a, b))) {
-    if (!url.startsWith(PLAYER) || url.endsWith('/')) throw Error('Invalid player file route: ' + url);
-    add(url, file, 'player');
-    if (url.endsWith('/index.html')) {
-      const alias = url.slice(0, -'index.html'.length);
-      if (routes.has(alias)) throw Error('Conflicting player alias: ' + alias);
-      routes.set(alias, routeMetadata(file));
-    }
-  }
-  for (const claim of [...release.resources].sort((a, b) => compare(a.url, b.url))) add(claim.url, claim, 'repo');
+  for (const claim of [...release.resources].sort((a, b) => compare(a.url, b.url))) add(claim.url, claim);
   for (const digest of optional) {
     if (inputs.has(digest)) throw Error('Conflicting public and local-only members: ' + digest);
   }
@@ -178,8 +137,8 @@ export async function sealRelease(directory, { publicIndex, release, playerFiles
     if (await realpath(cache) !== cache) throw Error('Linked Gallery pack cache: ' + cache);
   }
   for (const [, entries] of [...groups].sort(([a], [b]) => compare(a, b))) {
-    entries.sort((a, b) => (a.frame ?? 0) - (b.frame ?? 0) || compare(a.url, b.url));
-    for (const group of groupsFor(entries)) {
+    entries.sort((a, b) => compare(a.url, b.url));
+    for (const group of splitFiles(entries)) {
       const temporary = join(directory, '.pack-building');
       const layout = packLayout(group);
       const saved = await cachedPack(cache, layout);
@@ -249,7 +208,7 @@ async function build(project, site, cache) {
     snapshotSha256: sha256(await readFile(join(project, 'src/data.json'))),
   };
   const manifest = await sealRelease(join(project, 'release'),
-    { publicIndex, release, playerFiles: {}, recovery, cache },
+    { publicIndex, release, recovery, cache },
     entry => read(entry.sources.map(({claim}) => claim), { allowLfs: true }));
   await installManifest(project, manifest);
 }

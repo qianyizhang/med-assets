@@ -1,5 +1,6 @@
 """Repository coordinates and exact membership checks for the ultrasound study."""
 
+STUDY = "experiments/ultrasound-sweep"
 CAMPAIGN = "records/campaigns/ultrasound-refinement"
 
 

@@ -13,9 +13,9 @@ case "$command" in
             --data "$data/v1" "$@"
         ;;
     scanner)
-        exec "$site/launch.command" --port 58026 "$@"
+        exec "$site/launch.command" "$@"
         ;;
-    build|serve|prepare|recovery|qualification)
+    serve|recovery)
         export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
         exec "${WORKBENCH_PYTHON:-$repo/.venv/bin/python}" -m "sites.workbench.$command" "$@"
         ;;
@@ -29,7 +29,7 @@ case "$command" in
         exec node "$site/tests/assets.mjs" "$url" "${WORKBENCH_SCREENSHOT_DIR:-}"
         ;;
     *)
-        echo 'Usage: sites/workbench/workbench {guides|scanner|build|serve|prepare|recovery|qualification|check|check-assets} [arguments]' >&2
+        echo 'Usage: sites/workbench/workbench {guides|scanner|serve|recovery|check|check-assets} [arguments]' >&2
         exit 2
         ;;
 esac

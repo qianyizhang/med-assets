@@ -210,7 +210,7 @@ def preflight(plan_path):
 
 def cli(argv):
     parser = argparse.ArgumentParser(
-        prog="survey_chapter_assets.py mesh-preflight", description=__doc__
+        description=__doc__
     )
     parser.add_argument("plan", type=Path, help="JSON plan with exact saved scene inputs")
     args = parser.parse_args(argv)
@@ -221,3 +221,9 @@ def cli(argv):
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     if any(use["blockers"] for use in report["uses"]):
         parser.exit(1, "Mesh preflight found held uses. See the JSON report.\n")
+
+
+if __name__ == "__main__":
+    import sys
+
+    cli(sys.argv[1:])

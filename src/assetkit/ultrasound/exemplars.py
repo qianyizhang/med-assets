@@ -7,7 +7,7 @@ from hashlib import sha256
 from med_assets.ultrasound.sweep import RASTER_SIZE, read_poses
 
 from .pathology import bind_pathology
-from .receipts import STUDY
+from .study_paths import STUDY
 
 
 def bind_chord(tour, chord, frame):

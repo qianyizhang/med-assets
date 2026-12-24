@@ -4,17 +4,15 @@ import argparse
 import functools
 import json
 import re
-import subprocess
-import threading
-from contextlib import contextmanager, suppress
+from contextlib import suppress
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
-from sites.workbench.checkpoint import CHECKPOINT_URL, committed_checkpoint
 from sites.workbench.loopback import WorkbenchServer
 
+CHECKPOINT_URL = "/_workbench/checkpoint.json"
 REPO = Path(__file__).resolve().parents[2]
 OUTPUT = REPO / ".local/ultrasound/development"
 PREFIX = "/_preview/"
@@ -22,9 +20,8 @@ BUILD_NAME = re.compile(r"build-[a-zA-Z0-9_-]+")
 
 
 class DashboardHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, output, selected=None, **kwargs):
+    def __init__(self, *args, output, **kwargs):
         self.output = output
-        self.selected = selected
         super().__init__(*args, directory=output / "current", **kwargs)
 
     def end_headers(self):
@@ -34,9 +31,16 @@ class DashboardHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if urlsplit(self.path).path != CHECKPOINT_URL:
             return super().do_GET()
+        # Playback is bound to the sealed snapshot, independent of the active checkout.
         try:
-            payload = json.dumps(committed_checkpoint(REPO)).encode()
-        except (OSError, subprocess.CalledProcessError):
+            source = (self.output / "current").resolve().parent.parent / "source.json"
+            if source.parent.parent != self.output or source.is_symlink():
+                raise ValueError("Invalid snapshot")
+            checkpoint = json.loads(source.read_bytes())["checkpoint"]
+            payload = json.dumps(
+                {"revision": checkpoint["revision"], "sha256": checkpoint["sha256"]}
+            ).encode()
+        except (OSError, ValueError, KeyError, TypeError):
             self.send_error(HTTPStatus.SERVICE_UNAVAILABLE, "Checkpoint status unavailable")
             return
         self.send_response(HTTPStatus.OK)
@@ -47,7 +51,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
     def send_head(self):
         request = urlsplit(self.path)
-        current = self.selected or (self.output / "current").resolve()
+        current = (self.output / "current").resolve()
         build = current.parent.parent
         if (
             build.parent != self.output
@@ -110,24 +114,6 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         # Keep the public URL on the request so directory redirects retain its prefix.
         relative = path[len(PREFIX) :].partition("/")[2]
         return super().translate_path("/" + relative)
-
-
-class StagingHandler(DashboardHandler):
-    def log_message(self, format, *args):
-        pass
-
-
-@contextmanager
-def staging_server(output, player):
-    handler = functools.partial(StagingHandler, output=output, selected=player)
-    with WorkbenchServer(("127.0.0.1", 0), handler) as server:
-        thread = threading.Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        try:
-            yield f"http://127.0.0.1:{server.server_port}/"
-        finally:
-            server.shutdown()
-            thread.join()
 
 
 if __name__ == "__main__":

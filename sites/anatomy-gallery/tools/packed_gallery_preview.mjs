@@ -84,6 +84,6 @@ export async function packedPreview(directory, verify = verifyPack, expectedDige
     return new Response(html?.body ?? null, { status: html ? 200 : 503,
       headers: { 'content-type': 'text/html; charset=utf-8' } });
   }
-  const serve = createGalleryDelivery(release.publicIndex, async () => false, release, undefined, release);
+  const serve = createGalleryDelivery(release.publicIndex, async () => false, release, release);
   return { bucket, home, serve };
 }
