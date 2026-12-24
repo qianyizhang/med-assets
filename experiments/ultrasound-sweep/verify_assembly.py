@@ -285,19 +285,20 @@ def verify(source, aaa_acquisitions=None):
             copy_tree(aaa_acquisitions, bundle)
         cardiac = work / 'cardiac-input'
         copy_tree(assemble_tours.HERE / 'cardiac', cardiac)
+        copy_tree(assemble_tours.CHEST_MESHES, cardiac / 'chest')
         reference = json.loads((cardiac / 'acquisition.json').read_text())
         cases = [
             (reference['file'], 'Unexpected acquired cardiac cine identity'),
             ('reference/plax.webp', 'Unexpected acquired cardiac cine identity: plax'),
             ('reference/bse-table1.zip', 'Unexpected published echo panel archive'),
-            ('torso/skin.raw', 'Unexpected cardiac torso geometry: skin'),
+            ('chest/skin.mesh', 'Unexpected cardiac torso geometry: skin'),
         ]
         for name, message in cases:
             path = cardiac / name
             original = path.read_bytes()
             path.write_bytes(b'wrong input')
             try:
-                assemble_tours.copy_cardiac_study(cardiac, work / 'invalid-cardiac')
+                assemble_tours.copy_cardiac_study(cardiac, work / 'invalid-cardiac', chest=cardiac / 'chest')
             except ValueError as exc:
                 assert message in str(exc)
             else:

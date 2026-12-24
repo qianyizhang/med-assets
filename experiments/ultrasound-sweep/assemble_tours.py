@@ -400,18 +400,22 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
         (destination / name).write_text(f'const {variable} = ' + json.dumps(content, ensure_ascii=False, indent=2) + ';\n')
 
 
-def copy_cardiac_study(source, destination, *, gallery_worked=False):
+CHEST_MESHES = REPO / 'models/cardiac_echo_chest/exports/r01'
+
+
+def copy_cardiac_study(source, destination, *, gallery_worked=False, chest=CHEST_MESHES):
     geometry = json.loads((source / 'torso/geometry.json').read_text())
     runtime = ['torso/registration.js', 'torso/torso-view.js']
     runtime.extend(f'heart-{module}.js' for module in (
         'echo', 'geometry', 'poses', 'scene', 'slice', 'vessels', 'view'))
     runtime.extend(f'measure/{module}.js' for module in (
         'calculations', 'color-section', 'protocol', 'sections', 'signal-view', 'strain', 'workbench'))
+    buffers = {}
     for key in ('skin', 'bones', 'cartilage'):
-        name = f'torso/{key}.raw'
-        if sha256((source / name).read_bytes()) != geometry[key]['sha256']:
+        raw = (chest / f'{key}.mesh').read_bytes()
+        if sha256(raw) != geometry[key]['sha256']:
             raise ValueError(f'Unexpected cardiac torso geometry: {key}')
-        runtime.append(name)
+        buffers[key] = raw
     if not gallery_worked:
         reference = json.loads((source / 'acquisition.json').read_text())
         if sha256((source / reference['file']).read_bytes()) != reference['sha256']:
@@ -438,6 +442,8 @@ def copy_cardiac_study(source, destination, *, gallery_worked=False):
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, dest)
+    for key, raw in buffers.items():
+        (target / f'torso/{key}.raw').write_bytes(raw)
     if not gallery_worked:
         images = target / 'reference/bse'
         images.mkdir(exist_ok=True)

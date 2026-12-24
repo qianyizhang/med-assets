@@ -60,11 +60,11 @@ class Workbench(Player):
         assets = player_assets(
             app, viewer, volume, qualification=True, writable=preview is not None
         )
-        assets["api/qualification"] = assets["api/export"] = report
+        assets["api/qualification"] = report
         return cls(assets, volume, paths, preview, inputs, media)
 
     def resource(self, name: str) -> tuple[str, bytes]:
-        if self.preview and name in ("api/qualification", "api/export"):
+        if self.preview and name == "api/qualification":
             assert self.inputs is not None
             snapshot, paths = assemble(REPO, self.inputs, self.preview(), self.media)
             raw = encode(qualify(snapshot))

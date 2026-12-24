@@ -115,6 +115,8 @@ to verify or repair the release. Set `RELEASE` to the verified directory and
 node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
 ```
 
+For routine local review, [start Development on demand](../workbench/README.md#build-and-serve). It resolves the sweep, Worked and cardiac links together. Port 8859 below is only an example for inspecting a temporary standalone export. Stop that server with Ctrl-C after inspection.
+
 To export a standalone player and serve it locally, run
 
 ```sh

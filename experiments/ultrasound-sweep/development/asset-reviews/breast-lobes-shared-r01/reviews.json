@@ -54,7 +54,11 @@
           "href": "asset-reviews/breast-lobes-shared-r01/measurements.json"
         }
       ],
-      "pose": "breast-supine-r01"
+      "pose": "breast-supine-r01",
+      "evidenceFrames": [
+        12,
+        48
+      ]
     },
     {
       "source": "sweep",
@@ -107,6 +111,10 @@
           "label": "Exact export, topology, frozen openings and four saved cuts",
           "href": "asset-reviews/breast-lobes-shared-r01/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        12,
+        48
       ]
     }
   ],

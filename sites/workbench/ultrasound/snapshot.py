@@ -250,7 +250,7 @@ def pose_frames(path):
 
 
 def saved_frames(review, measurements, sweep, binding):
-    """Read the named use's sealed view index, with legacy frame-named witnesses."""
+    """Use explicit review frames or a matching sealed measurement record."""
     if not review:
         return []
     if "evidenceFrames" in review:
@@ -274,14 +274,7 @@ def saved_frames(review, measurements, sweep, binding):
                 frames.append(frame)
         if frames:
             return list(dict.fromkeys(frames))
-    comparison = review.get("comparison", {})
-    frames = []
-    for view in [comparison, *comparison.get("views", [])]:
-        image = Path(view.get("candidate", "")).stem
-        match = re.match(r"(?:[0-9a-z-]+-)?" + re.escape(sweep) + r"-(\d+)(?:-|$)|^(\d+)-", image)
-        if match:
-            frames.append(int(match[1] or match[2]))
-    return list(dict.fromkeys(frames))
+    return []
 
 
 def verified_placement(tour, pin, frames, frame, common, context, probe):

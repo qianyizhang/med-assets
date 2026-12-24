@@ -42,6 +42,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        10
       ]
     },
     {
@@ -88,6 +91,10 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        10,
+        48
       ]
     },
     {
@@ -130,6 +137,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        24
       ]
     },
     {
@@ -172,6 +182,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        24
       ]
     },
     {
@@ -218,6 +231,10 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        36,
+        48
       ]
     },
     {
@@ -260,6 +277,9 @@
           "label": "Verified source, views and decisions",
           "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        36
       ]
     }
   ],

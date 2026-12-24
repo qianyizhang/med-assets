@@ -353,7 +353,7 @@ function Mounted({manifest, params, navigate}: {
   const regionId = useId();
   const presetId = useId();
   const all = [...manifest.presets, ...manifest.exploratory ?? []];
-  const id = params.get('view') ?? params.get('fromView');
+  const id = params.get('view');
   const requested = all.find(item => item.id === id);
   const region = manifest.regions.find(item => item.id === params.get('region')) ??
     manifest.regions.find(item => item.id === requested?.regionId) ?? manifest.regions[0];

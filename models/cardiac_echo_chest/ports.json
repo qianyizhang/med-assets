@@ -7,7 +7,7 @@
       "sha256": "3d5ce4dd891963e0d9617f22c15a403e4bb02202453b53ab5f896a91cb87e456",
       "bytes": 1290068,
       "triangles": 71081,
-      "nativeConsumer": "experiments/ultrasound-sweep/cardiac/torso/skin.raw",
+      "deliveryPath": "cardiac/torso/skin.raw",
       "role": "contact-surface"
     },
     "bones": {
@@ -16,7 +16,7 @@
       "sha256": "9783da139653fa7d1e8adefdc90c41aca4c05247706b1ecfe13e31693698c931",
       "bytes": 900800,
       "triangles": 50892,
-      "nativeConsumer": "experiments/ultrasound-sweep/cardiac/torso/bones.raw",
+      "deliveryPath": "cardiac/torso/bones.raw",
       "role": "bone-obstacle"
     },
     "cartilage": {
@@ -25,7 +25,7 @@
       "sha256": "25d9ee41ab3f8b18436f4ec6bffbdb0613f381aace6b66cd82d8cf1c91e23dae",
       "bytes": 124820,
       "triangles": 7014,
-      "nativeConsumer": "experiments/ultrasound-sweep/cardiac/torso/cartilage.raw",
+      "deliveryPath": "cardiac/torso/cartilage.raw",
       "role": "cartilage-obstacle"
     }
   },

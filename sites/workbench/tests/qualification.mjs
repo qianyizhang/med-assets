@@ -14,6 +14,7 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const session = JSON.parse(await read('/api/session'));
 assert.equal(session.mode, 'qualification');
 assert.equal(session.writable, false);
+assert.equal((await fetch(new URL('/api/export', url))).status, 404);
 const report = JSON.parse(await read('/api/qualification'));
 assert.equal(report.reviewWritable, false);
 const pilots = report.views.filter(row => row.gates.G8 === 'PASS');

@@ -6,6 +6,15 @@ repo=$(CDPATH='' cd -- "$site/../.." && pwd)
 command=${1:-}
 if [ "$#" -gt 0 ]; then shift; fi
 case "$command" in
+    guides)
+        data=${WORKBENCH_DATA:-"$repo/.local/ultrasound"}
+        export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
+        exec "${WORKBENCH_PYTHON:-$repo/.venv/bin/python}" -m sites.workbench.guides \
+            --data "$data/guides" --media "$data/replay/baseline/media" "$@"
+        ;;
+    scanner)
+        exec "$site/launch-v03.command" --port 58026 "$@"
+        ;;
     build|serve|prepare|qualification)
         export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
         exec "${WORKBENCH_PYTHON:-python3.12}" -m "sites.workbench.$command" "$@"
@@ -20,7 +29,7 @@ case "$command" in
         exec node "$site/tests/assets.mjs" "$url" "${WORKBENCH_SCREENSHOT_DIR:-}"
         ;;
     *)
-        echo 'Usage: sites/workbench/workbench {build|serve|prepare|qualification|check|check-assets} [arguments]' >&2
+        echo 'Usage: sites/workbench/workbench {guides|scanner|build|serve|prepare|qualification|check|check-assets} [arguments]' >&2
         exit 2
         ;;
 esac

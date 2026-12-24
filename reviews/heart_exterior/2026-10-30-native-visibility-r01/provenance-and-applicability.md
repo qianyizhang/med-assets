@@ -53,7 +53,7 @@ retains derived receipts and images, not the original downloaded GLB.
 
 ## What can be verified with existing repository assets
 
-[`compare_canonical_fixture.py`](../../../heart/exterior-presentation-r01/recipes/compare_canonical_fixture.py)
+[`compare_canonical_fixture.py`](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/heart/exterior-presentation-r01/recipes/compare_canonical_fixture.py)
 independently decodes the actual repository-source animation and compares it with
 the retained exact-canonical fixture. All 228 track names/node indices, 247 mesh
 and 251 primitive counts, and 912 scalar weights at 0, 0.2, 0.4 and 0.8 seconds

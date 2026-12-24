@@ -16,7 +16,7 @@ from urllib.parse import urlsplit, urlunsplit
 from sites.workbench.checkpoint import CHECKPOINT_URL, committed_checkpoint
 
 REPO = Path(__file__).resolve().parents[2]
-OUTPUT = REPO / ".artifacts/ultrasound-development"
+OUTPUT = REPO / ".local/ultrasound/development"
 PREFIX = "/_preview/"
 BUILD_NAME = re.compile(r"build-[a-zA-Z0-9_-]+")
 

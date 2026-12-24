@@ -9,7 +9,7 @@ import {createInterface} from 'node:readline';
 
 const site = resolve(import.meta.dirname, '..');
 const local = resolve(site, '../../.artifacts');
-const data = resolve(process.env.WORKBENCH_DATA || local);
+const data = resolve(process.env.WORKBENCH_DATA || resolve(site, '../../.local/ultrasound'));
 const [option, ...extra] = process.argv.slice(2);
 assert.ok(!extra.length && (!option || option === '--preview'), 'Usage: prepared.mjs [--preview]');
 
@@ -91,12 +91,12 @@ async function edit(url, expected) {
 async function preview() {
   await mkdir(local, {recursive: true});
   assert.equal(await realpath(local), local);
-  const baseline = join(data, 'ultrasound-workbench/0.2.0-candidate.1');
+  const baseline = join(data, 'replay/baseline');
   const ledger = join(baseline, 'captures/captures.ndjson');
   const initial = digest(await readFile(ledger));
   const scratch = await mkdtemp(join(local, 'check-preview-'));
   try {
-    const args = ['--inputs', join(data, 'ultrasound-regional-volumes/v03-consolidation/inputs/baseline'),
+    const args = ['--inputs', join(data, 'replay/inputs'),
       '--baseline', baseline, '--preview', join(scratch, 'preview')];
     execFileSync(join(site, 'workbench'), ['qualification', 'fork', ...args], {timeout: 90000});
     const start = ['qualification', 'serve', ...args];

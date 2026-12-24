@@ -63,5 +63,5 @@ class LaunchTest(unittest.TestCase):
         ):
             _, route = launch.prepare(ROOT, True)
         self.assertEqual(route, "#/volumetric?view=pregnancy-mid-normal--four-chamber")
-        self.assertEqual(assemble.call_args.args[1].name, "review")
+        self.assertEqual(assemble.call_args.args[1], ROOT / "scanner/inputs")
         self.assertEqual(assemble.call_args.args[2:], (None, None))

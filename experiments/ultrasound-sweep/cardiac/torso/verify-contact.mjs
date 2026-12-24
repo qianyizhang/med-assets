@@ -7,7 +7,7 @@ import {bodyPoint,bodyDirection} from './registration.js';
 
 const inventory = JSON.parse(await readFile(new URL('geometry.json',import.meta.url)));
 async function readTriangles(part) {
-  const data = await readFile(new URL(part+'.raw',import.meta.url));
+  const data = await readFile(new URL('../../../../models/cardiac_echo_chest/exports/r01/'+part+'.mesh', import.meta.url));
   assert.equal(createHash('sha256').update(data).digest('hex'),inventory[part].sha256);
   const vertices=data.readUInt32LE(0), faces=data.readUInt32LE(4);
   assert.equal(data.length,8+12*(vertices+faces));

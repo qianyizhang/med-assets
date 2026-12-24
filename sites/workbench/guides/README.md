@@ -79,6 +79,8 @@ uv sync --locked
 npm run guides:build
 ```
 
+For an [installed local Workbench](../README.md#open-a-prepared-workbench-on-macos), run `sites/workbench/workbench guides`. Its licensed media comes from `replay/baseline/media`. For a separate guide installation, use the following layout.
+
 Set `GUIDE_DATA` to the absolute path of an authorized local data directory.
 The server reads four subdirectories. If they already live elsewhere,
 override any of them with `--inputs`, `--study`, `--filling` or `--media`.

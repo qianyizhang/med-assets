@@ -22,15 +22,31 @@ Version 1 studies open at their saved presets. For sweep playback, [prepare a ve
 
 After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the saved 4 MHz four-chamber scan. Use **Focused view** for a closer look or adjust **Frequency** in the console. Both sessions are read-only. Stop the server with Control–C.
 
-The launchers use this checkout’s `.artifacts` directory. To use another prepared directory, pass `--data /absolute/path/to/.artifacts` or set `WORKBENCH_DATA`. Keep the installation at `ultrasound-workbench/0.2.0-candidate.1`. Prepare `inputs/baseline` and `inputs/review` under `ultrasound-regional-volumes/v03-consolidation` as described below.
+Keep the local installation in ignored `.local/ultrasound/`. Use `WORKBENCH_DATA` or `--data` for a different regional installation root. Keep disposable review forks and captures under `.artifacts/`. Neither directory belongs in a public build.
+
+| Directory | Purpose |
+| --- | --- |
+| `guides/inputs`, `guides/study`, `guides/filling` | [Verified teaching inputs](guides/README.md#build-and-serve) |
+| `scanner/inputs`, `scanner/study` | Prepared review inputs and combined v2 |
+| `replay/inputs`, `replay/baseline` | Prepared baseline inputs and the complete adopted v0.2 installation including licensed media |
+| `replay/cardiac`, `replay/combined` | Sealed v1 studies for saved images and v2 regeneration |
+| `development/` | Verified Development preview and player cache |
+
+With both interfaces built and inputs installed, run each command in its own terminal. Use Ctrl-C to stop. Development runs only when needed.
+
+```sh
+sites/workbench/workbench guides
+sites/workbench/workbench scanner
+sites/workbench/workbench serve
+```
 
 ### Prepare a guided study
 
-The current combined launcher expects `guided-v2` alongside the original sealed combined volume. From the repository root, use Node 24 and the repository Python environment. Run once with a fresh destination.
+The combined launcher reads `scanner/study`. From the repository root, use Node 24 and the repository Python environment. Run once with a fresh destination.
 
 ```sh
-ROOT="${WORKBENCH_DATA:-$PWD/.artifacts}/ultrasound-regional-volumes/v03-consolidation"
-uv run --offline --no-sync python -m sites.workbench.regional_study "$ROOT/0.3.0-candidate.2" "$ROOT/guided-v2"
+ROOT="${WORKBENCH_DATA:-$PWD/.local/ultrasound}"
+uv run --offline --no-sync python -m sites.workbench.regional_study "$ROOT/replay/combined" "$ROOT/scanner/study"
 sites/workbench/launch-v03.command --check
 ```
 
@@ -145,7 +161,7 @@ sites/workbench/workbench check-assets
 
 `check` exercises the refresh browser gates. `check-assets` runs the full regional Assets regression against the served build. Both accept a base URL and the optional `WORKBENCH_SCREENSHOT_DIR` environment variable.
 
-For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers the build code, shared player package, lesson visit inputs, study illustrations and specific asset records and recipes used by the builder. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
+For a Development refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers the build code, shared player package, lesson visit inputs, study illustrations and specific asset records and recipes used by the builder. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
 
 Use current case, chapter and part IDs for Assets bookmarks. Old display names no longer redirect.
 The [earlier case findings](../../records/campaigns/repository-compaction.md#historical-review-retirement) belong to the original recipes. Their scores do not apply to the current player.
@@ -167,7 +183,7 @@ bytes.
 
 On macOS, a successful refresh keeps one pristine player export under the output directory's `.player-cache`. Refreshes with the same manifest clone that export into a private build tree and verify its files. A new manifest or a damaged cache triggers a fresh export. The cache can be removed when no build is running.
 
-The on-demand server binds to loopback on port 8874. It routes the standalone player to local comparison images and the packed Worked, cardiac and duplex players. The release stays unchanged. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.artifacts/ultrasound-development/`. A failed refresh leaves the available builds intact. A successful refresh keeps the current build, the previous current build as rollback, and builds linked by other files under the output directory. A top-level reload follows the current build. Imports and subframes resolve against their pinned build while that build is retained.
+The on-demand server binds to loopback on port 8874. It routes the standalone player to local comparison images and the packed Worked, cardiac and duplex players. The release stays unchanged. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.local/ultrasound/development/`. A failed refresh leaves the available builds intact. A successful refresh keeps the current build, the previous current build as rollback, and builds linked by other files under the output directory. A top-level reload follows the current build. Imports and subframes resolve against their pinned build while that build is retained.
 
 ## Worked coverage
 

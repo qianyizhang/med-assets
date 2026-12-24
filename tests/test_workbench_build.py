@@ -42,6 +42,18 @@ class WorkbenchBuildTests(unittest.TestCase):
         (self.verification / "fixture").symlink_to("../build-linked/portable/ultrasound-player")
         self.commands = []
 
+    def test_only_declared_frames_drive_placement(self):
+        from sites.workbench.ultrasound.snapshot import saved_frames
+
+        record = {"comparison": {"candidate": "gallbladder-48.webp"}}
+        self.assertEqual(saved_frames(record, {}, "gallbladder", "pin"), [])
+        record["evidenceFrames"] = [12, 48, 12]
+        self.assertEqual(saved_frames(record, {}, "gallbladder", "pin"), [12, 48])
+        for invalid in ([], [True], [49], [-1]):
+            record["evidenceFrames"] = invalid
+            with self.assertRaisesRegex(ValueError, "Invalid saved review frames"):
+                saved_frames(record, {}, "gallbladder", "pin")
+
     def test_governed_export_reads_v2_revision_sources(self):
         record = "models/thyroid_s1127/asset.record.json"
         registry = AssetRegistry.load_records(REPO, [record])

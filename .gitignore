@@ -169,3 +169,6 @@ node_modules/
 /models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb
 /models/lymph-collecting-routes/source-context-r01/selected-source-routes.glb
 /models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb
+
+# Private local ultrasound installations and sealed replay inputs
+/.local/ultrasound/

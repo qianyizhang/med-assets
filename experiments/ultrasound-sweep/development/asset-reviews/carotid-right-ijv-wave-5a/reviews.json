@@ -63,6 +63,10 @@
           "label": "Trace, source sections and route proof",
           "href": "asset-reviews/carotid-right-ijv-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        12,
+        48
       ]
     }
   ],

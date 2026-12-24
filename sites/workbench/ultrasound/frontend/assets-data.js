@@ -86,12 +86,6 @@ export function meshParts(model) {
   });
 }
 
-async function caseRecord(entry) {
-  const url = studyURL(entry.url);
-  return entry.record ?? await read(url.replace(/\.html(?:[?#].*)?$/, '-sweep.html'), 'text').then((html) =>
-    JSON.parse(new DOMParser().parseFromString(html, 'text/html').querySelector('#record').textContent));
-}
-
 let workedContext;
 function caseModules(owner) {
   if (!workedConfigs) {
@@ -113,7 +107,8 @@ function caseModules(owner) {
 
 export async function caseModel(entry, chapterId) {
   if (entry.family === 'abdomen') throw Error('This workbench uses original abdomen reference anatomy.');
-  const record = await caseRecord(entry);
+  const { record } = entry;
+  if (!record || record.id !== entry.id) throw Error('Missing or mismatched case record for ' + entry.id);
   const [{ chapters }, { createCaseModel }] = await caseModules(entry.owner);
   const sections = chapters(record);
   return { sections, model: await createCaseModel(record, sections.find(({ id }) => id === chapterId) ?? sections[0]) };

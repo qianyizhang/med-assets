@@ -1216,15 +1216,9 @@ function coverageView(manifest) {
   const content = $('coverage-content');
   if (manifest.coverage) activeWaveCoverage(manifest.coverage, manifest.workedAcquisitions?.standalone);
   const cases = manifest.cases ?? [];
-  const sweepFiles = manifest.sweepHashes ?? {};
-  const sweeps = Object.keys(sweepFiles).sort(byText);
-  const references = Object.values(sweepFiles).flatMap((files) => Object.values(files)).filter(Boolean);
-  const distinctFiles = new Set(references).size;
   const chapters = cases.reduce((count, entry) => count + (entry.chapters?.length ?? 0), 0);
-  panel.querySelector('summary').textContent =
-    'Study coverage · ' + cases.length + ' case tours · ' + chapters + ' chapters · ' + sweeps.length + ' standalone sweeps';
+  const summary = panel.querySelector('summary');
   content.replaceChildren();
-  if (manifest.workedCoverage) panel.querySelector('summary').textContent = 'Worked tours · ' + cases.length + ' tours · ' + chapters + ' chapters';
   const families = grouped(cases, (entry) => entry.family ?? '');
   const caseTitle = make('h3', 'Case tours');
   content.append(caseTitle);
@@ -1256,6 +1250,15 @@ function coverageView(manifest) {
     }
     content.append(section);
   }
+  if (manifest.workedCoverage) {
+    summary.textContent = 'Worked tours · ' + cases.length + ' tours · ' + chapters + ' chapters';
+    return;
+  }
+  const sweepFiles = manifest.sweepHashes ?? {};
+  const sweeps = Object.keys(sweepFiles).sort(byText);
+  const references = Object.values(sweepFiles).flatMap((files) => Object.values(files)).filter(Boolean);
+  const distinctFiles = new Set(references).size;
+  summary.textContent = 'Study coverage · ' + cases.length + ' case tours · ' + chapters + ' chapters · ' + sweeps.length + ' standalone sweeps';
   const standalone = make('details');
   standalone.append(make('summary', 'Standalone sweeps · ' + sweeps.length));
   standalone.append(make('p', references.length + ' sweep mesh references point to ' +
@@ -1271,7 +1274,7 @@ function coverageView(manifest) {
     browse.href = scopeLink('sweep:' + sweep);
     item.append(link, ' · ', browse); list.append(item);
   }
-  if (!manifest.workedCoverage) { standalone.append(list); content.append(standalone); }
+  standalone.append(list); content.append(standalone);
 }
 
 function bindingCatalog(candidates) {

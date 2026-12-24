@@ -48,6 +48,10 @@
           "label": "Exact source and all modeled frame and pressure comparisons",
           "href": "asset-reviews/breast-areola-wave-5a/measurements.json"
         }
+      ],
+      "evidenceFrames": [
+        48,
+        12
       ]
     }
   ],
