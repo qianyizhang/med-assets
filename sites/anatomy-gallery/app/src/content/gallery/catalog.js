@@ -181,7 +181,18 @@ const skeletalLibrary = skeletalStops.map((stop) => {
     },
   };
 });
-export const exactLibraryRecords = [salivary, ...airway, ...staticLibrary, ...skeletalLibrary];
+// Keep the issued downloads independent of the retired comparison pages.
+const bronchialHistory = [
+  ['authored-junction-repair-r07', 'bronchial_authored_junction_repair.glb', 'Junction repair'],
+  ['authored-lobar-fairing-r09', 'bronchial_lobar_fairing.glb', 'Lobar fairing'],
+  ['authored-central-fairing-r13', 'bronchial_central_fairing.glb', 'Central fairing'],
+].map(([revision, file, title]) => ({
+  family: 'bronchial_tree', revision, library: 'library/bronchial_tree/' + revision,
+  title: 'Bronchial tree · ' + title, status: 'Historical export',
+  record: sourceRoot + 'models/bronchial_tree/exports/' + revision + '/README.md',
+  exports: [byPath.get('models/bronchial_tree/exports/' + revision + '/' + file)],
+}));
+export const exactLibraryRecords = [salivary, ...airway, ...bronchialHistory, ...staticLibrary, ...skeletalLibrary];
 export const additionalLibraryRows = staticLibrary.filter((study) => study.libraryRow).map((study) => ({
   id: study.family,
   label: study.title,

@@ -12,19 +12,30 @@ const forkReview = teachingReview.campaign.find((item) => item.export.path === b
 const forkPoster = forkReview?.views.find((item) => item.path === forkReview.teachingView)?.url;
 
 export function AirwayCards({ lesson = false }) {
-  return airway.slice(0, 3).reverse().map((study) => {
-    const teaching = lesson && study.id === 'bronchial-r13';
-    return (
-      <Link className="ga-feature" to={teaching ? firstForkPath : study.compare} key={study.id}>
-        <img src={teaching ? forkPoster : assetUrl(study.portrait.asset)} alt="" loading="lazy" />
-        <div>
-          <Label>Airway Review</Label>
-          <h2>{teaching ? bronchialExterior.useCase : study.title}</h2>
-          <p>{teaching ? 'Follow the trunk into both main branches on the reviewed exterior.' : study.finding}</p>
-        </div>
-      </Link>
-    );
-  });
+  return (
+    <>
+      {airway.filter((study) => study.id === 'nasal-airspace-r01' || study.compare === tracheaReviewPath).reverse().map((study) => (
+        <Link className="ga-feature" to={study.compare} key={study.id}>
+          <img src={assetUrl(study.portrait.asset)} alt="" loading="lazy" />
+          <div>
+            <Label>Airway Review</Label>
+            <h2>{study.title}</h2>
+            <p>{study.finding}</p>
+          </div>
+        </Link>
+      ))}
+      {lesson && (
+        <Link className="ga-feature" to={firstForkPath}>
+          <img src={forkPoster} alt="" loading="lazy" />
+          <div>
+            <Label>Airway Review</Label>
+            <h2>{bronchialExterior.useCase}</h2>
+            <p>Follow the trunk into both main branches on the reviewed exterior.</p>
+          </div>
+        </Link>
+      )}
+    </>
+  );
 }
 
 export function AirwayLesson() {
@@ -57,7 +68,6 @@ export function FirstForkLesson() {
           <p>{bronchialExterior.limit}</p>
           <div className="ga-related">
             <Link to={bronchialExterior.library}>Open the reviewed fork in Asset Library →</Link>
-            <Link to={bronchialExterior.compare}>{bronchialExterior.compareLabel} →</Link>
           </div>
         </section>
       </div>

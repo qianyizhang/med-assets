@@ -19,7 +19,9 @@ from .schema import mesh_bytes, player_record
 from assetkit.ultrasound.worked_scope import (
     checked_catalog_scope as check_catalog_scope,
     checked_combined_scope as check_combined_scope,
-    predecessor_metadata as predecessor_metadata,
+    metadata_digest,
+    wave_catalog,
+    wave_visits,
 )
 
 PACKAGE = Path(__file__).resolve().parent
@@ -315,9 +317,12 @@ def combined_gate(release, digest, baseline_path, baseline_worked, approved_over
     )
     legacy = checked_json(baseline_worked / "catalog.json", decision["baselineWorkedCatalogSha256"])
     checked_json(baseline_worked / "receipt.json", decision["baselineWorkedReceiptSha256"])
-    if any(legacy[key] != value for key, value in predecessor_metadata(worked, decision).items()):
+    if metadata_digest(legacy) != decision["baselineWorkedMetadataSha256"]:
+        raise ValueError("The retained Wave 5B catalog metadata changed")
+    expected = wave_catalog(legacy, decision, accepted, wave_visits(survey.ROOT, decision, accepted))
+    if any(worked[key] != value for key, value in expected.items()):
         raise ValueError("Combined catalog differs from the retained Wave 5B seal")
-    scope = check_combined_scope(survey.ROOT, worked, registry, survey.read_json(DECISION), decision, overlay_receipt=accepted)
+    scope = check_combined_scope(survey.ROOT, worked, registry, survey.read_json(DECISION), decision, metadata_sha256=lock["combinedWorkedMetadataSha256"], overlay_receipt=accepted)
     files = survey.check_release_files(
         player, manifest, digest, worked, lock["standaloneReleaseFilesSha256"], load_budgets=budgets,
     )

@@ -48,6 +48,32 @@ class WorkedSlicerTests(unittest.TestCase):
         cls.declaration, _ = compact.load_visit(THYROID)
         cls.registry = AssetRegistry.discover(REPO)
 
+    def test_combined_catalog_is_checked_directly_against_approved_inputs(self):
+        from assetkit.ultrasound import worked_scope as scope
+
+        catalog = json.loads((STUDY / 'gallery-worked/catalog.json').read_bytes())
+        decision = json.loads((REPO / scope.COMBINED_DECISION).read_bytes())
+        base = json.loads((REPO / scope.CLOSEOUT).read_bytes())
+        lock = json.loads((REPO / scope.CAMPAIGN / 'wave-5-metadata.json').read_bytes())
+
+        def check(pin):
+            return scope.checked_combined_scope(
+                REPO, catalog, self.registry, base, decision, metadata_sha256=pin
+            )
+
+        pin = lock['combinedWorkedMetadataSha256']
+        approved = check(pin)
+        self.assertEqual(sum(len(row['chapters']) for row in approved['visits']), 388)
+        self.assertEqual(sum(len(row.get('heldChapters', {})) for row in approved['visits']), 22)
+        catalog['visits'][0]['route'] += '?other'
+        with self.assertRaisesRegex(ValueError, 'approved combined Worked metadata'):
+            check(pin)
+        catalog['visits'][0]['route'] = catalog['visits'][0]['route'].removesuffix('?other')
+        # A changed catalog pin alone cannot override a signed frame.
+        approved['visits'][-1]['chapters'][0]['frame'] += 1
+        with self.assertRaisesRegex(ValueError, 'exact approved visits'):
+            check(scope.metadata_digest(catalog))
+
     def test_gallery_restore_rejects_a_worked_file_outside_the_catalog(self):
         with TemporaryDirectory() as directory:
             repo = Path(directory).resolve()

@@ -4,23 +4,6 @@ export const oneBreathPath = 'use-cases/one-breath';
 // Each review pins its exports and display witnesses to package-owned paths.
 export const airwayStudies = [
   {
-    id: 'bronchial-r13',
-    family: 'bronchial_tree',
-    revision: 'authored-central-fairing-r13',
-    title: 'Bronchial tree · central junction r13',
-    finding: 'A small focal dimple was reduced at the central fork. The authored branch routes and triangle connectivity were preserved.',
-    limit: 'The lower junction remains angular and asymmetric. Branch routing is schematic and the terminal ends are closed. The whole model remains Needs revision.',
-    exportNames: ['bronchial_central_fairing.glb'],
-    portraitFile: 'evidence/display/after-whole.webp',
-    reviewDir: 'reviews/bronchial_tree/2026-10-26-authored-central-fairing-r13/',
-    recordPath: 'models/bronchial_tree/exports/authored-central-fairing-r13/README.md',
-    views: [
-      ['evidence/display/before-close.webp', 'Frozen r09 · central fork', 'A shallow focal dimple interrupts the surface between the two main branches.', 'evidence/before-close.png'],
-      ['evidence/display/after-close.webp', 'Scoped r13 · central fork', 'The equivalent close view shows the reduced focal dimple. The angular fork remains.', 'evidence/after-close.png'],
-      ['evidence/display/after-whole.webp', 'r13 · whole tree', 'The authored central fork and its branching context.', 'evidence/after-whole.png'],
-    ],
-  },
-  {
     id: 'trachea-r06',
     family: 'trachea',
     revision: 'open-airway-r06',

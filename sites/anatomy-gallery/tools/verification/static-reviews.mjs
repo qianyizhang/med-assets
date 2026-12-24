@@ -76,7 +76,7 @@ export async function checkStaticReviews({ browser, base, capture: captures }) {
       if (entry.inspector) assert.equal(await content.getByRole('link', { name: entry.inspector.label + ' ↗' }).getAttribute('href'), entry.inspector.href);
       await verifyEvidence(entry);
       await verifyLayout(entry);
-      if (captures && ['abdomen-label-r01', 'bronchial-r09', 'spinal-relationships-r03', 'marrow-cutaway-r05',
+      if (captures && ['spinal-relationships-r03', 'marrow-cutaway-r05',
         'penile-components-r04', 'uff-tomo1b-r01', 'fdi31-interface-locked', 'mouth-mirror-r01'].includes(entry.id)) {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({ path: captures + '/' + entry.id + '.png' });
@@ -117,13 +117,17 @@ export async function checkStaticReviews({ browser, base, capture: captures }) {
     await heading('Compare').waitFor();
   }
 
-  const abdomen = staticReviews.find(({ id }) => id === 'abdomen-label-r01');
-  const first = abdomen.sections[0].views[0];
+  for (const id of ['abdomen-label-r01', 'head-label-r01', 'oral-context-rejected-20261023']) {
+    await go('compare/' + id);
+    await heading('View unavailable').waitFor();
+  }
+  const paired = staticReviews.find(({ id }) => id === 'adipose-region-context-r01');
+  const first = paired.sections[0].views[0];
   const displayRoute = '**' + assetUrl(first.asset);
   const originalRoute = '**' + assetUrl(first.original);
   const unavailable = (request) => request.fulfill({ status: 503 });
   await page.route(displayRoute, unavailable);
-  await go(abdomen.compare);
+  await go(paired.compare);
   await content.locator('img[src="' + assetUrl(first.original) + '"]').evaluate((image) => image.decode());
   await page.route(originalRoute, unavailable);
   await page.reload();

@@ -2,7 +2,6 @@
 
 import re
 from copy import deepcopy
-from pathlib import Path
 
 from med_assets.artifacts import HEX64, repo_file
 from med_assets.ultrasound.player import PLAYER_PREFIX, fingerprint
@@ -97,6 +96,16 @@ def wave_catalog(legacy, decision, receipt, promoted):
     stages = prior.setdefault("waves", {})
     if decision["wave"] in stages:
         raise ValueError("Wave is already present in the canonical predecessor")
+    stages[decision["wave"]] = approved_stage(decision, receipt)
+    prior["visits"].extend(promoted)
+    return dict(
+        visits=visits,
+        chapterMeshBindings=legacy["chapterMeshBindings"],
+        registeredAcquisitions=prior,
+    )
+
+
+def approved_stage(decision, receipt):
     standalone = {}
     for key, scope in decision["standalone"].items():
         if scope["receipt"] != receipt.get(key):
@@ -106,7 +115,7 @@ def wave_catalog(legacy, decision, receipt, promoted):
                 if not set(row[field]) <= set(scope["receipt"][field]):
                     raise ValueError(f"Standalone approval contains an unverified {field}: {key}")
         standalone[key] = dict(scope, decision=decision["decision"])
-    stages[decision["wave"]] = {
+    return {
         "decision": decision["decision"],
         "overlayReceiptSha256": decision["overlayReceiptSha256"],
         "overlayRoutesSha256": decision["overlayRoutesSha256"],
@@ -114,12 +123,6 @@ def wave_catalog(legacy, decision, receipt, promoted):
         "standalone": standalone,
         "taskLimits": decision["taskLimits"],
     }
-    prior["visits"].extend(promoted)
-    return dict(
-        visits=visits,
-        chapterMeshBindings=legacy["chapterMeshBindings"],
-        registeredAcquisitions=prior,
-    )
 
 
 def wave_5b_declarations(repo, historical, *, compacted=None):
@@ -218,9 +221,18 @@ def declared_visit(declaration, digest):
     return result
 
 
-def checked_catalog_scope(
-    repo, catalog, registry, decision, *, overlay_receipt=None, compacted=None
-):
+def checked_catalog_scope(repo, catalog, registry, decision, *, overlay_receipt=None):
+    expected, checked = approved_base(
+        repo, catalog, registry, decision, overlay_receipt=overlay_receipt
+    )
+    if catalog["registeredAcquisitions"] != expected:
+        raise ValueError(
+            "Canonical Worked catalog differs from the exact approved visits and dispositions"
+        )
+    return checked
+
+
+def approved_base(repo, catalog, registry, decision, *, overlay_receipt=None, compacted=None):
     accepted = (
         {row["id"]: row["manifestSha256"] for row in overlay_receipt["visits"]}
         if overlay_receipt
@@ -264,41 +276,20 @@ def checked_catalog_scope(
     expected = registered_acquisitions(
         repo, decision, {"visits": visits}, retired, compacted=compacted
     )
-    if scope != expected:
-        raise ValueError(
-            "Canonical Worked catalog differs from the exact approved visits and dispositions"
-        )
     if (
         sum(len(v["chapters"]) for v in visits) != EXPECTED_REGISTERED
         or sum(len(v.get("heldChapters", {})) + len(v["chapters"]) for v in visits)
         != EXPECTED_CHAPTERS
-        or sum(len(c["exceptions"]) for v in scope["visits"] for c in v["chapters"])
+        or sum(len(c["exceptions"]) for v in expected["visits"] for c in v["chapters"])
         != EXPECTED_EXCEPTION_USES
     ):
         raise ValueError("Canonical Worked chapter or approved exception-use count differs")
-    return checked
+    return expected, checked
 
 
-def predecessor_metadata(catalog, decision):
-    """Recover the metadata of the Wave 5B seal from the additive catalog."""
-    scope = catalog["registeredAcquisitions"]
-    promoted = decision["visits"]
-    visits = [
-        dict(visit, route=Path(visit["route"]).with_name(f"{visit['id']}.html").as_posix())
-        if visit["id"] in promoted
-        else visit
-        for visit in catalog["visits"]
-    ]
-    legacy_scope = {key: value for key, value in scope.items() if key not in {"waves", "visits"}}
-    legacy_scope["visits"] = [visit for visit in scope["visits"] if visit["id"] not in promoted]
-    legacy = dict(
-        visits=visits,
-        chapterMeshBindings=catalog["chapterMeshBindings"],
-        registeredAcquisitions=legacy_scope,
-    )
-    if fingerprint(legacy) != decision["baselineWorkedMetadataSha256"]:
-        raise ValueError("The retained Wave 5B catalog metadata changed")
-    return legacy
+def metadata_digest(catalog):
+    fields = ("visits", "chapterMeshBindings", "registeredAcquisitions")
+    return fingerprint({key: catalog[key] for key in fields})
 
 
 def combined_receipt(repo, decision):
@@ -349,7 +340,7 @@ def combined_receipt(repo, decision):
 
 
 def checked_combined_scope(
-    repo, catalog, registry, legacy_decision, decision, *, overlay_receipt=None
+    repo, catalog, registry, legacy_decision, decision, *, metadata_sha256, overlay_receipt=None
 ):
     if (
         decision["schemaVersion"] != 2
@@ -362,10 +353,11 @@ def checked_combined_scope(
     check_visit_membership(
         repo, legacy_decision["visitManifestSha256"].keys() | decision["visits"].keys()
     )
-    legacy = predecessor_metadata(catalog, decision)
-    checked_catalog_scope(
+    if metadata_digest(catalog) != metadata_sha256:
+        raise ValueError("The approved combined Worked metadata changed")
+    expected, _ = approved_base(
         repo,
-        legacy,
+        catalog,
         registry,
         legacy_decision,
         compacted=decision.get("compactedPredecessorVisitSha256"),
@@ -375,15 +367,13 @@ def checked_combined_scope(
         overlay_receipt[key] != rows for key, rows in projected.items()
     ):
         raise ValueError("Combined closeout decisions differ from the accepted cumulative overlay")
-    expected = wave_catalog(legacy, decision, projected, wave_visits(repo, decision, projected))
-    if any(
-        catalog[key] != expected[key]
-        for key in ("visits", "chapterMeshBindings", "registeredAcquisitions")
-    ):
+    expected["visits"].extend(wave_visits(repo, decision, projected))
+    expected["waves"] = {decision["wave"]: approved_stage(decision, projected)}
+    scope = catalog["registeredAcquisitions"]
+    if scope != expected:
         raise ValueError(
             "Combined Worked catalog differs from the exact approved visits and dispositions"
         )
-    scope = catalog["registeredAcquisitions"]
     visits = scope["visits"]
     if (
         len(visits),

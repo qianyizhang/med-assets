@@ -49,7 +49,6 @@ from .worked_scope import (
     COMBINED_WAVE,
     checked_catalog_scope,
     checked_combined_scope,
-    predecessor_metadata,
 )
 
 COMBINED_STANDALONE_NAMESPACES = ("wave5c", "wave5e")
@@ -293,10 +292,13 @@ def worked_scenes(repo, player, worked_package):
     worked = load_catalog(worked_package)
     if worked.get("registeredAcquisitions", {}).get("waves"):
         # Historical requirement rows describe ordinary scene parts at the preserved routes.
-        legacy = predecessor_metadata(worked, read_json(repo / COMBINED_DECISION))
+        visits = [
+            dict(visit, route=Path(visit["route"]).with_name(f"{visit['id']}.html").as_posix())
+            for visit in worked["visits"]
+        ]
         with TemporaryDirectory(prefix="worked-survey-") as temp:
             catalog_path = Path(temp) / "catalog.json"
-            catalog_path.write_text(json.dumps(legacy))
+            catalog_path.write_text(json.dumps({"visits": visits}))
             command[3] = str(catalog_path)
             return json.loads(subprocess.check_output(command))
     return json.loads(subprocess.check_output(command))
@@ -1127,7 +1129,14 @@ def metadata_gate(
             approved_standalone_routes(repo, worked)
         elif decision == COMBINED_DECISION:
             combined = read_json(repo / COMBINED_DECISION)
-            checked_combined_scope(repo, worked, registry, legacy, combined)
+            checked_combined_scope(
+                repo,
+                worked,
+                registry,
+                legacy,
+                combined,
+                metadata_sha256=lock["combinedWorkedMetadataSha256"],
+            )
             approved_standalone_routes(repo, worked, combined)
         else:
             raise ValueError(f"Unsupported canonical Worked closeout decision: {decision}")

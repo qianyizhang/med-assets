@@ -463,13 +463,10 @@ async function checkCollections(p, dest, repo, dir) {
   ]);
   await airwayLinks.last().click();
   await p.getByRole('heading', { name: 'Trace the first bronchial fork' }).waitFor();
-  const originalBronchial = await p.getByRole('link', { name: 'Compare the original r13' }).getAttribute('href');
-  assert.equal(originalBronchial, '#/compare/bronchial-r13');
-  const reviewUrls = [...airwayUrls.slice(0, 2), dest + '/' + originalBronchial];
+  const reviewUrls = airwayUrls.slice(0, 2);
   const exactAirway = [
     ['nih3d-airspace-r01', ['nasal_airspace.glb']],
     ['open-airway-r06', ['trachea-open.glb', 'trachea-cutaway.glb']],
-    ['authored-central-fairing-r13', ['bronchial_central_fairing.glb']],
   ];
   const delivery = JSON.parse(await readFile(path.join(repo,
     'sites/anatomy-gallery/app/src/content/assets/delivery-index.json'), 'utf8'));
@@ -480,9 +477,6 @@ async function checkCollections(p, dest, repo, dir) {
       const images = [...document.querySelectorAll('.ga-source-evidence img')];
       return images.length >= 2 && images.every((image) => image.naturalWidth > 0);
     });
-    if (address.endsWith('/bronchial-r13')) {
-      assert.match(await p.locator('.ga-source-evidence img').first().getAttribute('src'), /\/before-close\.webp$/);
-    }
     if (i === 1) {
       await p.screenshot({ path: dir + 'trachea-r06.png' });
       await p.getByRole('link', { name: 'Trachea · closed display cast r05' }).click();
@@ -496,9 +490,6 @@ async function checkCollections(p, dest, repo, dir) {
     const [revision, filenames] = exactAirway[i];
     await p.getByRole('heading', { name: 'Exact exports' }).waitFor();
     assert.ok(new URL(p.url()).hash.endsWith('/' + revision));
-    if (revision === 'authored-central-fairing-r13') {
-      assert.match(await p.locator('.ga-study-plate').getAttribute('src'), /\/after-whole\.webp$/);
-    }
     for (const name of filenames) {
       const entry = delivery.assets.find((asset) =>
         (asset.paths ?? [asset.path]).some((file) => file?.endsWith('/' + revision + '/' + name)));

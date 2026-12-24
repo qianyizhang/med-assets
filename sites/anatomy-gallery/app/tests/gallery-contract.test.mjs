@@ -102,16 +102,17 @@ test('bronchial recommendation and assessment bind to their own revisions', () =
   assert.equal(selectLibraryRow(local, source.sha256).path, route);
   assert.equal(local.history.find(record => record.library === route).assessment, assessment);
   const earlier = local.history.find((record) => record.revision === 'distal-sampling-r14');
-  const olderView = localView(earlier);
-  const [olderStage, olderQuery] = stagePath(olderView, firstForkPath).split('?');
-  assert.equal(olderStage, 'stage/bronchial-first-fork-v1');
-  assert.deepEqual(readView(olderQuery), olderView);
+  assert.ok(earlier.exports.length);
+  assert.equal(earlier.scene, undefined);
   assert.equal(local.path, bronchialExterior.library);
   assert.equal(local.ratingLabel, 'Unrated');
   assert.equal(selectLibraryRow(local, source.sha256).ratingLabel, '11/16');
   const view = localView(bronchialExterior);
   const [stage, query] = stagePath(view, firstForkPath).split('?');
   assert.equal(stage, 'stage/bronchial-first-fork-v2');
+  const retired = { ...view, revision: earlier.revision, version: 'bronchial-first-fork-v1',
+    sha256: earlier.exports[0].sha256 };
+  assert.equal(readView(new URLSearchParams({ view: JSON.stringify(retired) })), null);
   assert.deepEqual(readView(query), view);
   assert.equal(new URLSearchParams(query).get('from'), firstForkPath);
   const wrong = new URLSearchParams({ view: JSON.stringify({ ...view, sha256: source.sha256 }) });

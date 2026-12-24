@@ -1,7 +1,7 @@
 import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import { adrenalLibrary } from './adrenal-study.js';
 import assessments from './reviewed-entries.json' with { type: 'json' };
-import { localModels, teachingScenes } from './local-models.js';
+import { distalSampling, localModels, teachingScenes } from './local-models.js';
 import {
   additionalLibraryRows, assetUrl, byPath, exactLibraryRecords, libraryId, libraryPath,
   portrait, rated, ratingProfile, revisions, salivary,
@@ -136,6 +136,7 @@ function collectionRow(row, authoredReviews, campaign, replacements, selectedRou
   const local = localModels.find((model) => model.family === row.id);
   const records = [
     ...exactLibraryRecords.filter(record => record.family === row.id),
+    ...(row.id === distalSampling.family ? [distalSampling] : []),
     ...revisions.map(record => ({ ...record, exports: record.exports.map(path => declaredAsset(path, assetkitExports)) })),
     ...(row.id === fittedHeart.family ? [fittedHeart] : []),
   ];

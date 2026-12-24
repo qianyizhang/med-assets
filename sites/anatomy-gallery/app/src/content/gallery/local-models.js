@@ -34,7 +34,7 @@ export const cardiacExterior = {
   },
 };
 
-const distalSampling = {
+export const distalSampling = {
   family: 'bronchial_tree',
   revision: 'distal-sampling-r14',
   library: 'library/bronchial_tree/distal-sampling-r14',
@@ -48,29 +48,24 @@ const distalSampling = {
   preview: assetUrl(assets.get(bronchialReview + 'evidence/close.webp')),
   lesson: firstForkPath,
   useCase: 'Trace the first bronchial fork',
-  compare: 'compare/bronchial-r13',
-  compareLabel: 'Compare the original r13',
-  scene: {
-    version: 'bronchial-first-fork-v1',
-    singleMesh: true,
-    posterAlt: 'Matched neutral close-ups of the first fork in original r13 and distal sampling r14',
-    posterCaption: 'Blender reference · r13 and r14 at the same scale',
-    material: 'Neutral',
-    // Neutral close view from the trial, converted from Blender Z-up to glTF Y-up.
-    camera: { position: [0, 0.166275, 0.835252], target: [0, 0.082, -0.0075], height: 0.045 },
-  },
 };
 
 export const bronchialExterior = {
-  ...distalSampling, revision: 'first-fork-fairing-r15', library: 'library/bronchial_tree/first-fork-fairing-r15',
+  family: 'bronchial_tree',
+  lesson: firstForkPath,
+  useCase: 'Trace the first bronchial fork',
+  revision: 'first-fork-fairing-r15', library: 'library/bronchial_tree/first-fork-fairing-r15',
   title: 'Bronchial tree · first-fork fairing r15',
   finding: 'Follow the trunk around the central fork into each main branch. Local fairing reduces the collar at the junction.',
   limit: 'Interpreted teaching surface. The source tree and earlier editions remain available in revision history.',
   status: 'Recommended for first-fork teaching · Local preview',
   recordPath: 'models/bronchial_tree/exports/first-fork-fairing-r15/README.md',
   exports: [assets.get('models/bronchial_tree/exports/first-fork-fairing-r15/bronchial-first-fork.glb')],
-  record: undefined, verification: undefined, preview: undefined,
-  scene: { ...distalSampling.scene, version: 'bronchial-first-fork-v2',
+  scene: {
+    version: 'bronchial-first-fork-v2',
+    singleMesh: true,
+    material: 'Neutral',
+    camera: { position: [0, 0.166275, 0.835252], target: [0, 0.082, -0.0075], height: 0.045 },
     posterPath: 'reviews/teaching-assessments/target-form/plates/bronchial-first-fork-teaching.webp',
     posterAlt: 'Fairing at the first bronchial fork in r15',
     posterCaption: 'Trace the trunk into both branches of the first fork.' },
@@ -279,4 +274,4 @@ const sharedWallMotion = {
     posterPath: cardiacReview + 'views/wall-motion-poster.webp' },
 };
 
-export const localModels = [greatVesselsED, sharedWallMotion, cardiacExterior, bronchialExterior, distalSampling, thyroidExterior, lymphNodeTissues, wallMotion];
+export const localModels = [greatVesselsED, sharedWallMotion, cardiacExterior, bronchialExterior, thyroidExterior, lymphNodeTissues, wallMotion];
