@@ -7,7 +7,7 @@
 | Owner | Scope |
 | --- | --- |
 | [Models](../models/), [assemblies](../assemblies/), [diagrams](../diagrams/) | Editable inputs, exports, recipes, parts and registration. |
-| [Body](../body/) and [heart](../heart/) | Imported packages with stable coordinates and public identities. [Atlas relocation is deferred](../records/work-items/items/AG-ATL-001-rehome-imported-atlases.md). |
+| [Body](../body/) and [heart](../heart/) | Imported packages with stable coordinates and public identities. [Keep both original atlas roots](../records/work-items/items/AG-ATL-001-rehome-imported-atlases.md). |
 | [Lessons](../lessons/), [experiments](../experiments/), [reviews](../reviews/) | Teaching sequences, bounded trials and their findings, limitations and evidence. |
 | [Sources](../sources/) and [transport](../transport/) | Shared inputs, licenses, provenance, delivery and recovery. |
 | [Gallery](../sites/anatomy-gallery/) and [Workbench](../sites/workbench/) | Published and local experiences respectively. Keep publishing checkouts and inline media ignored. |
@@ -181,7 +181,7 @@ tests and policy exemptions. Keep shared checks and stable paths used by active
 readers. Check live delivery before retiring an externally used address.
 
 - **Audit dumps** · Keep a deterministic audit generator, a compact decision/summary ledger (counts, denominators, dispositions and open gaps), and the SHA-256 and byte count of the full report in Git. Do not commit multi-megabyte deterministically reproducible JSON or scene-occurrence dumps to plain Git (roughly >0.5 MB) unless a named offline consumer requires those raw bytes without replay; keep the raw dump under ignored `.artifacts/<outcome>/` (or an archived/LFS bundle when independent retention is required).
-- **Ultrasound** · Use the [Wave 5 review workspace and packed checks](ultrasound/wave-5-plan.md) for isolated replays.
+- **Ultrasound** · Use the [regional selection and benchmark](ultrasound/README.md) for new changes. Keep historical checks with their recorded inputs.
 
 Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
 to trace exact repository-relative paths. The report includes AssetKit's indexed

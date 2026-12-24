@@ -1,10 +1,10 @@
-import guided from '../app/src/guided-studies.json' with {type:'json'};
+import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import comparisons from './comparisons.json' with {type:'json'};
-import paths from '../app/src/probe-paths.json' with {type:'json'};
-import cardiac from '../app/src/cardiac.json' with {type:'json'};
-import consolidated from '../app/src/consolidated.json' with {type:'json'};
+import paths from '../../../packages/ultrasound-runtime/regional/probe-paths.json' with {type:'json'};
+import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with {type:'json'};
+import consolidated from '../../../packages/ultrasound-runtime/regional/consolidated.json' with {type:'json'};
 
 const heartStudy = process.argv.includes('--cardiac');
 const {chromium} = await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');

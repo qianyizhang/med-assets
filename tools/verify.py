@@ -211,19 +211,17 @@ def offline(root):
     check_backup_stage(root, blobs=False)
     check_asset_recoveries(root)
     subprocess.run([sys.executable, 'tools/format_governance.py'], cwd=root, check=True)
-    command = [sys.executable, '-m', 'assetkit.ultrasound.chapter_survey', '--repo', str(root), 'gate-metadata']
-    metadata = 'Wave 5A metadata'
-    if (root / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').is_file():
-        command.append('--canonical-worked')
-        metadata += ' and canonical Worked metadata'
-    subprocess.run(command, cwd=root, check=True)
+    # Frozen Library assessments still depend on canonical chapter bindings.
+    # Never downgrade the check when an input is missing.
+    subprocess.run([sys.executable, '-m', 'assetkit.ultrasound.chapter_survey', '--repo', str(root),
+                    'gate-metadata', '--canonical-worked'], cwd=root, check=True)
     count = sum(run_suite(path) for path in suites)
     check_workbench(root)
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
     print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; review deck, Workbench type check and build, regional scan, guide catalog and build, native raster tests; accepted teaching, '
-          f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; {metadata}; '
+          f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; regional selection and canonical Library metadata; '
           f'backup-stage ledger; {len(pointers)} LFS pointer identities and indexed repository hygiene.',
           flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '

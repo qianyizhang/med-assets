@@ -1,10 +1,10 @@
 // Exercise the local guide player against the registered, read-only nine-region study.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import guided from '../app/src/guided-studies.json' with { type: 'json' }
-import cardiac from '../app/src/cardiac.json' with { type: 'json' }
-import orientation from '../app/src/regional-orientation.json' with { type: 'json' }
-import paths from '../app/src/probe-paths.json' with { type: 'json' }
+import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with { type: 'json' }
+import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with { type: 'json' }
+import orientation from '../../../packages/ultrasound-runtime/regional/regional-orientation.json' with { type: 'json' }
+import paths from '../../../packages/ultrasound-runtime/regional/probe-paths.json' with { type: 'json' }
 
 for (const { up, front } of Object.values(orientation)) {
   assert.ok(Math.abs(Math.hypot(...up) - 1) < 1e-5)

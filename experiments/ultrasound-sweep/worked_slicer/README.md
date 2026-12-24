@@ -26,4 +26,4 @@ uv run --with numpy==2.2.6 --with Pillow==11.3.0 --with scipy==1.16.1 \
 - An opt-in visit can identify held chapters explicitly. The tour opens their original acquisition at the same saved address and labels the hold. The browser gate separately compares those saved scans with the frozen baseline.
 - A visit declaration pins its AssetKit meshes and local media, describes the acquisition and saved caliper lines for each chapter, and lists scoped approvals. Its `acquisition.js` provides the visit renderer. Shared scripts handle the player controls and report readout.
 - `routes.json` records the exact served bytes. `overlay-receipt.json` binds the selected visits, changed routes and frozen Worked receipt. `verification/verification.json` records native accuracy, saved playback, missing-mesh retry, control chapters and idle scan timing.
-- Serve the output over loopback on port 8875 to open the selected chapters from [Workbench Coverage](../../../sites/workbench/README.md#opt-in-worked-coverage).
+- Serve the output over loopback on port 8875 to open the selected chapters from [Workbench Coverage](../../../sites/workbench/README.md#worked-coverage).

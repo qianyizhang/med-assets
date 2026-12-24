@@ -1,4 +1,4 @@
-import { overview, patientView } from '../app/src/regional-camera.ts'
+import { overview, patientView } from '../../../packages/ultrasound-runtime/regional/regional-camera.ts'
 import { belongs, cardiac, category, color, hide, names, opacity, skin, title, viewsFor } from './anatomy.js'
 import { icon } from './icons.js'
 import { AnatomyScene, ContactSurface } from '../../../packages/ultrasound-runtime/volumetric/index.js'

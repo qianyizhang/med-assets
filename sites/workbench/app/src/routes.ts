@@ -8,7 +8,3 @@ export function workspaceUrl(workspace: 'volumetric', query?: Record<string, str
   url.hash = workspaceHref(workspace, query);
   return url;
 }
-
-export function workbenchRoute(hash: string) {
-  return {workspace: hash.split('?')[0] === '#/volumetric' ? 'volumetric' : 'qualification'};
-}

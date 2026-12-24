@@ -1,5 +1,7 @@
 # Ultrasound Anatomy asset refinement and qualification
 
+This record describes the packed study and its review method. Start new changes from the [regional v1.0 candidate](README.md). Apply historical thresholds only to matching tasks.
+
 **Wave 5 targets governed anatomy in the primary acquisition.** Every standalone sweep already uses at least one native export. Wave 4 established 59 scoped worked-chapter companion bindings and an offline Gallery delivery for 32 worked visits. The [asset map](asset-map.md) records primary-scene, companion and context coverage separately. The [Wave 5 plan](wave-5-plan.md) defines the migration order.
 
 The campaign aims to improve anatomy where it changes what a learner can see, identify or measure in a specific sweep or exam chapter. AssetKit owns reusable 3D exports, provenance and coordinate frames. The lesson owns acquisition, display, placement, saved poses and teaching claims. The ultrasound workbench owns the evidence for its task ratings. Gallery presents accepted work through its own maintained surfaces.

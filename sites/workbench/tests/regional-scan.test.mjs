@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { FidelityEngine } from '../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js'
-import { drawScan, installRegion } from '../app/src/regional-scan.ts'
+import { drawScan, installRegion } from '../../../packages/ultrasound-runtime/regional/regional-scan.ts'
 
 const region = { fine: true, patches: [{ id: 'stone', center: [1, 2, 3], size: [3, 4, 5] }] }
 const settings = {

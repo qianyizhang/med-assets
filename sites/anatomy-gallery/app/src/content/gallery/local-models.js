@@ -83,7 +83,6 @@ export const thyroidExterior = {
   verification: { href: '/' + thyroidReview + 'thyroid-integrity.json', label: 'Surface integrity verification (JSON)' },
   exports: [assets.get('models/thyroid_ct_s0189/exports/illustrative-exterior-r02/thyroid-illustrative-exterior.glb')],
   preview: assetUrl(assets.get(thyroidPoster)),
-  compare: 'compare/teaching-refinements?asset=4c2dee513f713fd8d649e7d1928ba3859ce1d25e81468e707b65a5fbeeee216a',
   compareLabel: 'Compare r01 and r02',
   scene: {
     version: 'thyroid-bridge-v1',

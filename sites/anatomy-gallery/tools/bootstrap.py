@@ -169,7 +169,7 @@ def bootstrap(site, output, *, source=None, seed_input=None,
             restore_backup(site, backup, scratch, framework=source_recovery, seed=seed_recovery)
 
         project = scratch / 'app'
-        inputs = site / '.local/recovery/viewer-inputs' if viewer_inputs is None else viewer_inputs
+        inputs = site.parents[1] / '.local/viewer-inputs' if viewer_inputs is None else viewer_inputs
         if not present(inputs):
             if offline:
                 raise ValueError('Missing pinned viewer inputs in offline mode. Run without --offline to restore them.')

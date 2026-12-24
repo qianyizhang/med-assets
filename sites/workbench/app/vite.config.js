@@ -12,6 +12,9 @@ const renderer = hash(readdirSync(engine).filter(name => name.endsWith('.js')).s
   .map(name => hash(readFileSync(join(engine, name)))).join(''));
 const fidelity = hash(renderer + readdirSync(join(engine,'fidelity')).filter(name => name.endsWith('.js')).sort()
   .map(name => hash(readFileSync(join(engine,'fidelity', name)))).join(''));
+const selection = JSON.parse(readFileSync(join(engine, '../regional/guided-studies.json')));
+if (fidelity !== selection.renderer) throw Error('Review regional renderer changes against the selected study before building.');
+
 export default defineConfig({
   define: {
     'import.meta.env.VITE_FIDELITY_RENDERER': JSON.stringify(fidelity),

@@ -1,4 +1,4 @@
-import guided from '../app/src/guided-studies.json' with {type:'json'};
+import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'};
 // Exercise candidate controls against the mounted Workbench, with the real case loader.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';

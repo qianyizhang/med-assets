@@ -1,14 +1,23 @@
 // Source-only checks. Private study pixels and preset identities are checked in guides.mjs.
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import axes from '../app/src/regional-orientation.json' with { type: 'json' }
-import paths from '../app/src/probe-paths.json' with { type: 'json' }
+import {createHash} from 'node:crypto'
+import selection from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'}
+import axes from '../../../packages/ultrasound-runtime/regional/regional-orientation.json' with { type: 'json' }
+import paths from '../../../packages/ultrasound-runtime/regional/probe-paths.json' with { type: 'json' }
 import { bindGuides, regions, target } from '../guides/guides.js'
 
 const catalog = Object.values(regions)
 const guides = catalog.flatMap((region) => region.guides)
 const stops = guides.flatMap((guide) => guide.steps)
 const ids = new Set(stops.map((step) => step.id))
+
+test('v1 candidate pins the ordered teaching content and its runtime independently of trials', () => {
+  for (const key of ['cardiac', 'filling', 'references', 'renderer', 'guideCatalog']) {
+    assert.match(selection[key], /^[a-f0-9]{64}$/)
+  }
+  assert.equal(createHash('sha256').update(JSON.stringify(regions)).digest('hex'), selection.guideCatalog)
+})
 
 test('each region and guide has a usable opening and the registered stops have stations', () => {
   assert.deepEqual(catalog.map((r) => r.id).sort(), Object.keys(axes).sort())
@@ -47,7 +56,10 @@ test('the timeline opens on its anchor, changes acquisition at the boundary and 
   assert.equal(target(lobes, 3, presets).step.label, 'Right lobe')
   assert.equal(target(regions.pregnancy.guides[0], 24, presets).step.label, 'Upper chest')
   study.presets.push({ id: 'unlisted' })
-  assert.throws(() => bindGuides(study), /Missing guide unlisted/)
+  bindGuides(study)
+  const first = study.presets.shift()
+  assert.throws(() => bindGuides(study), /Missing standard preset/)
+  study.presets.unshift(first)
   study.regions[0].sweeps.shift()
   assert.throws(() => bindGuides(study), /Missing sweep/)
 })

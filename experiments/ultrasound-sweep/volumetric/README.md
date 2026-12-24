@@ -1,5 +1,7 @@
 # Regional volume replay
 
+These are historical source reconstruction and physics checks. For new work, start with the [registered regional study](../../../sites/workbench/README.md#prepare-a-guided-study).
+
 After [checkout setup](../../../README.md#local-checkout), `uv run python tools/verify.py offline` includes the native raster tests. To run only those tests, use `uv run --offline --script experiments/ultrasound-sweep/volumetric/test_raster.py`. They use an isolated NumPy and trimesh environment, a C11 compiler and a synthetic box. The fixture needs no Workbench installation or mesh downloads.
 
 For full replay, use the repository root, Python 3.12, a C compiler and the prepared scientific cache. Hydrate the pregnancy owners and source meshes for the stages you are checking with Git LFS. Set `BUNDLE` to the installed v0.2 bundle directory containing `manifest.json`. All checks read local inputs.
@@ -51,10 +53,10 @@ The resulting volume has no new captures or assessments. It does not change the 
 
 ## Reproduce the registered scans
 
-Use the [read-only Workbench](../../../sites/workbench/README.md#read-only-qualification) with the built viewer and a prepared review directory in `LESSONS`. In a second terminal, serve the pre-capture directory with the paths from the build.
+Use the [read-only Workbench](../../../sites/workbench/README.md#regional-scanner) with the built viewer and the installed viewer inputs. In a second terminal, serve the pre-capture directory with the paths from the build.
 
 ```sh
-sites/workbench/workbench qualification serve --inputs "$LESSONS" --volume "$STUDY/volume"
+sites/workbench/workbench scanner --no-open --study "$STUDY/volume"
 ```
 
 In the build shell set `URL` to the printed loopback address. Use Chrome and Playwright as described in the Workbench instructions. The [browser check](../../../sites/workbench/tests/capture-volume.mjs) writes the saved acquisition for every preset. Stop the server after capture.
@@ -70,7 +72,7 @@ The [sealer](seal.py) checks the renderer, image membership, file hashes, decode
 
 ## Check the sealed scanner controls
 
-Serve the sealed study with the [read-only Workbench](../../../sites/workbench/README.md#read-only-qualification). Use its loopback address as `URL`. Set `CONTROLS` to the private physics directory containing `controls.json`, six compressed head stacks and `rv-targets.json`. Use a new path for `PAIRS`. Keep the generated images and measurements local.
+Serve the sealed study with the [read-only Workbench](../../../sites/workbench/README.md#regional-scanner). Use its loopback address as `URL`. Set `CONTROLS` to the private physics directory containing `controls.json`, six compressed head stacks and `rv-targets.json`. Use a new path for `PAIRS`. Keep the generated images and measurements local.
 
 ```sh
 node sites/workbench/tests/physics-controls.mjs "$URL" "$PAIRS"
@@ -111,12 +113,12 @@ uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
 
 The [report command](verify_regional_physics.py) runs both sets of checks, verifies the renal and thyroid variants, and measures the carotid lumen, cranial structures, aortic shadow and superficial neck interfaces. It reads the aortic image directly from the verified study. It prints one JSON report on success. Keep the output local. No teaching decisions or installation files change.
 
-The [selected-settings replay](../../../sites/workbench/README.md#read-only-qualification) is a separate check. A saved preset can differ from the settings chosen for an accepted scan.
+Use the selected study’s saved presets for comparisons. Prior qualification decisions remain scoped to the original settings.
 
 ## Rebuild the articulated fetal heart
 
 This separate draft uses the [owner recipe](../../../models/pregnancy_mid_ultrasound/cardiac-parts.md)
-and [cardiac study registration](../../../sites/workbench/app/src/cardiac.json).
+and [cardiac study registration](../../../packages/ultrasound-runtime/regional/cardiac.json).
 Keep the frozen combined study as the comparison and use fresh directories.
 With the scientific environment above, set `FROZEN` to the registered sealed
 Candidate 2 directory. The cardiac builder checks its digest and the new
@@ -142,18 +144,18 @@ It has no independent saved assessment. The original registration records
 retain the source poses and landmarks for comparison. Use the active
 preset pose, zoom window and console to reproduce the new images.
 Append `--cardiac` to the seal command. To inspect the sealed study, serve
-it with `qualification serve --inputs "$LESSONS" --volume "$STUDY/sealed"`.
+it with `scanner --no-open --study "$STUDY/sealed"`.
 Open `#/volumetric?view=pregnancy-mid-normal--four-chamber` for the chamber
 view or `#/volumetric?view=pregnancy-mid-normal--3vt` for the saved plane.
 For sweep playback and local scan diagnostics, [upgrade the sealed cardiac
 study](../../../sites/workbench/guides/README.md#build-and-serve) and serve
-the resulting v2 directory with `--volume`.
+the resulting v2 directory with `--study`.
 
 Use the [paired controls](#check-the-sealed-scanner-controls) and
 [complete physics report](#recompute-the-complete-physics-report) against
 the new sealed study. Append `--cardiac` to `physics-controls.mjs` and
 `verify_regional_physics.py`. The complete report includes the paired checks.
-Append the same flag to the [Workbench checks](../../../sites/workbench/README.md#read-only-qualification).
-Run `selected-settings.mjs` and `probe-sweep.mjs` on either version.
+Append the same flag to the [Workbench checks](../../../sites/workbench/README.md#regional-scanner).
+Run `probe-sweep.mjs` on the registered v2 study.
 Run `fidelity.mjs` on v2 only.
 The unflagged comparison commands keep their original pins.

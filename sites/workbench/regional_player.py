@@ -12,19 +12,32 @@ from urllib.parse import unquote, urlsplit
 
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes
 from med_assets.contracts import validate
+from med_assets.viewer import VIEWER as VIEWER
+from med_assets.viewer import viewer_lock
 from sites.workbench.frontend_bundle import compiled_app
-from sites.workbench.serve import WorkbenchServer
+from sites.workbench.loopback import WorkbenchServer
 from sites.workbench.volumetric import RegionalBundle
 
 REPO = Path(__file__).resolve().parents[2]
-VIEWER = Path("sites/anatomy-gallery/.local/recovery/viewer-inputs")
+
+REGIONAL = REPO / "packages/ultrasound-runtime/regional"
+SELECTION = json.loads(
+    (REGIONAL / "guided-studies.json").read_bytes(), object_pairs_hook=unique_keys
+)
+
+
+def selected_study(study: Path) -> RegionalBundle:
+    volume = RegionalBundle(study)
+    if (
+        volume.digest != SELECTION["cardiac"]
+        or volume.manifest["renderer"] != SELECTION["renderer"]
+    ):
+        raise ValueError("Use the registered version 2 cardiac study")
+    return volume
 
 
 def viewer_files(viewer: Path) -> dict[str, bytes]:
-    lock = json.loads(
-        repo_file(REPO, "sites/anatomy-gallery/viewer.lock.json").read_bytes(),
-        object_pairs_hook=unique_keys,
-    )
+    lock = viewer_lock(REPO)
     return {
         item["path"]: verify_bytes(repo_file(viewer, item["path"]).read_bytes(), item)
         for item in lock["resources"]
@@ -46,23 +59,18 @@ def player_assets(
     app: Path,
     viewer: Path,
     volume: RegionalBundle | None,
-    *,
-    qualification: bool = False,
-    writable: bool = False,
 ) -> dict[str, bytes]:
-    if writable and not qualification:
-        raise ValueError("Standalone players are read-only")
     assets = compiled_app(app)
     marker = "assets/volumetric-renderer.txt"
     if volume and volume.manifest.get("fidelity") == 3:
         assets[marker] = assets["assets/fidelity-renderer.txt"]
     renderer = assets[marker].decode()
     session = dict(
-        mode="qualification" if qualification else "standalone",
+        mode="standalone",
         player=renderer,
         sandbox=None,
         family=None,
-        writable=writable,
+        writable=False,
     )
     if volume:
         if volume.manifest["renderer"] != renderer:

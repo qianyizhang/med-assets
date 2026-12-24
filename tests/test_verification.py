@@ -87,7 +87,7 @@ class VerificationTests(unittest.TestCase):
             if command[:2] == [sys.executable, '-m']:
                 self.assertEqual(command, [
                     sys.executable, '-m', 'assetkit.ultrasound.chapter_survey',
-                    '--repo', str(self.root), 'gate-metadata',
+                    '--repo', str(self.root), 'gate-metadata', '--canonical-worked',
                 ])
                 self.assertEqual(kwargs['cwd'], self.root)
                 self.assertTrue(kwargs['check'])

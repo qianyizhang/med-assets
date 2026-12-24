@@ -1,7 +1,7 @@
 // Browser-only diagnostic entry, bundled in memory by fidelity.mjs.
 import { FidelityEngine } from '../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js'
-import { regionalAssets } from '../app/src/volumetric-assets.ts'
-import { installRegion, drawScan } from '../app/src/regional-scan.ts'
+import { regionalAssets } from '../../../packages/ultrasound-runtime/regional/volumetric-assets.ts'
+import { installRegion, drawScan } from '../../../packages/ultrasound-runtime/regional/regional-scan.ts'
 
 export async function compare(region, preset, crop, tuning) {
   const files = regionalAssets()

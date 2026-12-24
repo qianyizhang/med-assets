@@ -1,7 +1,6 @@
 import {useEffect, useId, useRef, useState} from 'react';
-import {parseContract} from '@med-assets/contracts';
 import type {
-  PreviewSelection, VolumetricPreset, VolumetricRegion, VolumetricSettings,
+  VolumetricPreset, VolumetricRegion, VolumetricSettings,
 } from '@med-assets/contracts';
 import {
   AcousticEngine, AnatomyScene, ContactSurface, cartesian, gelThickness,
@@ -10,16 +9,16 @@ import {
 import type {
   ConsoleSettings, Pose, SkinHit, Vec3,
 } from '../../../../packages/ultrasound-runtime/volumetric/index.js';
-import {fetchContract, reviewSession} from './runtime';
+import {reviewSession} from '../../../../packages/ultrasound-runtime/regional/runtime';
 import {workspaceUrl} from './routes';
-import {alignScene,overview} from './regional-camera';
-import {type MountedStudy,contactLimit, regionalManifest} from './volumetric-data';
-import guided from './guided-studies.json';
-import consolidated from './consolidated.json';
+import {alignScene,overview} from '../../../../packages/ultrasound-runtime/regional/regional-camera';
+import {type MountedStudy,contactLimit, regionalManifest} from '../../../../packages/ultrasound-runtime/regional/volumetric-data';
+import guided from '../../../../packages/ultrasound-runtime/regional/guided-studies.json';
+import consolidated from '../../../../packages/ultrasound-runtime/regional/consolidated.json';
 import {ProbeSweep, isGuidedStudy, landmarkGroup, scannerSweep, sweepOpening} from './probe-sweep';
 import {FidelityEngine} from '../../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js';
-import {drawScan, installRegion, toPose} from './regional-scan';
-import {regionalAssets} from './volumetric-assets';
+import {drawScan, installRegion, toPose} from '../../../../packages/ultrasound-runtime/regional/regional-scan';
+import {regionalAssets} from '../../../../packages/ultrasound-runtime/regional/volumetric-assets';
 import './volumetric.css';
 
 const LABELS = ['Standard B-mode', 'Semantic overlay', 'Transmission map', 'Clean Spatial Twin'];
@@ -34,7 +33,7 @@ function Setup() {
   return <section className="section-block volumetric-setup">
     <h1>Volumetric</h1>
     <p>Regional volumes are unavailable in this session.</p>
-    <p>Start the Workbench with an adopted baseline or a regional study to open the scanner.</p>
+    <p>Start the Workbench with a regional study to open the scanner.</p>
   </section>;
 }
 
@@ -82,11 +81,10 @@ function inspectSurfaces(displays: Surfaces, role: string, region: VolumetricReg
 
 type Viewer = {engine: AcousticEngine | FidelityEngine; scene: AnatomyScene; id: string};
 
-function Scanner({region, preset, saved, selection, files, fidelity}: {
-  selection?: PreviewSelection;
+function Scanner({region, preset, files, fidelity}: {
   fidelity: boolean;
   files: ReturnType<typeof regionalAssets>;
-  region: VolumetricRegion; preset: VolumetricPreset; saved?: VolumetricSettings;
+  region: VolumetricRegion; preset: VolumetricPreset;
 }) {
   const displayId = useId();
   const patchId = useId();
@@ -97,17 +95,12 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   const path = region.sweeps.find(item => item.id === preset.id);
   const sweep = path && scannerSweep(path);
   const [settings, setSettings] = useState(() => {
-    if (saved) return saved;
     const initial = defaultSettings(preset);
     if (!fidelity || !sweep) return initial;
     return {...initial, ...sweepOpening(preset, sweep)};
   });
   const [angles, setAngles] = useState({tilt: 0, rock: 0, rotate: 0});
   const [status, setStatus] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState('');
-  const saveRequest = useRef<AbortController | undefined>(undefined);
-  useEffect(() => () => saveRequest.current?.abort(), []);
   const [ready, setReady] = useState(false);
   const [retry, setRetry] = useState(0);
   const [drawn, setDrawn] = useState(false);
@@ -187,7 +180,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
   }, [region, ready, settings, angles, preset.interruptedReceiver]);
 
   function reset() {
-    const initial = saved ?? defaultSettings(preset);
+    const initial = defaultSettings(preset);
     setAngles({tilt: 0, rock: 0, rotate: 0});
     setSettings(previous => ({...previous, pose: initial.pose, windowMm: initial.windowMm}));
   }
@@ -205,42 +198,6 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
     setSettings(previous => ({...previous, console: {...previous.console, [key]: value}}));
   }
 
-  async function saveCandidate() {
-    if (!live.current || !scanCanvas.current || !reviewSession?.volumetric || !canSave || saveRequest.current || !selection || !reviewSession.writable) return;
-    const {engine, id} = live.current;
-    const request = new AbortController();
-    saveRequest.current = request;
-    setSaving(true);
-    setSaveStatus('');
-    try {
-      // Always save Standard B-mode, then restore the active display.
-      const console = {...settings.console, mode: 0} as const;
-      const {seated} = drawScan(engine, id, region, {...settings, console}, angles);
-      const image = scanCanvas.current.toDataURL('image/png').split(',')[1];
-      engine.present(settings.console.mode);
-      const result = await fetch('/api/volumetric/candidate', {
-        method: 'POST', headers: {'Content-Type': 'application/json'}, signal: request.signal,
-        body: JSON.stringify({viewId: preset.id, bundle: reviewSession.volumetric,
-          renderer: reviewSession.player, settings: {...settings, pose: seated, console}, image,
-          binding: selection.binding, previous: selection.identity}),
-      });
-      if (result.status === 409) {
-        if (!request.signal.aborted) setSaveStatus('Selection changed or scan invalid. Reload before saving.');
-        return;
-      }
-      if (!result.ok) throw new Error();
-      const savedResult = parseContract('VolumetricSaved', await result.json());
-      if (request.signal.aborted) return;
-      location.hash = '/qualification?' + new URLSearchParams({view: preset.id, capture: savedResult.identity});
-    } catch {
-      if (!request.signal.aborted) setSaveStatus('Could not confirm the save. Reload to check the preview.');
-    } finally {
-      saveRequest.current = undefined;
-      if (!request.signal.aborted) setSaving(false);
-    }
-  }
-
-  const canSave = !fidelity && reviewSession?.writable && selection && preset.disposition !== 'exploratory';
   const questions: Record<string, string> = consolidated.questions;
   const question = fidelity && sweep && isGuidedStudy(reviewSession?.volumetric)
     ? questions[preset.id] : undefined;
@@ -283,7 +240,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
       setStatus('');
       setRetry(n => n + 1);
     }}>Retry loading anatomy</button>}
-    <fieldset disabled={!ready || saving} className="volume-actions">
+    <fieldset disabled={!ready} className="volume-actions">
       <legend className="sr-only">Display and settings</legend>
       <div className="volume-field"><label htmlFor={displayId}>Display</label><select id={displayId} value={settings.console.mode} onChange={event =>
         adjustConsole('mode', Number(event.currentTarget.value) as VolumetricSettings['console']['mode'])}>
@@ -309,13 +266,9 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
           }}/>
         Focused view
       </label>}
-      {canSave && <button type="button" disabled={!drawn || !!saveStatus}
-        onClick={() => void saveCandidate()}>{saving ? 'Saving…' : 'Save candidate'}</button>}
     </fieldset>
-    {canSave && <p>Private preview · Saves Standard B-mode in every display mode.</p>}
-    {saveStatus && <p role="alert">{saveStatus}</p>}
     <div className="volume-controls">
-      <fieldset disabled={!ready || saving}><legend>Probe</legend>
+      <fieldset disabled={!ready}><legend>Probe</legend>
         {(['tilt', 'rock', 'rotate'] as const).map(key => <Range key={key}
           label={key[0]!.toUpperCase() + key.slice(1)} value={angles[key]} suffix="°"
           min={key === 'rotate' ? -180 : -70} max={key === 'rotate' ? 180 : 70} step={1}
@@ -332,7 +285,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
           change={value => adjustPose({contact: vec(settings.pose.contact.map((x, index) =>
             index === i ? preset.pose.contact[i]! + value : x))})}/>)}
       </fieldset>
-      <fieldset disabled={!ready || saving}><legend>Console</legend>
+      <fieldset disabled={!ready}><legend>Console</legend>
         {([
           ['gain', 'Gain', ' dB', -30, 25, .5], ['dynamicRange', 'Dynamic range', ' dB', 25, 85, 1],
           ['frequency', 'Frequency', ' MHz', 2, 18, .1], ['tgc', 'TGC', ' dB/cm', 0, 25, .1],
@@ -359,23 +312,6 @@ function Mounted({manifest, params, navigate}: {
     manifest.regions.find(item => item.id === requested?.regionId) ?? manifest.regions[0];
   const preset = requested?.regionId === region?.id ? requested : all.find(item => item.regionId === region?.id);
   const [query, setQuery] = useState('');
-  const [loaded, setLoaded] = useState<{id: string; selection?: PreviewSelection}>();
-  const current = loaded?.id === preset?.id ? loaded?.selection : undefined;
-  const savedId = params.get('saved');
-  const author = reviewSession?.writable;
-  const canLoad = reviewSession?.mode === 'qualification' && preset?.disposition !== 'exploratory';
-  useEffect(() => {
-    if (!preset || !canLoad || (!savedId && !author)) return;
-    const request = new AbortController();
-    const id = preset.id;
-    setLoaded(undefined);
-    void fetchContract('QualificationReport', '/api/qualification', request.signal).then(report => {
-      if (author && (report.profile !== 'preview' || report.reviewWritable)) throw new Error();
-      const selection = report.views.find(row => row.viewId === id && row.scope === 'active')?.selection;
-      if (!request.signal.aborted) setLoaded({id, selection});
-    }).catch(() => { if (!request.signal.aborted) setLoaded({id}); });
-    return () => request.abort();
-  }, [savedId, preset?.id, canLoad, author]);
   const renderer = manifest.fidelity === 3 ? import.meta.env.VITE_FIDELITY_RENDERER : import.meta.env.VITE_VOLUMETRIC_RENDERER;
   if (manifest.renderer !== renderer) {
     return <p role="alert">This bundle requires its matching Workbench renderer.</p>;
@@ -414,12 +350,7 @@ function Mounted({manifest, params, navigate}: {
         </optgroup> : null;
       })}</select></div>
     </div>
-    {author && canLoad && loaded?.id === preset.id && !current &&
-      <p role="alert">No active preview selection available. Saving is disabled.</p>}
-    {(savedId || author) && canLoad && loaded?.id !== preset.id ? <p role="status">Checking selection…</p>
-      : savedId && (current?.identity !== savedId || current.state !== "current") ? <p role="status">The saved settings require their original regional bundle and renderer.</p>
-        : <Scanner fidelity={manifest.fidelity === 3} files={files} key={preset.id + (savedId ?? '')} region={region} preset={preset}
-          selection={current} saved={savedId ? current?.settings ?? undefined : undefined}/>}
+    <Scanner fidelity={manifest.fidelity === 3} files={files} key={preset.id} region={region} preset={preset}/>
   </article>;
 }
 

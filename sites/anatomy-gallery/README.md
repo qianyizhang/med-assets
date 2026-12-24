@@ -21,24 +21,9 @@ and [imported Blender scenes](../../transport/README.md#editable-blender-sources
 
 ### Ultrasound Anatomy
 
-In a [local preview](#recover-a-release-or-export-the-player), open
-**Use Cases → Ultrasound Anatomy** at `/#/use-cases` for the Gallery lessons
-or `/ultrasound-player/` for standalone playback. The packed Gallery
-uses its own release and media. For free scanning with the live regional
-engine, use the [guided player setup](../workbench/guides/README.md#build-and-serve).
+The candidate retains native meshes, provenance, review scores and on-demand figures in Asset Library. It retires the quiz, progress cards and packed playback. The [recorded release](snapshot-reference.json) is unchanged. [Regional Guides](../workbench/guides/README.md) stays local pending explicit promotion.
 
-[Standalone sweeps](../../experiments/ultrasound-sweep/gallery-discovery/README.md)
-and [Worked exams](../../experiments/ultrasound-sweep/gallery-worked/README.md)
-share the [packed preview](#packed-ultrasound-checks) and [portable player](#recover-a-release-or-export-the-player).
-The [combined closeout](../../records/campaigns/ultrasound-refinement/wave-5-closeout.md)
-pins the duplex and echo routes and Wave 5B rollback.
-
-### Ultrasound Development
-
-Follow [Development review](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review)
-for evidence and limits. Cards must work with the study server stopped.
-
-To add a card, place a `gallery-card.json` beside its workbench `reviews.json`, pinned `measurements.json` and WebPs. Use a unique slug, an exact native export reference and a case, chapter and part selector. Set `adopted` when the chapter has an exact runtime pin. For an added companion, set `previousSweep` to null in the measurements and list additional reviewed ports from the same package under `companionExports` in the card. List the lead figure first, followed by the witnesses to show under the disclosure. The build discovers these declarations and generates `ultrasound-progress/index.json`, with each card's record and payloads in its slug folder. [Right kidney declaration](../../experiments/ultrasound-sweep/development/asset-reviews/kidney-wave-1b/gallery-card.json)
+The former teaching-target and refinement screens share an [offline deck](../../packages/review-deck/README.md). With hydrated evidence, run `node sites/anatomy-gallery/tools/teaching_deck.mjs` from the root and open `.artifacts/teaching-review/index.html`. Choose Teaching targets, Maintained targets, Reopened or Refinements. A retained view has no invented alternative. Notes stay in the browser.
 
 ## Owners
 
@@ -53,7 +38,7 @@ To add a card, place a `gallery-card.json` beside its workbench `reviews.json`, 
 | [Transport tools](../../transport/tools/) | Seed and collection restore, delivery manifest preparation, fetch and upload. |
 | `.local/publication/` | Ignored publishing Git checkout; retain its remote ancestry. |
 | `.local/gallery-candidate/` | Default location for the candidate preview and browser checks. Bootstrap assembles the generated project from the `app/` overlays. |
-| `.local/recovery/` | Pinned viewer inputs, original snapshot and framework recovery ZIP. |
+| `.local/recovery/` | Original snapshot and framework recovery ZIP. Shared viewer files live in the repository root under `.local/viewer-inputs/`. |
 
 - **Asset bytes** · [Public downloads and R2 migration](../../transport/README.md).
 - **Delivery index** · [The source index](app/src/content/assets/delivery-index.json) declares the public asset routes. Assembly writes a byte-identical `r2-trial.json` in the generated project for the protected Worker imported from the pinned framework.
@@ -67,7 +52,7 @@ and [publication record](snapshot-reference.json) for the archived standalone re
 
 ## Restore and build locally
 
-Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Hydrate the tracked media, [restore the editable Blender sources](../../transport/README.md#editable-blender-sources), [restore the archived models](../../transport/README.md#on-demand-gallery-revisions) and [restore the exact original image cache](#restore-original-review-pngs) when needed. Follow the restore instructions for the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs). Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
+Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Hydrate the tracked media, [restore the editable Blender sources](../../transport/README.md#editable-blender-sources), [restore the archived models](../../transport/README.md#on-demand-gallery-revisions) and [restore the exact original image cache](#restore-original-review-pngs) when needed. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
 uv run python sites/anatomy-gallery/tools/bootstrap.py \
@@ -78,7 +63,7 @@ node sites/anatomy-gallery/tools/preview_gallery.mjs sites/anatomy-gallery/.loca
 Use `--offline` for subsequent fresh outputs with the pinned viewer files, npm packages and uv wheels already available. Bootstrap verifies the local framework commit, tree, runtime manifest, Site bindings and seed identity on each run. The first run can fetch the pinned Three.js files and MIT license, install the lockfile's npm packages, and fetch the exact Pillow versions. A build appears at `--output` after protected runtime verification and client compilation. For byte-for-byte rehearsal comparisons, prefix the bootstrap command with `env -u CODEX_SESSION_ID -u CODEX_THREAD_ID`. The pinned framework embeds a local chat link in the HTML when either variable contains a valid thread ID.
 
 - **Framework and seed** · Bootstrap can use the existing `.local/publication` checkout and `app/src/data.json`, or recover missing inputs from the verified ZIP into `.local/bootstrap`. Supply another pinned checkout with `--source` and an exact seed or immutable snapshot with `--seed`. The restored Model Survey seed keeps its recorded bytes. The assembled app uses the Anatomy Gallery title.
-- **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json) from `.local/recovery/viewer-inputs/` by default. Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
+- **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json) from the repository’s `.local/viewer-inputs/` by default. Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
 - **Review displays** · [Display bindings](../../sources/display-derivatives.json) pin the original PNG and the lossless WebP at inspection resolution. Bootstrap verifies displays marked `outputTracked` against Git LFS. It generates the remaining displays with Pillow 11.3.0 and libwebp 1.5.0 or Pillow 12.2.0 and libwebp 1.6.0. The lossless WebP settings preserve exact decoded RGBA.
 
 The candidate build writes the manifest and pack files below `release/`. The
@@ -93,7 +78,7 @@ and the [route and API contract](../../docs/gallery/routes-and-api.md).
 
 ### Packed ultrasound checks
 
-The [Worked mesh reader](../../packages/ultrasound-runtime/worked-delivery/README.md) groups shared geometry during packing. The original model routes remain available. The test checks the pinned delivery and recovery from corrupt cached groups.
+The candidate checks every ultrasound Library download and review figure, rejects retired player routes and checks the study API. Historical Worked delivery has its own [replay records](../../experiments/ultrasound-sweep/gallery-worked/README.md).
 
 Build a fresh candidate with bootstrap. Compatible builds reuse verified packs and npm installs from `.local/build-cache/`. Each build checks its own dependency copy before Vite can write to it. Bootstrap rebuilds a missing or damaged npm seed from the lockfile. Use `--clean-build` for a fresh npm install and seal from pinned inputs. Set `MED_ASSETS_GALLERY_BUILD_CACHE` to one local directory to share the cache across isolated worktrees. The cache is local scratch and may be retired when its builders have stopped.
 
@@ -117,7 +102,7 @@ node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
 
 For routine local review, [start Development on demand](../workbench/README.md#build-and-serve). It resolves the sweep, Worked and cardiac links together. Port 8859 below is only an example for inspecting a temporary standalone export. Stop that server with Ctrl-C after inspection.
 
-To export a standalone player and serve it locally, run
+Only earlier releases containing the player support this export. To serve one locally, run
 
 ```sh
 node transport/tools/gallery_release.mjs export "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --output "$PORTABLE"

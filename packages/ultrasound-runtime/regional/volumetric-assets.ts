@@ -1,7 +1,7 @@
 import type {AnatomicalDetail, VolumetricRegion} from '@med-assets/contracts';
-import {loadVolume, parsePackedMesh} from '../../../../packages/ultrasound-runtime/volumetric/index.js';
-import type {ThreeModule} from '../../../../packages/ultrasound-runtime/volumetric/index.js';
-import {loadDetail} from '../../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js';
+import {loadVolume, parsePackedMesh} from '../volumetric/index.js';
+import type {ThreeModule} from '../volumetric/index.js';
+import {loadDetail} from '../volumetric/fidelity/engine.js';
 import {regionalURL} from './volumetric-data';
 
 const THREE = '/viewer/vendor/build/three.module.js';

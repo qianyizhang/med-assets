@@ -1,5 +1,7 @@
 # Ultrasound Anatomy Wave 5 plan
 
+This record describes the packed study and its review method. Start new changes from the [regional v1.0 candidate](README.md). Apply historical thresholds only to matching tasks.
+
 Start with the standalone coverage gaps and shared acceptance checks. The first worked migration is **Thyroid survey · no focal lesion**. It succeeds when its primary acquisition teaches the thyroid, trachea, carotid and registered nodal context using governed geometry, and saved findings reopen with the corresponding scan, overlay and measurements. The [asset map](asset-map.md) and [survey receipt](../../records/campaigns/ultrasound-refinement/wave-5-survey.json) pin the baseline.
 
 | Wave | Work to deliver | Exit evidence |

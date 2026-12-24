@@ -34,7 +34,7 @@ The guide can change the saved probe pose. Its detail camera reframes
 when the guide moves to another fetal area.
 
 The overview and skin grid use the orientation stored in the region. The
-[scanner and guide camera](../app/src/regional-camera.ts) share the same
+[scanner and guide camera](../../../packages/ultrasound-runtime/regional/regional-camera.ts) share the same
 patient axes. The cardiac region uses the headward axis of paired rib
 centers and the front facing the costal cartilage. All scan poses, meshes
 and fields remain in their native registered coordinates.
@@ -62,7 +62,7 @@ and fields remain in their native registered coordinates.
   compare ejection and filling. In the adult heart, the phase menu switches
   between saved anatomical configurations at the same probe pose.
 
-This prototype uses synthetic fields. Independent source images can differ
+The local candidate uses synthetic fields. Independent source images can differ
 in subject, phase, cropping and orientation. Click a reference to compare
 and read the credits. The controls do not simulate continuous cardiac
 motion, blood flow or measurements.
@@ -79,7 +79,7 @@ uv sync --locked
 npm run guides:build
 ```
 
-For an [installed local Workbench](../README.md#open-a-prepared-workbench-on-macos), run `sites/workbench/workbench guides`. Its licensed media comes from `replay/baseline/media`. For a separate guide installation, use the following layout.
+For an [installed local Workbench](../README.md#open-a-prepared-workbench-on-macos), run `sites/workbench/workbench guides`. Both screens use the same [v1 installation](../README.md#prepare-a-guided-study). For a separate guide installation, use the following layout.
 
 Set `GUIDE_DATA` to the absolute path of an authorized local data directory.
 The server reads four subdirectories. If they already live elsewhere,
@@ -87,32 +87,12 @@ override any of them with `--inputs`, `--study`, `--filling` or `--media`.
 
 | Directory | Required input |
 | --- | --- |
-| `inputs/` | The reference catalog at `lessons/ultrasound-anatomy/protocol-views/references.json` and the [locked viewer](../../anatomy-gallery/viewer.lock.json) build files under `sites/anatomy-gallery/.local/recovery/viewer-inputs/vendor/build/`. |
-| `study/` | The cardiac version 2 volume matching the [guided study pin](../app/src/guided-studies.json), including every payload named in its manifest. |
-| `filling/` | The matching cardiac control with `filling.json`, the chest field and valve meshes, pinned in [cardiac.json](../app/src/cardiac.json). |
-| `media/` | The adopted v0.2 reference media, stored by digest. Use only licensed copies. The clinical references have separate terms from the code. |
+| `inputs/` | The reference catalog at `lessons/ultrasound-anatomy/protocol-views/references.json` and the [locked viewer](../../anatomy-gallery/viewer.lock.json) build files under `.local/viewer-inputs/vendor/build/`. |
+| `study/` | The cardiac version 2 volume matching the [guided study pin](../../../packages/ultrasound-runtime/regional/guided-studies.json), including every payload named in its manifest. |
+| `filling/` | The matching cardiac control with `filling.json`, the chest field and valve meshes, pinned in [the selection](../../../packages/ultrasound-runtime/regional/guided-studies.json). |
+| `media/` | The 83 selected reference images, stored by digest. Use only licensed copies. The clinical references have separate terms from the code. |
 
-An existing prepared review directory works as `--inputs`. A minimal copy
-needs only the two viewer modules and the catalog’s `sources` object for
-the 83 clinical sources used by 89 views. The [reference pin](../app/src/guided-studies.json)
-covers those records including attribution. Startup checks each selected
-image. The standalone session has no report, export, evidence selection
-or candidate save route.
-
-If starting from the [sealed cardiac study and filling control](../../../experiments/ultrasound-sweep/volumetric/README.md#rebuild-the-articulated-fetal-heart),
-set `SEALED` to the original cardiac volume root. Generate the absent
-`study/` once with the following command. This requires the original
-sealed inputs. Rebuild older v2 installations into a new directory. The combined Workbench study has a different digest.
-
-```sh
-uv run --offline --no-sync python -m sites.workbench.regional_study "$SEALED" "$GUIDE_DATA/study"
-```
-
-The adopted media directory can omit the liver frame. Supply the verified
-copy under `media/84c16e6b7c4a8028b7776324be1e8d0ce184dfc5467eac92d233fa7256403eea`
-or hydrate its tracked source using
-`git lfs pull --include="experiments/ultrasound-sweep/research/acquired/liver-48.webp"`.
-A Git LFS pointer alone cannot render the image.
+The [selection](../../../packages/ultrasound-runtime/regional/guided-studies.json) pins the study, filling control, renderer, reference metadata and ordered teaching content. All 89 referenced views use locally verified images. A missing or changed file stops launch.
 
 ```sh
 uv run --offline --no-sync python -m sites.workbench.guides --data "$GUIDE_DATA" --check
@@ -127,7 +107,7 @@ available loopback URL. Use `--build` for an alternative compiled app.
 The [guide catalog](guides.js) presents the 116 standard presets.
 The [Workbench scanner](../README.md#prepare-a-guided-study) also exposes
 four exploratory controls. The version 2 study supplies all sweeps, including
-two tracks from the [authoring registry](../app/src/probe-paths.json).
+two tracks from the [authoring registry](../../../packages/ultrasound-runtime/regional/probe-paths.json).
 
 The offline gate runs the [source-only catalog checks](../tests/guides.test.mjs)
 and compiles this player without private data. For playback verification

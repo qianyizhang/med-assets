@@ -18,9 +18,8 @@ Open the [live Gallery](https://med-assets-model-survey.landy123007.chatgpt.site
 
 ### Ultrasound entry points
 
-- [Gallery lessons and standalone playback](sites/anatomy-gallery/README.md#ultrasound-anatomy) use a packed Gallery release.
-- [Interactive guided player](sites/workbench/guides/README.md#build-and-serve) uses a local read-only server with a cardiac study, viewer files, filling control and references.
-- [Workbench scanner](sites/workbench/README.md#prepare-a-guided-study) uses the combined study for preset review.
+- [Guides and Scanner](sites/workbench/README.md) open the same private [regional v1.0 candidate](docs/ultrasound/README.md).
+- [Gallery](sites/anatomy-gallery/README.md#ultrasound-anatomy) retains ultrasound models in Asset Library. The older player is available through [frozen local Development](sites/workbench/README.md#development).
 
 ## Local checkout
 

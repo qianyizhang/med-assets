@@ -1,5 +1,5 @@
 import type { PatientOrientation, VolumetricRegion } from '@med-assets/contracts';
-import type { AnatomyScene, Vec3 } from '../../../../packages/ultrasound-runtime/volumetric/index.js';
+import type { AnatomyScene, Vec3 } from '../volumetric/index.js';
 
 // Framing is a viewer choice. All angles are relative to the asset's anatomical axes.
 type Frame = [center: number[], distance: number, azimuth: number, elevation: number];

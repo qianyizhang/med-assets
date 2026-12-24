@@ -1,5 +1,7 @@
 # Decisions and outstanding work
 
+See [ADR 0008](adr/0008-promote-ultrasound-guides-by-pr.md) for promotion and the [regional decision register](ultrasound/README.md) for the current candidate.
+
 - **Scope** · Cross-cutting decisions. [Asset reviews](../reviews/) own individual status. See [contribution and delivery](WORKFLOW.md#contribution-and-delivery) for work-item and GitHub ownership.
 
 | Date | Scope | Decision or finding | Status | Reference |

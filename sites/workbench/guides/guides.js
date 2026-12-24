@@ -1,5 +1,5 @@
-import { station } from '../app/src/regional-sweep.ts'
-import cardiac from '../app/src/cardiac.json' with { type: 'json' }
+import { station } from '../../../packages/ultrasound-runtime/regional/regional-sweep.ts'
+import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with { type: 'json' }
 
 const fetal = 'pregnancy-mid-normal--'
 const first = 'pregnancy-first-normal--'
@@ -396,7 +396,7 @@ export const regions = {
 }
 
 export function bindGuides(manifest) {
-  const covered = new Set()
+  const approved = new Set(manifest.presets.map(p => p.id))
   for (const r of Object.values(regions)) {
     const region = manifest.regions.find((v) => v.id === r.id)
     const paths = new Map(region.sweeps.map((p) => [p.id, p]))
@@ -406,7 +406,7 @@ export function bindGuides(manifest) {
       for (const step of g.steps) {
         const path = paths.get(step.id)
         if (!path) throw Error('Missing sweep ' + step.id)
-        covered.add(step.id)
+        if (!approved.has(step.id)) throw Error('Missing standard preset ' + step.id)
         if (g.registered) continue
         step.start = next
         step.path = step.plane ? undefined : path
@@ -417,8 +417,7 @@ export function bindGuides(manifest) {
       g.opening = g.steps[0].index
     }
   }
-  const missing = manifest.presets.filter((p) => !covered.has(p.id))
-  if (missing.length) throw Error('Missing guide ' + missing.map((p) => p.id).join())
+
 }
 
 export function target(guide, position, presets) {

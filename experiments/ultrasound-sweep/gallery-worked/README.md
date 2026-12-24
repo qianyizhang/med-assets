@@ -1,6 +1,6 @@
 # Offline worked-exam playback
 
-Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery candidate. The 32 visits include 388 registered chapters and 22 chapters on ordinary playback. The packed Gallery serves the worked routes under `/ultrasound-player/worked/` through both the Worker and the local preview. The Worked index links the 18 standalone duplex stations and 17 standalone cardiac views. [Restore the release or export the portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to use the same visits without replaying the study assembly. Noncommercial comparisons appear as source and rights citations.
+Use [frozen local Development](../../../sites/workbench/README.md#development) to reopen these acquisitions. Gallery now serves their exact Library assets independently. The player assembly commands below refer to the earlier checkout at `5af68c19`. The 32 visits include 388 registered and 22 ordinary playback chapters. Restore all three ZIPs from the verified local snapshot. The older Object Library collection lacks standalone additions and its exams ZIP differs from this receipt.
 
 [Catalog](catalog.json) lists the visits and pins the chapter-specific Library review identities. Its registered acquisitions record saved frames, approved chapter-scoped exceptions and original-playback holds. A chapter can pair its primary acquisition with a separate anatomy companion. The catalog pins the compact `catalog-objects-*.json` and `catalog-standalone-routes-*.json` files, which declare the media backings and standalone route claims. The [receipt](receipt.json) pins the assembly inputs, catalog and playback archives. `exams.zip` holds the Worked presentation and unique acquisition inputs. `aaa-acquisitions.zip` holds the registered AAA acquisitions. `standalone-additions.zip` holds the duplex and cardiac namespaces and their supporting resources. The Gallery reader restores those files before resolving the Worked aliases that reuse them.
 
@@ -26,7 +26,7 @@ The earlier Wave 5A context uses the pinned archival collection through its pre-
 uv run python transport/tools/restore_collection.py ultrasound-gallery-worked
 ```
 
-The ordinary [Gallery build](../../../sites/anatomy-gallery/README.md#restore-and-build-locally) checks the restored archives, every archive entry, reused media identity and declared route before sealing the packed Worker manifest. [Wave 4B verification](../../../records/campaigns/ultrasound-refinement/wave-4b/README.md) covers archive replay, rights, the actual visits and local failure paths.
+The frozen build at `5af68c19` checks the restored archives, every archive entry, reused media identity and declared route before sealing the packed Worker manifest. [Wave 4B verification](../../../records/campaigns/ultrasound-refinement/wave-4b/README.md) covers archive replay, rights, the actual visits and local failure paths.
 
 ## Rebuild the canonical local packs
 

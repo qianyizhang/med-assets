@@ -69,5 +69,5 @@ class GuideLaunchTest(unittest.TestCase):
                 guides.selected_sources(presets, catalog, pin)
 
     def test_standalone_mount_cannot_enable_candidate_saves(self):
-        with self.assertRaisesRegex(ValueError, "read-only"):
+        with self.assertRaisesRegex(TypeError, "writable"):
             guides.player_assets(ROOT, ROOT, None, writable=True)

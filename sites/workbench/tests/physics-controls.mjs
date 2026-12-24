@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import cardiac from '../app/src/cardiac.json' with {type:'json'};
-import registered from '../app/src/consolidated.json' with {type:'json'};
+import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with {type:'json'};
+import registered from '../../../packages/ultrasound-runtime/regional/consolidated.json' with {type:'json'};
 
 const [url, out] = process.argv.slice(2);
 assert.equal(new URL(url).protocol, 'http:');

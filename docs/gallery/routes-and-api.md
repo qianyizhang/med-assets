@@ -6,6 +6,8 @@ Assembly builds the candidate. The [frozen v10 rehearsal](../../sites/anatomy-ga
 
 Both selections serve the exact tracheal cutaway GLB. In v10 One Breath opens its storyboard. The candidate adds interactive tracheal Stage presets and retains the storyboard. A v10 visitor can still use the adrenal Stage.
 
+The current candidate has no ultrasound teaching routes, progress dashboard or `/ultrasound-player/` assets. Existing published links remain tied to their recorded release. The current local study has a separate [promotion decision](../adr/0008-promote-ultrasound-guides-by-pr.md).
+
 ## Page links
 
 Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. The pinned Data Site shell can append `?view=1` before the fragment. This marks a complete dashboard state, including its defaults, for recipients with saved dashboard settings. Gallery links can omit it. The browser owns the fragment, so a deep link, reload or Back navigation can use the same Worker entry. [Public file delivery](../../transport/README.md#public-r2-downloads) owns current Gallery model and evidence URLs.
@@ -14,8 +16,6 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 | --- | --- |
 | `/`, `/#/` | The public Gallery opens the landing page with Asset Library and Use Cases. The brand link returns here. The frozen 0.2.0 build opens the Library. |
 | `/#/use-cases/lessons` | The candidate indexes shorter lessons and pathway diagrams. Each entry opens its existing teaching address. |
-| `/#/use-cases/ultrasound-development` | Browse the package-owned comparison cards, review dispositions and exact meshes. |
-| `/#/use-cases/ultrasound-development/kidney-right-r01` | Inspect the exact AssetKit revision and download its verified packed mesh. |
 | `/#/library` | Browse the Asset Library. Fragment parameters preserve `q`, `system`, `purpose`, `kind`, `state`, `rating=rated\|unrated`, `layout=list\|tree\|cards` and `sort=name\|name-desc\|rating-high\|rating-low\|most-files\|fewest-files`. Example: `/#/library?rating=rated&sort=rating-high`. |
 | `/#/library/s1233-adrenal/r05` | Open the exact revision. Its package owns the bytes and its dated assessment owns the score. The existing survey IDs still open the family or package. Use the revision history to choose a specific export. |
 | `/#/use-cases/systems`, `/#/use-cases/systems/<system-id>` | Open the Body Systems collection or a system assembly. The optional fragment parameter `detail` selects a teaching detail. In the candidate, `view=development` opens the selected system’s check, limits and sources. Teaching returns to the same assembly or detail. Reproductive `reproductive-female-left-pickup` opens the shared ovary lesson in the system sequence. |
@@ -23,17 +23,12 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 | `/#/use-cases/head-and-neck/location`, `…/duct-course` | Locate the three major gland pairs and trace the supported parotid surface course. The duct stop links the excluded submandibular course to Compare. |
 | `/#/use-cases/right-arm/elbow`, `…/shoulder` | In the candidate build, locate the elbow nerve or shoulder cuff against shared bones. The base route opens the elbow stop. Each question has unlabelled layers and an optional labelled answer. |
 | `/#/use-cases/oral-spaces`, `…/en`, `…/zh` | Locate the vestibule in the English or Chinese r01 cutaway. The base address opens English. Use Cases and Head & Neck both link here. The cutaway keeps the originating duct stop with `from=duct-course`. On Head & Neck, `oral=zh` carries the visitor back to the Chinese cutaway. |
-| `/#/compare/teaching-target?round=reopened` | Local matched comparisons for the second review of 20 families. Add `&asset=SHA256` for one edition. |
-| `/#/compare/teaching-target?asset=SHA256` | Local before/after review for a maintained teaching file, including its task and any axis exemptions. |
 | `/#/library/FAMILY/REVISION?file=SHA256` | Select one exact download and assessment inside a multi-export revision. |
 | `/#/use-cases/regional-locators`, `…/aortic-arch`, `…/pulmonary-vein`, `…/brain-source-cut`, `…/ovary-tubal-context` | Open the locator collection or a specific stop. The Cardiovascular and Nervous pages link to their regional stops. The ovary lesson also opens inside Reproductive, retaining that collection’s navigation. |
 | `/#/use-cases/biliary-pathway/en`, `/#/use-cases/testis-pathway/en`, `/#/use-cases/urinary-outflow/en`, `/#/use-cases/lymph-collecting-routes/en` | Open the bilingual figures. The base addresses open English and `/zh` opens Chinese. The optional `from` identifies a detail in the associated Body Systems assembly. The lymph figure offers optional directional motion. |
 | `/#/use-cases/dental-arch`, `…/upper`, `…/lower` | Identify a source-labeled crown in either arch. The English and Chinese lesson keeps a selected tooth per arch while open. Missing images leave the FDI selector available. |
 | `/#/use-cases/heart-slice`, `/#/use-cases/one-breath` | Heart Slice shows the same-slice plate and links the [synthetic imaging package](../../heart/synthetic-imaging/beating-heart/imaging/README.md). The interactive viewer described in its imported README belonged to the former standalone Site. The package's volume data and relative filenames support local replay. One Breath follows mechanics, airway and exchange, retaining its original storyboard for comparison. The pages return to Cardiovascular and Respiratory, respectively. |
-| `/#/use-cases/ultrasound`, `/#/use-cases/ultrasound-abdomen/gallbladder` | In the candidate build, open the ultrasound tour collection or identify the gallbladder in the first authored view. The base Abdomen route opens the original gallbladder stop. |
-| `/#/use-cases/sweep-<sweep-id>/frame-<number>` | Open a named keyframe in the standalone sweep player. For example, `/#/use-cases/sweep-pregnancy-late-presentation/frame-30` opens placental location at the modeled 32-week site. Return to Ultrasound Anatomy or follow a mesh to its exact Library revision. |
-| `/#/library/<family>/<revision>?file=<sha256>` for sweep exports | Select a packed mesh, read its source and terms, and follow every standalone sweep that loads that revision and export. |
-| `/#/use-cases/ultrasound-assets`, `…/gallbladder`, `…/liver`, `…/probe`, `…/scan` | In the candidate build, inspect the assets used by the Abdomen stop. The optional `from=gallbladder` restores that stop on return. |
+| `/#/library/<family>/<revision>?file=<sha256>` for sweep exports | Download the exact mesh, inspect source terms and open any retained chapter assessment. |
 | `/#/use-cases/dental-layers` | Compare the prepared FDI31 specimen's source pose and isolated layers in the original control review sheet. Open its exact Balanced download through the Library record. |
 | `/#/use-cases/skeletal-relationships`, `…/second-costal`, `…/l3-l4-disc` | Open the two contextual plate studies. The optional `from` preserves a named Skeletal Body Systems detail. The base address opens the costal study. |
 | `/#/library/cartilage-assembly/second-costal-2026-10-23`, `…/l3-l4-disc-2026-10-23` | Open the exact Library export for each skeletal study and return to its relationship plates. The optional `from` carries the originating skeletal detail through the Library round trip. |
@@ -62,7 +57,7 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 | `/?view=1#swirendo_fdi31`, `/#family-<id>` | Open the selected family in the ordinary Asset Library. The FDI31 bookmark still offers the verified Balanced download. |
 | `/#family-adrenals`, `/#candidate-adrenals__source-candidate-01`, `/#refinement-surface-adrenal` | Open the BodyParts3D family in the Library, exact BodyParts3D review, and related s1233 comparison, respectively. The two reviews each link back to the selected family. |
 
-The released Head & Neck and Airway handoffs map the [salivary fragments](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-003-migrate-head-and-neck.md#2026-11-22-release-rehearsal) and [Airway bookmarks](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#airway-legacy-entries). The old bronchial bookmark opens the exact r13 review in either Gallery mode. The separate first-fork teaching lesson belongs to the candidate build. [Public readback](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback)
+The released Head & Neck and Airway handoffs map the [salivary fragments](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-003-migrate-head-and-neck.md#2026-11-22-release-rehearsal) and [Airway bookmarks](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#airway-legacy-entries). The candidate retires `compare/bronchial-r13`. Use the exact r13 Library revision instead. The separate first-fork teaching lesson belongs to the candidate build. [Public readback](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback)
 
 The candidate retires the [Survey planning report and kidney trial](use-cases/archive.md).
 Their old fragments open **View unavailable**. Survey coverage component links
@@ -88,7 +83,7 @@ The protected framework owns snapshot, presentation and deployment endpoints. Th
 
 The candidate read handler serves the [static heart r02 GLB](../../heart/exterior-presentation/r02/README.md) from its exact pack. A range is relative to the requested member. Missing packs and identity mismatches return 503. Run the [release restore](../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to recover exact bytes in a running preview.
 
-The local `#/compare/teaching-refinements?asset=<control-sha256>` route opens the evidence for the selected starting file. The stomach and gallbladder Stage presets preserve the selected source or section group. The cardiac wall preset also preserves its normalized cycle phase. Use the [refinement replay](../../reviews/teaching-assessments/refinement-economy/README.md#serve-recovered-candidates-locally) to recover source exports before building. For a running packed preview, restore the release's verified pack.
+Use the [offline teaching deck](../../sites/anatomy-gallery/README.md#ultrasound-anatomy) for target and refinement comparisons. The stomach and gallbladder Stage presets preserve the selected source or section group. The cardiac wall preset also preserves its normalized cycle phase. Use the [refinement replay](../../reviews/teaching-assessments/refinement-economy/README.md#serve-recovered-candidates-locally) to recover source exports before building. For a running packed preview, restore the release's verified pack.
 
 ## Sharing and authorship
 

@@ -20,6 +20,6 @@ basis, coverage, target, continuity and station geometry. The browser reads
 the same [schema](schemas/ultrasound-review-v1.json) via `VolumetricDocument`.
 
 `LegacyVolumetricManifest` reads issued version 1 files for historical replay.
-The [orientation table](../../sites/workbench/app/src/regional-orientation.json)
+The [orientation table](../../packages/ultrasound-runtime/regional/regional-orientation.json)
 supplies authoring inputs and the legacy camera fallback. Version 2 viewers
 use the embedded directions. See [study preparation](../../sites/workbench/README.md#prepare-a-guided-study).

@@ -16,7 +16,7 @@ import {
   dot,
   clamp,
 } from '../../packages/ultrasound-runtime/volumetric/geometry.js'
-import paths from './app/src/probe-paths.json' with { type: 'json' }
+import paths from '../../packages/ultrasound-runtime/regional/probe-paths.json' with { type: 'json' }
 
 const [root, output] = process.argv.slice(2)
 const manifest = JSON.parse(readFileSync(join(root, 'manifest.json')))

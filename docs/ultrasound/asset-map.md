@@ -1,5 +1,7 @@
 # Ultrasound Anatomy asset map
 
+This record describes the packed study and its review method. Start new changes from the [regional v1.0 candidate](README.md). Apply historical thresholds only to matching tasks.
+
 Use this map to find the expected owner for a rendered structure and the evidence for its current binding. The [refinement specification](refinement-spec.md) defines acquisition and rating requirements. The [Wave 5 plan](wave-5-plan.md) owns migration and exit criteria.
 
 ## Wave 5 survey baseline

@@ -6,8 +6,15 @@ from hashlib import sha256
 from pathlib import Path
 
 from med_assets.artifacts import POINTER_PREFIX, repo_file, unique_keys
-from sites.workbench.regional_player import REPO, VIEWER, Player, image_type, player_assets, serve
-from sites.workbench.volumetric import RegionalBundle
+from sites.workbench.regional_player import (
+    SELECTION,
+    VIEWER,
+    Player,
+    image_type,
+    player_assets,
+    selected_study,
+    serve,
+)
 
 HERE = Path(__file__).parent
 
@@ -34,14 +41,11 @@ def selected_sources(presets, catalog: Path, pin: str) -> dict:
 
 
 def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) -> Player:
-    volume = RegionalBundle(study)
-    registration = read((HERE.parent / "app/src/cardiac.json").read_bytes())
-    guided = read((HERE.parent / "app/src/guided-studies.json").read_bytes())
-    if volume.digest != guided["cardiac"]:
-        raise ValueError("Use the registered version 2 cardiac study")
+    volume = selected_study(study)
+    guided = SELECTION
     app = Player(player_assets(build, inputs / VIEWER, volume), volume)
     raw = repo_file(filling, "filling.json").read_bytes()
-    if sha256(raw).hexdigest() != registration["filling"]:
+    if sha256(raw).hexdigest() != guided["filling"]:
         raise ValueError("Different valve study")
     app.assets["api/filling"] = raw
     companion = read(raw)
@@ -64,11 +68,7 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
         record = sources[key]
         # A source can be a ZIP or contact sheet. Use the pinned individual frame.
         pin = record["blobSha256"]
-        path = (
-            repo_file(media, pin)
-            if pin != record["sha256"] or (media / pin).is_file()
-            else repo_file(REPO, record["path"])
-        )
+        path = repo_file(media, pin)
         data = path.read_bytes()
         if data.startswith(POINTER_PREFIX):
             raise ValueError(f"Hydrate {path} or supply the verified reference at {media / pin}")

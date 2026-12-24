@@ -18,8 +18,6 @@ import { baseView, localView } from './presets.js';
 import { Scene } from './Scene.jsx';
 import { BalancedDownload } from './BalancedDownload.jsx';
 import { AdrenalReviewLinks } from './BodyPartsReview.jsx';
-import { refinementPath } from './Refinements.jsx';
-import { progressMediaUrl } from './UltrasoundDevelopment.jsx';
 import { Evidence } from './Evidence.jsx';
 import { Link, Label, Heading, Missing } from './GalleryUI.jsx';
 
@@ -53,7 +51,7 @@ function compareRows(a, b, sort) {
 }
 
 function AssetItem({ row, remember, layout }) {
-  const image = row.image ?? (row.reviewFigure && progressMediaUrl(row.reviewFigure.slug, row.reviewFigure.file));
+  const image = row.image ?? row.reviewFigure?.url;
   return (
     <Link className={'ga-asset ga-asset-' + layout} to={row.path} onClick={remember}>
       <div className="ga-asset-image">
@@ -275,8 +273,6 @@ export function Revision({ revision, assessment }) {
             <AxisRatings axes={profile.axes} />
           </dl>
           <Link to="rubric">Rating rubric</Link>
-          {assessment?.target && <p><Link to={'compare/teaching-target?asset=' + assessment.export.sha256}>Review the current teaching target →</Link></p>}
-          {assessment?.refinement && <p><Link to={refinementPath(assessment.export.sha256)}>Compare the teaching refinement →</Link></p>}
           {assessment && <TeachingAssessment assessment={assessment} />}
           <p>
             Agent review · 20 Nov 2026 ·{' '}
@@ -447,8 +443,6 @@ export function CollectionEntry({ row, exact, lessonQuery = '' }) {
             {' · '}
             <Link to="rubric">Rating rubric</Link>
           </p>
-          {assessment?.target && <p><Link to={'compare/teaching-target?asset=' + assessment.export.sha256}>Review the current teaching target →</Link></p>}
-          {assessment?.refinement && <p><Link to={refinementPath(assessment.export.sha256)}>Compare the teaching refinement →</Link></p>}
           {assessment && <TeachingAssessment assessment={assessment} />}
           {exact?.previousAssessment && <TeachingAssessment assessment={exact.previousAssessment} previous />}
           {exact && (

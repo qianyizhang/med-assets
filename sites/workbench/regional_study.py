@@ -52,7 +52,11 @@ def upgrade(source: Path, output: Path) -> str:
     bundle = RegionalBundle(source)
     if bundle.manifest["schemaVersion"] != 1:
         raise ValueError("Expected a version 1 study")
-    axes = json.loads((HERE / "app/src/regional-orientation.json").read_bytes())
+    axes = json.loads(
+        (
+            HERE.parents[1] / "packages/ultrasound-runtime/regional/regional-orientation.json"
+        ).read_bytes()
+    )
     if missing := bundle.regions.keys() - axes.keys():
         raise ValueError(f"Unauthored regional orientation: {sorted(missing)}")
     output.parent.mkdir(parents=True, exist_ok=True)

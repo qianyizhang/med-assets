@@ -1,6 +1,6 @@
 # Standalone sweep playback for the Gallery
 
-The Gallery candidate replays the standalone acquisitions declared in this package. A named view opens its original pose, modeled B-mode, overlay and registered 3D scene. Each export in Asset Library links to the named views of the sweeps that load its exact bytes. The [worked-exam package](../gallery-worked/README.md) has its own timelines and declares which standalone payloads it reuses.
+Use [frozen local Development](../../../sites/workbench/README.md#development) to reopen these acquisitions. Gallery now serves their exact Library assets independently. The player assembly commands below refer to the earlier checkout at `5af68c19`.
 
 [Catalog](catalog.json) records the assembled tour IDs, keyframes, source-specific reference dispositions, mesh identities and study-only tour IDs. The [receipt](receipt.json) pins the catalog, track and reference declarations and per-sweep archives. The 28 playback ZIPs retain about 127 MiB for the offline Gallery. They contain generated poses, modeled image sequences and unique scene context. The gallbladder pack also supplies the common curved probe and its dimensions. The separate longitudinal gallbladder still is an acquired CC BY 4.0 comparison. Other admitted acquired plates and native mesh exports come directly from their verified repository owners during assembly. Noncommercial images remain source-only. The compiled package includes the credits, adaptation notes and reuse terms. The imported Workshop notice refers to its original Apache license path. The Gallery includes the full [retained label-source license](../../../body/anatomy-workshop-r1/docs/licenses/TotalSegmentator-v2.0.1-LICENSE.txt) alongside the [dataset terms](../../../body/anatomy-workshop-r1/docs/licenses/CC-BY-4.0.txt).
 
@@ -18,7 +18,7 @@ uv run python transport/tools/restore_collection.py ultrasound-gallery-discovery
 uv run python transport/tools/restore_collection.py ultrasound-gallery-discovery-05
 ```
 
-Run the ordinary [Gallery candidate build](../../../sites/anatomy-gallery/README.md#restore-and-build-locally) with the restored packs and hydrated tracked media. The build verifies the ZIPs against the tracked receipt. The candidate seals the player, pinned Three.js runtime and assembled playback files into verified release packs. Serve the Gallery with its packed preview. To use a static HTTP server, [export a portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) from the selected release.
+Run the historical Gallery builder from `5af68c19` with the restored packs and hydrated tracked media. The build verifies the ZIPs against the tracked receipt. The candidate seals the player, pinned Three.js runtime and assembled playback files into verified release packs. Serve the Gallery with its packed preview. To use a static HTTP server, [export a portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) from the selected release.
 
 ## Refresh the playback packs
 

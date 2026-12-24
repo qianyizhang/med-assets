@@ -1,4 +1,4 @@
-"""The two Mac launchers must never silently switch studies."""
+"""Verify that Scanner cannot silently switch away from the Guides selection."""
 
 import sys
 import unittest
@@ -7,61 +7,47 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
-    from sites.workbench import launch
+    from sites.workbench import launch, regional_player
 
 
-class LaunchTest(unittest.TestCase):
-    def test_check_does_not_listen_or_open_a_browser(self):
-        app = Mock(assets={"api/session": b'{"volumetric":"checked"}'})
+class ScannerTest(unittest.TestCase):
+    def test_wrong_default_study_rejected(self):
+        with patch.object(regional_player, "RegionalBundle", return_value=Mock(digest="other")):
+            with self.assertRaisesRegex(ValueError, "registered"):
+                launch.prepare(ROOT)
+
+    def test_launch_uses_only_selected_study_and_viewer(self):
+        volume = Mock(presets={launch.CHAMBER: {}})
         with (
-            patch.object(launch, "prepare", return_value=(app, "#/qualification")) as prepare,
+            patch.object(launch, "selected_study", return_value=volume) as selected,
+            patch.object(launch, "player_assets", return_value={}) as assets,
+        ):
+            app, route = launch.prepare(ROOT)
+        self.assertIs(app.volume, volume)
+        selected.assert_called_once_with(ROOT / "study")
+        assets.assert_called_once_with(launch.APP_DIST, ROOT / "inputs" / launch.VIEWER, volume)
+        self.assertEqual(route, "#/volumetric?view=" + launch.CHAMBER)
+
+    def test_experiment_is_explicit_and_read_only(self):
+        with (
+            patch.object(launch, "RegionalBundle", return_value=Mock(presets={})) as bundle,
+            patch.object(launch, "player_assets", return_value={}),
+            patch.object(launch, "selected_study") as selected,
+        ):
+            app, route = launch.prepare(ROOT, ROOT / "experiment")
+        self.assertIs(app.volume, bundle.return_value)
+        self.assertEqual(route, "#/volumetric")
+        selected.assert_not_called()
+
+    def test_check_and_invalid_port_never_serve(self):
+        with (
+            patch.object(launch, "prepare", return_value=(Mock(), "#/volumetric")) as prepare,
             patch.object(launch, "serve") as serve,
             patch.object(sys, "argv", ["launch", "--check", "--data", str(ROOT)]),
             patch("builtins.print"),
         ):
             launch.main()
-        prepare.assert_called_once_with(ROOT, False)
-        serve.assert_not_called()
-
-    def test_explicit_preview_port(self):
-        app = Mock()
-        with (
-            patch.object(launch, "prepare", return_value=(app, "#/volumetric")),
-            patch.object(launch, "serve") as serve,
-            patch.object(sys, "argv", ["launch", "--combined", "--no-open", "--port", "58026"]),
-        ):
-            launch.main()
-        serve.assert_called_once_with(app, 58026, route="#/volumetric", open_browser=False)
-        with (
-            patch.object(launch, "prepare") as prepare,
-            patch.object(sys, "argv", ["launch", "--port", "65536"]),
-            patch("sys.stderr"),
-            self.assertRaises(SystemExit),
-        ):
-            launch.main()
-        prepare.assert_not_called()
-
-    def test_unregistered_study_is_rejected_before_opening(self):
-        with (
-            patch.object(launch, "RegionalBundle", return_value=Mock(digest="wrong")),
-            patch.object(launch, "open_baseline") as baseline,
-            self.assertRaisesRegex(ValueError, "registered combined"),
-        ):
-            launch.prepare(ROOT, True)
-        baseline.assert_not_called()
-
-    def test_combined_opens_four_chambers_without_baseline_proofs(self):
-        pin = launch.read((ROOT / "sites/workbench/app/src/guided-studies.json").read_bytes())[
-            "combined"
-        ]
-        volume = Mock(digest=pin, presets={launch.CHAMBER: {}})
-        with (
-            patch.object(launch, "RegionalBundle", return_value=volume),
-            patch.object(launch, "assemble", return_value=(object(), {})) as assemble,
-            patch.object(launch, "qualify", return_value={}),
-            patch.object(launch.Workbench, "mount"),
-        ):
-            _, route = launch.prepare(ROOT, True)
-        self.assertEqual(route, "#/volumetric?view=pregnancy-mid-normal--four-chamber")
-        self.assertEqual(assemble.call_args.args[1], ROOT / "scanner/inputs")
-        self.assertEqual(assemble.call_args.args[2:], (None, None))
+            prepare.assert_called_once_with(ROOT, None, launch.APP_DIST)
+            with patch.object(sys, "argv", ["launch", "--port", "65536"]), self.assertRaises(SystemExit):
+                launch.main()
+            serve.assert_not_called()

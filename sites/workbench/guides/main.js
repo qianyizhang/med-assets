@@ -2,11 +2,11 @@ import './style.css'
 import { icon } from './icons.js'
 import { createStage } from './stage.js'
 import { regions, target, bindGuides } from './guides.js'
-import { loadSession } from '../app/src/runtime.ts'
-import { regionalManifest } from '../app/src/volumetric-data.ts'
-import { regionalAssets } from '../app/src/volumetric-assets.ts'
-import registration from '../app/src/guided-studies.json'
-import { drawScan, installRegion } from '../app/src/regional-scan.ts'
+import { loadSession } from '../../../packages/ultrasound-runtime/regional/runtime.ts'
+import { regionalManifest } from '../../../packages/ultrasound-runtime/regional/volumetric-data.ts'
+import { regionalAssets } from '../../../packages/ultrasound-runtime/regional/volumetric-assets.ts'
+import registration from '../../../packages/ultrasound-runtime/regional/guided-studies.json'
+import { drawScan, installRegion } from '../../../packages/ultrasound-runtime/regional/regional-scan.ts'
 import { cartesian, parsePackedMesh } from '../../../packages/ultrasound-runtime/volumetric/index.js'
 import { clamp, dot, sub } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
 import {
@@ -842,7 +842,7 @@ function bind() {
 async function boot() {
   loading('Opening the study…')
   $('retry').onclick = () => location.reload()
-  const session = await loadSession('standalone')
+  const session = await loadSession()
   if (
     session.writable ||
     session.volumetric !== registration.cardiac ||

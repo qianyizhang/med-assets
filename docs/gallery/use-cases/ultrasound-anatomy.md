@@ -1,4 +1,6 @@
-# Ultrasound Anatomy · Tour specification
+# Ultrasound Anatomy · Frozen tour specification
+
+These requirements document the packed player retained in [local Development](../../../sites/workbench/README.md#development). The [regional candidate](../../ultrasound/README.md) owns new work. The acceptance criteria below remain relevant for matching tasks.
 
 The local sweeps and cardiac cycle study let visitors explore ultrasound anatomy. Visitors can follow a probe through an authored sweep, inspect the corresponding section, and compare a modeled image with a named acquired view from another case. The collection calls for linked Teaching and Development pages. Teaching offers standalone sweeps and composed exam tours. Development links asset reviews and coverage to the source players. Authors can compare selected renders in an offline deck. [Use Cases requirements](README.md) · [Local tour and replay](../../../experiments/ultrasound-sweep/README.md) · [Campaign](../../../records/campaigns/ultrasound-gallery.md)
 
@@ -232,7 +234,7 @@ Keep the identities and decisive images needed to reproduce a finding. Retire su
 
 The exact-frame inspector links the assembled scene, simulated scan and acquired comparison. The [Asset Library](../asset-library.md) indexes reusable anatomy, props and generators by revision. Sweep-specific placements and media stay with the keyframe.
 
-The earlier [fixed gallbladder stop](../../../lessons/ultrasound-anatomy/README.md) is still the built-in Anatomy Gallery candidate. The local sweep study is the tour under review. Public site integration, transport admission, and publication are later delivery decisions. The Echodemo project and the repository’s cardiac section package supply precedents for synchronized geometry and images. [Echodemo development notes](https://github.com/douyang/echodemo/blob/main/DEVELOPMENT.md) · [Cardiac imaging package](../../../heart/synthetic-imaging/beating-heart/imaging/README.md)
+The fixed gallbladder exercise and its separate asset review retired from the candidate. The reusable meshes remain in Asset Library.
 
 ## Starting assets and standalone sweep limits
 

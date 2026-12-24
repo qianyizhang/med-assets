@@ -1,6 +1,6 @@
 # Ultrasound Anatomy · Abdomen
 
-The first Gallery stop asks the learner to find the gallbladder along the liver edge. Open **Use Cases → Ultrasound Anatomy → Abdomen** in the local candidate. Choose a marker in the synthetic grayscale, reveal the matching section, then open the asset review and return to the same stop. The tour and asset review use separate routes. [Collection brief](../../docs/gallery/use-cases/ultrasound-anatomy.md) · [Route contract](../../docs/gallery/routes-and-api.md#page-links)
+The fixed gallbladder exercise and packed tours below are historical. For current teaching work use the [regional selection and review method](../../docs/ultrasound/README.md). The original exercise asked the learner to find the gallbladder along the liver edge.
 
 ## Pose and source
 
@@ -33,4 +33,4 @@ The sealed declarations and the frozen Workbench inventory scope preserve the ev
 - [Abdomen survey inventory evidence](visits/abdomen-survey/README.md) for the original `worked_slicer/visits/abdomen-survey/README.md` scope entry
 - [Renal obstruction hold](visits/abdomen-renal-obstruction/README.md)
 - [Axillary node hold](visits/breast-axillary-node/README.md)
-- [Thyroid nodule proposed exceptions](visits/thyroid-nodule/README.md#proposed-exceptions)
+- [Thyroid nodule strap muscle exception](visits/thyroid-nodule/README.md#strap-muscle-exception)

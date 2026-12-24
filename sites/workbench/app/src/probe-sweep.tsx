@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react';
-import guided from './guided-studies.json';
+import guided from '../../../../packages/ultrasound-runtime/regional/guided-studies.json';
 import type { ProbeSweep as AssetSweep, VolumetricPreset, VolumetricSettings } from '@med-assets/contracts';
-import { station, type Scan } from './regional-sweep';
-import consolidated from './consolidated.json';
+import { station, type Scan } from '../../../../packages/ultrasound-runtime/regional/regional-sweep';
+import consolidated from '../../../../packages/ultrasound-runtime/regional/consolidated.json';
 
 export type ScannerSweep = AssetSweep & { opening: string };
 const openings: Record<string, string> = consolidated.sweepOpenings;

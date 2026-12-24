@@ -39,7 +39,7 @@ from med_assets.teaching_archive import checksum_members
 
 SITE = Path(__file__).resolve().parents[1]
 
-DEFAULT_VENDOR = SITE / '.local/recovery/viewer-inputs'
+DEFAULT_VENDOR = SITE.parents[1] / '.local/viewer-inputs'
 DISPLAY_ENCODERS = {'11.3.0': '1.5.0', '12.2.0': '1.6.0'}
 TEACHING_REVIEW = 'reviews/teaching-assessments/2026-11-21-library-pilot/assessments.json'
 
@@ -321,16 +321,6 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
     teaching = target / 'teaching-inputs'
     prepare_library_inputs(repo, index, teaching)
     prepare_ovary_lesson(repo, teaching)
-    ultrasound_pose = repo / 'lessons/ultrasound-anatomy/abdomen-gallbladder.json'
-    locator = json.loads(ultrasound_pose.read_text())['locator']
-    locator_path = repo / locator['path']
-    if not locator_path.is_relative_to(repo) or locator_path.resolve(strict=True) != locator_path:
-        raise ValueError('Invalid ultrasound locator path.')
-    atlas = locator_path.read_bytes()
-    if hashlib.sha256(atlas).hexdigest() != locator['sha256']:
-        raise ValueError('The ultrasound locator differs from its pinned atlas source.')
-    (teaching / 'ultrasound-body-locator.svg').write_bytes(atlas)
-    shutil.copyfile(ultrasound_pose, teaching / 'ultrasound-abdomen.json')
     shutil.copyfile(repo / 'reviews/teaching-assessments/use-case-checks.json', teaching / 'use-case-checks.json')
     shutil.copyfile(repo / 'models/lymph-collecting-routes/source-context-refined-r01/projection-binding.json',
                     teaching / 'lymph-projection.json')
@@ -377,7 +367,8 @@ def bind_issued_source_rows(discovery, aliases):
 def prepare_library_inputs(repo, index, teaching, *, planning=False):
     from assetkit.gallery import prepare_library_bindings
     from assetkit.registry import AssetRegistry
-    from assetkit.ultrasound.gallery import discovery_metadata
+    from assetkit.ultrasound.gallery import REVIEW_ROOT, discovery_metadata
+    from med_assets.artifacts import declared_identity
     from med_assets.ultrasound.catalog import encode
 
     teaching.mkdir()
@@ -391,7 +382,31 @@ def prepare_library_inputs(repo, index, teaching, *, planning=False):
     aliases = json.loads((repo / 'sites/anatomy-gallery/issued-source-rows.json').read_bytes(),
                          object_pairs_hook=unique_keys)
     bind_issued_source_rows(discovery, aliases)
-    (teaching / 'ultrasound-discovery.json').write_bytes(encode(discovery))
+
+    # Keep the verified package metadata intact for the frozen snapshot.
+    for tour in discovery.pop('tours'):
+        for key in tour['exports']:
+            discovery['assets'][key].setdefault('group', tour['group'])
+    pins = {}
+    for slug in packages['workedAnatomy']:
+        package = repo_file(repo, f'{REVIEW_ROOT}/{slug}/reviews.json')
+        pins[slug] = json.loads(package.read_bytes(), object_pairs_hook=unique_keys)['evidenceSha256']
+    for group in ('assets', 'workedAssets'):
+        for model in discovery[group].values():
+            for use in model.get('workedUses', ()):
+                use.pop('url', None)
+                if review := use.get('review'):
+                    figure = review['figure']
+                    slug = model['reviewSlug']
+                    name = figure['file']
+                    figure.update(path=f'{REVIEW_ROOT}/{slug}/{name}', sha256=pins[slug][name])
+                    digest, size = declared_identity(repo, figure['path'])
+                    if digest != figure['sha256']:
+                        raise ValueError('Changed Library figure: ' + figure['path'])
+                    figure.update(bytes=size, url=f"/review-evidence/{digest}/{quote(figure['file'])}")
+    for key in ('references', 'heldTours'):
+        del discovery[key]
+    (teaching / 'ultrasound-library.json').write_bytes(encode(discovery))
     accepted_pins = prepare_teaching_assessments(repo, index, teaching)
     digest = hashlib.sha256((teaching / 'teaching-assessments.json').read_bytes())
     if not planning:

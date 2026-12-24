@@ -1,5 +1,7 @@
 # Ultrasound anatomy tours
 
+This is the frozen playback and historical acquisition workspace. Start new scan work from the [v1.0 candidate](../../docs/ultrasound/README.md). The [review deck](#review-a-renderer-change) remains available for matched comparisons.
+
 Building or changing a sweep or tour starts with the [3D modeling standard](../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours). This README owns the local replay commands and review workflow.
 
 Start [Development on demand](../../sites/workbench/README.md#build-and-serve). Open the [local tour](http://127.0.0.1:8874/index.html) for abdomen, thyroid, carotid, breast and pregnancy. The [bilateral carotid duplex exam](http://127.0.0.1:8874/carotid-survey/) adds gated velocity measurements and a reconstructed volume from recorded transverse sections. The [pregnancy sequence](http://127.0.0.1:8874/index.html?sweep=pregnancy-early) includes eleven sweeps across four gestational windows. The stage links open the early pregnancy, first-trimester anatomy, mid-trimester survey and third-trimester sequences. The probe, patient and imaging field occupy one 3D scene, with simulated and acquired ultrasound images below. The camera orbits the selected organ or the named region of a larger vessel. **Oblique**, **Axial**, **Coronal** and **Sagittal** set the 3D viewing direction. Select a preset again after orbiting to restore its framing. Changing the camera preserves the selected ultrasound frame and torso opacity.

@@ -5,15 +5,15 @@ import functools
 import json
 import re
 import subprocess
-import sys
 import threading
 from contextlib import contextmanager, suppress
 from http import HTTPStatus
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 from sites.workbench.checkpoint import CHECKPOINT_URL, committed_checkpoint
+from sites.workbench.loopback import WorkbenchServer
 
 REPO = Path(__file__).resolve().parents[2]
 OUTPUT = REPO / ".local/ultrasound/development"
@@ -110,15 +110,6 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         # Keep the public URL on the request so directory redirects retain its prefix.
         relative = path[len(PREFIX) :].partition("/")[2]
         return super().translate_path("/" + relative)
-
-
-class WorkbenchServer(ThreadingHTTPServer):
-    request_queue_size = 32
-
-    def handle_error(self, request, client_address):
-        # A browser can cancel an in-flight asset when its document reloads.
-        if not isinstance(sys.exception(), (BrokenPipeError, ConnectionResetError)):
-            super().handle_error(request, client_address)
 
 
 class StagingHandler(DashboardHandler):

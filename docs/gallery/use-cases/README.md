@@ -2,7 +2,7 @@
 
 A learner can answer an anatomy question by following a sequence of authored views. Each collection owns the question, the order of views and the action a learner should be able to complete.
 
-Body Systems and Ultrasound Anatomy are the [maintained teaching collections](../../guides/collection-maintenance.md). The 0.3.0 public release added 28 standalone sweeps and 32 worked exams. Use the local candidate for later refinements and the linked Teaching and Development views within each body system. The same paired-page organization is the target for Ultrasound Anatomy. [Gallery release history](../../../sites/anatomy-gallery/changelog.md#030--packed-gallery-and-ultrasound-playback--november-30-2026)
+The Gallery candidate keeps Body Systems in Use Cases. Ultrasound lessons from Gallery 0.3.0 are available in the frozen release. The [regional candidate](../../ultrasound/README.md) is local.
 
 | Collection | What the learner does |
 | --- | --- |
@@ -11,13 +11,12 @@ Body Systems and Ultrasound Anatomy are the [maintained teaching collections](..
 | [Regional locators](regional-locators.md) | Place a local structure in its region and interpret the corresponding close-up. |
 | [Pathway diagrams](pathway-diagrams.md) | Trace a named route through its structures using a bilingual figure. |
 | [Dental arch identification](dental-arch-identification.md) | Identify a crown, its FDI number, its arch and the patient's side. |
-| [Ultrasound Anatomy](ultrasound-anatomy.md) | Relate a probe position, anatomical section and ultrasound-style view. |
 
 The [route contract](../routes-and-api.md#page-links) lists the individual lesson addresses. The [local teaching checks](../../../reviews/teaching-assessments/use-case-checks.json) record the actions reviewed outside Body Systems.
 
 ## Collection pages
 
-Give substantial collections linked **Teaching** and **Development** pages, starting with Body Systems and Ultrasound Anatomy. Carry the selected system, lesson or acquisition and its active stop across the round trip. Reopen that selection on return.
+Give substantial collections linked **Teaching** and **Development** pages, starting with Body Systems. Carry the selected system, lesson or acquisition and its active stop across the round trip. Reopen that selection on return.
 
 | Page | What it offers |
 | --- | --- |
@@ -26,7 +25,7 @@ Give substantial collections linked **Teaching** and **Development** pages, star
 
 Use **Lessons** as a shared index for smaller lessons. A short lesson can present Teaching and Development as sections on one page. [Experiments & Archive](archive.md) indexes retained trials and historical presentations with their original purpose, status and limits.
 
-For example, Teaching can open the Abdomen gallbladder stop at the selected grayscale marker and let the learner reveal the matching section. Development can open on that stop with the pinned s1233 liver and gallbladder masks, axial slice 195, the illustrative near-field caveat and the open question of probe placement against acquired ultrasound. Its evidence links lead to the exact inputs and views in the [lesson package](../../../lessons/ultrasound-anatomy/README.md#pose-and-source).
+For example, a Body Systems detail should return the visitor to the originating assembly and stop.
 
 ## Shared lesson requirements
 

@@ -1,7 +1,7 @@
 import type { VolumetricPreset, VolumetricRegion, VolumetricSettings } from '@med-assets/contracts';
-import { AcousticEngine, orient } from '../../../../packages/ultrasound-runtime/volumetric/index.js';
-import type { ImageWindow, Lesion, Pose, Vec3 } from '../../../../packages/ultrasound-runtime/volumetric/index.js';
-import { FidelityEngine } from '../../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js';
+import { AcousticEngine, orient } from '../volumetric/index.js';
+import type { ImageWindow, Lesion, Pose, Vec3 } from '../volumetric/index.js';
+import { FidelityEngine } from '../volumetric/fidelity/engine.js';
 import type { regionalAssets } from './volumetric-assets';
 
 type Assets = Awaited<ReturnType<ReturnType<typeof regionalAssets>['load']>>;
