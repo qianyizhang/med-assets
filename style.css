@@ -1,0 +1,157 @@
+:root {
+  color-scheme: dark;
+  --mint: #81e6ce;
+  --dim: #a1a9b2;
+  --border: #30353b;
+  font: 100%/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101215;
+  color: #f1f3f5;
+}
+* { box-sizing: border-box }
+body { container-type: inline-size }
+body, h1, h2, h3 { margin: 0 }
+[hidden] { display: none !important }
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: .6rem;
+  border-radius: .55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+button:hover { color: white; background: #252a30 }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px }
+svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+header, .heading, .controls, .caption, .modes, .delivery { display: flex; align-items: center }
+header {
+  height: 4.8rem;
+  padding: 0 4vw;
+  border-bottom: 1px solid var(--border);
+  gap: .75rem;
+}
+.logo { color: var(--mint); width: 2.1rem; height: auto; stroke-width: 2.7 }
+header strong { font-size: 1.35rem; letter-spacing: -.04em }
+header span { border-left: 1px solid #41454b; padding-left: 1.3rem; margin-left: .55rem }
+header span, #about { font-size: .9rem; color: #b8bec6 }
+#about { margin-left: auto; margin-right: -.6rem }
+main {
+  width: min(92%, 1380px);
+  margin: clamp(1.6rem, 5vh, 4rem) auto;
+  display: grid;
+  grid-template-columns: minmax(16rem, 24%) 1fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+}
+aside { display: flex; flex-direction: column; padding-bottom: 2.3rem }
+aside h2 { font-weight: 550; font-size: 1.06rem; margin: .35rem 0 1.35rem; letter-spacing: -.01em }
+#studies { display: grid; gap: .75rem }
+#studies button {
+  background: #191c20;
+  border: 1px solid var(--border);
+  min-height: clamp(5.3rem, 11.6vh, 7rem);
+  border-radius: .85rem;
+  padding: .6rem .8rem;
+  justify-content: start;
+  gap: clamp(.65rem, 1.1vw, 1.3rem);
+  text-align: left;
+  font-weight: 550;
+  letter-spacing: -.01em;
+}
+#studies img { width: clamp(3.7rem, 5vw, 5rem) }
+#studies button:hover { background: #22272c; border-color: #686e77 }
+#studies [aria-pressed=true] { background: #1a302e; border-color: var(--mint) }
+#studies [aria-pressed=true] span { color: var(--mint) }
+small { display: block; color: var(--dim); font-size: .82rem; font-weight: 400; margin-top: .26rem; letter-spacing: 0 }
+.delivery { gap: .85rem; margin-top: auto; padding: 2rem 0 0 .4rem; color: #c2c8d1; font-size: .88rem }
+.delivery svg { color: var(--mint); width: 1.55rem; height: auto }
+.delivery small { font-variant-numeric: tabular-nums; margin-top: .1rem }
+section { min-width: 0 }
+.heading, .caption { justify-content: space-between; gap: 1rem }
+.eyebrow, .meta {
+  text-transform: uppercase;
+  font: 500 .75rem/1.5 ui-monospace, Menlo, monospace;
+  letter-spacing: .1em;
+  color: var(--mint);
+  white-space: pre-wrap;
+}
+h1 { margin-top: .3rem; line-height: 1.18; font-weight: 550; font-size: clamp(1.7rem, 2.6vw, 2.35rem); letter-spacing: -.04em }
+.modes { padding: .27rem; border-radius: .75rem; border: 1px solid var(--border); background: #191c20 }
+.modes button { white-space: nowrap; color: #bbc2ca; font-size: .89rem; font-weight: 550; padding: .55rem .85rem }
+.modes [aria-pressed=true] { color: #0c2521; background: var(--mint) }
+.viewer { margin-top: 1.5rem; border-radius: 1rem; overflow: hidden; border: 1px solid var(--border) }
+#stage {
+  background: #000;
+  position: relative;
+  height: clamp(20rem, 100svh - 23rem, 42rem);
+  display: grid;
+  place-items: center;
+}
+#image { position: absolute; width: 100%; height: 94%; object-fit: contain }
+.meta { position: absolute; top: 1.25rem; left: 1.5rem; color: #bdc5cd; font-size: .69rem; background: #000a; box-shadow: 0 0 10px 6px #000a }
+.meta span { display: block }
+.meta span:first-child { color: var(--mint); margin-bottom: .35rem }
+.meta span:first-child::before { content: ''; display: inline-block; width: .44rem; height: .44rem; border-radius: 50%; margin: 0 .45rem .08rem 0; background: currentColor }
+#detail { position: absolute; top: 1rem; right: 1rem; font-size: .83rem; background: #141619e6; padding: .55rem .85rem; border: 1px solid #43484d }
+#detail:hover { border-color: #fff }
+#message { text-align: center; color: var(--dim) }
+#retry { margin: 1rem auto 0; background: var(--mint); color: #102722; padding: .6rem 1.3rem }
+.controls { padding: 1.15rem 1.3rem; gap: 1.2rem; background: #191c20; border-top: 1px solid var(--border) }
+.controls > button { border-radius: 50%; border: 1px solid #696f77; padding: .62rem }
+.controls > button:hover { border-color: var(--mint); color: var(--mint) }
+#views { flex: 1; display: flex; gap: .34rem; align-self: stretch }
+#views button {
+  flex: 1;
+  position: relative;
+  color: #b5bdc7;
+  padding: .8rem .15rem 0;
+  font-size: .84rem;
+  line-height: 1.2;
+  border-radius: .25rem;
+}
+#views button::before { content: ''; position: absolute; top: 0; width: 100%; height: .24rem; background: #696f77; border-radius: .3rem }
+#views button:hover::before { background: #a1a9b2 }
+#views [aria-pressed=true] { color: var(--mint); font-weight: 600 }
+#views [aria-pressed=true]::before { background: var(--mint) }
+.caption { font-size: .84rem; color: var(--dim); padding-top: 1.05rem }
+dialog { max-width: min(92vw, 32rem); color: #f1f3f5; background: #1c2024; border: 1px solid #474d56; border-radius: 1rem; padding: 2rem }
+dialog::backdrop { background: #000a }
+dialog form { float: right }
+dialog p { color: #c5cdd5 }
+dialog a { color: var(--mint) }
+@container (max-width: 72rem) {
+  main { width: 94%; gap: 1.6rem; grid-template-columns: 15rem 1fr }
+  header { padding: 0 3% }
+  #studies button { font-size: .94rem; padding: .5rem }
+  .controls { gap: .7rem; padding-inline: .8rem }
+  #views button { font-size: .8rem }
+  .heading { flex-wrap: wrap }
+}
+@container (max-width: 58rem) {
+  main { display: flex; flex-direction: column; margin: 1.3rem auto; gap: 1rem }
+  aside { padding: 0 }
+  aside h2 { margin: 0 0 .8rem }
+  #studies { grid-template-columns: repeat(2, 1fr); gap: .5rem }
+  #studies button { min-height: 4rem }
+  #studies img { width: 2.8rem }
+  .delivery { position: absolute; align-self: flex-end; padding: 0; font-size: .75rem }
+  .delivery small { display: inline; margin-left: .6rem; font-size: inherit }
+  .delivery svg, header span { display: none }
+  .viewer { margin-top: 1rem }
+  .caption { flex-wrap: wrap; gap: .35rem }
+}
+@container (max-width: 38rem) {
+  #studies img, #about svg { display: none }
+  #studies button { font-size: .85rem }
+  small { font-size: .74rem }
+  .controls { flex-wrap: wrap; justify-content: space-between; padding: .75rem }
+  #views { order: -1; flex: 1 0 100%; min-height: 3.3rem }
+  #views button { min-width: 0; overflow-wrap: anywhere; font-size: .74rem }
+  #stage { height: 85vw }
+  #image { height: calc(100% - 4rem); bottom: 0 }
+  .meta { top: .9rem; left: 1rem }
+  .delivery { position: static; align-self: start; padding: .7rem 0 0 }
+}

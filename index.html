@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Echo Atlas · Ultrasound simulation</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="atlas.js"></script>
+</head>
+<body>
+  <header>
+    <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M15 5q3 2 6 0M12 10q6 4 12 0M9 15q9 6 18 0M6 21q12 8 24 0M3 27q15 10 30 0"/>
+    </svg>
+    <strong>Echo Atlas</strong>
+    <span>Ultrasound simulation</span>
+    <button id="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>About this trial</button>
+  </header>
+  <main>
+    <aside>
+      <h2>Study library</h2>
+      <nav id="studies" aria-label="Study library"></nav>
+      <div class="delivery">
+        <svg viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1-.5-10 7 7 0 0 1 13.3 2A4 4 0 0 1 18 18h-1M12 12v9m-3-3 3 3 3-3"/></svg>
+        <div>Gallery Site R2<small id="status" role="status"></small></div>
+      </div>
+    </aside>
+    <section aria-labelledby="title">
+      <div class="heading">
+        <div><div class="eyebrow" id="study"></div><h1 id="title"></h1></div>
+        <div class="modes" role="group" aria-label="Image mode">
+          <button id="scan"><svg viewBox="0 0 24 24"><path d="M10 3q2 1 4 0l8 14q-10 7-20 0zM7 9q5 3 10 0M5 13q7 4 14 0"/></svg>B-mode</button>
+          <button id="section"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Anatomy</button>
+        </div>
+      </div>
+      <div class="viewer">
+        <div id="stage">
+          <img id="image" hidden alt="">
+          <div class="meta"><span>Simulated</span><span id="frame"></span></div>
+          <button id="detail" hidden><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6" /><path id="plus" d="M10 7v6"/></svg><span>Zoom in</span></button>
+          <div id="message"><span>Loading view…</span><button id="retry" hidden>Retry</button></div>
+        </div>
+        <div class="controls">
+          <button id="prev" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <nav id="views" aria-label="Saved views"></nav>
+          <button id="next" aria-label="Next view" title="Next view"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="caption">
+        <span id="hint"></span>
+        <span>For demonstration only</span>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="info">
+    <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+    <h2 id="info">About Echo Atlas</h2>
+    <p>This trial loads one saved simulation image at a time from the Anatomy Gallery. It uses no acoustic volume. Choose a study, then use the arrows to step between saved views.</p>
+    <p>B-mode shows modeled echoes. Anatomy adds color to the same slice. The fetal heart uses schematic chambers and outflow paths. These examples are for demonstration only and have no diagnostic use.</p>
+    <h3>Sources</h3>
+    <p><a href="https://med-assets-model-survey.landy123007.chatgpt.site/ultrasound-player/">Anatomy Gallery sweeps</a> · <a href="https://med-assets-model-survey.landy123007.chatgpt.site/ultrasound-player/credits.txt">Credits and licenses</a></p>
+    <p>Abdominal anatomy and the adapted cardiac exterior use TotalSegmentator v2.0.1, case s1233 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The pregnancy models are illustrative.</p>
+  </dialog>
+</body>
+</html>
