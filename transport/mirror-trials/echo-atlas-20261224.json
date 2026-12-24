@@ -1,0 +1,75 @@
+{
+  "trial": "Echo Atlas · four-chamber simulation, frame 08",
+  "revision": "a0cab35ed4943eef4b3ee03cdddc10d262ac68f7",
+  "page": "https://qianyizhang.github.io/med-assets/",
+  "source": "https://med-assets-model-survey.landy123007.chatgpt.site/ultrasound-player/",
+  "sources": {
+    "sweeps/pregnancy-mid-heart/media/section-08.webp": "37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7",
+    "sweeps/pregnancy-mid-heart/media/scan-08.webp": "c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e"
+  },
+  "method": "Browser-only URL mapping. Both Blob images decoded at 500 × 350 with the Gallery host blocked. Returning to Anatomy reused the page cache. Live routes unchanged.",
+  "staging": "The first HTTP 201 was initially rejected by the test client. Recovered its key from the release inventory, verified both R2 reads and kept the 61 s pause. No duplicate upload or HTTP 429.",
+  "timingSeconds": {
+    "stagingIncludingRecoveryAndReadback": 98.426,
+    "publish": 9.387,
+    "anonymousBlobVerification": 1.485,
+    "lastUploadAcknowledgmentToVerified": 11.876,
+    "replay": 4.512
+  },
+  "manifest": {
+    "repo": "med-assets",
+    "release": "demo-20261224-echo-5776c981",
+    "files": [
+      {
+        "key": "library/mirror/med-assets/demo-20261224-echo-5776c981/37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7--echo-atlas-heart-section-08.webp",
+        "size": 15454,
+        "sha256": "37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7"
+      },
+      {
+        "key": "library/mirror/med-assets/demo-20261224-echo-5776c981/c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e--echo-atlas-heart-scan-08.webp",
+        "size": 17138,
+        "sha256": "c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e"
+      }
+    ]
+  },
+  "receipt": {
+    "status": "published",
+    "repo": "med-assets",
+    "release": "demo-20261224-echo-5776c981",
+    "files": [
+      {
+        "key": "library/mirror/med-assets/demo-20261224-echo-5776c981/37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7--echo-atlas-heart-section-08.webp",
+        "name": "echo-atlas-heart-section-08.webp",
+        "size": 15454,
+        "sha256": "37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7",
+        "pathname": "mirror/sha256/37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7.webp",
+        "url": "https://2cyuh0c6mpslsyca.public.blob.vercel-storage.com/mirror/sha256/37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7.webp",
+        "downloadUrl": "https://2cyuh0c6mpslsyca.public.blob.vercel-storage.com/mirror/sha256/37eee22808c74bf4e095545b827cc4ae0398b317633272d02ee9c9d79881a7b7.webp?download=1",
+        "verifiedAt": "2026-12-24T08:02:09.386Z"
+      },
+      {
+        "key": "library/mirror/med-assets/demo-20261224-echo-5776c981/c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e--echo-atlas-heart-scan-08.webp",
+        "name": "echo-atlas-heart-scan-08.webp",
+        "size": 17138,
+        "sha256": "c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e",
+        "pathname": "mirror/sha256/c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e.webp",
+        "url": "https://2cyuh0c6mpslsyca.public.blob.vercel-storage.com/mirror/sha256/c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e.webp",
+        "downloadUrl": "https://2cyuh0c6mpslsyca.public.blob.vercel-storage.com/mirror/sha256/c9ec9b6951387b6d1ce2d343fe259c2bcada581244b59e9c9c91b5cb3602b20e.webp?download=1",
+        "verifiedAt": "2026-12-24T08:02:11.942Z"
+      }
+    ],
+    "actualWrites": 2,
+    "reused": 0,
+    "uniquePaths": 2,
+    "estimatedStoreBytes": 32821,
+    "activeStoreCapBytes": 750000000,
+    "elapsedMs": 7801
+  },
+  "replay": {
+    "status": "published",
+    "actualWrites": 0,
+    "reused": 2,
+    "identicalUrls": true
+  },
+  "retention": "Keep both public fixtures and local originals for repeat checks. Separate authorization required for deletion."
+}

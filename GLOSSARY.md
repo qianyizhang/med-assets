@@ -42,7 +42,8 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 
 | Canonical term | Meaning |
 | --- | --- |
-| Object Library | The public cold-archive and independent disaster-recovery Site (`r2-object-library.landy123007.chatgpt.site`) holding immutable collection archives and standalone Gallery release backup archives. Avoid *r2-object-storage*, *R2 backup*, *Gallery R2* or *storage site*. |
+| Object Library | The public Site (`r2-object-library.landy123007.chatgpt.site`) holding immutable collection archives, standalone Gallery backups and the authoritative staged files for public distribution. Avoid *r2-object-storage*, *R2 backup*, *Gallery R2* or *storage site*. |
+| Public distribution mirror | A temporary Vercel Blob copy of selected public Object Library files. A [verified publication receipt](transport/README.md#public-distribution-mirror) supplies direct browser URLs. |
 | Gallery Site R2 | The serving R2 bucket bound to the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`) holding immutable content-addressed release packs and indexed public assets. Avoid *Object Library*, *R2 backup*, *backup bucket* or *storage site*. |
 | Local recovery cache | Ignored repository-local storage (such as `.local/recovery/` and `.artifacts/recovery-cache/`) holding verified copies for offline builds, delivery-only artifacts or restricted local-only media. |
 | Collection archive | A pinned ZIP archive in Object Library preserving cold source inputs or playback inputs outside normal Git LFS checkouts, indexed in `transport/collection-archives.json`. |
