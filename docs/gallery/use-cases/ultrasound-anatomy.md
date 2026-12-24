@@ -2,7 +2,7 @@
 
 These requirements document the packed player retained in [local Development](../../../sites/workbench/README.md#development). The [regional candidate](../../ultrasound/README.md) owns new work. The acceptance criteria below remain relevant for matching tasks.
 
-The local sweeps and cardiac cycle study let visitors explore ultrasound anatomy. Visitors can follow a probe through an authored sweep, inspect the corresponding section, and compare a modeled image with a named acquired view from another case. The collection calls for linked Teaching and Development pages. Teaching offers standalone sweeps and composed exam tours. Development links asset reviews and coverage to the source players. Authors can compare selected renders in an offline deck. [Use Cases requirements](README.md) · [Local tour and replay](../../../experiments/ultrasound-sweep/README.md) · [Campaign](../../../records/campaigns/ultrasound-gallery.md)
+The local sweeps and cardiac cycle study let visitors explore ultrasound anatomy. Visitors can follow a probe through an authored sweep, inspect the corresponding section, and compare a modeled image with a named acquired view from another case. The collection calls for linked Teaching and Development pages. Teaching offers standalone sweeps and composed exam tours. Development links asset reviews and coverage to the source players. Authors can compare selected renders in an offline deck. [Use Cases requirements](README.md) · [Local tour and replay](../../../experiments/ultrasound-sweep/README.md) · [Campaign](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-gallery.md)
 
 For new or changed acquisitions, start with the [3D modeling standard](#3d-modeling-standard-for-sweeps-and-tours). For an exam tour, also apply [exam acceptance](#acceptance).
 
@@ -218,7 +218,7 @@ Choose **Rebuilds and missing parts** under **Availability** to see the remainin
 
 For available geometry, **Unrated** means no current assessment covers that part and teaching task. Opening another use of the same shape can reveal a review for a different task. Only a retained assessment with an explicit matching binding supplies the score.
 
-A **qualification review** names one learner task and binds its evidence to the part and geometry revision. Use the [canonical four-axis rubric](../../guides/asset-quality.md). The workbench assessment filter and Gallery ultrasound progress counter apply the [Wave 5 qualification rule](../../ultrasound/refinement-spec.md#qualification-and-acceptance). Retain unrated and below-target results so the coverage is visible. An inventory entry, a fitted exterior, or a qualified part for a different task carries no qualification for the current acquisition.
+A **qualification review** names one learner task and binds its evidence to the part and geometry revision. Use the [canonical four-axis rubric](../../guides/asset-quality.md). The frozen Workbench assessment filter applies the [Wave 5 qualification rule](../../ultrasound/refinement-spec.md#qualification-and-acceptance). Retain unrated and below-target results so the coverage is visible. An inventory entry, a fitted exterior, or a qualified part for a different task carries no qualification for the current acquisition.
 
 Start [Development on demand](../../../sites/workbench/README.md#build-and-serve). Review opens the queue. Assets and Coverage link each use to its acquisition.
 

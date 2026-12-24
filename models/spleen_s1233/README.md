@@ -1,6 +1,6 @@
 # s1233 spleen exterior
 
-The adopted r01 survey exterior supports orientation of the convex diaphragmatic face and medial indentation through the frame-12 s1233 sweep. Its positions are on the original 265 × 265 × 401 voxel-index grid, with 1.5 mm spacing and RAS axes. The [AssetKit record](asset.record.json) pins the affine, source and exact packed mesh. The [Wave 2A receipt](../../records/campaigns/ultrasound-refinement/wave-2a/spleen/README.md) covers the review scope.
+The adopted r01 survey exterior supports orientation of the convex diaphragmatic face and medial indentation through the frame-12 s1233 sweep. Its positions are on the original 265 × 265 × 401 voxel-index grid, with 1.5 mm spacing and RAS axes. The [AssetKit record](asset.record.json) pins the affine, source and exact packed mesh. The [Wave 2A receipt](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2a/spleen/README.md) covers the review scope.
 
 For a separate exterior teaching study, see the [HRA spleen](../spleen/README.md). It uses a different specimen and coordinate frame. For respiratory motion in Workshop coordinates, generate the clip from the [Workshop recipe](../../body/breathing/README.md#replay-and-verify). Its retired metadata-only edition can be reproduced in the same scratch directory.
 

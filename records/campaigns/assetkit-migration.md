@@ -92,7 +92,7 @@ The native Workshop record now owns Workshop discovery. The current teaching reg
 
 AssetKit consumer lookup retired the 11 reviewed Body Systems stop descriptions. The lesson still owns and renders the [reviewed teaching checks](../../lessons/body-systems/reviewed-stops.json). AssetKit still reads the native plates and pelvic actions. The Gallery resolves the nasal and tracheal review exports through AssetKit package records.
 
-Wave 3A retired the unpinned standalone ultrasound sweep projection. All 28 standalone sweeps have native `sceneAssets` pins. Immediately before retirement the legacy path added zero sweep consumers. [Wave 3A evidence](ultrasound-refinement/wave-3a/README.md)
+Wave 3A retired the unpinned standalone ultrasound sweep projection. All 28 standalone sweeps have native `sceneAssets` pins. Immediately before retirement the legacy path added zero sweep consumers. [Wave 3A evidence](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-3a/README.md)
 
 ## Gallery compiler consolidation
 

@@ -13,7 +13,7 @@ PYTHONPATH="$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
   --blender /Applications/Blender.app/Contents/MacOS/Blender
 ```
 
-The recipe verifies the compressed mask and voxel grid. It retains the largest connected component, fills enclosed voids and resamples the label onto a 0.6 mm grid. An adaptive signed-distance filter protects the ends and medial recess while smoothing broad faces. Additional local fairing softens the inferior outer surface. A small cap taper rounds the terminal plateaus. The extracted level matches the cleaned mask volume, and Blender's quadric collapse reduces the surface before packing it back into voxel coordinates. The recipe rejects an export whose SHA-256 or byte count differs from the record. See the [Wave 1B receipt](../../records/campaigns/ultrasound-refinement/wave-1b/README.md) for measurements, witnesses and review limits.
+The recipe verifies the compressed mask and voxel grid. It retains the largest connected component, fills enclosed voids and resamples the label onto a 0.6 mm grid. An adaptive signed-distance filter protects the ends and medial recess while smoothing broad faces. Additional local fairing softens the inferior outer surface. A small cap taper rounds the terminal plateaus. The extracted level matches the cleaned mask volume, and Blender's quadric collapse reduces the surface before packing it back into voxel coordinates. The recipe rejects an export whose SHA-256 or byte count differs from the record. See the [Wave 1B receipt](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-1b/README.md) for measurements, witnesses and review limits.
 
 ## Source and terms
 

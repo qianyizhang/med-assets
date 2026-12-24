@@ -1,6 +1,6 @@
 # Wave 5A · Standalone sweeps
 
-**Closed locally.** The [delivery record](delivery.json) pins the qualified
+**Closed locally.** The [delivery record](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-5a/delivery.json) pins the qualified
 candidate, packed manifest, inventory changes and strict check. Of 220 standalone
 slots, 215 had exact AssetKit pins and five had procedural exceptions. No structural
 gaps or unreviewed pinned tasks remained. One pin required a quality exception.
@@ -32,7 +32,7 @@ nor later replay changes the form score.
 
 Independent review completed the 19 outstanding learner tasks. Eighteen retain their exact mesh, and the right-kidney sweep uses the new s1233 inferior liver fit for the saved renal views. The 42,000-triangle fit preserves the registered contours at frames 12 and 48. The unchanged right-kidney exterior still supports distinguishing the poles and medial recess. The existing renal caliper remains held. The older liver mesh retains its digest route, portal-vein Worked alias and Library revision. [Adult reviews](../../../../experiments/ultrasound-sweep/development/asset-reviews/adult-standalone-final-wave-5a/reviews.json)
 
-The [right-kidney decision](../wave-1b/README.md) explains why the straight span
+The [right-kidney decision](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-1b/README.md) explains why the straight span
 through the medial recess cannot teach a continuous tissue measurement.
 
 ## Adult economy checkpoint
@@ -64,7 +64,7 @@ view and magnified section. The separate articulated study remains a draft.
 
 ## Wave 5A closeout
 
-Use the [Wave 5 plan](../../../../docs/ultrasound/wave-5-plan.md#wave-5a-acceptance-details)
+Use the [Wave 5 plan](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/docs/ultrasound/wave-5-plan.md#wave-5a-acceptance-details)
 for acceptance. The ordinary offline gate checks metadata with LFS pointers.
 The strict check needs the verified pack and hydrated inputs. The browser
 reopened the signed views and rejected a wrong liver body and a corrupt

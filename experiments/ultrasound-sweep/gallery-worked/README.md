@@ -26,7 +26,7 @@ The earlier Wave 5A context uses the pinned archival collection through its pre-
 uv run python transport/tools/restore_collection.py ultrasound-gallery-worked
 ```
 
-The frozen build at `5af68c19` checks the restored archives, every archive entry, reused media identity and declared route before sealing the packed Worker manifest. [Wave 4B verification](../../../records/campaigns/ultrasound-refinement/wave-4b/README.md) covers archive replay, rights, the actual visits and local failure paths.
+The frozen build at `5af68c19` checks the restored archives, every archive entry, reused media identity and declared route before sealing the packed Worker manifest. [Wave 4B verification](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-4b/README.md) covers archive replay, rights, the actual visits and local failure paths.
 
 ## Rebuild the canonical local packs
 
@@ -41,7 +41,7 @@ uv run python -m worked_slicer.canonical "$ACCEPTED_OVERLAY" "$WAVE_5A_RELEASE" 
   --legacy-wave-5b-package "$WAVE_5B_WORKED_PACKAGE"
 ```
 
-For the historical 5C-only rehearsal, use the [preparation procedure](../../../records/campaigns/ultrasound-refinement/wave-5c/closeout-preparation.md#replay) from its tested source revision.
+For the historical 5C-only rehearsal, use the [preparation procedure](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-5c/closeout-preparation.md#replay) from its tested source revision.
 
 ## Rebuild the historical source packs
 

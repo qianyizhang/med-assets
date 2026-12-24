@@ -1,6 +1,6 @@
 # s1233 left kidney exterior
 
-The adopted r01 survey exterior retains the left kidney poles and medial hilar recess at the saved s1233 left flank long-axis acquisition. The packed positions use the original 265 × 265 × 401 voxel-index grid at 1.5 mm spacing in RAS. The [AssetKit record](asset.record.json) pins the affine, source label, and 4,800-triangle export. [Wave 2A receipt](../../records/campaigns/ultrasound-refinement/wave-2a/kidney-left/README.md)
+The adopted r01 survey exterior retains the left kidney poles and medial hilar recess at the saved s1233 left flank long-axis acquisition. The packed positions use the original 265 × 265 × 401 voxel-index grid at 1.5 mm spacing in RAS. The [AssetKit record](asset.record.json) pins the affine, source label, and 4,800-triangle export. [Wave 2A receipt](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2a/kidney-left/README.md)
 
 ## Rebuild
 

@@ -1,6 +1,6 @@
 # s1127 left common carotid exterior
 
-Use `neck` for the left common carotid sweep and its registered frame-48 companion in `carotid-normal / left-cca-gray`. That port preserves the earlier native Z crop [371, 407). The `carotid` export preserves the full labeled course from source slices 356–408 and fits the thyroid context's [344, 409) crop. Both are in the original s1127 voxel-index frame. The caps record label or display limits. The exterior supports vessel course and orientation. Plaque, vessel walls, Doppler, patency and clinical measures need separate evidence. [Asset record](asset.record.json) · [Comparison packet](../../records/campaigns/ultrasound-refinement/wave-2b/carotid-left/README.md)
+Use `neck` for the left common carotid sweep and its registered frame-48 companion in `carotid-normal / left-cca-gray`. That port preserves the earlier native Z crop [371, 407). The `carotid` export preserves the full labeled course from source slices 356–408 and fits the thyroid context's [344, 409) crop. Both are in the original s1127 voxel-index frame. The caps record label or display limits. The exterior supports vessel course and orientation. Plaque, vessel walls, Doppler, patency and clinical measures need separate evidence. [Asset record](asset.record.json) · [Comparison packet](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-2b/carotid-left/README.md)
 
 ## Replay
 

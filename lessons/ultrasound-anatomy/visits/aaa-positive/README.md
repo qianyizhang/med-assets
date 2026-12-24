@@ -14,7 +14,7 @@ The Wave 5C visit registers nine of the ten saved chapters at frame 14. The bifu
 | Right proximal common iliac, both axes | 13 mm | 10.1 mm |
 | Left proximal common iliac, both axes | 12 mm | 10.7 mm |
 
-The transverse sac width changes from 46 mm to 43.9 mm. The authored AP is 40.659 mm in both planes, at the same physical station, and the width is 43.873 mm. The frame-7 color probe shows modeled direction inside the residual lumen and supplies no PW measurements. Its `signal-measurement` exception is proposed for lead approval. [C0-A and C0-B evidence](../../../../records/campaigns/ultrasound-refinement/wave-5c/pretrial.md)
+The transverse sac width changes from 46 mm to 43.9 mm. The authored AP is 40.659 mm in both planes, at the same physical station, and the width is 43.873 mm. The frame-7 color probe shows modeled direction inside the residual lumen and supplies no PW measurements. Its `signal-measurement` exception is proposed for lead approval. [C0-A and C0-B evidence](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-refinement/wave-5c/pretrial.md)
 
 The seven native stations use CT-derived grayscale and mask overlays and the exact governed aorta and iliac exports. Each iliac pair uses one AP beam and two orthogonal views. The saved contour p95 is at most 0.73 mm for native sections and 0.06 mm for authored sections. Each native endpoint is within 0.55 mm of its independent CT-mask endpoint, and the three sac calipers match their independent triangle intersections. The original schematic plates remain illustrative. Use the registered measurements in the exam and report.
 

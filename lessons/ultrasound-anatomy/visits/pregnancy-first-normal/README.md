@@ -28,4 +28,4 @@ python experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first
   --visit "$FRESH_BUNDLE/replayed-visit.json"
 ```
 
-Compare `replayed-visit.json` with [visit.json](visit.json). The [accuracy receipt](../../../../.artifacts/wave-5d-bundles/batch-2/normal/accuracy.json) records the frozen grayscale and label fingerprints, probe placements, contours, calipers, and cardiac gate checks. [Surface replay](../../../../models/pregnancy_first_normal_worked/README.md#replay) verifies the case-specific ports separately.
+Compare `replayed-visit.json` with [visit.json](visit.json). The accuracy receipt (`accuracy.json`, historical) records the frozen grayscale and label fingerprints, probe placements, contours, calipers, and cardiac gate checks. [Surface replay](../../../../models/pregnancy_first_normal_worked/README.md#replay) verifies the case-specific ports separately.

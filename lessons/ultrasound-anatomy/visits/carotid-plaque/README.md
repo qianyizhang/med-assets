@@ -11,7 +11,7 @@ All 25 saved chapters use the reviewed bilateral duplex atlas frame at frame 14.
 | Right PW before, at and just beyond the narrowing | 94/27, 207/67, 122/39 cm/s | Same modeled velocity anchors at RAS Z 1490.15, 1496.112 and 1502.25 mm |
 | Right distal CCA and highest qualified right ICA | 72 and 207 cm/s PSV | Same modeled values, giving the right ICA/CCA ratio of 2.88 |
 
-The separate right distal cervical ICA at Z 1548.31 mm supplies a farther PW spectrum. The shorter AP reference measures the unaffected artery just past the deposit. The two diameter anchors give about 56% modeled reduction. The long-axis grayscale confirms the same caliper lines and the continuous residual lumen. The registration checks compare each endpoint individually and keep both side-specific ratios within this visit. Directional color and the modeled waveform phase are proposed exceptions for lead review. [Accuracy and physical gates](../../../../.artifacts/wave-5c-bundles/batch-3/carotid-plaque/accuracy.json)
+The separate right distal cervical ICA at Z 1548.31 mm supplies a farther PW spectrum. The shorter AP reference measures the unaffected artery just past the deposit. The two diameter anchors give about 56% modeled reduction. The long-axis grayscale confirms the same caliper lines and the continuous residual lumen. The registration checks compare each endpoint individually and keep both side-specific ratios within this visit. Directional color and the modeled waveform phase are proposed exceptions for lead review. Accuracy and physical gates (`accuracy.json`, historical)
 
 ## Replay
 

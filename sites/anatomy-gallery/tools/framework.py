@@ -155,8 +155,8 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
             compile_library(site, staged, offline=offline)
             packer = site / 'tools/pack_gallery.mjs'
             if (gallery.parent / 'shared/r2-assets.js').is_file():
-                pack_cache = [str(build_cache(site) / 'packs')] if use_pack_cache else []
-                subprocess.run(['node', str(packer), str(staged), '', *pack_cache],
+                pack_cache = ['--cache', str(build_cache(site) / 'packs')] if use_pack_cache else []
+                subprocess.run(['node', str(packer), str(staged), *pack_cache],
                                check=True)
                 # Sites source collection honors Git ignores. Only the Worker manifest is source.
                 with (staged / '.gitignore').open('a', encoding='utf-8') as ignores:
