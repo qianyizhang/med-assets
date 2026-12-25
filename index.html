@@ -1861,7 +1861,7 @@ figcaption {
         })
       }, true)
     </script>
-    <script type="module" crossorigin src="./assets/index-DtQkIuxa.js"></script>
+    <script type="module" crossorigin src="./assets/index-DC9fE-g7.js"></script>
   <meta name="guides-release" content="c6f495c2368b85e732917a5ef8bbe0c7188d59146cd3f5ce8de4c4558ad2f170"></head>
   <body class="opening">
     <aside id="rail">
@@ -1869,36 +1869,35 @@ figcaption {
         <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <path d="M15 5q3 2 6 0M12 10q6 4 12 0M9 15q9 6 18 0M6 21q12 8 24 0M3 27q15 10 30 0" /></svg
         >
-        <button id="prototype" aria-haspopup="dialog" title="View known limitations"
-          aria-label="Ultrasound prototype · View known limitations"
-          data-zh-aria="超声解剖原型 · 查看已知局限">
-          <strong data-zh="超声解剖">Ultrasound</strong>
-          <span data-zh="原型版">Prototype</span>
+        <button id="prototype" aria-haspopup="dialog" title="View known limitations" data-i18n-title="limitationsTitle"
+          aria-label="Ultrasound prototype · View known limitations" data-i18n-aria-label="prototypeLabel">
+          <strong data-i18n="brand">Ultrasound</strong>
+          <span data-i18n="prototype">Prototype</span>
         </button>
         <button
           id="collapse"
-          title="Collapse navigation"
-          aria-label="Collapse navigation"
+          title="Collapse navigation" data-i18n-title="collapse"
+          aria-label="Collapse navigation" data-i18n-aria-label="collapse"
           aria-expanded="true"
           data-icon="side"
         ></button>
       </div>
       <div class="browse">
-        <h2 data-zh="扫查区域">Scan region</h2>
-        <button id="regionButton" popovertarget="regionMenu" aria-label="Choose scan region" data-zh-aria="选择扫查区域"></button>
+        <h2 data-i18n="region">Scan region</h2>
+        <button id="regionButton" popovertarget="regionMenu" aria-label="Choose scan region" data-i18n-aria-label="chooseRegion"></button>
         <div id="regionMenu" popover>
-          <h2 data-zh="选择扫查区域">Scan regions</h2>
-          <nav id="regions" aria-label="Scan regions"></nav>
+          <h2 data-i18n="regions">Scan regions</h2>
+          <nav id="regions" aria-label="Scan regions" data-i18n-aria-label="regions"></nav>
         </div>
         <div class="guideList">
-          <h2 data-zh="引导列表">Guides</h2>
-          <nav id="guides" aria-label="Guides"></nav>
+          <h2 data-i18n="guides">Guides</h2>
+          <nav id="guides" aria-label="Guides" data-i18n-aria-label="guides"></nav>
         </div>
       </div>
-      <a id="galleryReturn" href="../#/use-cases" hidden data-zh="← 解剖图库">← Anatomy Gallery</a>
+      <a id="galleryReturn" href="../#/use-cases" hidden data-i18n="gallery">← Anatomy Gallery</a>
       <div class="about">
-        <button id="about" data-icon="info" title="Player help" aria-label="Player help" data-zh-aria="操作说明">
-          <span data-zh="操作说明">How to scan</span>
+        <button id="about" data-icon="info" title="Player help" data-i18n-title="helpTitle" aria-label="Player help" data-i18n-aria-label="helpTitle">
+          <span data-i18n="about">How to scan</span>
         </button>
       </div>
     </aside>
@@ -1907,89 +1906,88 @@ figcaption {
         <button
           type="button"
           id="mobileMenu" aria-controls="rail"
-          aria-label="Open regions and guides"
-          data-zh-aria="打开扫查区域与引导"
+          aria-label="Open regions and guides" data-i18n-aria-label="mobileOpen"
           aria-expanded="false"
           data-icon="side"
         >
-          <span data-zh="区域">Regions</span>
+          <span data-i18n="mobileMenu">Regions</span>
         </button>
         <div class="crumb">
           <span id="area"></span><span class="separator">/</span><strong id="guide"></strong>
         </div>
-        <div class="switch modes" aria-label="Learning mode">
-          <button id="watch" data-icon="play"><span data-zh="观看">Watch</span></button
-          ><button id="practice" data-icon="target" title="Reproduce a saved probe angle"><span data-zh="角度练习">Match angle</span></button
-          ><button id="explore" data-icon="move" title="Free scan from this position"><span data-zh="自由扫查">Explore</span></button>
+        <div class="switch modes" aria-label="Learning mode" data-i18n-aria-label="mode">
+          <button id="watch" data-icon="play"><span data-i18n="watch">Watch</span></button
+          ><button id="practice" data-icon="target" title="Reproduce a saved probe angle" data-i18n-title="practiceTitle"><span data-i18n="practice">Match angle</span></button
+          ><button id="explore" data-icon="move" title="Free scan from this position" data-i18n-title="exploreTitle"><span data-i18n="explore">Explore</span></button>
         </div>
         <div class="portfolio-tools">
-          <a class="portfolio-link" href="https://qianyizhang.github.io/" data-zh="← 项目索引">← Projects</a>
+          <a class="portfolio-link" href="https://qianyizhang.github.io/" data-i18n="projects">← Projects</a>
           <a
             class="portfolio-link"
             href="https://github.com/qianyizhang/med-assets"
             target="_blank"
             rel="noopener noreferrer"
           >GitHub ↗</a>
-          <button type="button" id="lang-toggle" title="Interface language · 界面语言" class="lang-btn" aria-label="切换为中文">中文</button>
+          <button type="button" id="lang-toggle" title="Language · 语言" class="lang-btn" aria-label="切换为中文">中文</button>
           <button
-            title="Expand workspace"
-            aria-label="Expand workspace"
+            title="Expand workspace" data-i18n-title="expand"
+            aria-label="Expand workspace" data-i18n-aria-label="expand"
             id="expand"
             data-icon="expand"
           ></button>
         </div>
       </header>
       <div id="studio">
-        <section id="world" aria-label="Interactive 3D anatomy">
-          <canvas id="twin" tabindex="0" aria-label="3D anatomy and probe" aria-describedby="hint"></canvas>
+        <section id="world" aria-label="Interactive 3D anatomy" data-i18n-aria-label="world">
+          <canvas id="twin" tabindex="0" aria-label="3D anatomy and probe" data-i18n-aria-label="twin" aria-describedby="hint"></canvas>
           <div class="intro">
             <div class="eyebrow" id="step"></div>
             <h1 id="heading"></h1>
             <p id="cue"></p>
           </div>
           <div id="viewtools">
-            <button id="zin" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button
-            ><button id="zout" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button
-            ><button id="home" title="Reset camera" aria-label="Reset camera" data-icon="reset"></button>
+            <button id="zin" aria-label="Zoom in" data-i18n-aria-label="zoomIn" title="Zoom in" data-i18n-title="zoomIn" data-icon="plus"></button
+            ><button id="zout" aria-label="Zoom out" data-i18n-aria-label="zoomOut" title="Zoom out" data-i18n-title="zoomOut" data-icon="minus"></button
+            ><button id="home" title="Reset camera" data-i18n-title="resetCamera" aria-label="Reset camera" data-i18n-aria-label="resetCamera" data-icon="reset"></button>
           </div>
-          <select id="echoPhase" aria-label="Adult cardiac phase" hidden></select>
+          <select id="echoPhase" aria-label="Adult cardiac phase" data-i18n-aria-label="cardiacPhase" hidden></select>
           <div id="phase" class="switch">
-            <button id="eject" data-zh="射血期">Ejection</button><button id="fill" data-zh="充盈期">Filling</button
+            <button id="eject" data-i18n="eject">Ejection</button><button id="fill" data-i18n="fill">Filling</button
             ><button
               id="cycle"
               data-icon="cycle"
-              aria-label="Alternate valve positions"
-              title="Alternate valve positions"
+              aria-label="Alternate valve positions" data-i18n-aria-label="cycle"
+              title="Alternate valve positions" data-i18n-title="cycle"
             ></button>
           </div>
           <div id="names"></div>
           <div id="hover" hidden></div>
           <div id="pin" hidden aria-hidden="true"></div>
           <div id="pivot" hidden></div>
-          <button id="focus" title="Swap views">
+          <button id="focus" title="Swap views" data-i18n-title="swap">
             <canvas id="locator" width="360" height="360" aria-hidden="true"></canvas
             ><span id="focusLabel"><span id="swapLabel"></span><span data-icon="expand"></span></span>
           </button>
           <div id="lower">
             <div id="picked" hidden>
               <strong id="part"></strong>
-              <button id="framePart">Frame</button><button id="isolate">Isolate</button>
+              <button id="framePart" data-i18n="frame">Frame</button><button id="isolate" data-i18n="isolate">Isolate</button>
               <button
                 id="clear"
                 data-icon="close"
-                title="Clear selection"
-                aria-label="Clear selection"
+                title="Clear selection" data-i18n-title="clear"
+                aria-label="Clear selection" data-i18n-aria-label="clear"
               ></button>
             </div>
             <div id="dock">
               <button id="viewButton" class="disclosure" popovertarget="views" data-icon="layers">
-                <span data-zh="解剖结构">Anatomy</span>
+                <span data-i18n="anatomy">Anatomy</span>
               </button>
               <button
                 id="dragButton"
                 class="disclosure"
                 popovertarget="tools"
-                title="Choose what dragging does"
+                title="Choose what dragging does" data-i18n-title="chooseDrag"
               ></button>
             </div>
             <div id="contextRow">
@@ -1998,80 +1996,80 @@ figcaption {
                 id="angleButton"
                 popovertarget="angles"
                 aria-keyshortcuts="F"
-                title="Probe angles · Press F to change orientation"
+                title="Probe angles · Press F to change orientation" data-i18n-title="anglesTitle"
                 hidden
               >
                 <span id="orientationName"></span><kbd>F</kbd>
               </button>
             </div>
           </div>
-          <div id="tools" class="sheet" popover aria-label="Drag controls" role="group">
-            <strong>Drag to</strong>
+          <div id="tools" class="sheet" popover aria-label="Drag controls" data-i18n-aria-label="dragControls" role="group">
+            <strong data-i18n="drag">Drag to</strong>
             <div id="actions"></div>
-            <small>Press a key once to select a tool, then drag. Scroll to zoom.</small>
-            <button id="shortcuts">All shortcuts <kbd>?</kbd></button>
+            <small data-i18n="keyHint">Press a key once to select a tool, then drag. Scroll to zoom.</small>
+            <button id="shortcuts"><span data-i18n="allKeys">All shortcuts</span> <kbd>?</kbd></button>
           </div>
-          <div id="views" class="sheet" popover aria-label="Anatomy" role="group">
-            <label id="highlight">Highlight<select id="scope" aria-label="Highlight anatomy"></select></label>
+          <div id="views" class="sheet" popover aria-label="Anatomy" data-i18n-aria-label="anatomy" role="group">
+            <label id="highlight"><span data-i18n="highlight">Highlight</span><select id="scope" aria-label="Highlight anatomy" data-i18n-aria-label="highlightLabel"></select></label>
             <input
               id="search"
               type="search"
-              placeholder="Find a part…"
-              aria-label="Find a part"
+              placeholder="Find a part…" data-i18n-placeholder="search"
+              aria-label="Find a part" data-i18n-aria-label="searchLabel"
               autocomplete="off"
             />
             <div id="inspect"></div>
-            <button id="plane" role="switch" aria-checked="true">Scan plane</button>
+            <button id="plane" role="switch" aria-checked="true" data-i18n="plane">Scan plane</button>
           </div>
-          <div id="angles" class="sheet" popover aria-label="Probe angles" role="group">
+          <div id="angles" class="sheet" popover aria-label="Probe angles" data-i18n-aria-label="angles" role="group">
             <label
-              >While sliding<select id="orientation" aria-label="Probe orientation">
-                <option value="skin">Follow skin</option>
-                <option value="world">Fixed in space</option>
+              ><span data-i18n="sliding">While sliding</span><select id="orientation" aria-label="Probe orientation" data-i18n-aria-label="orientation">
+                <option value="skin" data-i18n="skin">Follow skin</option>
+                <option value="world" data-i18n="fixed">Fixed in space</option>
               </select></label
             >
             <small id="orientationHint"></small>
-            <div><strong>Probe angle</strong><button id="neutral">Reset</button></div>
+            <div><strong data-i18n="angle">Probe angle</strong><button id="neutral" data-i18n="reset">Reset</button></div>
             <label
-              >Tilt<output for="tilt"></output><input id="tilt" type="range" min="-55" max="55" value="0"
+              ><span data-i18n="tilt">Tilt</span><output for="tilt"></output><input id="tilt" type="range" min="-55" max="55" value="0"
             /></label>
             <label
-              >Rock<output for="rock"></output><input id="rock" type="range" min="-55" max="55" value="0"
+              ><span data-i18n="rock">Rock</span><output for="rock"></output><input id="rock" type="range" min="-55" max="55" value="0"
             /></label>
             <label
-              >Rotate<output for="rotate"></output
+              ><span data-i18n="rotate">Rotate</span><output for="rotate"></output
               ><input id="rotate" type="range" min="-180" max="180" value="0"
             /></label>
           </div>
           <div id="notice" role="status" hidden></div>
         </section>
-        <section id="monitor" aria-label="Ultrasound and reference">
+        <section id="monitor" aria-label="Ultrasound and reference" data-i18n-aria-label="monitor">
           <div class="panelbar">
-            <h3><i></i><span data-zh="模拟超声">Simulation</span></h3>
+            <h3><i></i><span data-i18n="simulation">Simulation</span></h3>
             <div class="switch">
-              <button id="gray" aria-pressed="true" data-zh="B 型超声">B-mode</button><button id="overlay" data-zh="叠加标注">Overlay</button>
+              <button id="gray" aria-pressed="true" data-i18n="gray">B-mode</button><button id="overlay" data-i18n="overlay">Overlay</button>
             </div>
           </div>
           <div class="screen">
-            <canvas id="scan" width="500" height="350" aria-label="Live simulated ultrasound"></canvas>
+            <canvas id="scan" width="500" height="350" aria-label="Live simulated ultrasound" data-i18n-aria-label="scan"></canvas>
           </div>
           <div class="instrument">
-            <span id="frequency"></span><span id="context"></span><button id="zoom" data-zh="完整扇区">Full sector</button>
+            <span id="frequency"></span><span id="context"></span><button id="zoom" data-i18n="sector">Full sector</button>
           </div>
           <div class="panelbar">
             <div class="switch">
-              <button id="target" hidden data-zh="目标图">Target</button
-              ><button id="reference" aria-pressed="true" data-zh="临床对照">Clinical</button
-              ><button id="illustration" aria-pressed="false" hidden data-zh="AI 示意">AI illustration</button
-              ><button id="anatomy" data-zh="组织切面">Anatomy</button>
+              <button id="target" hidden data-i18n="target">Target</button
+              ><button id="reference" aria-pressed="true" data-i18n="clinical">Clinical</button
+              ><button id="illustration" aria-pressed="false" hidden data-i18n="illustration">AI illustration</button
+              ><button id="anatomy" data-i18n="section">Anatomy</button>
             </div>
-            <a id="source" target="_blank" rel="noopener" data-zh="来源 ↗">Source ↗</a>
+            <a id="source" target="_blank" rel="noopener" data-i18n="source">Source ↗</a>
           </div>
           <figure id="goal" hidden>
-            <canvas id="targetScan" width="500" height="350" aria-label="Saved simulated target"></canvas>
-            <figcaption>Saved simulation · Match the scan above</figcaption>
+            <canvas id="targetScan" width="500" height="350" aria-label="Saved simulated target" data-i18n-aria-label="targetLabel"></canvas>
+            <figcaption data-i18n="goal">Saved simulation · Match the scan above</figcaption>
           </figure>
-          <button id="still" aria-label="Enlarge reference and compare with simulation">
+          <button id="still" aria-label="Enlarge reference and compare with simulation" data-i18n-aria-label="enlarge">
             <img id="ref" alt="" /><span id="refCaption"></span>
           </button>
           <div id="section" hidden>
@@ -2079,7 +2077,7 @@ figcaption {
               id="map"
               width="500"
               height="350"
-              aria-label="Tissue map in the current scan plane"
+              aria-label="Tissue map in the current scan plane" data-i18n-aria-label="tissueMap"
             ></canvas>
             <div id="key"></div>
           </div>
@@ -2104,7 +2102,7 @@ figcaption {
             <progress id="scanBytes" aria-labelledby="loadText"></progress>
             <div><span id="scanAmount"></span><strong id="scanPercent"></strong></div>
           </div>
-          <noscript><style>#loadText { display: none }</style>Enable JavaScript to open the guides.</noscript>
+          <noscript><style>#loadText { display: none }</style>Enable JavaScript to open the guides. 请启用 JavaScript 以打开引导。</noscript>
           <button id="retry" data-zh="重试" hidden>Retry</button>
           <script>
             if (document.documentElement.lang === 'zh-Hans') {
@@ -2119,12 +2117,12 @@ figcaption {
       <footer>
         <div id="practiceHint" hidden></div>
         <div class="transport">
-          <button id="play" data-icon="play"><span data-zh="播放引导">Play guide</span></button
-          ><button id="previous" data-icon="prev" aria-label="Previous stop" title="Previous stop"></button
-          ><button id="next" data-icon="next" aria-label="Next stop" title="Next stop"></button>
+          <button id="play" data-icon="play"><span data-i18n="play">Play guide</span></button
+          ><button id="previous" data-icon="prev" aria-label="Previous stop" data-i18n-aria-label="previous" title="Previous stop" data-i18n-title="previous"></button
+          ><button id="next" data-icon="next" aria-label="Next stop" data-i18n-aria-label="next" title="Next stop" data-i18n-title="next"></button>
         </div>
         <div class="track">
-          <input type="range" id="slider" min="0" value="0" aria-label="Guide position" />
+          <input type="range" id="slider" min="0" value="0" aria-label="Guide position" data-i18n-aria-label="position" />
           <div id="stops"></div>
         </div>
         <output id="position"></output>
@@ -2133,7 +2131,7 @@ figcaption {
     <dialog id="dialog" aria-labelledby="dialogTitle">
       <div class="panelbar">
         <h3 id="dialogTitle"></h3>
-        <button id="close" data-icon="close" aria-label="Close"></button>
+        <button id="close" data-icon="close" aria-label="Close" data-i18n-aria-label="close"></button>
       </div>
       <div id="dialogContent"></div>
     </dialog>
