@@ -1,68 +1,237 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="data:,">
-  <title>Echo Atlas · Ultrasound simulation</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="atlas.js?v=96d43ce8"></script>
-</head>
-<body>
-  <header>
-    <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
-      <path d="M15 5q3 2 6 0M12 10q6 4 12 0M9 15q9 6 18 0M6 21q12 8 24 0M3 27q15 10 30 0"/>
-    </svg>
-    <strong>Echo Atlas</strong>
-    <span>Ultrasound simulation</span>
-    <button id="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>About this trial</button>
-  </header>
-  <main>
-    <aside>
-      <h2>Study library</h2>
-      <nav id="studies" aria-label="Study library"></nav>
-      <div class="delivery">
-        <svg viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1-.5-10 7 7 0 0 1 13.3 2A4 4 0 0 1 18 18h-1M12 12v9m-3-3 3 3 3-3"/></svg>
-        <div>Vercel Blob<small id="status" role="status"></small></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Ultrasound Guides</title>
+    <script type="module" crossorigin src="./assets/index-CPzSc71b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DAIaCsTT.css">
+  <meta name="guides-release" content="c6f495c2368b85e732917a5ef8bbe0c7188d59146cd3f5ce8de4c4558ad2f170"></head>
+  <body>
+    <aside id="rail">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M15 5q3 2 6 0M12 10q6 4 12 0M9 15q9 6 18 0M6 21q12 8 24 0M3 27q15 10 30 0" /></svg
+        >
+        <button id="prototype" aria-haspopup="dialog" title="View known limitations"
+          aria-label="Ultrasound prototype · View known limitations">
+          <strong>Ultrasound</strong>
+          <span>Prototype</span>
+        </button>
+        <button
+          id="collapse"
+          title="Collapse navigation"
+          aria-label="Collapse navigation"
+          aria-expanded="true"
+          data-icon="side"
+        ></button>
+      </div>
+      <div class="browse">
+        <h2>Scan region</h2>
+        <button id="regionButton" popovertarget="regionMenu" aria-label="Choose scan region"></button>
+        <div id="regionMenu" popover>
+          <h2>Scan regions</h2>
+          <nav id="regions" aria-label="Scan regions"></nav>
+        </div>
+        <div class="guideList">
+          <h2>Guides</h2>
+          <nav id="guides" aria-label="Guides"></nav>
+        </div>
+      </div>
+      <a id="galleryReturn" href="../#/use-cases" hidden>← Anatomy Gallery</a>
+      <div class="about">
+        <button id="about" data-icon="info" title="Player help" aria-label="Player help">
+          <span>How to scan</span>
+        </button>
       </div>
     </aside>
-    <section aria-labelledby="title">
-      <div class="heading">
-        <div><div class="eyebrow" id="study"></div><h1 id="title"></h1></div>
-        <div class="modes" role="group" aria-label="Image mode">
-          <button id="scan"><svg viewBox="0 0 24 24"><path d="M10 3q2 1 4 0l8 14q-10 7-20 0zM7 9q5 3 10 0M5 13q7 4 14 0"/></svg>B-mode</button>
-          <button id="section"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Anatomy</button>
+    <main>
+      <header>
+        <div class="crumb">
+          <span id="area"></span><span class="separator">/</span><strong id="guide"></strong>
+        </div>
+        <div class="switch modes" aria-label="Learning mode">
+          <button id="watch" data-icon="play">Watch</button
+          ><button id="practice" data-icon="target" title="Reproduce a saved probe angle">Match angle</button
+          ><button id="explore" data-icon="move" title="Free scan from this position">Explore</button>
+        </div>
+        <button
+          title="Expand workspace"
+          aria-label="Expand workspace"
+          id="expand"
+          data-icon="expand"
+        ></button>
+      </header>
+      <div id="studio">
+        <section id="world" aria-label="Interactive 3D anatomy">
+          <canvas id="twin" tabindex="0" aria-label="3D anatomy and probe" aria-describedby="hint"></canvas>
+          <div class="intro">
+            <div class="eyebrow" id="step"></div>
+            <h1 id="heading"></h1>
+            <p id="cue"></p>
+          </div>
+          <div id="viewtools">
+            <button id="zin" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button
+            ><button id="zout" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button
+            ><button id="home" title="Reset camera" aria-label="Reset camera" data-icon="reset"></button>
+          </div>
+          <select id="echoPhase" aria-label="Adult cardiac phase" hidden></select>
+          <div id="phase" class="switch">
+            <button id="eject">Ejection</button><button id="fill">Filling</button
+            ><button
+              id="cycle"
+              data-icon="cycle"
+              aria-label="Alternate valve positions"
+              title="Alternate valve positions"
+            ></button>
+          </div>
+          <div id="names"></div>
+          <div id="hover" hidden></div>
+          <div id="pin" hidden aria-hidden="true"></div>
+          <div id="pivot" hidden></div>
+          <button id="focus" title="Swap views">
+            <canvas id="locator" width="360" height="360" aria-hidden="true"></canvas
+            ><span id="focusLabel"><span id="swapLabel"></span><span data-icon="expand"></span></span>
+          </button>
+          <div id="lower">
+            <div id="picked" hidden>
+              <strong id="part"></strong>
+              <button id="framePart">Frame</button><button id="isolate">Isolate</button>
+              <button
+                id="clear"
+                data-icon="close"
+                title="Clear selection"
+                aria-label="Clear selection"
+              ></button>
+            </div>
+            <div id="dock">
+              <button id="viewButton" class="disclosure" popovertarget="views" data-icon="layers">
+                Anatomy
+              </button>
+              <button
+                id="dragButton"
+                class="disclosure"
+                popovertarget="tools"
+                title="Choose what dragging does"
+              ></button>
+            </div>
+            <div id="contextRow">
+              <span id="hint"></span>
+              <button
+                id="angleButton"
+                popovertarget="angles"
+                aria-keyshortcuts="F"
+                title="Probe angles · Press F to change orientation"
+                hidden
+              >
+                <span id="orientationName"></span><kbd>F</kbd>
+              </button>
+            </div>
+          </div>
+          <div id="tools" class="sheet" popover aria-label="Drag controls" role="group">
+            <strong>Drag to</strong>
+            <div id="actions"></div>
+            <small>Press a key once to select a tool, then drag. Scroll to zoom.</small>
+            <button id="shortcuts">All shortcuts <kbd>?</kbd></button>
+          </div>
+          <div id="views" class="sheet" popover aria-label="Anatomy" role="group">
+            <label id="highlight">Highlight<select id="scope" aria-label="Highlight anatomy"></select></label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Find a part…"
+              aria-label="Find a part"
+              autocomplete="off"
+            />
+            <div id="inspect"></div>
+            <button id="plane" role="switch" aria-checked="true">Scan plane</button>
+          </div>
+          <div id="angles" class="sheet" popover aria-label="Probe angles" role="group">
+            <label
+              >While sliding<select id="orientation" aria-label="Probe orientation">
+                <option value="skin">Follow skin</option>
+                <option value="world">Fixed in space</option>
+              </select></label
+            >
+            <small id="orientationHint"></small>
+            <div><strong>Probe angle</strong><button id="neutral">Reset</button></div>
+            <label
+              >Tilt<output for="tilt"></output><input id="tilt" type="range" min="-55" max="55" value="0"
+            /></label>
+            <label
+              >Rock<output for="rock"></output><input id="rock" type="range" min="-55" max="55" value="0"
+            /></label>
+            <label
+              >Rotate<output for="rotate"></output
+              ><input id="rotate" type="range" min="-180" max="180" value="0"
+            /></label>
+          </div>
+          <div id="notice" role="status" hidden></div>
+        </section>
+        <section id="monitor" aria-label="Ultrasound and reference">
+          <div class="panelbar">
+            <h3><i></i>Simulation</h3>
+            <div class="switch">
+              <button id="gray" aria-pressed="true">B-mode</button><button id="overlay">Overlay</button>
+            </div>
+          </div>
+          <div class="screen">
+            <canvas id="scan" width="500" height="350" aria-label="Live simulated ultrasound"></canvas>
+          </div>
+          <div class="instrument">
+            <span id="frequency"></span><span id="context"></span><button id="zoom">Full sector</button>
+          </div>
+          <div class="panelbar">
+            <div class="switch">
+              <button id="target" hidden>Target</button
+              ><button id="reference" aria-pressed="true">Clinical</button
+              ><button id="illustration" aria-pressed="false" hidden>AI illustration</button
+              ><button id="anatomy">Anatomy</button>
+            </div>
+            <a id="source" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <figure id="goal" hidden>
+            <canvas id="targetScan" width="500" height="350" aria-label="Saved simulated target"></canvas>
+            <figcaption>Saved simulation · Match the scan above</figcaption>
+          </figure>
+          <button id="still" aria-label="Enlarge reference and compare with simulation">
+            <img id="ref" alt="" /><span id="refCaption"></span>
+          </button>
+          <div id="section" hidden>
+            <canvas
+              id="map"
+              width="500"
+              height="350"
+              aria-label="Tissue map in the current scan plane"
+            ></canvas>
+            <div id="key"></div>
+          </div>
+        </section>
+        <div id="loading" role="status">
+          <span id="loadText">Opening the study…</span><button id="retry" hidden>Retry</button>
         </div>
       </div>
-      <div class="viewer">
-        <div id="stage">
-          <img id="image" hidden alt="">
-          <div class="meta"><span>Simulated</span><span id="frame"></span></div>
-          <button id="detail" hidden><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6" /><path id="plus" d="M10 7v6"/></svg><span>Zoom in</span></button>
-          <div id="message"><span>Loading view…</span><button id="retry" hidden>Retry</button></div>
+      <footer>
+        <div id="practiceHint" hidden></div>
+        <div class="transport">
+          <button id="play" data-icon="play">Play guide</button
+          ><button id="previous" data-icon="prev" aria-label="Previous stop" title="Previous stop"></button
+          ><button id="next" data-icon="next" aria-label="Next stop" title="Next stop"></button>
         </div>
-        <div class="controls">
-          <button id="prev" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-          <nav id="views" aria-label="Saved views"></nav>
-          <button id="next" aria-label="Next view" title="Next view"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="track">
+          <input type="range" id="slider" min="0" value="0" aria-label="Guide position" />
+          <div id="stops"></div>
         </div>
+        <output id="position"></output>
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="panelbar">
+        <h3 id="dialogTitle"></h3>
+        <button id="close" data-icon="close" aria-label="Close"></button>
       </div>
-      <div class="caption">
-        <span id="hint"></span>
-        <span>For demonstration only</span>
-      </div>
-    </section>
-  </main>
-  <dialog aria-labelledby="info">
-    <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
-    <h2 id="info">About Echo Atlas</h2>
-    <p>This trial loads 48 saved Anatomy Gallery images on demand from Vercel Blob. It uses no acoustic volume. Choose a study, then use the arrows to step between saved views.</p>
-    <p>B-mode shows modeled echoes. Anatomy adds color to the same slice. The fetal heart uses schematic chambers and outflow paths. These examples are for demonstration only and have no diagnostic use.</p>
-    <h3>Sources</h3>
-    <p><a href="https://med-assets-model-survey.landy123007.chatgpt.site/ultrasound-player/">Anatomy Gallery sweeps</a> · <a href="https://med-assets-model-survey.landy123007.chatgpt.site/ultrasound-player/credits.txt">Credits and licenses</a></p>
-    <p>Abdominal anatomy and the adapted cardiac exterior use TotalSegmentator v2.0.1, case s1233 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The pregnancy models are illustrative.</p>
-  </dialog>
-</body>
+      <div id="dialogContent"></div>
+    </dialog>
+  </body>
 </html>
