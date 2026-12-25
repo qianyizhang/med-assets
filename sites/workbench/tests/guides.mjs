@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { openPacks } from '../../../packages/ultrasound-runtime/regional/packs.ts'
 import issues from '../guides/known-issues.json' with { type: 'json' }
+import {regions as lessons} from '../guides/guides.js'
+import {guideZh, issueZh, stepZh} from '../guides/lessons-zh.js'
 import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with { type: 'json' }
 import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with { type: 'json' }
 import orientation from '../../../packages/ultrasound-runtime/regional/regional-orientation.json' with { type: 'json' }
@@ -132,6 +134,21 @@ try {
   assert.equal(await page.locator('#views').isVisible(), false)
   assert.equal(await page.locator('#part').innerText(), 'Left inferior pulmonary vein')
   assert.ok(await page.locator('#pin').isVisible())
+  await click('lang-toggle')
+  assert.equal(await page.locator('#part').innerText(), '左下肺静脉')
+  assert.equal(await page.locator('#part').getAttribute('title'), 'Left inferior pulmonary vein')
+  assert.ok(await page.locator('#pin').isVisible())
+  await click('viewButton')
+  for (const query of ['左下肺静脉', 'left inferior pulmonary']) {
+    await page.fill('#search', query)
+    assert.deepEqual(await page.locator('#inspect details[open] button').allTextContents(), ['左下肺静脉'])
+  }
+  await page.keyboard.press('Escape')
+  await click('prototype')
+  const zhSummaries = await page.locator('#dialogContent a span').allTextContents()
+  for (const id of Object.keys(issues)) assert.ok(zhSummaries.includes(issueZh(id)), id)
+  await page.keyboard.press('Escape')
+  await click('lang-toggle')
   await click('clear')
   assert.ok(await page.locator('#pin').isHidden())
   assert.deepEqual(await centers(), beforeViews)
@@ -321,6 +338,23 @@ try {
       for (let k = 0; k < (await stops.count()); k++) {
         await open(stops.nth(k))
         const route = new URL(page.url()).hash
+        // Exercise the actual locale switch on every saved plane, including
+        // stations sharing a preset. Changing the copy must never move the probe.
+        const localized = await page.evaluate(() => {
+          const el = id => document.getElementById(id)
+          const scan = () => el('scan').toDataURL()
+          const before = scan()
+          el('lang-toggle').click()
+          const chinese = ['guide', 'heading', 'cue'].map(id => el(id).textContent)
+          const same = before === scan()
+          el('lang-toggle').click()
+          return {chinese, same: same && before === scan(), route: location.hash}
+        })
+        const guide = lessons[key].guides[j]
+        const stop = stepZh(guide.steps[k])
+        assert.deepEqual(localized.chinese, [guideZh(guide), stop.label, stop.cue], route)
+        assert.ok(localized.same, route)
+        assert.equal(localized.route, route)
         const unavailable = await page.locator('#reference').isDisabled()
         if (['#pregnancy/2/0', '#pregnancy/2/40', '#abdomen/5/2', '#heart/2/3'].includes(route)) {
           assert.ok(unavailable, route)

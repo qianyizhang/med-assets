@@ -2,7 +2,10 @@ import issues from './known-issues.json'
 import { icon } from './icons.js'
 import { createStage } from './stage.js'
 import { regions, target, bindGuides, referenceId } from './guides.js'
-import { initI18n, isZh, localizeRegionName, localizeRegionSubtitle } from './i18n.js'
+import { guideZh, stepZh, issueZh } from './lessons-zh.js'
+import { tissueZh } from './anatomy-zh.js'
+import { referenceZh } from './references-zh.js'
+import { initI18n, t, isZh, localizeRegionName, localizeRegionSubtitle } from './i18n.js'
 import { loadSession, fetchContract } from '../../../packages/ultrasound-runtime/regional/runtime.ts'
 import { regionalManifest } from '../../../packages/ultrasound-runtime/regional/volumetric-data.ts'
 import { openPortable, resource } from '../../../packages/ultrasound-runtime/regional/resources.ts'
@@ -14,6 +17,11 @@ import { cartesian, parsePackedMesh } from '../../../packages/ultrasound-runtime
 import { clamp, dot, sub } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
 import { FidelityEngine } from '../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js'
 
+// The study objects and English titles are also routing and comparison keys.
+// Only project display text at the point of use.
+const guideTitle = g => isZh() ? guideZh(g) ?? g.title : g.title
+const lesson = step => isZh() ? stepZh(step) ?? step : step
+const referenceText = text => isZh() ? referenceZh(text) ?? text : text
 const $ = (id) => document.getElementById(id)
 const press = (id, on) => $(id).setAttribute('aria-pressed', String(on))
 const zero = () => ({ tilt: 0, rock: 0, rotate: 0 })
@@ -57,15 +65,13 @@ let watchPacks, progressFrame
 function scanProgress(received, cached, total) {
   cancelAnimationFrame(progressFrame)
   progressFrame = requestAnimationFrame(() => {
-    const zh = isZh()
     const amount = n => n < 1000000 ? Math.ceil(n / 1000) + ' kB' : (n / 1000000).toFixed(2) + ' MB'
     const ready = received + cached
     const left = total - ready
     const parts = []
-    if (cached) parts.push(zh ? '已缓存 ' + amount(cached) : amount(cached) + ' cached')
-    if (received || !cached) parts.push(zh ? '已接收 ' + amount(received) : amount(received) + ' received')
-    if (left) parts.push(zh ? '剩余 ' + amount(left) : amount(left) + ' left')
-    else parts.push(zh ? '正在准备图像…' : 'Preparing scan…')
+    if (cached) parts.push(t('cached', { size: amount(cached) }))
+    if (received || !cached) parts.push(t('received', { size: amount(received) }))
+    parts.push(left ? t('left', { size: amount(left) }) : t('preparing'))
     const label = parts.join(' · ')
     $('scanBytes').max = total
     $('scanBytes').value = ready
@@ -89,11 +95,25 @@ function loading(message, scan = false) {
   document.querySelector('header').inert = busy
   document.querySelector('footer').inert = busy
 }
+function failureDetail(message) {
+  if (!isZh()) return message
+  // The actual exception remains available in the console.
+  if (/HTTPS/.test(message)) return t('httpsFailure')
+  if (/Private rehearsal/.test(message)) return t('privateFailure')
+  if (/integrity|pack size|Incomplete member/.test(message)) return t('integrityFailure')
+  if (/decompress/.test(message)) return t('decompressionFailure')
+  if (/matching read-only|Different Guides|Missing sweep|Missing standard preset/.test(message)) return t('versionFailure')
+  if (/cannot load this region/.test(message)) return t('regionFailure')
+  if (/WebGL|hardware acceleration/.test(message)) return t('webglFailure')
+  if (/popover/.test(message)) return t('popoverFailure')
+  return t('networkFailure')
+}
+
 function failure(error) {
   pause()
   stopCycle()
   console.error(error)
-  loading((isZh() ? '无法载入学习资料。' : 'Could not open the study. ') + error.message)
+  loading(t('openFailure', { detail: failureDetail(error.message) }))
   $('retry').hidden = false
   // Keep the region picker available after a failed first acquisition.
   if ($('regions').childElementCount) document.body.classList.remove('opening')
@@ -142,9 +162,10 @@ function menu() {
   $('guides').replaceChildren()
   regions[kind].guides.forEach((g, i) => {
     const b = document.createElement('button')
-    b.title = g.title
-    b.setAttribute('aria-label', g.title)
-    b.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span>' + g.title + '</span>'
+    b.title = isZh() ? guideTitle(g) + ' · ' + g.title : g.title
+    b.setAttribute('aria-label', guideTitle(g))
+    b.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span></span>'
+    b.lastElementChild.textContent = guideTitle(g)
     b.setAttribute('aria-current', String(i === guideID))
     b.onclick = () => {
       mobileNavigation(false)
@@ -154,7 +175,7 @@ function menu() {
   })
   $('area').textContent =
     localizeRegionName(regions[kind].name) + ' · ' + localizeRegionSubtitle(regions[kind].subtitle)
-  $('guide').textContent = guide.title
+  $('guide').textContent = guideTitle(guide)
   $('slider').max = guide.last
   const cuts = guide.path ? [] : guide.steps.slice(1).map((s) => ((s.start - 0.5) * 100) / guide.last)
   $('slider').style.setProperty(
@@ -181,7 +202,7 @@ function menu() {
   $('stops').replaceChildren()
   for (const step of guide.steps) {
     const b = document.createElement('button')
-    b.textContent = step.label
+    b.textContent = lesson(step).label
     b.style.left = (100 * step.index) / guide.last + '%'
     b.onclick = () => go(step.index)
     $('stops').append(b)
@@ -189,7 +210,7 @@ function menu() {
 }
 function sync() {
   for (const tool of ['watch', 'practice', 'explore']) press(tool, mode === tool)
-  const label = (en, zh) => isZh() ? zh : en
+  const text = lesson(frame.step)
   const index = guide.steps.indexOf(frame.step)
   const special = mode === 'explore'
   $('angleButton').hidden = !special
@@ -199,35 +220,35 @@ function sync() {
   const path = guide.path ?? frame.step.path
   $('position').textContent = path
     ? position - (frame.step.start ?? 0) + 1 + ' / ' + path.steps.length
-    : label('Still', '静帧')
-  $('position').title = path ? 'Frame within this sweep' : 'Separate saved plane'
+    : t('still')
+  $('position').title = t(path ? 'framePosition' : 'savedPosition')
   $('step').textContent = special
-    ? label('Free scan · Start view', '自由扫查 · 起始切面')
+    ? t('freeStart')
     : mode === 'practice'
-      ? label('Match angle', '角度练习')
+      ? t('practice')
       : (guide.path
-          ? label('Guided sweep', '引导扫查')
+          ? t('guided')
           : frame.step.plane
-            ? label('Saved plane', '已保存切面')
+            ? t('saved')
             : frame.step.path.kind === 'fan'
-              ? label('Fan sweep', '扇形扫查')
-              : label('Slide sweep', '滑动扫查')) +
+              ? t('fan')
+              : t('slide')) +
         '  ·  ' +
         (index + 1) +
         ' / ' +
         guide.steps.length
-  $('heading').textContent = frame.step.label
+  $('heading').textContent = text.label
   $('cue').textContent =
     mode === 'practice'
-      ? 'Recreate the saved scan by adjusting the probe angle.'
+      ? t('matchCue')
       : special
-        ? 'Free scan from the saved pose.'
-        : frame.step.cue
+        ? t('freeCue')
+        : text.cue
   $('slider').value = position
   $('slider').style.setProperty('--pct', (position / guide.last) * 100 + '%')
   $('slider').setAttribute(
     'aria-valuetext',
-    frame.step.label + ' · ' + (position + 1) + ' of ' + (guide.last + 1),
+    t('slider', { view: text.label, number: position + 1, total: guide.last + 1 }),
   )
   ;[...$('stops').children].forEach((b, i) => b.setAttribute('aria-current', String(i === index)))
   $('previous').disabled = position === 0
@@ -235,14 +256,14 @@ function sync() {
   $('practiceHint').hidden = mode !== 'practice'
   document.body.classList.toggle('practicing', mode === 'practice')
   const playText = special
-    ? label('Resume guide', '恢复引导')
+    ? t('resume')
     : mode === 'practice'
-      ? label('Show target', '显示目标')
+      ? t('showTarget')
       : playing
-        ? label('Pause', '暂停')
+        ? t('pause')
         : position === guide.last
-          ? label('Replay', '重播')
-          : label('Play guide', '播放引导')
+          ? t('replay')
+          : t('play')
   $('play').innerHTML = icon(playing ? 'pause' : special ? 'reset' : 'play') + playText
   $('phase').hidden = !phases || !['chambers', 'arches', 'veins', 'valves', 'cut'].includes(frame.step.scope)
   locations.set(kind, [guideID, position])
@@ -317,12 +338,12 @@ async function choosePhase(value, cycle = false) {
   pause()
   stopCycle()
   if ((value || cycle) && !phases.ready) {
-    loading(isZh() ? '正在载入另一时相…' : 'Loading the alternate phase…', true)
+    loading(t('alternate'), true)
     try {
       await phases.prepare()
     } catch (error) {
       console.error(error)
-      notice('Alternate phase unavailable. Select it again to retry.')
+      notice(t('alternateError'))
       return
     } finally {
       loading('')
@@ -349,7 +370,7 @@ async function load(key, preset) {
   const next = regions[key].id + ':' + (preset.variantId || 'base')
   if (run === next && stage) return false
   const { name, subtitle } = regions[key]
-  loading((isZh() ? '正在载入' : 'Loading ') + localizeRegionName(name) + ' · ' + localizeRegionSubtitle(subtitle) + '…', true)
+  loading(t('regionLoading', { region: localizeRegionName(name), period: localizeRegionSubtitle(subtitle) }), true)
   const r = manifest.regions.find((item) => item.id === regions[key].id)
   const gl = engine.gl
   const limit = gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)
@@ -420,10 +441,10 @@ function panel(show, target = false, generated = false) {
     (!guide.path && (step.related || step.index !== position)) ||
     (guide.path && position !== guide.path.target && !(position === 0 && guide.title === 'Fetal heart'))
   const breast = kind === 'breast'
-  const warning = breast ? 'Left model · Side and plane may differ' : 'Plane and subject may differ'
+  const warning = t(breast ? 'breastWarning' : 'warning')
   receipt = ai ? {
-    generated: true, image: ai, title: 'AI illustration · ' + step.label, credit: 'Generated by OpenAI',
-    limits: 'Anatomy illustration only. The probe plane, scale and side may differ from the simulation. This image cannot demonstrate motion or flow.',
+    generated: true, image: ai, title: t('aiTitle', { step: lesson(step).label }), credit: t('aiCredit'),
+    limits: t('aiLimits'),
     conditioning: comparison.conditioning,
   } : clinical
   show = !!(show && receipt?.image && !failedImages.has(receipt.image))
@@ -437,25 +458,26 @@ function panel(show, target = false, generated = false) {
   press('anatomy', !show && !target)
   if (!show) return
   if ($('ref').getAttribute('src') !== receipt.image) $('ref').src = receipt.image
-  $('ref').alt = receipt.title
+  $('ref').alt = referenceText(receipt.title)
   if (ai) $('source').removeAttribute('href')
   else $('source').href = receipt.url
   $('refCaption').textContent = ai
-    ? 'AI illustration · OpenAI · Not a patient scan'
-    : (related ? 'Related view' : 'Clinical') + ' · ' + warning
-  $('still').title = receipt.title + ' · Enlarge to compare'
+    ? t('aiCaption')
+    : t(related ? 'related' : 'clinical') + ' · ' + warning
+  $('still').title = t('enlargeTitle', { title: referenceText(receipt.title) })
 }
-function echoControls() {
+function echoControls(refresh = false) {
   $('echoPhase').hidden = kind !== 'heart'
   if (kind !== 'heart') return
+  const selected = refresh ? $('echoPhase').value : frame.preset.variantId ?? ''
   const stenosis = frame.preset.variantId?.startsWith('aortic-stenosis')
   const choices = region.variants.filter((v) => v.id.startsWith(stenosis ? 'aortic-stenosis-' : 'normal-'))
   if (!stenosis) choices.push({ id: '', phase: 0.35 })
   $('echoPhase').replaceChildren(
-    ...choices.sort((a, b) => a.phase - b.phase).map((v) => new Option('Phase ' + v.phase, v.id)),
+    ...choices.sort((a, b) => a.phase - b.phase).map((v) => new Option(t('phase', { phase: v.phase }), v.id)),
   )
-  $('echoPhase').value = frame.preset.variantId ?? ''
-  echoState = frame.preset.phase
+  $('echoPhase').value = selected
+  if (!refresh) echoState = frame.preset.phase
 }
 async function echoPhase() {
   const id = $('echoPhase').value
@@ -599,15 +621,14 @@ function practice(pose) {
   if (mode !== 'practice') return
   const angle = (axis) => (Math.acos(clamp(dot(pose[axis], frame.pose[axis]), -1, 1)) * 180) / Math.PI
   const d = Math.max(angle('beam'), angle('width'))
-  const turn = angles.tilt
-    ? ['T', angles.tilt > 0 ? 'up' : 'down', 'tilt']
+  const [key, direction, action] = angles.tilt
+    ? ['T', angles.tilt > 0 ? 'up' : 'down', 'verbTilt']
     : angles.rock
-      ? ['T', angles.rock > 0 ? 'left' : 'right', 'rock']
-      : ['R', angles.rotate > 0 ? 'left' : 'right', 'rotate']
-  $('practiceHint').textContent =
-    d <= 2.000001
-      ? 'Angle matched within 2° · Compare the two scans'
-      : 'Press ' + turn[0] + ', then drag ' + turn[1] + ' to ' + turn[2] + ' · ' + Math.round(d) + '° to go'
+      ? ['T', angles.rock > 0 ? 'leftward' : 'rightward', 'verbRock']
+      : ['R', angles.rotate > 0 ? 'leftward' : 'rightward', 'verbRotate']
+  $('practiceHint').textContent = d <= 2.000001
+    ? t('matched')
+    : t('practiceHint', { key, direction: t(direction), action: t(action), degrees: Math.round(d) })
 }
 function inspectSlice() {
   const {
@@ -648,12 +669,9 @@ function inspectSlice() {
         const div = document.createElement('div'),
           swatch = document.createElement('b')
         swatch.style.background = labels.get(k).color
-        div.append(
-          swatch,
-          document.createTextNode(
-            { 3: 'Muscle', 12: 'Blood space', 14: 'Renal tissue' }[k] || labels.get(k).name,
-          ),
-        )
+        const name = { 3: 'Muscle', 12: 'Blood space', 14: 'Renal tissue' }[k] || labels.get(k).name
+        if (isZh()) div.title = name
+        div.append(swatch, document.createTextNode(isZh() ? tissueZh(name) ?? name : name))
         return div
       }),
     )
@@ -696,56 +714,43 @@ function draw() {
   $('frequency').textContent = frame.console.frequency + ' MHz'
   const context =
     manual && groups.length
-      ? viewsText(groups[0])
+      ? t(groups[0])
       : kind === 'heart'
-        ? 'Phase ' + echoState + ' · No flow'
+        ? t('flowPhase', { phase: echoState })
         : kind === 'carotid'
-          ? 'Anatomy only · No flow'
-          : 'Anatomy only · No measurements'
-  $('context').textContent = engine.profile.apertureFraction === 0 ? 'No contact' : context
+          ? t('noFlow')
+          : t('noMeasures')
+  $('context').textContent = engine.profile.apertureFraction === 0 ? t('noContact') : context
   for (const key of ['tilt', 'rock', 'rotate']) {
     $(key).value = angles[key]
     $(key).previousElementSibling.value = angles[key] + '°'
-    $(key).setAttribute('aria-valuetext', angles[key] + ' degrees')
+    $(key).setAttribute('aria-valuetext', t('degrees', { value: angles[key] }))
   }
   $('zoom').hidden = frame.windowMm.every((value, i) => value === frame.preset.windowMm[i])
-  $('zoom').textContent = isZh() ? (full ? '局部' : '完整扇区') : (full ? 'Detail' : 'Full sector')
+  $('zoom').textContent = t(full ? 'detail' : 'sector')
   if (mode === 'explore') {
     const mm = Math.round(Math.hypot(...sub(pose.contact, frame.pose.contact)))
-    $('cue').textContent =
-      mm +
-      ' mm from guide\nTilt ' +
-      angles.tilt +
-      '° · Rock ' +
-      angles.rock +
-      '° · Turn ' +
-      angles.rotate +
-      '°'
+    $('cue').textContent = t('offset', { mm, ...angles })
     orientationLabel()
   }
   if (manual && !groups.includes('chambers')) $('phase').hidden = true
   if (phases && manual && groups.includes('chambers')) $('phase').hidden = false
 }
-function viewsText(group) {
-  return { chambers: 'Fetal chest', abdomen: 'Fetal abdomen', pelvis: 'Fetal pelvis', thigh: 'Fetal thigh' }[
-    group
-  ]
-}
 function showLimitations(area) {
   const intro = document.createElement('p')
-  intro.textContent = 'All views remain available for anatomy and probe practice. Choose a stop to see where the simulation has limits.'
+  intro.textContent = t('intro')
   area.replaceChildren(intro)
   if (import.meta.env.MODE === 'portable') {
     const license = document.createElement('a')
     license.href = './assets/three-LICENSE.txt'
-    license.textContent = 'Viewer notices · Three.js license'
+    license.textContent = t('notices')
     license.target = '_blank'
     license.rel = 'noopener'
     area.append(license)
   }
   for (const [key, region] of Object.entries(regions)) {
     const heading = document.createElement('h4')
-    heading.textContent = region.name + ' · ' + region.subtitle
+    heading.textContent = localizeRegionName(region.name) + ' · ' + localizeRegionSubtitle(region.subtitle)
     region.guides.forEach((guide, index) => {
       guide.steps.forEach((step, stop) => {
         const issue = issues[step.id]
@@ -758,15 +763,15 @@ function showLimitations(area) {
           if (link.hash === location.hash) openLocation()
         }
         const label = document.createElement('strong')
-        label.textContent = guide.title + ' · ' + step.label
+        label.textContent = guideTitle(guide) + ' · ' + lesson(step).label
         const summary = document.createElement('span')
-        summary.textContent = issue.summary
+        summary.textContent = isZh() ? issueZh(step.id) ?? issue.summary : issue.summary
         link.append(label, summary)
         area.append(link)
       })
     })
   }
-  if (!Object.keys(issues).length) intro.textContent = 'No known visibility issues are currently listed.'
+  if (!Object.keys(issues).length) intro.textContent = t('noIssues')
 }
 
 function dialog(kind) {
@@ -775,34 +780,40 @@ function dialog(kind) {
   const area = $('dialogContent')
   const compare = kind === 'compare'
   const limitations = kind === 'limitations'
-  $('dialogTitle').textContent = limitations ? 'Known limitations' : compare ? 'Compare with simulation' : 'Shortcuts'
+  $('dialogTitle').textContent = t(limitations ? 'limitations' : compare ? 'compare' : 'shortcuts')
   $('dialog').classList.toggle('shortcuts', kind === 'shortcuts')
   $('dialog').classList.toggle('limitations', limitations)
   if (limitations) {
     showLimitations(area)
   } else if (compare && receipt) {
     area.innerHTML =
-      '<div class="pair"><div>Simulation<img alt="Simulated view"></div><div>Independent clinical reference<img alt="Clinical reference"></div></div>'
+      '<div class="pair"><div><span></span><img></div><div><span></span><img></div></div>'
     const images = area.querySelectorAll('img')
+    images[0].previousElementSibling.textContent = t('simulation')
+    images[0].alt = t('simAlt')
     images[0].src = $('scan').toDataURL()
+    images[1].previousElementSibling.textContent = t('independent')
+    images[1].alt = t('clinicalAlt')
     if (receipt.generated) {
-      images[1].parentElement.firstChild.textContent = 'AI illustration · Not a patient scan'
+      images[1].previousElementSibling.textContent = t('aiHeading')
       images[1].alt = receipt.title
     }
     images[1].src = receipt.image
-    for (const line of [receipt.title, receipt.limits, receipt.credit]) {
+    const title = referenceText(receipt.title)
+    const caption = title === receipt.title ? title : title + ' · ' + receipt.title
+    for (const line of [caption, referenceText(receipt.limits), receipt.credit]) {
       const p = document.createElement('p')
       p.textContent = line
       area.append(p)
     }
     if (receipt.changes) {
       const note = document.createElement('p')
-      note.textContent = receipt.changes
+      note.textContent = referenceText(receipt.changes)
       area.append(note)
     }
     if (receipt.conditioning) {
       const heading = document.createElement('h3')
-      heading.textContent = 'Sources used to generate this illustration'
+      heading.textContent = t('conditioning')
       area.append(heading)
       for (const source of receipt.conditioning) {
         const item = document.createElement('p')
@@ -814,7 +825,7 @@ function dialog(kind) {
           link.rel = 'noopener'
           item.append(link, ' · ')
         }
-        item.append(source.changes)
+        item.append(referenceText(source.changes))
         area.append(item)
       }
     }
@@ -829,22 +840,24 @@ function dialog(kind) {
       area.append(link, ' · ', license)
     }
   } else {
-    area.innerHTML = `<div class="keyHelp">
-    <strong>Press once, then drag</strong>
-    <kbd>C</kbd> Orbit camera
-    <kbd>P</kbd> Pan camera
-    <kbd>M</kbd> Slide probe
-    <kbd>T</kbd> Tilt ↕ · Rock ↔
-    <kbd>R</kbd> Rotate probe
-    <strong>Other controls</strong>
-    <kbd>F</kbd> Follow skin / Fixed in space
-    <kbd>Click inset</kbd> Swap views
-    <kbd>Scroll</kbd> Zoom
-    <kbd>Arrows</kbd> Nudge focused tool
-    <kbd>Esc</kbd> Close
-    </div><small>Simulation only · No clinical grading</small>`
+    const list = document.createElement('div')
+    list.className = 'keyHelp'
+    for (const [key, action] of [
+      [null, 'keyTitle'], ['C', 'orbit'], ['P', 'pan'], ['M', 'move'], ['T', 'tiltRock'], ['R', 'roll'],
+      [null, 'more'], ['F', 'direction'], [t('inset'), 'swap'], [t('scroll'), 'zoom'],
+      [t('arrows'), 'nudge'], ['Esc', 'close'],
+    ]) {
+      const item = document.createElement(key ? 'kbd' : 'strong')
+      item.textContent = key ?? t(action)
+      list.append(item)
+      if (key) list.append(' ' + t(action))
+    }
+    const note = document.createElement('small')
+    note.textContent = t('disclaimer')
+    area.replaceChildren(list, note)
   }
-  $('dialog').showModal()
+  $('dialog').dataset.view = kind
+  if (!$('dialog').open) $('dialog').showModal()
   area.scrollTop = 0
 }
 function closeSheets() {
@@ -854,9 +867,7 @@ function orientationLabel() {
   const menu = $('orientation')
   $('orientationName').textContent = menu.selectedOptions[0].text
   $('orientationHint').textContent =
-    menu.value === 'skin'
-      ? 'Keep the angle relative to the skin.'
-      : 'Keep the same direction as the surface curves.'
+    t(menu.value === 'skin' ? 'skinHint' : 'worldHint')
 }
 function bindSheets() {
   $('orientation').onchange = orientationLabel
@@ -915,7 +926,7 @@ function bind() {
     }
     const closed = document.body.classList.toggle('slim')
     $('collapse').setAttribute('aria-expanded', String(!closed))
-    $('collapse').title = closed ? 'Expand navigation' : 'Collapse navigation'
+    $('collapse').title = t(closed ? 'expandNav' : 'collapse')
     $('collapse').setAttribute('aria-label', $('collapse').title)
   }
   $('mobileMenu').onclick = () => mobileNavigation(true)
@@ -925,8 +936,8 @@ function bind() {
     if (narrow.matches) {
       document.body.classList.remove('slim', 'wide')
       $('collapse').setAttribute('aria-expanded', 'true')
-      $('collapse').title = 'Collapse navigation'
-      $('expand').title = 'Expand workspace'
+      $('collapse').title = t('collapse')
+      $('expand').title = t('expand')
       for (const id of ['collapse', 'expand']) $(id).setAttribute('aria-label', $(id).title)
       press('expand', false)
     }
@@ -937,7 +948,7 @@ function bind() {
   $('expand').onclick = () => {
     const wide = document.body.classList.toggle('wide')
     press('expand', wide)
-    $('expand').title = wide ? 'Restore workspace' : 'Expand workspace'
+    $('expand').title = t(wide ? 'restore' : 'expand')
     $('expand').setAttribute('aria-label', $('expand').title)
   }
   $('prototype').onclick = () => dialog('limitations')
@@ -957,7 +968,7 @@ function bind() {
     if ($('still').hidden) return
     panel(false)
     if (frame && !busy) draw()
-    notice('Image unavailable · Showing the tissue slice')
+    notice(t('noImage'))
   }
   $('reference').onclick = () => panel(true)
   $('illustration').onclick = () => panel(true, false, true)
@@ -1065,13 +1076,24 @@ async function loadCatalog() {
 
 async function boot() {
   initI18n(() => {
-    if (kind && guide) menu()
-    if (frame) {
-      sync()
-      draw()
+    for (const [id, key] of [['collapse', document.body.classList.contains('slim') ? 'expandNav' : 'collapse'],
+      ['expand', document.body.classList.contains('wide') ? 'restore' : 'expand']]) {
+      $(id).title = t(key)
+      $(id).setAttribute('aria-label', $(id).title)
     }
+    if (!frame || busy) return
+    const showingImage = !$('still').hidden
+    const generated = receipt?.generated
+    menu()
+    echoControls(true)
+    sync()
+    if (showingImage) panel(true, false, generated)
+    orientationLabel()
+    stage.localize()
+    draw()
+    if ($('dialog').open) dialog($('dialog').dataset.view)
   })
-  loading(isZh() ? '正在打开学习资料…' : 'Opening the study…')
+  loading(t('opening'))
   if (candidate && new URLSearchParams(location.search).get('from') === 'gallery') $('galleryReturn').hidden = false
   $('retry').onclick = () => location.reload()
   if (!('showPopover' in HTMLElement.prototype) || !('popoverTargetElement' in HTMLButtonElement.prototype))

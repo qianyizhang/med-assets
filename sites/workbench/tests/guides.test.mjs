@@ -2,6 +2,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {createHash} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+import {guideZh, stepZh, issueZh} from '../guides/lessons-zh.js'
+import {messages} from '../guides/messages.js'
+import {t} from '../guides/i18n.js'
 import selection from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'}
 import axes from '../../../packages/ultrasound-runtime/regional/regional-orientation.json' with { type: 'json' }
 import paths from '../../../packages/ultrasound-runtime/regional/probe-paths.json' with { type: 'json' }
@@ -12,6 +16,34 @@ const catalog = Object.values(regions)
 const guides = catalog.flatMap((region) => region.guides)
 const stops = guides.flatMap((guide) => guide.steps)
 const ids = new Set(stops.map((step) => step.id))
+
+test('Chinese lessons cover every guide, distinct station and published limitation', () => {
+  const han = /\p{Script=Han}/u
+  const seen = new Set()
+  for (const guide of guides) {
+    assert.match(guideZh(guide), han, guide.title)
+    for (const step of guide.steps) {
+      const text = stepZh(step)
+      assert.match(text?.label, han, step.label)
+      assert.match(text?.cue, han, step.cue)
+      assert.ok(!seen.has(text), 'Duplicate station translation key: ' + step.id + ' ' + step.label)
+      seen.add(text)
+    }
+  }
+  for (const id of Object.keys(issues)) assert.match(issueZh(id), han, id)
+})
+
+test('localized UI keys resolve and preserve all named parameters', () => {
+  const html = readFileSync(new URL('../guides/index.html', import.meta.url), 'utf8')
+  for (const [,key] of html.matchAll(/data-i18n[\w-]*="([^"]+)"/g)) assert.ok(t(key), key)
+  const parameters = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort()
+  for (const [key, {en, zh}] of Object.entries(messages)) {
+    assert.ok(en && zh, key)
+    assert.deepEqual(parameters(zh), parameters(en), key)
+  }
+  assert.throws(() => t('practiceHint'), /Missing parameter/)
+  assert.throws(() => t('missing-key'), /Unknown Guides message/)
+})
 
 test('v1 candidate pins the ordered teaching content and its runtime independently of trials', () => {
   for (const key of ['cardiac', 'filling', 'references', 'renderer', 'illustrations', 'guideCatalog']) {

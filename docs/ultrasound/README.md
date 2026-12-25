@@ -1,6 +1,6 @@
 # Ultrasound Anatomy v1.0
 
-[Open Guides on GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Open Guides in Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Release and recovery](release-v1.md)
+[中文版](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open Guides on GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Open Guides in Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Release and recovery](release-v1.md)
 
 Use [Guides](../../sites/workbench/guides/README.md) to teach and [Scanner](../../sites/workbench/README.md) to inspect the same private regional study. Both use regional format v2. The product version, the file format and Gallery’s published version have independent lifecycles.
 
@@ -18,7 +18,7 @@ Use the [local packaging and rehearsal SDK](../../sites/workbench/delivery/READM
 
 ## Public release scope
 
-Ultrasound Anatomy v1.0 is a desktop-first teaching release. [PR #323](https://github.com/qianyizhang/med-assets/pull/323) promoted the selection. Gallery 0.4.0 and Pages share the same teaching selection. The [Pages loading update](release-v1.md#pages-loading-update) adds scan progress, a language switch and mobile navigation. The private installation retains the full comparison set. Future changes follow the [promotion process](../adr/0008-promote-ultrasound-guides-by-pr.md).
+Ultrasound Anatomy v1.0 is a desktop-first teaching release. [PR #323](https://github.com/qianyizhang/med-assets/pull/323) promoted the selection. Gallery 0.4.0 and Pages share the same teaching selection. The [Pages localization](release-v1.md#simplified-chinese-on-pages) covers lessons, structure names, practice prompts and known limitations. Gallery keeps its original launch player. The private installation retains the full comparison set. Future changes follow the [promotion process](../adr/0008-promote-ultrasound-guides-by-pr.md).
 
 - **Teaching.** Cover orientation, landmark identification and probe-to-plane practice across nine regions. Keep supported sweeps and phase comparisons. Use authored prompts for every stop. Teach pathological examples as anatomical variations. Exclude measurement, diagnosis and flow assessment. Fix bounded visibility problems and defer major remodeling. Review all stops in the [private deck](../../sites/workbench/guides/README.md#review-every-stop-privately). State each relevant limit at the point of use.
 - **Selection.** Review the exact saved planes and sweep stations. A second reviewer checks visibility and misleading cues. Record the maintainer’s decision on exceptions in the promotion PR. Keep all 123 stops for anatomy practice. The maintainer accepted all 18 documented visibility limits for anatomy and probe practice. Record any new concern against the exact plane and learner task.

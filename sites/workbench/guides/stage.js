@@ -1,10 +1,39 @@
 import { overview, patientView } from '../../../packages/ultrasound-runtime/regional/regional-camera.ts'
 import { belongs, cardiac, category, color, hide, names, opacity, skin, title, viewsFor } from './anatomy.js'
+import { groupZh, roleZh } from './anatomy-zh.js'
+import { isZh, t } from './i18n.js'
 import { icon } from './icons.js'
 import { AnatomyScene, ContactSurface } from '../../../packages/ultrasound-runtime/volumetric/index.js'
 import { scanOrigin, clamp } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
 
 const $ = (id) => document.getElementById(id)
+const partLabel = (role) => (isZh() && roleZh(role)) || title(role)
+const groupLabel = (name) => (isZh() && groupZh(name)) || name
+
+// Keep short names on the model. Search and hover also expand abbreviations.
+const terms = {
+  target: 'Retroareolar cyst',
+  'left-capsule': 'Left axillary lymph node capsule',
+  'left-hilum': 'Left axillary lymph node fatty hilum',
+  'left-abnormal-capsule': 'Left axillary lymph node capsule (variant)',
+  'left-abnormal-hilum': 'Left axillary lymph node fatty hilum (variant)',
+  'right-cortex': 'Right cervical lymph node cortex',
+  'right-fatty-hilum': 'Right cervical lymph node fatty hilum',
+  'right-cca': 'Right common carotid artery (CCA)',
+  'right-ica': 'Right internal carotid artery (ICA)',
+  'right-eca': 'Right external carotid artery (ECA)',
+  'right-jugular': 'Right internal jugular vein (IJV)',
+  'right-scm': 'Right sternocleidomastoid (SCM)',
+  'lvot-lumen': 'Left ventricular outflow tract (LVOT) lumen',
+  'lvot-wall': 'Left ventricular outflow tract (LVOT) wall',
+  'rvot-lumen': 'Right ventricular outflow tract (RVOT) lumen',
+  'rvot-wall': 'Right ventricular outflow tract (RVOT) wall',
+  'nt-fluid': 'Nuchal translucency (NT)',
+  'bio-normal-cavum': 'Cavum septi pellucidi (CSP)',
+  cavum: 'Cavum septi pellucidi (CSP)',
+}
+const englishName = (role) => terms[role] ?? title(role)
+
 export function createStage(T, actions) {
   const canvas = $('twin'),
     twin = new AnatomyScene(T, canvas, () => {})
@@ -504,16 +533,18 @@ export function createStage(T, actions) {
     field.visible = show
   }
   function visibility() {
-    $('swapLabel').textContent = body ? 'Anatomy' : 'Body & probe'
-    $('focus').setAttribute('aria-label', body ? 'Swap to anatomy' : 'Swap to body and probe')
+    $('swapLabel').textContent = t(body ? 'anatomy' : 'bodyAndProbe')
+    $('focus').setAttribute('aria-label', t(body ? 'swapAnatomy' : 'swapBody'))
     $('plane').disabled = !!solo && !body
     $('plane').setAttribute('aria-checked', String(plane))
     locator()
     paint(body)
     $('picked').hidden = !selected
-    if (selected) $('part').title = title(selected.role)
-    $('isolate').textContent = solo ? 'Show all' : 'Isolate'
-    if (selected) $('part').textContent = title(selected.role)
+    if (selected) {
+      $('part').title = englishName(selected.role)
+      $('part').textContent = partLabel(selected.role)
+    }
+    $('isolate').textContent = t(solo ? 'showAll' : 'isolate')
     twin.draw()
   }
   function choose(o) {
@@ -521,7 +552,7 @@ export function createStage(T, actions) {
     if (o) {
       const p = o.mesh.geometry.boundingSphere.center.clone().project(twin.camera)
       if (Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) > 1)
-        actions.notice('Outside this view · Choose Frame to center it')
+        actions.notice(t('outsideView'))
     }
     solo = false
     selected = o
@@ -533,27 +564,30 @@ export function createStage(T, actions) {
     const available = items.filter((o) => !o.patchId || o.patchId === patch)
     for (const o of available) {
       const group = category(o.role, kind)
-      const label = title(o.role)
-      if (!query.every((word) => (group + ' ' + label).toLowerCase().includes(word))) continue
+      const search = [group, groupZh(group), title(o.role), englishName(o.role), roleZh(o.role), o.role]
+        .join(' ').toLowerCase()
+      if (!query.every((word) => search.includes(word))) continue
       if (!groups.has(group)) groups.set(group, [])
       groups.get(group).push(o)
     }
     const tree = $('inspect')
     tree.replaceChildren()
-    if (!groups.size) tree.textContent = 'No matching parts'
+    if (!groups.size) tree.textContent = t('noParts')
     const rank = (list) => (list.some((o) => belongs(o.role, scope, kind)) ? 0 : 1)
     for (const [name, list] of [...groups].sort(
       ([a, l], [b, r]) => rank(l) - rank(r) || a.localeCompare(b),
     )) {
       const section = document.createElement('details'),
         summary = document.createElement('summary')
-      summary.textContent = name + ' · ' + list.length
+      summary.textContent = groupLabel(name) + ' · ' + list.length
+      if (isZh()) summary.title = name
       section.append(summary)
       section.open = !!query[0] || list.includes(selected)
       for (const o of list.sort((a, b) => title(a.role).localeCompare(title(b.role)))) {
         const b = document.createElement('button')
         b.value = o.role
-        b.textContent = title(o.role)
+        b.textContent = partLabel(o.role)
+        if (isZh()) b.title = englishName(o.role)
         b.setAttribute('aria-pressed', String(selected === o))
         b.onclick = () => {
           $('views').hidePopover()
@@ -578,17 +612,11 @@ export function createStage(T, actions) {
       document.querySelector('#inspect details[open] button')?.click()
     }
   }
-  function configure(next, initial = false) {
-    const views = viewsFor(kind)
-    if (!views[next]) next = 'body'
-    hideHover()
-    scope = next
-    selected = null
-    solo = false
-    const choices = Object.entries(views).filter(
+  function renderScope() {
+    const choices = Object.entries(viewsFor(kind)).filter(
       ([key]) => kind !== 'pregnancy' || key === 'body' || area(key) === area(actions.scope()),
     )
-    $('scope').replaceChildren(...choices.map(([id, name]) => new Option(name, id)))
+    $('scope').replaceChildren(...choices.map(([id, name]) => new Option(groupLabel(name), id)))
     $('scope').value = scope
     $('names').replaceChildren()
     for (const role of names[scope] || []) {
@@ -596,10 +624,21 @@ export function createStage(T, actions) {
       if (!o) continue
       const tag = document.createElement('button')
       tag.value = role
-      tag.textContent = title(role).replace(' pulmonary vein', '').replace(' valve', '').replace(' lumen', '')
+      tag.textContent = isZh()
+        ? partLabel(role).replace(/(心房|心室)腔$/, '$1')
+        : title(role).replace(' pulmonary vein', '').replace(' valve', '').replace(' lumen', '')
+      if (isZh()) tag.title = englishName(role)
       tag.onclick = () => choose(o)
       $('names').append(tag)
     }
+  }
+  function configure(next, initial = false) {
+    if (!viewsFor(kind)[next]) next = 'body'
+    hideHover()
+    scope = next
+    selected = null
+    solo = false
+    renderScope()
     if (initial) {
       bodyCamera = detailCamera = guideCamera = null
       exploring = false
@@ -703,29 +742,42 @@ export function createStage(T, actions) {
     visibility()
   }
   const tools = {
-    orbit: ['C', 'Orbit camera', 'Drag around the center · Click a part', 'orbit'],
-    pan: ['P', 'Pan camera', 'Drag to shift the orbit center', 'move'],
-    move: ['M', 'Slide probe', 'Drag anywhere to slide on skin', 'move'],
-    tilt: ['T', 'Tilt / rock', 'Drag ↕ to tilt or ↔ to rock', 'tilt'],
-    roll: ['R', 'Rotate probe', 'Drag ↔ to turn the probe', 'rotate'],
+    orbit: ['C', 'orbit', 'orbitHint', 'orbit'],
+    pan: ['P', 'pan', 'panHint', 'move'],
+    move: ['M', 'move', 'moveHint', 'move'],
+    tilt: ['T', 'tiltTool', 'tiltHint', 'tilt'],
+    roll: ['R', 'roll', 'rollHint', 'rotate'],
+  }
+  function toolButton(id) {
+    const [key, label, , symbol] = tools[id]
+    return icon(symbol) + t(label) + '<kbd>' + key + '</kbd>'
   }
   const current = () => drag?.action || tool
   function describe() {
-    const activeTool = current(),
-      [key, label, hint, symbol] = tools[activeTool]
-    $('dragButton').innerHTML = icon(symbol) + label + '<kbd>' + key + '</kbd>'
+    const activeTool = current()
+    $('dragButton').innerHTML = toolButton(activeTool)
     $('dragButton').dataset.tool = activeTool
-    $('hint').textContent = hint
+    $('hint').textContent = t(tools[activeTool][2])
     $('pivot').hidden = drag?.action !== 'orbit'
     for (const b of $('actions').children) b.setAttribute('aria-pressed', String(tool === b.value))
   }
-  for (const [id, [key, label, , symbol]] of Object.entries(tools)) {
+  for (const [id, [key]] of Object.entries(tools)) {
     const b = document.createElement('button')
-    b.innerHTML = icon(symbol) + label + '<kbd>' + key + '</kbd>'
+    b.innerHTML = toolButton(id)
     b.value = id
     b.setAttribute('aria-keyshortcuts', key)
     b.onclick = () => selectTool(id)
     $('actions').append(b)
+  }
+  // Updating text must not trigger configure(), which resets selection and framing.
+  function localize() {
+    for (const button of $('actions').children) button.innerHTML = toolButton(button.value)
+    describe()
+    if (!scope) return
+    hideHover()
+    renderScope()
+    if ($('views').matches(':popover-open')) listParts()
+    visibility()
   }
   function selectTool(id) {
     if ($('tools').matches(':popover-open')) $('tools').hidePopover()
@@ -770,7 +822,7 @@ export function createStage(T, actions) {
       return tangent(x).cross(tangent(y)).normalize()
     }
     const seed = cast(point, start === contactPose ? contactNormal : vector(start.beam).negate(), 8)
-    if (!seed) return actions.notice('No nearby skin · Return to the saved pose')
+    if (!seed) return actions.notice(t('noSkin'))
     const offset = point.clone().sub(vector(seed.contact))
     point = vector(seed.contact)
     let normal = start === contactPose ? contactNormal : smooth(point, vector(seed.normal))
@@ -792,7 +844,7 @@ export function createStage(T, actions) {
         !hit.contact.every((v, k) => v >= lower.getComponent(k) && v <= upper.getComponent(k)) ||
         vector(hit.normal).dot(normal) < 0.65
       ) {
-        actions.notice('Scan limit · Slide back toward the body')
+        actions.notice(t('slideLimit'))
         break
       }
       moved = true
@@ -884,7 +936,7 @@ export function createStage(T, actions) {
       const tip = $('hover')
       tip.hidden = !part
       if (!part) return
-      tip.textContent = title(part.role)
+      tip.textContent = isZh() ? partLabel(part.role) + ' · ' + englishName(part.role) : title(part.role)
       tip.style.left = Math.min(e.offsetX + 14, canvas.clientWidth - tip.offsetWidth - 10) + 'px'
       tip.style.top = Math.max(8, e.offsetY - tip.offsetHeight - 12) + 'px'
     })
@@ -1014,6 +1066,7 @@ export function createStage(T, actions) {
   }
   return {
     install,
+    localize,
     configure,
     update,
     setTool,
