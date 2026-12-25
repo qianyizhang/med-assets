@@ -21,12 +21,37 @@ export async function checkUltrasound({ browser, base, capture, builtApp }) {
   }
   await page.goto(base + '/#/use-cases');
   await page.getByText('Airway Review →', { exact: true }).waitFor();
-  assert.equal(await page.locator('a[href*="ultrasound"]').count(), 0);
+  const {enabled} = JSON.parse(await readFile(join(builtApp, 'src/content/gallery/guides.json')));
+  const guides = page.getByRole('link', {name: 'Ultrasound Guides →'});
+  assert.equal(await guides.count(), enabled ? 1 : 0);
+  if (enabled) {
+    page.setDefaultTimeout(25000);
+    await guides.click();
+    await page.locator('#loading').waitFor({state:'attached'});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    assert.equal(new URL(page.url()).pathname, '/guides/');
+    await page.getByRole('link', {name:'← Anatomy Gallery'}).click();
+    await guides.waitFor();
+    await page.goto(base + '/guides#late/0/1');
+    await page.locator('#loading').waitFor({state:'hidden'});
+    await page.locator('#ref').evaluate(img => img.decode());
+    assert.equal(page.url(), base + '/guides/#late/0/1');
+    assert.equal(await page.locator('#illustration').getAttribute('aria-pressed'), 'true');
+    await page.route('**/guides/packs/*.bin', route => route.abort(), {times:1});
+    await page.evaluate(async () => { await caches.delete('ultrasound-guides-v1'); });
+    await page.reload();
+    await page.locator('#retry').waitFor();
+    await page.locator('#retry').click();
+    await page.locator('#loading').waitFor({state:'hidden'});
+    await page.locator('#ref').evaluate(img => img.decode());
+    console.log('Verified Gallery entry, return, deep link, missing pack and retry');
+  }
   for (const route of ['use-cases/ultrasound', 'use-cases/ultrasound-abdomen/gallbladder',
     'use-cases/ultrasound-development', 'use-cases/ultrasound-assets', 'use-cases/sweep-gallbladder',
     'compare/teaching-target', 'compare/teaching-refinements']) {
     await page.goto(base + '/#/' + route);
-    await page.getByRole('heading', {name:'View unavailable'}).waitFor();
+    await page.getByRole('heading', {name:enabled ? 'This ultrasound view has retired' : 'View unavailable'}).waitFor();
+    if (enabled) assert.equal(await guides.getAttribute('href'), '/guides/?from=gallery');
   }
   assert.equal((await page.request.get(base + '/ultrasound-player/')).status(), 404);
   const studies = await (await page.request.get(base + '/api/gallery/v1/studies')).json();

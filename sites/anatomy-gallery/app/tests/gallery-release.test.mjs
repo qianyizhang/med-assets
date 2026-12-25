@@ -97,3 +97,18 @@ test('the release changelog serves exact Markdown without storage and rejects wr
   const frozen = createGalleryDelivery({ assets: [] }, () => false, { resources: [] });
   assert.equal(await frozen(new Request('https://fixture.test/changelog.md'), {}), null);
 });
+
+test('only a mounted Guides package has the slash redirect and Gallery entry alias', async () => {
+  const call = (handler, path) => handler(new Request('https://example.invalid' + path), {});
+  const absent = createGalleryDelivery({assets:[]}, () => false, {resources:[]});
+  assert.equal(await call(absent, '/guides'), null);
+  const handler = createGalleryDelivery({assets:[]}, () => false, {resources:[{
+    url:'/guides/index.html', mediaType:'text/html', name:'index.html', sha256, bytes:expected.length,
+  }]});
+  const redirected = await call(handler, '/guides?from=gallery');
+  assert.equal(redirected.status, 308);
+  assert.equal(redirected.headers.get('location'), 'https://example.invalid/guides/?from=gallery');
+  assert.equal((await call(handler, '/guides/?from=gallery')).status, 503);
+  assert.equal((await call(handler, '/guides/?from=unknown')).status, 400);
+  assert.equal((await call(handler, '/guides/unselected.webp')).status, 404);
+});

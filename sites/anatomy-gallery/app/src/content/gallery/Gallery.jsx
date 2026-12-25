@@ -9,7 +9,8 @@ import { FDI31_ID } from '../shared/fdi31-download.js';
 import { Library, Revision, CollectionEntry } from './Library.jsx';
 import { libraryAliases, selectExactExport } from './library-view.js';
 import { firstForkPath } from './local-models.js';
-import { UseCases, LessonsIndex, Lesson } from './UseCases.jsx';
+import guides from './guides.json';
+import { UseCases, LessonsIndex, Lesson, GuidesLink } from './UseCases.jsx';
 import { ArmLessons } from './ArmLessons.jsx';
 import { Systems } from './Systems.jsx';
 import { isSweepFamily, SweepFamilyLinks, SweepRevision } from './UltrasoundLibrary.jsx';
@@ -143,7 +144,17 @@ export function Gallery() {
     }
   }, [focusPath, path]);
   let page = <Missing />;
-  if (path.startsWith('/') && !extra.length) {
+  const retired = surface === 'use-cases' && /^(ultrasound(?:-|$)|sweep-)/.test(id)
+    || surface === 'compare' && ['teaching-target', 'teaching-refinements'].includes(id);
+  if (guides.enabled && retired) {
+    page = <>
+      <Heading title="This ultrasound view has retired">
+        The earlier players and comparison boards are closed. Practice anatomy and probe positioning in Ultrasound Guides.
+      </Heading>
+      <GuidesLink />
+      <p><Link to="library">Browse models in Asset Library</Link></p>
+    </>;
+  } else if (path.startsWith('/') && !extra.length) {
     const airwayReview = airway.find((record) => record.id === id);
     const staticReview = staticReviews.find((record) => record.id === id);
     if (path === '/') page = <GalleryHome />;

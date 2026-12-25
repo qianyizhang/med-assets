@@ -8,8 +8,6 @@ from tempfile import TemporaryDirectory
 
 from med_assets.ultrasound.modeled_acquisition import modeled_acquisition
 from med_assets.ultrasound.protocol_specs import SPECS, ProtocolSpecs, require_rubric_versions
-from med_assets.ultrasound.qualification.inputs import OWNER, lesson_files
-from med_assets.ultrasound.qualification.proofs import VERIFIER_ROOT, VERIFIER_SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +23,8 @@ class ProtocolAcquisitionsTest(unittest.TestCase):
             for item in json.loads((ROOT / "packages/contracts/fixtures.json").read_bytes())
             if item["valid"]
         }
+        self.target = examples["SyntheticSource"]
+        self.binding = examples["SyntheticBinding"]
         self.overlay = examples["TargetTissueOverlay"]
         self.index = examples["ProtocolViewIndex"]
         self.family = examples["ProtocolViewFamily"]
@@ -50,43 +50,8 @@ class ProtocolAcquisitionsTest(unittest.TestCase):
         self.index["referenceCatalogs"] = ["panels"]
         self.write("panels", self.catalog)
         self.write("retired", {"history": "irrelevant"})
-        self.load()
-        paths = lesson_files(self.repo, baseline=False)
-        self.assertEqual(
-            {p.relative_to(SPECS).as_posix() for p in paths if p.is_relative_to(SPECS)},
-            {
-                "index.json",
-                "breast.json",
-                "panels.json",
-                "exemptions.json",
-                f"targets/{self.view}.svg",
-            },
-        )
-        self.assertFalse(any(p.name in {"rulings.ndjson", "adoption.json"} for p in paths))
-        self.assertFalse(any(p.is_relative_to(VERIFIER_ROOT) for p in paths))
-
-    def test_baseline_adds_only_issued_inputs(self):
-        self.load()
-        self.write("v02-index", self.index)
-        current = lesson_files(self.repo, baseline=False)
-        issued = lesson_files(self.repo, baseline=True)
-        self.assertEqual(
-            issued - current,
-            {
-                SPECS / "v02-index.json",
-                *(VERIFIER_ROOT / name for name in VERIFIER_SOURCES),
-                *(
-                    OWNER / name
-                    for name in (
-                        "scope-v1.json",
-                        "candidate-v02.json",
-                        "adoption.json",
-                        "pilot-reviews-v02.json",
-                        "rulings.ndjson",
-                    )
-                ),
-            },
-        )
+        paths = self.load().documents
+        self.assertEqual(paths, {SPECS / f"{name}.json" for name in ("index", "breast", "panels")})
 
     def test_linked_catalog_cannot_be_selected(self):
         self.index["referenceCatalogs"] = ["panels"]
@@ -116,7 +81,7 @@ class ProtocolAcquisitionsTest(unittest.TestCase):
         self.write("v02-index", dict(self.index, viewOrder=[self.view, old["id"]]))
         self.row["aliases"] = [old["id"]]
         specs = self.load()
-        self.assertIn(SPECS / "v02-breast.json", lesson_files(self.repo, baseline=False))
+        self.assertIn(SPECS / "v02-breast.json", specs.documents)
         replay = modeled_acquisition(specs, old["id"])
         self.assertEqual((replay.view_id, replay.chapter_ref), (self.view, self.other))
         del self.row["aliases"]
@@ -151,3 +116,20 @@ class ProtocolAcquisitionsTest(unittest.TestCase):
             require_rubric_versions(previous, self.load())
         self.row["rubric"]["version"] += 1
         require_rubric_versions(previous, self.load())
+
+    def test_cues_need_both_matching_images(self):
+        key = self.binding["sourceId"]
+        self.catalog["sources"][key] = self.target
+        self.refs["synthetic"] = self.binding
+        specs = self.load()
+        primary = specs.primary(self.view)
+        targets = [dict(id=key, sha256=self.target["blobSha256"])]
+        self.assertIn(key, specs.paired_cues(self.view, primary, targets))
+        self.assertFalse(specs.paired_cues(self.view, primary, []))
+        for field in ("clinicalSha256", "syntheticSha256"):
+            pins = self.binding["cuePins"]
+            original = pins[field]
+            pins[field] = "f" * 64
+            with self.assertRaisesRegex(ValueError, "Stale clinical or synthetic"):
+                self.load()
+            pins[field] = original

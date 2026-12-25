@@ -1,3 +1,4 @@
+import {resource} from './resources';
 import {parseContract} from '@med-assets/contracts';
 import type {Contracts, WorkbenchSession} from '@med-assets/contracts';
 
@@ -19,7 +20,7 @@ export async function fetchContract<Name extends keyof Contracts>(
 export async function fetchContract<Name extends keyof Contracts>(
   name: Name, path: string, signal?: AbortSignal, optional = false,
 ) {
-  const response = await fetch(path, {signal});
+  const response = await resource(path, signal);
   if (optional && response.status === 404) return;
   if (!response.ok) throw new Error(path + ' unavailable');
   return parseContract(name, await response.json());

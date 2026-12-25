@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto'
 import selection from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'}
 import axes from '../../../packages/ultrasound-runtime/regional/regional-orientation.json' with { type: 'json' }
 import paths from '../../../packages/ultrasound-runtime/regional/probe-paths.json' with { type: 'json' }
-import { bindGuides, regions, target } from '../guides/guides.js'
+import issues from '../guides/known-issues.json' with { type: 'json' }
+import { bindGuides, regions, referenceId, target } from '../guides/guides.js'
 
 const catalog = Object.values(regions)
 const guides = catalog.flatMap((region) => region.guides)
@@ -13,7 +14,7 @@ const stops = guides.flatMap((guide) => guide.steps)
 const ids = new Set(stops.map((step) => step.id))
 
 test('v1 candidate pins the ordered teaching content and its runtime independently of trials', () => {
-  for (const key of ['cardiac', 'filling', 'references', 'renderer', 'guideCatalog']) {
+  for (const key of ['cardiac', 'filling', 'references', 'renderer', 'illustrations', 'guideCatalog']) {
     assert.match(selection[key], /^[a-f0-9]{64}$/)
   }
   assert.equal(createHash('sha256').update(JSON.stringify(regions)).digest('hex'), selection.guideCatalog)
@@ -30,10 +31,19 @@ test('each region and guide has a usable opening and the registered stops have s
       assert.ok(guide.title && guide.steps.length, region.id)
       for (const step of guide.steps) {
         assert.ok(step.id && step.label && step.scope, guide.title)
+        assert.ok(step.cue?.trim(), step.id)
+        assert.doesNotMatch(step.cue, /caliper|measur|checklist|withhold|diagnos|velocity|grading/i)
         if (step.related) assert.ok(ids.has(step.related), step.related)
         if (guide.registered) assert.ok(paths.views[step.id].steps[step.index], step.label)
       }
     }
+  }
+})
+
+test('each visibility issue identifies a reachable stop and a concrete retest', () => {
+  for (const [id, issue] of Object.entries(issues)) {
+    assert.ok(ids.has(id), id)
+    assert.ok(issue.summary.trim() && issue.retest.trim(), id)
   }
 })
 
@@ -62,4 +72,40 @@ test('the timeline opens on its anchor, changes acquisition at the boundary and 
   study.presets.unshift(first)
   study.regions[0].sweeps.shift()
   assert.throws(() => bindGuides(study), /Missing sweep/)
+})
+
+test('comparison exclusions apply to individual stops even when a sweep reuses the preset', () => {
+  const refs = (region, guide) => regions[region].guides[guide].steps.map(referenceId)
+  assert.deepEqual(refs('pregnancy', 2), [null, 'pregnancy-mid-normal--bladder', null])
+  assert.equal(refs('abdomen', 5)[1], 'aaa-positive-sac')
+  assert.equal(refs('abdomen', 5)[2], null)
+  assert.equal(refs('heart', 2)[3], null)
+})
+
+test('the v1 comparison proposal is specific to the frozen inputs and exact guide stops', async () => {
+  const { default: proposal } = await import('../../../docs/ultrasound/v1-reference-selection.json', {
+    with: { type: 'json' },
+  })
+  assert.deepEqual(proposal.pins, selection)
+  assert.equal(proposal.status, 'candidate')
+  assert.equal(proposal.fallback, 'anatomy')
+  const remaining = new Set(Object.keys(proposal.stops))
+  assert.equal(remaining.size, 29)
+  for (const [key, region] of Object.entries(regions)) {
+    for (const [g, guide] of region.guides.entries()) {
+      for (const [s, step] of guide.steps.entries()) {
+        const route = '#' + [key, g, guide.registered ? step.index : s].join('/')
+        if (!remaining.delete(route)) continue
+        const { preset, ...images } = proposal.stops[route]
+        assert.equal(preset, step.id, route)
+        assert.ok(referenceId(step), route)
+        assert.ok(Object.keys(images).length, route)
+        for (const [role, pin] of Object.entries(images)) {
+          assert.ok(['clinical', 'illustration'].includes(role), route)
+          assert.match(pin, /^[a-f0-9]{64}$/, route)
+        }
+      }
+    }
+  }
+  assert.deepEqual([...remaining], [])
 })

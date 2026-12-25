@@ -1,25 +1,25 @@
 import './style.css'
+import issues from './known-issues.json'
 import { icon } from './icons.js'
 import { createStage } from './stage.js'
-import { regions, target, bindGuides } from './guides.js'
-import { loadSession } from '../../../packages/ultrasound-runtime/regional/runtime.ts'
+import { regions, target, bindGuides, referenceId } from './guides.js'
+import { loadSession, fetchContract } from '../../../packages/ultrasound-runtime/regional/runtime.ts'
 import { regionalManifest } from '../../../packages/ultrasound-runtime/regional/volumetric-data.ts'
-import { regionalAssets } from '../../../packages/ultrasound-runtime/regional/volumetric-assets.ts'
+import { openPortable, resource } from '../../../packages/ultrasound-runtime/regional/resources.ts'
+import { releaseBuffers } from '../../../packages/ultrasound-runtime/regional/upload.ts'
+import { regionalAssets, detailField } from '../../../packages/ultrasound-runtime/regional/volumetric-assets.ts'
 import registration from '../../../packages/ultrasound-runtime/regional/guided-studies.json'
 import { drawScan, installRegion } from '../../../packages/ultrasound-runtime/regional/regional-scan.ts'
 import { cartesian, parsePackedMesh } from '../../../packages/ultrasound-runtime/volumetric/index.js'
 import { clamp, dot, sub } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
-import {
-  FidelityEngine,
-  loadDetail,
-} from '../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js'
+import { FidelityEngine } from '../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js'
 
 const $ = (id) => document.getElementById(id)
 const press = (id, on) => $(id).setAttribute('aria-pressed', String(on))
 const zero = () => ({ tilt: 0, rock: 0, rotate: 0 })
-const files = regionalAssets()
+let files, companion
 const locations = new Map()
-let manifest, presets, refs, engine, stage, assets, region, run, labels
+let manifest, presets, refs, engine, stage, region, run, labels
 let kind,
   guide,
   guideID,
@@ -43,7 +43,7 @@ for (const b of document.querySelectorAll('[data-icon]'))
   b.insertAdjacentHTML('afterbegin', icon(b.dataset.icon))
 
 async function json(path) {
-  const r = await fetch(path)
+  const r = await resource(path)
   if (!r.ok) throw Error('Cannot load ' + path)
   return r.json()
 }
@@ -70,7 +70,7 @@ function failure(error) {
   $('retry').hidden = false
   $('rail').inert = false
 }
-function menu() {
+function regionMenu(current) {
   $('regions').replaceChildren()
   for (const [key, r] of Object.entries(regions)) {
     const button = document.createElement('button')
@@ -83,8 +83,8 @@ function menu() {
       '</small></span>'
     button.title = r.name + ' · ' + r.subtitle
     button.setAttribute('aria-label', button.title)
-    button.setAttribute('aria-current', String(key === kind))
-    if (key === kind) {
+    button.setAttribute('aria-current', String(key === current))
+    if (key === current) {
       $('regionButton').innerHTML = button.innerHTML + icon('next')
       $('regionButton').title = button.title
     }
@@ -97,6 +97,9 @@ function menu() {
     }
     $('regions').append(button)
   }
+}
+function menu() {
+  regionMenu(kind)
   $('guides').replaceChildren()
   regions[kind].guides.forEach((g, i) => {
     const b = document.createElement('button')
@@ -147,7 +150,7 @@ function sync() {
   const special = mode === 'explore'
   $('angleButton').hidden = !special
   $('target').hidden = mode !== 'practice'
-  if (mode !== 'practice' && !$('goal').hidden) panel(!!receipt)
+  if (mode !== 'practice' && !$('goal').hidden) panel(!!comparison)
 
   const path = guide.path ?? frame.step.path
   $('position').textContent = path
@@ -175,7 +178,7 @@ function sync() {
       ? 'Recreate the saved scan by adjusting the probe angle.'
       : special
         ? 'Free scan from the saved pose.'
-        : frame.step.cue || frame.preset.openCue
+        : frame.step.cue
   $('slider').value = position
   $('slider').style.setProperty('--pct', (position / guide.last) * 100 + '%')
   $('slider').setAttribute(
@@ -216,39 +219,79 @@ function pause() {
   playing = false
   if (frame && guide) sync()
 }
-async function valveStates() {
-  const control = await json('/api/filling')
-  const index = assets.details.findIndex((d) => d.meta.id === 'mid-chest')
-  const next = await loadDetail(control.chest, '/filling/' + control.chest.path)
+// A companion belongs to the matching detail field. Keep the original
+// surfaces ready for the stage, but load the alternate only on first use.
+function valveStates(control, assets) {
+  const index = assets.details.findIndex((d) => d.meta.id === control.chest.id)
+  if (index < 0) return null
   const slot = 'd' + index + 'Field'
   const textures = engine.assets.get(run).detailTextures
   const normalize = (role) => role.replace(/-(open|closed)$/, '')
-  const first = new Map(),
-    second = new Map()
+  const first = new Map()
   for (const m of assets.displays)
     if (m.role.includes('-valve-')) {
       m.role = normalize(m.role)
       first.set(m.role, m)
     }
-  for (const v of control.valves) {
-    const role = normalize(v.role)
-    if (!first.has(role)) throw Error('Unknown valve')
-    const res = await fetch('/filling/' + v.path)
-    if (!res.ok) throw Error('Missing valve surface')
-    second.set(role, { ...v, ...parsePackedMesh(await res.arrayBuffer()), role })
-  }
-  const original = textures[slot],
-    other = engine.volumeTexture(next, engine.gl.LINEAR)
+  const original = { texture: textures[slot], meshes: first, tissues: assets.details[index].meta.tissues }
+  let other
   return {
+    get ready() { return !!other },
+    async prepare() {
+      const [field, ...meshes] = await Promise.all([
+        detailField(control.chest, '/filling/' + control.chest.path),
+        ...control.valves.map(async (v) => {
+          const role = normalize(v.role)
+          if (!first.has(role)) throw Error('Unknown valve')
+          const res = await resource('/filling/' + v.path)
+          if (!res.ok) throw Error('Missing valve surface')
+          return [role, { ...v, ...parsePackedMesh(await res.arrayBuffer()), role }]
+        }),
+      ])
+      const texture = engine.volumeTexture(field, engine.gl.LINEAR)
+      releaseBuffers([field])
+      if (engine.gl.getError() !== engine.gl.NO_ERROR) {
+        engine.gl.deleteTexture(texture.tex)
+        throw Error('Could not upload the alternate field')
+      }
+      other = { texture, meshes: new Map(meshes), tissues: field.meta.tissues }
+    },
     apply(value) {
-      textures[slot] = value ? other : original
-      stage.valveMeshes(value ? second : first)
-      for (const t of (value ? next : assets.details[index]).meta.tissues) labels.set(t.id, t)
+      const selected = value ? other : original
+      textures[slot] = selected.texture
+      stage.valveMeshes(selected.meshes)
+      for (const t of selected.tissues) labels.set(t.id, t)
     },
     dispose() {
-      textures[slot] = original
-      engine.gl.deleteTexture(other.tex)
+      textures[slot] = original.texture
+      if (other) engine.gl.deleteTexture(other.texture.tex)
     },
+  }
+}
+async function choosePhase(value, cycle = false) {
+  if (busy || !phases) return
+  pause()
+  stopCycle()
+  if ((value || cycle) && !phases.ready) {
+    loading('Loading the alternate phase…')
+    try {
+      await phases.prepare()
+    } catch (error) {
+      console.error(error)
+      notice('Alternate phase unavailable. Select it again to retry.')
+      return
+    } finally {
+      loading('')
+    }
+  }
+  phaseTo(value)
+  draw()
+  if (cycle && !document.hidden) {
+    press('cycle', true)
+    alternate = setInterval(() => {
+      phaseTo(1 - phase)
+      draw()
+    }, 950)
   }
 }
 function phaseTo(value) {
@@ -263,20 +306,28 @@ async function load(key, preset) {
   if (run === next && stage) return false
   loading('Loading ' + regions[key].name.toLowerCase() + ' anatomy…')
   const r = manifest.regions.find((item) => item.id === regions[key].id)
+  const gl = engine.gl
+  const limit = gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)
+  const required = Math.max(...r.dims, ...(r.details ?? []).flatMap(detail => detail.dims))
+  if (required > limit || (r.details?.length ?? 0) + 5 > gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)) {
+    if (!stage) regionMenu(key)
+    throw Error('This device cannot load this region. Choose another region or use a computer with more WebGL texture capacity.')
+  }
   const data = await files.load(r, preset.variantId)
   phases?.dispose()
   phases = null
   if (run) engine.uninstall(run)
   run = next
   region = r
-  assets = data
   try {
     installRegion(engine, run, data)
+    files.releaseUploaded(data)
     labels = new Map(
       [...data.body.meta.tissues, ...data.details.flatMap((d) => d.meta.tissues)].map((t) => [t.id, t]),
     )
-    if (key === 'pregnancy' && data.details.some((d) => d.meta.id === 'mid-chest')) {
-      phases = await valveStates()
+    phases = valveStates(companion, data)
+    phase = 0
+    if (phases) {
       press('eject', true)
       press('fill', false)
     }
@@ -292,50 +343,62 @@ async function load(key, preset) {
     stage.install(key, r, data)
     return true
   } catch (error) {
+    phases?.dispose()
+    phases = null
     engine.uninstall(run)
     run = null
     throw error
   }
 }
-function reference() {
-  const { step, preset } = frame
-  const id = step.related || preset.id
-  const ref = refs[id]
-  const recovered = !receipt && ref
-  receipt = ref
-  $('source').hidden = !ref
-  $('reference').disabled = !ref
-  if (!ref) {
-    panel(false)
-    return
-  }
-  if (recovered && mode !== 'practice') panel(true)
-  if ($('ref').dataset.id !== id) {
-    $('ref').dataset.id = id
-    $('ref').src = ref.image
-    $('ref').alt = ref.title
-    $('source').href = ref.url
-  }
+const candidate = import.meta.env.GUIDES_STUDY
+let clinical, comparison
+const failedImages = new Set()
+function reference(reset = false) {
+  // Associate neighboring cuts with the stop being practiced, never a different use of its preset.
+  const step = frame.step
+  const route = '#' + [kind, guideID, guide.registered ? step.index : guide.steps.indexOf(step)].join('/')
+  const id = candidate ? route : referenceId(step)
+  const row = id && refs[id]
+  const changed = comparison !== row
+  comparison = row
+  clinical = row?.image ? row : null
+  $('reference').disabled = !clinical || failedImages.has(clinical.image)
+  $('illustration').hidden = !row?.illustration || failedImages.has(row.illustration)
+  if (!reset && (!$('goal').hidden || (!$('section').hidden && (!changed || mode === 'practice')))) return
+  panel(true, false, !reset && !changed && receipt?.generated)
+}
+function panel(show, target = false, generated = false) {
+  const step = frame.step
+  const ai = (generated || !clinical) && !$('illustration').hidden && comparison?.illustration
   const related =
-    mode === 'explore' ||
-    step.plane ||
+    mode === 'explore' || step.plane ||
     (!guide.path && (step.related || step.index !== position)) ||
     (guide.path && position !== guide.path.target && !(position === 0 && guide.title === 'Fetal heart'))
-  $('refCaption').textContent =
-    (related ? 'Related view' : 'Independent scan') +
-    ' · ' +
-    ref.credit.split(' · ')[0].split(',')[0].slice(0, 39)
-  $('still').title = ref.title + ' · ' + ref.license + ' · Enlarge to compare'
-}
-function panel(show, target = false) {
+  const breast = kind === 'breast'
+  const warning = breast ? 'Left model · Side and plane may differ' : 'Plane and subject may differ'
+  receipt = ai ? {
+    generated: true, image: ai, title: 'AI illustration · ' + step.label, credit: 'Generated by OpenAI',
+    limits: 'Anatomy illustration only. The probe plane, scale and side may differ from the simulation. This image cannot demonstrate motion or flow.',
+    conditioning: comparison.conditioning,
+  } : clinical
+  show = !!(show && receipt?.image && !failedImages.has(receipt.image))
   $('goal').hidden = !target
-  press('target', target)
-
   $('still').hidden = !show
   $('section').hidden = show || target
-  $('source').hidden = !show || !receipt
-  press('reference', show)
+  $('source').hidden = !show || !!ai
+  press('target', target)
+  press('reference', show && !ai)
+  press('illustration', show && !!ai)
   press('anatomy', !show && !target)
+  if (!show) return
+  if ($('ref').getAttribute('src') !== receipt.image) $('ref').src = receipt.image
+  $('ref').alt = receipt.title
+  if (ai) $('source').removeAttribute('href')
+  else $('source').href = receipt.url
+  $('refCaption').textContent = ai
+    ? 'AI illustration · OpenAI · Not a patient scan'
+    : (related ? 'Related view' : 'Clinical') + ' · ' + warning
+  $('still').title = receipt.title + ' · Enlarge to compare'
 }
 function echoControls() {
   $('echoPhase').hidden = kind !== 'heart'
@@ -413,10 +476,9 @@ async function select(key, id, n, how, autoplay = false) {
     }
     if (mode === 'practice' || regionChanged || switching)
       stage.setTool(mode === 'practice' ? practiceGesture() : mode === 'explore' ? 'move' : 'orbit')
-    if (changed) panel(true)
     loading('')
     sync()
-    reference()
+    reference(changed)
     if (mode === 'practice') panel(false, true)
     draw()
     if (autoplay) schedule()
@@ -500,7 +562,7 @@ function practice(pose) {
   $('practiceHint').textContent =
     d <= 2.000001
       ? 'Angle matched within 2° · Compare the two scans'
-      : 'Hold ' + turn[0] + ' and drag ' + turn[1] + ' to ' + turn[2] + ' · ' + Math.round(d) + '° to go'
+      : 'Press ' + turn[0] + ', then drag ' + turn[1] + ' to ' + turn[2] + ' · ' + Math.round(d) + '° to go'
 }
 function inspectSlice() {
   const {
@@ -591,8 +653,10 @@ function draw() {
     manual && groups.length
       ? viewsText(groups[0])
       : kind === 'heart'
-        ? 'Phase ' + echoState
-        : frame.preset.variantId || 'Live'
+        ? 'Phase ' + echoState + ' · No flow'
+        : kind === 'carotid'
+          ? 'Anatomy only · No flow'
+          : 'Anatomy only · No measurements'
   $('context').textContent = engine.profile.apertureFraction === 0 ? 'No contact' : context
   for (const key of ['tilt', 'rock', 'rotate']) {
     $(key).value = angles[key]
@@ -622,36 +686,108 @@ function viewsText(group) {
     group
   ]
 }
-function dialog(compare) {
+function showLimitations(area) {
+  const intro = document.createElement('p')
+  intro.textContent = 'All views remain available for anatomy and probe practice. Choose a stop to see where the simulation has limits.'
+  area.replaceChildren(intro)
+  if (import.meta.env.MODE === 'portable') {
+    const license = document.createElement('a')
+    license.href = './assets/three-LICENSE.txt'
+    license.textContent = 'Viewer notices · Three.js license'
+    license.target = '_blank'
+    license.rel = 'noopener'
+    area.append(license)
+  }
+  for (const [key, region] of Object.entries(regions)) {
+    const heading = document.createElement('h4')
+    heading.textContent = region.name + ' · ' + region.subtitle
+    region.guides.forEach((guide, index) => {
+      guide.steps.forEach((step, stop) => {
+        const issue = issues[step.id]
+        if (!issue) return
+        if (!heading.parentNode) area.append(heading)
+        const link = document.createElement('a')
+        link.href = '#' + [key, index, guide.registered ? step.index : stop].join('/')
+        link.onclick = () => {
+          $('dialog').close()
+          if (link.hash === location.hash) openLocation()
+        }
+        const label = document.createElement('strong')
+        label.textContent = guide.title + ' · ' + step.label
+        const summary = document.createElement('span')
+        summary.textContent = issue.summary
+        link.append(label, summary)
+        area.append(link)
+      })
+    })
+  }
+  if (!Object.keys(issues).length) intro.textContent = 'No known visibility issues are currently listed.'
+}
+
+function dialog(kind) {
   pause()
   stopCycle()
   const area = $('dialogContent')
-  $('dialogTitle').textContent = compare ? 'Compare scans' : 'Shortcuts'
-  $('dialog').classList.toggle('shortcuts', !compare)
-  if (compare && receipt) {
+  const compare = kind === 'compare'
+  const limitations = kind === 'limitations'
+  $('dialogTitle').textContent = limitations ? 'Known limitations' : compare ? 'Compare with simulation' : 'Shortcuts'
+  $('dialog').classList.toggle('shortcuts', kind === 'shortcuts')
+  $('dialog').classList.toggle('limitations', limitations)
+  if (limitations) {
+    showLimitations(area)
+  } else if (compare && receipt) {
     area.innerHTML =
       '<div class="pair"><div>Simulation<img alt="Simulated view"></div><div>Independent clinical reference<img alt="Clinical reference"></div></div>'
     const images = area.querySelectorAll('img')
     images[0].src = $('scan').toDataURL()
+    if (receipt.generated) {
+      images[1].parentElement.firstChild.textContent = 'AI illustration · Not a patient scan'
+      images[1].alt = receipt.title
+    }
     images[1].src = receipt.image
     for (const line of [receipt.title, receipt.limits, receipt.credit]) {
       const p = document.createElement('p')
       p.textContent = line
       area.append(p)
     }
-    const link = $('source').cloneNode(true)
-    link.removeAttribute('id')
-    const license = document.createElement('a')
-    license.href = receipt.licenseUrl
-    license.textContent = receipt.license
-    license.target = '_blank'
-    license.rel = 'noopener'
-    area.append(link, ' · ', license)
+    if (receipt.changes) {
+      const note = document.createElement('p')
+      note.textContent = receipt.changes
+      area.append(note)
+    }
+    if (receipt.conditioning) {
+      const heading = document.createElement('h3')
+      heading.textContent = 'Sources used to generate this illustration'
+      area.append(heading)
+      for (const source of receipt.conditioning) {
+        const item = document.createElement('p')
+        for (const [text, href] of [[source.credit, source.url], [source.license, source.licenseUrl]]) {
+          const link = document.createElement('a')
+          link.textContent = text
+          link.href = href
+          link.target = '_blank'
+          link.rel = 'noopener'
+          item.append(link, ' · ')
+        }
+        item.append(source.changes)
+        area.append(item)
+      }
+    }
+    if (!receipt.generated) {
+      const link = $('source').cloneNode(true)
+      link.removeAttribute('id')
+      const license = document.createElement('a')
+      license.href = receipt.licenseUrl
+      license.textContent = receipt.license
+      license.target = '_blank'
+      license.rel = 'noopener'
+      area.append(link, ' · ', license)
+    }
   } else {
     area.innerHTML = `<div class="keyHelp">
-    <strong>Hold + drag</strong>
+    <strong>Press once, then drag</strong>
     <kbd>C</kbd> Orbit camera
-    <kbd>Shift</kbd> Pan camera
+    <kbd>P</kbd> Pan camera
     <kbd>M</kbd> Slide probe
     <kbd>T</kbd> Tilt ↕ · Rock ↔
     <kbd>R</kbd> Rotate probe
@@ -664,6 +800,7 @@ function dialog(compare) {
     </div><small>Simulation only · No clinical grading</small>`
   }
   $('dialog').showModal()
+  area.scrollTop = 0
 }
 function closeSheets() {
   for (const sheet of document.querySelectorAll('.sheet:popover-open')) sheet.hidePopover()
@@ -680,7 +817,7 @@ function bindSheets() {
   $('orientation').onchange = orientationLabel
   $('shortcuts').onclick = () => {
     closeSheets()
-    dialog(false)
+    dialog('shortcuts')
   }
   $('target').onclick = () => panel(false, true)
 
@@ -738,21 +875,27 @@ function bind() {
     $('expand').title = wide ? 'Restore workspace' : 'Expand workspace'
     $('expand').setAttribute('aria-label', $('expand').title)
   }
-  $('about').onclick = () => dialog(false)
-  $('still').onclick = () => dialog(true)
+  $('prototype').onclick = () => dialog('limitations')
+  $('about').onclick = () => dialog('shortcuts')
+  $('still').onclick = () => dialog('compare')
   $('close').onclick = () => $('dialog').close()
   $('play').onclick = togglePlay
   $('slider').oninput = () => go($('slider').valueAsNumber)
   $('next').onclick = () => step(1)
   $('previous').onclick = () => step(-1)
   $('ref').onerror = () => {
-    $('ref').removeAttribute('data-id')
-    $('reference').disabled = true
+    const src = $('ref').getAttribute('src')
+    if (!src || receipt?.image !== src) return
+    failedImages.add(src)
+    if (receipt.generated) $('illustration').hidden = true
+    else $('reference').disabled = true
+    if ($('still').hidden) return
     panel(false)
     if (frame && !busy) draw()
-    notice('Clinical image unavailable · Showing this scan plane')
+    notice('Image unavailable · Showing the tissue slice')
   }
   $('reference').onclick = () => panel(true)
+  $('illustration').onclick = () => panel(true, false, true)
   $('anatomy').onclick = () => {
     panel(false)
     draw()
@@ -783,23 +926,8 @@ function bind() {
       } else select(kind, guideID, position, how)
     }
   for (const [i, id] of ['eject', 'fill'].entries())
-    $(id).onclick = () => {
-      pause()
-      stopCycle()
-      phaseTo(i)
-      draw()
-    }
-  $('cycle').onclick = () => {
-    if (alternate) return stopCycle()
-    pause()
-    press('cycle', true)
-    const change = () => {
-      phaseTo(1 - phase)
-      draw()
-    }
-    change()
-    alternate = setInterval(change, 950)
-  }
+    $(id).onclick = () => choosePhase(i)
+  $('cycle').onclick = () => alternate ? stopCycle() : choosePhase(1 - phase, true)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       pause()
@@ -811,14 +939,22 @@ function bind() {
       e.defaultPrevented ||
       busy ||
       $('dialog').open ||
-      document.querySelector(':popover-open') ||
-      e.target.matches('input,select') ||
+      e.isComposing ||
+      e.target.isContentEditable ||
+      e.target.matches('input,select,textarea') ||
       e.metaKey ||
       e.ctrlKey ||
       e.altKey
     )
       return
-    if (e.key === '?' && !e.repeat) return dialog(false)
+    const sheet = document.querySelector(':popover-open')
+    if (sheet && sheet !== $('tools')) return
+    if (!e.repeat && stage?.shortcut(e.key)) {
+      e.preventDefault()
+      return
+    }
+    if (sheet) return
+    if (e.key === '?' && !e.repeat) return dialog('shortcuts')
     if (e.key.toLowerCase() === 'f') {
       if (e.repeat) return
       const select = $('orientation')
@@ -827,7 +963,6 @@ function bind() {
       if (mode !== 'explore') notice(select.selectedOptions[0].text)
       return
     }
-    if (stage?.shortcut(e.key, true)) return
     if (e.code === 'Space' && !e.target.matches('button,a')) {
       e.preventDefault()
       togglePlay()
@@ -839,21 +974,44 @@ function bind() {
     }
   })
 }
-async function boot() {
-  loading('Opening the study…')
-  $('retry').onclick = () => location.reload()
+async function loadCatalog() {
+  if (import.meta.env.MODE === 'portable') await openPortable(candidate)
   const session = await loadSession()
   if (
     session.writable ||
-    session.volumetric !== registration.cardiac ||
+    session.volumetric !== (candidate || registration.cardiac) ||
     session.player !== import.meta.env.VITE_FIDELITY_RENDERER
   )
     throw Error('A matching read-only cardiac study is required.')
-  refs = await json('/api/references')
-  manifest = await regionalManifest()
+  const [references, filling, study] = await Promise.all([
+    json('/api/references'), json('/api/filling'),
+    candidate ? fetchContract('GuideStudy', '/api/volumetric') : regionalManifest(),
+  ])
+  refs = references
+  companion = filling
+  manifest = study
   bindGuides(manifest)
   presets = new Map(manifest.presets.map((p) => [p.id, p]))
-  engine = new FidelityEngine($('scan'))
+}
+
+async function boot() {
+  loading('Opening the study…')
+  if (candidate && new URLSearchParams(location.search).get('from') === 'gallery') $('galleryReturn').hidden = false
+  $('retry').onclick = () => location.reload()
+  if (!('showPopover' in HTMLElement.prototype) || !('popoverTargetElement' in HTMLButtonElement.prototype))
+    throw Error('The controls require popover support. Update your browser and reload.')
+  if (import.meta.env.MODE === 'portable') {
+    const [, viewer] = await Promise.all([loadCatalog(), import('@guides/viewer')])
+    files = regionalAssets(() => viewer)
+  } else {
+    await loadCatalog()
+    files = regionalAssets()
+  }
+  try {
+    engine = new FidelityEngine($('scan'))
+  } catch (error) {
+    throw Error('Enable hardware acceleration or use a device with WebGL 2 and floating-point support. ' + error.message)
+  }
   bind()
   window.addEventListener('hashchange', () => {
     // replaceState handles local scrubbing. A new external link can arrive

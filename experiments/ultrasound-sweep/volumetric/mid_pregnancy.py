@@ -10,7 +10,7 @@ from detail_grid import Grid, chest, thigh
 from raster import Raster
 from scipy import ndimage as nd
 
-from med_assets.ultrasound.qualification.ledger import digest, read
+from med_assets.ultrasound.ledger import digest, read
 from models.pregnancy_mid_ultrasound.owner_inputs import fitted_surfaces, load_scene
 from sites.workbench.volumetric import RegionalBundle
 

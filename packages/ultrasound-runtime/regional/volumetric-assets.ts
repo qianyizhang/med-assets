@@ -1,12 +1,37 @@
 import type {AnatomicalDetail, VolumetricRegion} from '@med-assets/contracts';
 import {loadVolume, parsePackedMesh} from '../volumetric/index.js';
-import type {ThreeModule} from '../volumetric/index.js';
-import {loadDetail} from '../volumetric/fidelity/engine.js';
+import type {ThreeModule, Volume} from '../volumetric/index.js';
+import {decodeDetail, loadDetail} from '../volumetric/fidelity/engine.js';
 import {regionalURL} from './volumetric-data';
+import {releaseBuffers} from './upload';
+import {packedReader} from './resources';
 
-const THREE = '/viewer/vendor/build/three.module.js';
+async function field(stem: string, signal: AbortSignal): Promise<Volume> {
+  const read = packedReader();
+  if (!read) return loadVolume(regionalURL(stem), signal);
+  const path = 'volumetric/' + stem;
+  const [json, data] = await Promise.all([read(path + '.json'), read(path + '.bin')]);
+  signal.throwIfAborted();
+  const meta = JSON.parse(new TextDecoder().decode(json)) as Volume['meta'];
+  if (data.length !== 4 * meta.dims.reduce((a, b) => a * b, 1)) throw Error('Invalid volume size');
+  return {meta, data};
+}
+
+export async function detailField(detail: AnatomicalDetail, url: string, signal = new AbortController().signal) {
+  const read = packedReader();
+  if (!read) return loadDetail(detail, url, signal);
+  const bytes = await read(decodeURIComponent(url.slice(1)));
+  signal.throwIfAborted();
+  return decodeDetail(detail, bytes);
+}
 
 async function loadMesh(path: string, signal: AbortSignal) {
+  const read = packedReader();
+  if (read) {
+    const data = await read('volumetric/' + path);
+    signal.throwIfAborted();
+    return parsePackedMesh(data);
+  }
   const response = await fetch(regionalURL(path), {signal});
   if (!response.ok) throw new Error('Display mesh unavailable');
   return parsePackedMesh(await response.arrayBuffer());
@@ -42,16 +67,28 @@ function activeFiles<T,K = string>(load: (path: K, signal: AbortSignal) => Promi
   return select;
 }
 
-export function regionalAssets() {
-  const volumes = activeFiles((stem, signal) => loadVolume(regionalURL(stem), signal));
+const viewerPath = '/viewer/vendor/build/three.module.js';
+const localViewer = () => import(/* @vite-ignore */ viewerPath) as Promise<ThreeModule>;
+
+export function regionalAssets(viewer = localViewer) {
+  const volumes = activeFiles(field);
   const meshes = activeFiles(loadMesh);
   const detailFields = activeFiles(async (detail: AnatomicalDetail, signal) =>
-    loadDetail(detail, regionalURL(detail.path), signal));
+    detailField(detail, regionalURL(detail.path), signal));
   return {
     clear() {
       void volumes([]);
       void meshes([]);
       void detailFields([]);
+    },
+    // Guides exclusively owns this upload. Evict the field promises before
+    // releasing their backing stores, so a later mount always gets fresh bytes.
+    releaseUploaded({body, patches, details}: {
+      body: Volume; patches: Record<string, Volume>; details: readonly {data: Uint8Array}[]
+    }) {
+      void volumes([]);
+      void detailFields([]);
+      releaseBuffers([body, ...Object.values(patches), ...details]);
     },
     async load(region: VolumetricRegion, variantId?: string) {
       const variant = region.variants.find(item => item.id === variantId);
@@ -61,7 +98,7 @@ export function regionalAssets() {
       const stem = variant?.volumeStem ?? region.volumeStem;
       const details = variant ? [] : region.details ?? [];
       const [three, fields, parts, detail] = await Promise.all([
-        import(/* @vite-ignore */ THREE) as Promise<ThreeModule>,
+        viewer(),
         volumes([stem, ...region.patches.map(patch => patch.stem)]),
         meshes([...displays.map(item => item.path), ...skinPaths]),
         detailFields(details),

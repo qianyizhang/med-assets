@@ -27,7 +27,7 @@ WB=sites/workbench/workbench
 "$WB" scanner --data "$RESTORED/v1" --build "$RESTORED/v1/builds" --check
 ```
 
-The package contains the registered v2 study, companion valve control, selected references, locked viewer and the shared compiled interface. The matching checkout and Python environment supply the verifier and loopback server. [Recovery](recovery.py) checks archive identity before extraction and all selections before installing. An edited study cannot replace the default selection through this command.
+The package contains the registered v2 study, companion valve control, selected references and any verified AI illustration set, locked viewer and the shared compiled interface. The matching checkout and Python environment supply the verifier and loopback server. [Recovery](recovery.py) checks archive identity before extraction and all selections before installing. An edited study cannot replace the default selection through this command.
 
 ## Regional scanner
 
@@ -44,7 +44,7 @@ node sites/workbench/tests/prepared.mjs .local/ultrasound/replay/cardiac
 node sites/workbench/tests/fidelity.mjs http://127.0.0.1:8866/scanner/ "$FRESH_OUTPUT"
 ```
 
-The first check compares registered sweeps on both screens and verifies isolation of the trial session. The second runs frequency comparisons and GPU timing in the test page. For historical qualification reports and preparation commands, use [the prior checkout](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/sites/workbench/README.md#read-only-qualification).
+The first check compares registered sweeps on both screens and verifies isolation of the trial session. The second runs frequency comparisons and GPU timing in the test page. For current scan comparisons, use the [local Protocol View benchmark](../../docs/ultrasound/protocol-benchmark.md) with the trial study. For historical qualification reports and preparation commands, use [the prior checkout](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/sites/workbench/README.md#read-only-qualification).
 
 ## Development
 

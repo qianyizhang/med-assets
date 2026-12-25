@@ -10,7 +10,12 @@ import { SkeletalLessonLink } from './SkeletalLesson.jsx';
 import { dentalLayersPath, heartSlicePath, oneBreathPath } from './SpecialistStills.jsx';
 
 import './use-cases.css';
+import guides from './guides.json';
 import checks from './teaching-inputs/use-case-checks.json';
+
+export function GuidesLink() {
+  return guides.enabled ? <a href="/guides/?from=gallery">Ultrasound Guides →</a> : null;
+}
 
 export function UseCases() {
   return (
@@ -18,6 +23,10 @@ export function UseCases() {
       <Heading title="Use Cases">
         Follow a teaching question from a regional view to the structure that answers it.
       </Heading>
+      {guides.enabled && <section className="ga-collection-link">
+        <GuidesLink />
+        <p>Explore nine regions, identify landmarks and practice matching a probe angle to a scan plane.</p>
+      </section>}
       <section className="ga-collection-link">
         <Link to="use-cases/systems">Body Systems →</Link>
         <p>Orient in one of eleven system assemblies, then inspect a detail or follow a relationship.</p>

@@ -5,10 +5,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
+from med_assets.ultrasound import protocol_media as media
+from med_assets.ultrasound.ledger import digest
+from med_assets.ultrasound.protocol_overlay import check_overlay, rubric_digest
 from med_assets.ultrasound.protocol_specs import SPECS, ProtocolSpecs
-from med_assets.ultrasound.qualification import media
-from med_assets.ultrasound.qualification.ledger import digest
-from med_assets.ultrasound.qualification.overlay import check_overlay, rubric_digest
 
 SVG = b"""<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1126"
 viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -16,7 +16,7 @@ viewBox="0 0 100 100" preserveAspectRatio="none">
 <path d="M 10 20 L 30 20 L 30 40 Z" fill="#91b6d6"/></g></svg>"""
 
 
-class QualificationMediaTest(unittest.TestCase):
+class ProtocolMediaTest(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

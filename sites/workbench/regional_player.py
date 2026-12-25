@@ -59,8 +59,10 @@ def player_assets(
     app: Path,
     viewer: Path,
     volume: RegionalBundle | None,
+    *,
+    guides_only: bool = False,
 ) -> dict[str, bytes]:
-    assets = compiled_app(app)
+    assets = compiled_app(app, guides_only=guides_only)
     marker = "assets/volumetric-renderer.txt"
     if volume and volume.manifest.get("fidelity") == 3:
         assets[marker] = assets["assets/fidelity-renderer.txt"]

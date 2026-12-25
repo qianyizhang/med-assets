@@ -2,6 +2,23 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { FidelityEngine } from '../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js'
 import { drawScan, installRegion } from '../../../packages/ultrasound-runtime/regional/regional-scan.ts'
+import { releaseBuffers } from '../../../packages/ultrasound-runtime/regional/upload.ts'
+
+test('releasing uploaded fields detaches complete private buffers and preserves metadata and subviews', () => {
+  const data = Uint8Array.of(1, 2, 3, 4)
+  const alias = data.slice()
+  const volume = { data, meta: { id: 'any-region' } }
+  const saved = { ...volume }
+  const partial = alias.subarray(1)
+  const shared = new Uint8Array(new SharedArrayBuffer(8))
+  const fields = [volume, saved, {data: partial}, {data: shared}]
+  releaseBuffers(fields)
+  assert.equal(saved.data.byteLength, 0)
+  assert.equal(volume.meta.id, 'any-region')
+  assert.equal(shared.byteLength, 8)
+  assert.deepEqual([...partial], [2,3,4])
+  assert.doesNotThrow(() => releaseBuffers(fields))
+})
 
 const region = { fine: true, patches: [{ id: 'stone', center: [1, 2, 3], size: [3, 4, 5] }] }
 const settings = {

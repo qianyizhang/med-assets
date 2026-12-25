@@ -141,6 +141,18 @@ async function checkWorker(project, origin, expected, candidate) {
     .sort((a, b) => b.bytes - a.bytes)[0];
   const primary = index.assets.find(file => file.paths?.length > 1) ?? index.assets[0];
   const paths = [figure.url, mesh.url, model.url, evidence.url, receipt.url, address(largest), address(primary)];
+  if (recovery.guides) {
+    const response = await request('/guides');
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('location'), origin + '/guides/');
+    assert.equal((await request('/guides/private.png')).status, 404);
+    assert.equal((await request('/guides/', 'POST')).status, 405);
+    const routes = Object.keys(packed.routes).filter(url => url.startsWith('/guides/'));
+    assert.equal(routes.length, recovery.guides.files);
+    paths.push('/guides/index.html','/guides/inventory.json','/guides/release.json',
+      routes.find(url => url.endsWith('.js')), routes.find(url => url.startsWith('/guides/packs/')),
+      routes.find(url => url.startsWith('/guides/media/')));
+  }
   for (const url of paths) {
     const entry = packed.routes[url];
     assert.ok(entry, url);

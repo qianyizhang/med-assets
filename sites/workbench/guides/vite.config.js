@@ -16,15 +16,27 @@ const selection = JSON.parse(readFileSync(join(engine, '../regional/guided-studi
 if (fidelity !== selection.renderer) throw Error('Review regional renderer changes against the selected study before building.');
 
 export default defineConfig(({mode}) => ({
-  build: mode === "diagnostics" ? {} : {
+  resolve: mode === "portable" ? {alias: {"@guides/viewer": process.env.GUIDES_VIEWER}} : {},
+  base: mode === "portable" ? "./" : "/",
+  build: mode === "diagnostics" || mode === "portable" ? {} : {
     rollupOptions: { input: ['index.html', 'scanner/index.html'].map(
       name => fileURLToPath(new URL(name, import.meta.url))) },
   },
   define: {
+    'import.meta.env.GUIDES_STUDY': JSON.stringify(mode === 'portable' && process.env.GUIDES_CANDIDATE || ''),
     'import.meta.env.VITE_FIDELITY_RENDERER': JSON.stringify(fidelity),
     'import.meta.env.VITE_VOLUMETRIC_RENDERER': JSON.stringify(renderer),
   },
   plugins: [{
+    name: 'learner-limitations',
+    enforce: 'pre',
+    load(id) {
+      if (mode !== 'portable' || !process.env.GUIDES_CANDIDATE ||
+          id !== fileURLToPath(new URL('./known-issues.json', import.meta.url))) return
+      const issues = JSON.parse(readFileSync(id, 'utf8'))
+      return JSON.stringify(Object.fromEntries(Object.entries(issues).map(([key, {summary}]) => [key, {summary}])))
+    },
+  }, {
     name: 'workbench-bundle-receipt',
     generateBundle() {
       this.emitFile({type: 'asset', fileName: 'assets/volumetric-renderer.txt', source: renderer});

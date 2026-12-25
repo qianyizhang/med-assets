@@ -3,31 +3,6 @@
   {"contract":"DetailTissue","valid":false,"value":{"id":0,"name":"Bone","impedance":3.54,"attenuation":8.75,"scatter":0.78,"color":"#ebd7b6"}},
   {"contract":"AnatomicalDetail","valid":true,"value":{"id":"thigh","path":"mid/thigh.detail.bin","encoding":"labels-deflate","sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dims":[3,3,3],"origin":[0,0,0],"center":[1,2,3],"spacing":[0.2,0.2,0.2],"axes":[[1,0,0],[0,1,0],[0,0,1]],"tissues":[{"id":40,"name":"Bone","impedance":3.54,"attenuation":8.75,"scatter":0.78,"color":"#ebd7b6"}]}},
   {"contract":"AnatomicalDetail","valid":false,"value":{"id":"thigh","path":"mid/thigh.detail.bin","encoding":"unknown","sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dims":[3,3,3],"origin":[0,0,0],"center":[1,2,3],"spacing":[0.2,0.2,0.2],"axes":[[1,0,0],[0,1,0],[0,0,1]],"tissues":[{"id":40,"name":"Bone","impedance":3.54,"attenuation":8.75,"scatter":0.78,"color":"#ebd7b6"}]}},
-  {"contract": "TargetTissueOverlay", "valid": true, "value": {"sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "syntheticSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "clinicalSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "rubricSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
-  {"contract": "TargetTissueOverlay", "valid": false, "value": {"sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
-  {"contract":"StudyPlane","valid":true,"value":{"pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"windowMm":[100,0,70,-50]}},
-  {"contract":"StudyPlane","valid":false,"value":{"pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"windowMm":[1,2,3]}},
-  {"contract":"StudyDraft","valid":true,"value":{"image":{"path":"synthetic/four-chamber-1-stamped.png","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"acquired":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","title":"Draft","credit":"Source","source":"https://example.org/figure","limit":"Geometry only","cues":[{"title":"Radial plane","detail":"Center the intended radial cut through the cyst.","clinical":"Radial plane unverified","synthetic":[74,42,"M41 40 V37 H70 V40 M41 60 V63 H70 V60"]}]}},
-  {"contract":"StudyDraft","valid":false,"value":{"image":{"path":"synthetic/four-chamber-1-stamped.png","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"acquired":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","title":"Draft","credit":"Source","source":"https://example.org/figure","limit":"Geometry only","cues":[]}},
-  {"contract":"WorkedFrame","valid":true,"value":{"frame":0,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
-  {"contract":"WorkedFrame","valid":false,"value":{"frame":-1,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
-  {"contract":"WorkedStudy","valid":true,"value":{"chapter":"echo-normal/a4c-section","title":"Four chambers","entry":"candidate","task":"Find","unaided":"Before","aided":"After","negative":"Guard","limit":"Scope","original":{"frame":0,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"neighbors":[{"frame":1,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},{"frame":2,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},{"frame":3,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]}},
-  {"contract":"WorkedStudy","valid":false,"value":{"chapter":"echo-normal/a4c-section","title":"Four chambers","entry":"candidate","task":"Find","unaided":"Before","aided":"After","negative":"Guard","limit":"Scope","original":{"frame":0,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"neighbors":[{"frame":0,"phase":0.2,"scan":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","overlay":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]}},
-  {"contract":"StudyLayer","valid":true,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","origin":[0,0,0],"spacing":[1,1,1],"dims":[1,1,1],"payload":{"bytes":4,"sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"decodedSha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}},
-  {"contract":"StudyLayer","valid":false,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","origin":[0,0,0],"spacing":[1,1,1],"dims":[1,1,1],"payload":{"bytes":4,"sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"decodedSha256":"broken"}},
-  {"contract":"StudyView","valid":true,"value":{"original":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","reason":"Trial","entry":"original"}},
-  {"contract":"StudyView","valid":true,"value":{"original":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","reason":"Axial comparison","entry":"original","layer":"first-head"}},
-  {"contract":"StudyView","valid":true,"value":{"original":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","reason":"Both sides of the thyroid","entry":"original","layer":"strap"}},
-  {"contract":"StudyView","valid":false,"value":{"original":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","reason":"Unknown layer","entry":"original","layer":"unregistered"}},
-  {"contract":"StudyView","valid":false,"value":{"original":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","reason":"Trial","entry":"accepted"}},
-  {"contract":"StudyNodeContrast","valid":true,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","cortexPercent":30,"decodedSha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
-  {"contract":"StudyNodeContrast","valid":false,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","cortexPercent":0,"decodedSha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
-  {"contract":"StudyNodeContrast","valid":false,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","cortexPercent":100,"decodedSha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
-  {"contract":"StudyNodeContrast","valid":false,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","cortexPercent":50}},
-  {"contract":"StudyCycle","valid":true,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","origin":[0,0,0],"spacing":[1,1,1],"dims":[1,1,1],"payload":{"bytes":4,"sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"sweep":[{"pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"windowMm":[100,0,70,-50]},{"pose":{"contact":[1,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"windowMm":[100,0,70,-50]},{"pose":{"contact":[2,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"windowMm":[100,0,70,-50]}],"frames":4,"rateBpm":140,"indices":1,"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8}},
-  {"contract":"StudyCycle","valid":false,"value":{"sourceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","origin":[0,0,0],"spacing":[1,1,1],"dims":[1,1,1],"payload":{"bytes":4,"sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"sweep":[]}},
-  {"contract":"AcquisitionStudy","valid":true,"value":{"schemaVersion":1,"bundle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderer":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","views":{"test":{"original":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","reason":"Trial","entry":"original"}}}},
-  {"contract":"AcquisitionStudy","valid":false,"value":{"schemaVersion":1,"bundle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderer":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","views":{"test":{"original":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","reason":"Trial","entry":"original"}},"writeReviews":true}},
   {"contract":"VolumetricVector","valid":true,"value":[0.5,0,-10.25]},
   {"contract":"VolumetricVector","valid":false,"value":[true,0,-10.25]},
   {"contract":"VolumetricVector","valid":false,"value":[0,0]},
@@ -53,6 +28,10 @@
   {"contract":"VolumetricImage","valid":false,"value":{"path":"scan.png","sha256":"unknown"}},
   {"contract":"VolumetricFinding","valid":true,"value":{"cue":"Fluid returns","mismatch":"Further plane matching required.","next":"Repeat at the original seat.","axes":{"Plane":{"status":"withheld","note":"Acquire a matching plane."}}}},
   {"contract":"VolumetricFinding","valid":false,"value":{"cue":"Fluid returns","mismatch":"Further plane matching required.","next":"","axes":{"Plane":{"status":"withheld","note":"Acquire a matching plane."}}}},
+  {"contract":"GuidePreset","valid":true,"value":{"id":"test-view","regionId":"test","pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50]}},
+  {"contract":"GuidePreset","valid":false,"value":{"id":"test-view","regionId":"test","pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50],"registration":{"priorDisposition":"private"}}},
+  {"contract":"GuideStudy","valid":true,"value":{"schemaVersion":2,"renderer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","regions":[],"presets":[],"fidelity":3}},
+  {"contract":"GuideStudy","valid":false,"value":{"schemaVersion":2,"renderer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","regions":[],"presets":[],"fidelity":3,"exploratory":[]}},
   {"contract":"VolumetricPreset","valid":true,"value":{"id":"test-view","regionId":"test","title":"Test view","family":"abdomen","probe":"Linear","disposition":"candidate-partial","openCue":"Vessel wall","pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50],"purpose":"Trace the wall.","expected":["wall"],"registration":{}}},
   {"contract":"VolumetricPreset","valid":false,"value":{"id":"test-view","regionId":"","title":"Test view","family":"abdomen","probe":"Linear","disposition":"candidate-partial","openCue":"Vessel wall","pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50],"purpose":"Trace the wall.","expected":["wall"],"registration":{}}},
   {"contract":"LegacyVolumetricManifest","valid":false,"value":{"schemaVersion":2,"generatorRevision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","regions":[{"id":"test","title":"Test region","volumeStem":"base.usvol","dims":[1,1,1],"spacing":[1,1,1],"origin":[0,0,0],"cameraCenter":[0,0,0],"cameraDistance":110,"skinMeshes":["skin.mesh"],"displayMeshes":[{"path":"skin.mesh","role":"torso"}],"patches":[],"variants":[],"payloads":{"base.usvol.bin":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4},"base.usvol.json":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4},"skin.mesh":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4}},"orientation":{"up":[0,0,1],"front":[0,1,0]},"sweeps":[{"id":"test-view","kind":"fan","console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"target":1,"steps":[{"contact":[0,0,0],"width":[1,0,0],"beam":[0,0.99995,-0.01],"windowMm":[100,0,70,-50]},{"contact":[0,0,0],"width":[1,0,0],"beam":[0,1,0],"windowMm":[100,0,70,-50]},{"contact":[0,0,0],"width":[1,0,0],"beam":[0,0.99995,0.01],"windowMm":[100,0,70,-50]}]}]}],"presets":[{"id":"test-view","regionId":"test","title":"Test view","family":"abdomen","probe":"Linear","disposition":"candidate-partial","openCue":"Vessel wall","pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50],"purpose":"Trace the wall.","expected":["wall"],"registration":{}}]}},
@@ -71,10 +50,22 @@
   {"contract":"VolumetricManifest","valid":false,"value":{"schemaVersion":2,"generatorRevision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","regions":[{"id":"test","title":"Test region","volumeStem":"base.usvol","dims":[1,1,1],"spacing":[1,1,1],"origin":[0,0,0],"cameraCenter":[0,0,0],"cameraDistance":110,"skinMeshes":["skin.mesh"],"displayMeshes":[{"path":"skin.mesh","role":"torso"}],"patches":[],"variants":[],"payloads":{"base.usvol.bin":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4},"base.usvol.json":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4},"skin.mesh":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4}},"sweeps":[{"id":"test-view","kind":"fan","console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"target":1,"steps":[{"contact":[0,0,0],"width":[1,0,0],"beam":[0,0.99995,-0.01],"windowMm":[100,0,70,-50]},{"contact":[0,0,0],"width":[1,0,0],"beam":[0,1,0],"windowMm":[100,0,70,-50]},{"contact":[0,0,0],"width":[1,0,0],"beam":[0,0.99995,0.01],"windowMm":[100,0,70,-50]}]}]}],"presets":[{"id":"test-view","regionId":"test","title":"Test view","family":"abdomen","probe":"Linear","disposition":"candidate-partial","openCue":"Vessel wall","pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50],"purpose":"Trace the wall.","expected":["wall"],"registration":{}}]}},
   {"contract":"VolumetricManifest","valid":false,"value":{"schemaVersion":2,"generatorRevision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","regions":[{"id":"test","title":"Test region","volumeStem":"base.usvol","dims":[1,1,1],"spacing":[1,1,1],"origin":[0,0,0],"cameraCenter":[0,0,0],"cameraDistance":110,"skinMeshes":["skin.mesh"],"displayMeshes":[{"path":"skin.mesh","role":"torso"}],"patches":[],"variants":[],"payloads":{"base.usvol.bin":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4},"base.usvol.json":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4},"skin.mesh":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":4}},"orientation":{"up":[0,0,1],"front":[0,1,0]}}],"presets":[{"id":"test-view","regionId":"test","title":"Test view","family":"abdomen","probe":"Linear","disposition":"candidate-partial","openCue":"Vessel wall","pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50],"purpose":"Trace the wall.","expected":["wall"],"registration":{}}]}},
   {"contract":"VolumetricManifest","valid":false,"value":{"schemaVersion":1,"regions":[]}},
-  {"contract":"VolumetricSaved","valid":true,"value":{"iteration":"volumetric-a","identity":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
-  {"contract":"VolumetricSaved","valid":false,"value":{"iteration":"volumetric-a","identity":"bad"}},
-  {"contract":"VolumetricReceipt","valid":true,"value":{"bundle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","anatomy":{},"settings":{"pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50]},"referenceBinding":{"primary":{"kind":"missing"}},"rubricVersion":null}},
-  {"contract":"VolumetricReceipt","valid":false,"value":{"bundle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderer":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","anatomy":{},"settings":{"pose":{"contact":[0,0,0],"beam":[0,1,0],"width":[1,0,0],"valid":true,"fieldWidthMm":40,"fieldDepthMm":80},"console":{"frequency":12,"gain":-0.5,"dynamicRange":47,"tgc":11.52,"speckleMix":0.86,"elevation":6.4,"mode":0},"seed":8,"windowMm":[100,0,70,-50]},"referenceBinding":{"primary":{"kind":"missing"}},"rubricVersion":0}},
+  {"contract":"Digest","valid":false,"value":"sha256:91ef"},
+  {"contract":"Digest","valid":true,"value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  {"contract":"ViewId","valid":true,"value":"gallbladder-long"},
+  {"contract":"ViewId","valid":false,"value":"INVALID VALUE!"},
+  {"contract":"Finding","valid":true,"value":{"status":"pass","note":"gallbladder-long"}},
+  {"contract":"Finding","valid":false,"value":{"note":"gallbladder-long"}},
+  {"contract":"WorkbenchSession","valid":true,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":false,"volumetric":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"qualification","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":false,"volumetric":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":true,"volumetric":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":{},"family":null,"writable":false,"volumetric":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":"breast","writable":false,"volumetric":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":false,"volumetric":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","acquisitionStudy":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}},
+  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":false,"volumetric":"invalid"}},
+  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":false}},
+  {"contract":"TargetTissueOverlay","valid":true,"value":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","syntheticSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","clinicalSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","rubricSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
+  {"contract":"TargetTissueOverlay","valid":false,"value":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
   {"contract":"ProtocolView","valid":true,"value":{"id":"view","title":"View","family":"test","probe":"Linear","representative":"visit/chapter","governs":["visit/chapter"],"landmarks":[],"reference":null}},
   {"contract":"ProtocolView","valid":true,"value":{"id":"view","title":"View","family":"test","probe":"Linear","representative":"visit/chapter","governs":["visit/chapter","visit/other"],"landmarks":[],"reference":null,"aliases":["visit--other"]}},
   {"contract":"ProtocolView","valid":false,"value":{"id":"view","title":"View","family":"test","probe":"Linear","representative":"visit/chapter","governs":["visit/chapter","visit/other"],"landmarks":[],"reference":null,"aliases":[]}},
@@ -85,675 +76,61 @@
   {"contract":"ReviewScores","valid":true,"value":[1.0,null,2,4]},
   {"contract":"ReviewScores","valid":false,"value":[true,null,2,4]},
   {"contract":"ReviewScores","valid":false,"value":[0,1,2,3,4]},
-  {"contract":"Digest","valid":false,"value":"sha256:91ef"},
   {"contract":"ChartContract","valid":true,"value":{"sourceViews":["head","abdomen","femur"],"pass":"Use three qualified planes."}},
   {"contract":"ChartContract","valid":false,"value":{"sourceViews":["head","abdomen"],"pass":"Use three qualified planes."}},
-  {"contract":"RubricOutcome","valid":true,"value":{"archetype":"composite-chart","chapter":"visit/chart","checks":{"calculation":{"status":"withheld","note":"AC is unavailable."}}}},
-  {"contract":"RubricOutcome","valid":false,"value":{"archetype":"duplex-doppler-mmode","chapter":"visit/duplex","checks":{"gate":{"status":"unassessable","note":""}}}},
-  {
-    "contract": "SweepCatalogue",
-    "valid": true,
-    "value": [
-      {
-        "id": "gallbladder",
-        "title": "Gallbladder sweep",
-        "assetRoot": "./",
-        "keyframes": [
-          {
-            "frame": 12,
-            "label": "Long axis",
-            "referenceId": "gallbladder-12"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "contract": "SweepCatalogue",
-    "valid": false,
-    "value": [
-      {
-        "id": "gallbladder",
-        "title": "Gallbladder sweep",
-        "assetRoot": "../",
-        "keyframes": [
-          {
-            "frame": 12,
-            "label": "Long axis",
-            "referenceId": "gallbladder-12"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "contract": "SweepComparison",
-    "valid": true,
-    "value": {
-      "version": 1,
-      "beforeLabel": "Previous",
-      "afterLabel": "Candidate",
-      "rows": {
-        "gallbladder/12": {
-          "referenceId": "gallbladder-12",
-          "before": "comparison/control/before/gallbladder-12.webp",
-          "after": "comparison/control/after/gallbladder-12.webp",
-          "reference": "comparison/control/reference/gallbladder-12.webp",
-          "changed": false
-        }
-      }
-    }
-  },
-  {
-    "contract": "SweepComparison",
-    "valid": false,
-    "value": {
-      "version": 1,
-      "beforeLabel": "Previous",
-      "afterLabel": "Candidate",
-      "rows": {
-        "gallbladder/12": {
-          "referenceId": "gallbladder-12",
-          "before": "comparison/control/before/gallbladder-12.webp",
-          "after": "comparison/control/after/gallbladder-12.webp",
-          "reference": "https://example.org/scan.webp",
-          "changed": false
-        }
-      }
-    }
-  },
-  {"contract":"Digest","valid":true,"value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
-  {"contract":"ViewId","valid":true,"value":"gallbladder-long"},
-  {"contract":"ViewId","valid":false,"value":"INVALID VALUE!"},
   {"contract":"Quality","valid":true,"value":"strong"},
   {"contract":"Quality","valid":false,"value":"INVALID VALUE!"},
   {"contract":"Score","valid":true,"value":0},
   {"contract":"Score","valid":false,"value":"invalid-type"},
   {"contract":"Archetype","valid":true,"value":"grayscale-bmode"},
   {"contract":"Archetype","valid":false,"value":"INVALID VALUE!"},
-  {"contract":"Finding","valid":true,"value":{"status":"pass","note":"gallbladder-long"}},
-  {"contract":"Finding","valid":false,"value":{"note":"gallbladder-long"}},
-  {"contract":"Hold","valid":true,"value":{"reason":"Saved landmark is outside the field."}},
-  {"contract":"Hold","valid":false,"value":{}},
   {"contract":"ProvingChecks","valid":true,"value":{"unlabeledTask":"gallbladder-long","aidedTask":"gallbladder-long","negativeControl":"gallbladder-long"}},
   {"contract":"ProvingChecks","valid":false,"value":{"aidedTask":"gallbladder-long","negativeControl":"gallbladder-long"}},
   {"contract":"Rubric","valid":true,"value":{"archetype":"grayscale-bmode","clinicalQuestion":"gallbladder-long","planeAndFraming":"gallbladder-long","echogenicity":"gallbladder-long","acousticCues":"gallbladder-long","family":"gallbladder-long","probe":"Curved","representative":"gallbladder/long-axis","status":"active","anatomy":{"landmarks":[],"owners":[],"qualificationFocus":"gallbladder-long"},"reference":{"currentScope":"gallbladder-long","referenceQuality":"strong","sourceKey":"gallbladder-long","strongTarget":"gallbladder-long","upgradeRequired":false}}},
   {"contract":"Rubric","valid":false,"value":{"clinicalQuestion":"gallbladder-long","planeAndFraming":"gallbladder-long","echogenicity":"gallbladder-long","acousticCues":"gallbladder-long","family":"gallbladder-long","probe":"Curved","representative":"gallbladder/long-axis","status":"active","anatomy":{"landmarks":[],"owners":[],"qualificationFocus":"gallbladder-long"},"reference":{"currentScope":"gallbladder-long","referenceQuality":"strong","sourceKey":"gallbladder-long","strongTarget":"gallbladder-long","upgradeRequired":false}}},
-  {"contract":"RubricBook","valid":true,"value":{"version":1,"views":{}}},
-  {"contract":"RubricBook","valid":false,"value":{"views":{}}},
   {"contract":"Reference","valid":true,"value":{"title":"Gallbladder long axis","limits":"gallbladder-long"}},
   {"contract":"Reference","valid":false,"value":{"limits":"gallbladder-long"}},
   {"contract":"ClinicalCompanion","valid":true,"value":{"id":"gallbladder-long","role":"gallbladder-long","reference":{"title":"Gallbladder long axis","limits":"gallbladder-long"}}},
   {"contract":"ClinicalCompanion","valid":false,"value":{"role":"gallbladder-long","reference":{"title":"Gallbladder long axis","limits":"gallbladder-long"}}},
   {"contract":"Exemption","valid":true,"value":{"status":"gallbladder-long","supported":"gallbladder-long","gap":"gallbladder-long","reason":"Saved landmark is outside the field.","scope":"gallbladder-long","closeWith":"gallbladder-long"}},
   {"contract":"Exemption","valid":false,"value":{"supported":"gallbladder-long","gap":"gallbladder-long","reason":"Saved landmark is outside the field.","scope":"gallbladder-long","closeWith":"gallbladder-long"}},
-  {"contract":"ExemptionBook","valid":true,"value":{"version":1,"baselineSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","owner":"Anatomy review","status":"gallbladder-long","acousticAuthority":"gallbladder-long","spatialAuthority":"gallbladder-long","views":[]}},
-  {"contract":"ExemptionBook","valid":false,"value":{"baselineSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","owner":"Anatomy review","status":"gallbladder-long","acousticAuthority":"gallbladder-long","spatialAuthority":"gallbladder-long","views":[]}},
+  {"contract":"HistoricalException","valid":true,"value":{"viewId":"fixture","gate":"fixture","status":"fixture","category":"fixture","reason":"fixture","permittedScope":"fixture","owner":"fixture","graduationCondition":"fixture","evidencePath":"fixture","evidenceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
+  {"contract":"HistoricalException","valid":false,"value":{"viewId":"fixture","gate":"fixture","status":"fixture","category":"fixture","reason":"fixture","owner":"fixture","graduationCondition":"fixture","evidencePath":"fixture","evidenceSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
   {"contract":"Target","valid":true,"value":{"id":"gallbladder-long","title":"Gallbladder long axis","visualCheck":"gallbladder-long","checklist":["gallbladder-long"],"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","file":"gallbladder-long","width":1,"height":1}},
   {"contract":"Target","valid":false,"value":{"title":"Gallbladder long axis","visualCheck":"gallbladder-long","checklist":["gallbladder-long"],"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","file":"gallbladder-long","width":1,"height":1}},
-  {"contract":"GeneratedTarget","valid":true,"value":{"id":"gallbladder-long","viewId":"gallbladder-long","title":"Gallbladder long axis","visualCheck":"gallbladder-long","checklist":["gallbladder-long"],"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","file":"gallbladder-long","width":1,"height":1,"rawSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","prompt":"gallbladder-long","attempt":1,"exemptedCue":"gallbladder-long","probe":"Curved","conditioningSources":[{"role":"gallbladder-long","path":"sweeps/gallbladder/media/frame.webp","source":"gallbladder-long","sourceKey":"gallbladder-long","url":"https://example.org/guideline","license":"gallbladder-long","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}},
-  {"contract":"GeneratedTarget","valid":false,"value":{"viewId":"gallbladder-long","title":"Gallbladder long axis","visualCheck":"gallbladder-long","checklist":["gallbladder-long"],"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","file":"gallbladder-long","width":1,"height":1,"rawSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","prompt":"gallbladder-long","attempt":1,"exemptedCue":"gallbladder-long","probe":"Curved","conditioningSources":[{"role":"gallbladder-long","path":"sweeps/gallbladder/media/frame.webp","source":"gallbladder-long","sourceKey":"gallbladder-long","url":"https://example.org/guideline","license":"gallbladder-long","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}},
-  {"contract":"GeneratedTargetManifest","valid":true,"value":{"version":1,"provider":"gallbladder-long","generator":"gallbladder-long","reportedModelVersion":"gallbladder-long","badge":"gallbladder-long","banner":"gallbladder-long","stamp":"gallbladder-long","rubricSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","targets":[{"id":"gallbladder-long","viewId":"gallbladder-long","title":"Gallbladder long axis","visualCheck":"gallbladder-long","checklist":["gallbladder-long"],"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","file":"gallbladder-long","width":1,"height":1,"rawSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","prompt":"gallbladder-long","attempt":1,"exemptedCue":"gallbladder-long","probe":"Curved","conditioningSources":[{"role":"gallbladder-long","path":"sweeps/gallbladder/media/frame.webp","source":"gallbladder-long","sourceKey":"gallbladder-long","url":"https://example.org/guideline","license":"gallbladder-long","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}]}},
-  {"contract":"GeneratedTargetManifest","valid":false,"value":{"provider":"gallbladder-long","generator":"gallbladder-long","reportedModelVersion":"gallbladder-long","badge":"gallbladder-long","banner":"gallbladder-long","stamp":"gallbladder-long","rubricSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","targets":[{"id":"gallbladder-long","viewId":"gallbladder-long","title":"Gallbladder long axis","visualCheck":"gallbladder-long","checklist":["gallbladder-long"],"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","file":"gallbladder-long","width":1,"height":1,"rawSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","prompt":"gallbladder-long","attempt":1,"exemptedCue":"gallbladder-long","probe":"Curved","conditioningSources":[{"role":"gallbladder-long","path":"sweeps/gallbladder/media/frame.webp","source":"gallbladder-long","sourceKey":"gallbladder-long","url":"https://example.org/guideline","license":"gallbladder-long","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}]}},
-  {"contract":"Media","valid":true,"value":{"path":"sweeps/gallbladder/media/frame.webp","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","pixels":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","width":1,"height":1}},
-  {"contract":"Media","valid":false,"value":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","pixels":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","width":1,"height":1}},
-  {"contract":"Rating","valid":true,"value":{"capture":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","scores":[1,null,2,4],"notes":"gallbladder-long","tags":[],"referenceQuality":"strong"}},
-  {"contract":"Rating","valid":false,"value":{"scores":[1,null,2,4],"notes":"gallbladder-long","tags":[],"referenceQuality":"strong"}},
-  {"contract":"Capture","valid":true,"value":{"identity":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","backend":"gallbladder-long","receipt":"gallbladder-long","receiptSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","modes":{},"reviews":{"human":{"capture":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","scores":[1,null,2,4],"notes":"gallbladder-long","tags":[],"referenceQuality":"strong"},"agent":{"capture":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","scores":[1,null,2,4],"notes":"gallbladder-long","tags":[],"referenceQuality":"strong"}}}},
-  {"contract":"Capture","valid":false,"value":{"backend":"gallbladder-long","receipt":"gallbladder-long","receiptSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","modes":{},"reviews":{"human":{"capture":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","scores":[1,null,2,4],"notes":"gallbladder-long","tags":[],"referenceQuality":"strong"},"agent":{"capture":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","scores":[1,null,2,4],"notes":"gallbladder-long","tags":[],"referenceQuality":"strong"}}}},
-  {"contract":"BoardCard","valid":true,"value":{"id":"gallbladder-long","title":"Gallbladder long axis","frame":0,"hold":{"reason":"Saved landmark is outside the field."},"reference":{"title":"Gallbladder long axis","limits":"gallbladder-long"},"iterations":{}}},
-  {"contract":"BoardCard","valid":false,"value":{"title":"Gallbladder long axis","frame":0,"hold":{"reason":"Saved landmark is outside the field."},"reference":{"title":"Gallbladder long axis","limits":"gallbladder-long"},"iterations":{}}},
-  {"contract":"Player","valid":true,"value":{"build":"gallbladder-long","manifest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","revision":"gallbladder-long"}},
-  {"contract":"Player","valid":false,"value":{"manifest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","revision":"gallbladder-long"}},
-  {"contract":"ReferencePilot","valid":true,"value":{"status":"gallbladder-long","owner":"Anatomy review","badge":"gallbladder-long","acousticAuthority":"gallbladder-long","spatialAuthority":"gallbladder-long"}},
-  {"contract":"ReferencePilot","valid":false,"value":{"owner":"Anatomy review","badge":"gallbladder-long","acousticAuthority":"gallbladder-long","spatialAuthority":"gallbladder-long"}},
-  {"contract":"Board","valid":true,"value":{"schemaVersion":1,"player":{"build":"gallbladder-long","manifest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","revision":"gallbladder-long"},"cards":[]}},
-  {"contract":"Board","valid":false,"value":{"player":{"build":"gallbladder-long","manifest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","revision":"gallbladder-long"},"cards":[]}},
   {"contract":"Guideline","valid":true,"value":{"label":"Gallbladder","url":"https://example.org/guideline"}},
   {"contract":"Guideline","valid":false,"value":{"url":"https://example.org/guideline"}},
-  {"contract":"SweepKeyframe","valid":true,"value":{"frame":0,"label":"Gallbladder","referenceId":"gallbladder-12"}},
-  {"contract":"SweepKeyframe","valid":false,"value":{"label":"Gallbladder","referenceId":"gallbladder-12"}},
-  {"contract":"Sweep","valid":true,"value":{"id":"gallbladder-long","title":"Gallbladder long axis","assetRoot":"sweeps/gallbladder/","keyframes":[]}},
-  {"contract":"Sweep","valid":false,"value":{"title":"Gallbladder long axis","assetRoot":"sweeps/gallbladder/","keyframes":[]}},
-  {"contract":"SweepReference","valid":true,"value":{}},
-  {"contract":"SweepReference","valid":false,"value":[]},
-  {"contract":"SweepReferences","valid":true,"value":{}},
-  {"contract":"SweepReferences","valid":false,"value":[]},
-  {"contract":"SweepComparisonRow","valid":true,"value":{"referenceId":"gallbladder-12","before":"gallbladder-long","after":"gallbladder-long","reference":"gallbladder-long","changed":false}},
-  {"contract":"SweepComparisonRow","valid":false,"value":{"before":"gallbladder-long","after":"gallbladder-long","reference":"gallbladder-long","changed":false}},
-  {"contract":"WorkbenchSession","valid":true,"value":{"mode":"standalone","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":false}},
-  {"contract":"WorkbenchSession","valid":false,"value":{"mode":"staged","player":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sandbox":null,"family":null,"writable":false}},
-  {"contract":"WorkbenchPose","valid":true,"value":{"contact":["0","12","0"],"beam":["0","-1","0"],"width":["1","0","0"]}},
-  {"contract":"WorkbenchPose","valid":false,"value":{"beam":["0","-1","0"],"width":["1","0","0"]}},
-  {"contract":"WorkbenchSubstitution","valid":true,"value":{"binding":"anatomy:s1233:gallbladder@r01:surface","frame":0,"observation":"The gallbladder wall is visible."}},
-  {"contract":"WorkbenchSubstitution","valid":false,"value":{"frame":0,"observation":"The gallbladder wall is visible."}},
-  {"contract":"WorkbenchMeshUse","valid":true,"value":{"key":"sweep/axilla//torso/1","sweep":"axilla","part":"torso","binding":"anatomy:s1127:skin@r01:torso","geometry":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/1.5/axilla-arm-abduction-r01","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","mesh":"scenes/torso.mesh","stage":null,"label":"Patient exterior","title":"Axilla","batch":null,"frames":[12],"task":"Trace the anterior skin.","witness":null,"scores":{},"scaleMm":"1.5","anatomyPose":"axilla-arm-abduction-r01","pose":{"contact":["0","12","0"],"beam":["0","-1","0"],"width":["1","0","0"]},"substitutions":[],"acquisition":"index.html?sweep=axilla&frame=12"}},
-  {"contract":"WorkbenchMeshUse","valid":false,"value":{"key":"sweep/axilla//torso/1","sweep":"axilla","part":"torso","binding":"anatomy:s1127:skin@r01:torso","geometry":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/1.5/axilla-arm-abduction-r01","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","mesh":"scenes/torso.mesh","stage":null,"label":"Patient exterior","title":"Axilla","batch":null,"frames":[12],"task":"Trace the anterior skin.","witness":null,"scores":{},"scaleMm":"1.5","anatomyPose":["invalid"],"pose":{"contact":["0","12","0"],"beam":["0","-1","0"],"width":["1","0","0"]},"substitutions":[],"acquisition":"index.html?sweep=axilla&frame=12"}},
-  {"contract":"WorkbenchAssetUse","valid":true,"value":{"title":"Gallbladder long axis","part":"gallbladder","acquisition":"index.html?sweep=gallbladder&frame=12"}},
-  {"contract":"WorkbenchAssetUse","valid":false,"value":{"part":"gallbladder","acquisition":"index.html?sweep=gallbladder&frame=12"}},
-  {"contract":"WorkbenchAsset","valid":true,"value":{"id":"gallbladder-long","owner":"Anatomy review","revision":"gallbladder-long","export":"gallbladder-long","path":"sweeps/gallbladder/media/frame.webp","recipe":"gallbladder-long","uses":[]}},
-  {"contract":"WorkbenchAsset","valid":false,"value":{"owner":"Anatomy review","revision":"gallbladder-long","export":"gallbladder-long","path":"sweeps/gallbladder/media/frame.webp","recipe":"gallbladder-long","uses":[]}},
-  {"contract":"WorkbenchCoverageScope","valid":true,"value":{"surface":"gallbladder-long","wave":"gallbladder-long","unit":"chapters","total":0,"gaps":0}},
-  {"contract":"WorkbenchCoverageScope","valid":false,"value":{"wave":"gallbladder-long","unit":"chapters","total":0,"gaps":0}},
-  {"contract":"WorkbenchCoveragePart","valid":true,"value":{"id":"gallbladder-long","state":"ready","reason":"Saved landmark is outside the field.","approval":{"by":"gallbladder-long","reason":"Saved landmark is outside the field."}}},
-  {"contract":"WorkbenchCoveragePart","valid":false,"value":{"id":"gallbladder-long","state":"unsupported","reason":"Saved landmark is outside the field.","approval":{"by":"gallbladder-long","reason":"Saved landmark is outside the field."}}},
-  {"contract":"WorkbenchCoverageSweep","valid":true,"value":{"id":"gallbladder-long","title":"Gallbladder long axis","state":"ready","parts":[]}},
-  {"contract":"WorkbenchCoverageSweep","valid":false,"value":{"id":"gallbladder-long","title":"Gallbladder long axis","state":"exception","parts":[]}},
-  {"contract":"WorkbenchWorkedRoute","valid":true,"value":{"visit":"gallbladder-long","chapter":"gallbladder-long","acquisition":"index.html?sweep=gallbladder&frame=12","held":false}},
-  {"contract":"WorkbenchWorkedRoute","valid":false,"value":{"chapter":"gallbladder-long","acquisition":"index.html?sweep=gallbladder&frame=12","held":false}},
-  {"contract":"WorkbenchCoverage","valid":true,"value":{"wave":"gallbladder-long","scopes":[],"sweeps":[],"worked":[]}},
-  {"contract":"WorkbenchCoverage","valid":false,"value":{"scopes":[],"sweeps":[],"worked":[]}},
-  {"contract":"WorkbenchInventory","valid":true,"value":{"version":1,"uses":[{"key":"sweep/axilla//torso/1","sweep":"axilla","part":"torso","binding":"anatomy:s1127:skin@r01:torso","geometry":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/1.5/axilla-arm-abduction-r01","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","mesh":"scenes/torso.mesh","stage":null,"label":"Patient exterior","title":"Axilla","batch":null,"frames":[12],"task":"Trace the anterior skin.","witness":null,"scores":{},"scaleMm":"1.5","anatomyPose":"axilla-arm-abduction-r01","pose":{"contact":["0","12","0"],"beam":["0","-1","0"],"width":["1","0","0"]},"substitutions":[],"acquisition":"index.html?sweep=axilla&frame=12"}],"assets":[],"coverage":null}},
-  {"contract":"WorkbenchInventory","valid":false,"value":{"version":2,"uses":[{"key":"sweep/axilla//torso/1","sweep":"axilla","part":"torso","binding":"anatomy:s1127:skin@r01:torso","geometry":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/1.5/axilla-arm-abduction-r01","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","mesh":"scenes/torso.mesh","stage":null,"label":"Patient exterior","title":"Axilla","batch":null,"frames":[12],"task":"Trace the anterior skin.","witness":null,"scores":{},"scaleMm":"1.5","anatomyPose":"axilla-arm-abduction-r01","pose":{"contact":["0","12","0"],"beam":["0","-1","0"],"width":["1","0","0"]},"substitutions":[],"acquisition":"index.html?sweep=axilla&frame=12"}],"assets":[],"coverage":null}},
-  {"contract":"WorkbenchCheckpoint","valid":true,"value":{"revision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
-  {"contract":"WorkbenchCheckpoint","valid":false,"value":{"revision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sha256":"abc"}},
-  {"contract":"WorkbenchClips","valid":true,"value":{"mode":"sandbox","files":["gallbladder.mp4","gallbladder.webp"]}},
-  {"contract":"WorkbenchClips","valid":false,"value":{"mode":"primary","files":["gallbladder.mp4","gallbladder.webp"]}},
-  {"contract": "ScopedTag", "value": "campaign:wave3", "valid": true},
-  {"contract": "ScopedTag", "value": "wave3", "valid": false},
-  {"contract": "ScopedTag", "value": "campaign:wave:3", "valid": false},
-  {"contract": "CueMark", "valid": true, "value": [74, 42, "M41 40 V37 H70 V40 M41 60 V63 H70 V60"]},
-  {"contract": "CueMark", "valid": false, "value": [0]},
-  {
-    "contract": "ReferenceCue",
-    "valid": true,
-    "value": {
-      "title": "Radial plane",
-      "detail": "Center the intended radial cut through the cyst.",
-      "clinical": "Radial plane unverified",
-      "synthetic": [74, 42, "M41 40 V37 H70 V40 M41 60 V63 H70 V60"]
-    }
-  },
-  {"contract": "ReferenceCue", "valid": false, "value": []},
-  {
-    "contract": "SyntheticBinding",
-    "valid": true,
-    "value": {
-      "sourceId": "cyst-radial",
-      "cuePins": {
-        "clinicalSha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c",
-        "syntheticSha256": "db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"
-      },
-      "cues": [
-        {
-          "title": "Radial plane",
-          "detail": "Center the intended radial cut through the cyst.",
-          "clinical": "Radial plane unverified",
-          "synthetic": [74, 42, "M41 40 V37 H70 V40 M41 60 V63 H70 V60"]
-        },
-        {
-          "title": "Wall & lumen",
-          "detail": "Look for thin walls around a dark lumen.",
-          "clinical": [32, 46, "M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"],
-          "synthetic": [40, 49, "M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]
-        },
-        {
-          "title": "Long and AP extents",
-          "detail": "Find both directions through the center. The modeled proportion is about 12:8.",
-          "clinical": "Matched dimensions unverified",
-          "synthetic": [76, 53, "M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]
-        },
-        {
-          "title": "Distal enhancement",
-          "detail": "Compare the brighter band below the cyst with tissue beside it.",
-          "clinical": [65, 67, "M39 61 V59 H60 V61 M39 74 V76 H60 V74"],
-          "synthetic": [69, 71, "M47 62 V60 H64 V62 M47 73 V76 H64 V73"]
-        }
-      ]
-    }
-  },
-  {"contract": "SyntheticBinding", "valid": false, "value": []},
-  {
-    "contract": "AuthoredReferenceBinding",
-    "valid": true,
-    "value": {
-      "primaryClinical": "ubm-006a-wave2:breast-cyst-radial",
-      "quality": "partial",
-      "limits": "Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.",
-      "presentation": "synthetic-first",
-      "clinicalCovers": "Cyst wall, anechoic fluid and localized posterior enhancement beside the nipple.",
-      "missing": "Documented left radial acquisition through the center and long/AP endpoint geometry.",
-      "reason": "Ferré Fig. 3b depicts a right retroareolar cyst. The two clock-face images do not establish an orthogonal pair.",
-      "gradingRule": "After approval, use the radial companion for intended plane and endpoint layout. Keep real echoes as the acoustic comparison. The learner owns saved 12 mm and 8 mm calipers.",
-      "closeWith": "Matched acquired radial/antiradial pair with plane, side, common cyst center and visible boundaries.",
-      "clinicalCompanions": [
-        {
-          "sourceId": "ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti",
-          "role": "Same published lesion in a second clock-face image. Compare cyst wall and enhancement."
-        }
-      ],
-      "synthetic": {
-        "sourceId": "cyst-radial",
-        "cuePins": {
-          "clinicalSha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c",
-          "syntheticSha256": "db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"
-        },
-        "cues": [
-          {
-            "title": "Radial plane",
-            "detail": "Center the intended radial cut through the cyst.",
-            "clinical": "Radial plane unverified",
-            "synthetic": [74, 42, "M41 40 V37 H70 V40 M41 60 V63 H70 V60"]
-          },
-          {
-            "title": "Wall & lumen",
-            "detail": "Look for thin walls around a dark lumen.",
-            "clinical": [32, 46, "M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"],
-            "synthetic": [40, 49, "M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]
-          },
-          {
-            "title": "Long and AP extents",
-            "detail": "Find both directions through the center. The modeled proportion is about 12:8.",
-            "clinical": "Matched dimensions unverified",
-            "synthetic": [76, 53, "M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]
-          },
-          {
-            "title": "Distal enhancement",
-            "detail": "Compare the brighter band below the cyst with tissue beside it.",
-            "clinical": [65, 67, "M39 61 V59 H60 V61 M39 74 V76 H60 V74"],
-            "synthetic": [69, 71, "M47 62 V60 H64 V62 M47 73 V76 H64 V73"]
-          }
-        ]
-      }
-    }
-  },
-  {"contract": "AuthoredReferenceBinding", "valid": false, "value": []},
-  {
-    "contract": "ProtocolViewIndex",
-    "valid": true,
-    "value": {
-      "version": 1,
-      "families": ["breast"],
-      "viewOrder": ["breast-cyst-radial"],
-      "inventorySha256": "0000000000000000000000000000000000000000000000000000000000000000"
-    }
-  },
-  {"contract": "ProtocolViewIndex", "valid": false, "value": []},
-  {
-    "contract": "AuthoredRubric",
-    "valid": true,
-    "value": {
-      "acousticCues": "Enhancement begins behind the far wall and remains local; internal speckle must not simulate solid tissue.",
-      "anatomy": {
-        "landmarks": ["Anechoic interior", "thin wall", "posterior enhancement", "nipple relationship"],
-        "owners": ["models/breast_cyst_hra", "models/breast_ultrasound", "models/breast_worked_fat"],
-        "qualificationFocus": "Keep the cyst seated behind the papilla, within layered left breast tissue."
-      },
-      "archetype": "grayscale-bmode",
-      "clinicalQuestion": "Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?",
-      "echogenicity": "Bright wall interfaces around an anechoic center; distal tissue brighter than adjacent tissue at equal depth.",
-      "planeAndFraming": "Show long and AP chords through the center in the radial plane, not the orthogonal width.",
-      "reference": {
-        "currentScope": "Ferré Fig. 3b: right retroareolar cyst, thin wall, distal enhancement and nipple relationship. No proven radial acquisition, matched side or dimension.",
-        "referenceQuality": "partial",
-        "sourceKey": "ubm-006a-wave2:breast-cyst-radial",
-        "strongTarget": "Radial retroareolar section showing nipple, long cyst axis, thin wall and distal enhancement.",
-        "upgradeRequired": true
-      },
-      "version": 1
-    }
-  },
-  {"contract": "AuthoredRubric", "valid": false, "value": []},
-  {
-    "contract": "AuthoredView",
-    "valid": true,
-    "value": {
-      "id": "breast-cyst-radial",
-      "aliases": ["breast-retroareolar-cyst--breast-cyst-radial"],
-      "archetype": "direct-skin-bmode",
-      "mustExclude": ["Reject a false dimension through the nipple."],
-      "title": "Retroareolar cyst · radial",
-      "probe": "Linear",
-      "representative": "breast-retroareolar-cyst/breast-cyst-radial",
-      "governs": ["breast-retroareolar-cyst/breast-cyst-radial"],
-      "landmarks": ["Anechoic interior", "thin wall", "posterior enhancement", "nipple relationship"],
-      "reference": "control:breast-cyst-radial",
-      "status": "active",
-      "tags": ["cohort:proving"],
-      "caution": null,
-      "ask": "Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?",
-      "purpose": "Assess the palpable retroareolar lump along the duct axis. Check cyst wall and distal enhancement, and measure length and depth through the cyst center.",
-      "rubric": {
-        "acousticCues": "Enhancement begins behind the far wall and remains local; internal speckle must not simulate solid tissue.",
-        "anatomy": {
-          "landmarks": ["Anechoic interior", "thin wall", "posterior enhancement", "nipple relationship"],
-          "owners": ["models/breast_cyst_hra", "models/breast_ultrasound", "models/breast_worked_fat"],
-          "qualificationFocus": "Keep the cyst seated behind the papilla, within layered left breast tissue."
-        },
-        "archetype": "grayscale-bmode",
-        "clinicalQuestion": "Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?",
-        "echogenicity": "Bright wall interfaces around an anechoic center; distal tissue brighter than adjacent tissue at equal depth.",
-        "planeAndFraming": "Show long and AP chords through the center in the radial plane, not the orthogonal width.",
-        "reference": {
-          "currentScope": "Ferré Fig. 3b: right retroareolar cyst, thin wall, distal enhancement and nipple relationship. No proven radial acquisition, matched side or dimension.",
-          "referenceQuality": "partial",
-          "sourceKey": "ubm-006a-wave2:breast-cyst-radial",
-          "strongTarget": "Radial retroareolar section showing nipple, long cyst axis, thin wall and distal enhancement.",
-          "upgradeRequired": true
-        },
-        "version": 1
-      },
-      "references": {
-        "primaryClinical": "ubm-006a-wave2:breast-cyst-radial",
-        "quality": "partial",
-        "limits": "Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.",
-        "presentation": "synthetic-first",
-        "clinicalCovers": "Cyst wall, anechoic fluid and localized posterior enhancement beside the nipple.",
-        "missing": "Documented left radial acquisition through the center and long/AP endpoint geometry.",
-        "reason": "Ferré Fig. 3b depicts a right retroareolar cyst. The two clock-face images do not establish an orthogonal pair.",
-        "gradingRule": "After approval, use the radial companion for intended plane and endpoint layout. Keep real echoes as the acoustic comparison. The learner owns saved 12 mm and 8 mm calipers.",
-        "closeWith": "Matched acquired radial/antiradial pair with plane, side, common cyst center and visible boundaries.",
-        "clinicalCompanions": [
-          {
-            "sourceId": "ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti",
-            "role": "Same published lesion in a second clock-face image. Compare cyst wall and enhancement."
-          }
-        ],
-        "synthetic": {
-          "sourceId": "cyst-radial",
-          "cuePins": {
-            "clinicalSha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c",
-            "syntheticSha256": "db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"
-          },
-          "cues": [
-            {
-              "title": "Radial plane",
-              "detail": "Center the intended radial cut through the cyst.",
-              "clinical": "Radial plane unverified",
-              "synthetic": [74, 42, "M41 40 V37 H70 V40 M41 60 V63 H70 V60"]
-            },
-            {
-              "title": "Wall & lumen",
-              "detail": "Look for thin walls around a dark lumen.",
-              "clinical": [32, 46, "M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"],
-              "synthetic": [40, 49, "M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]
-            },
-            {
-              "title": "Long and AP extents",
-              "detail": "Find both directions through the center. The modeled proportion is about 12:8.",
-              "clinical": "Matched dimensions unverified",
-              "synthetic": [76, 53, "M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]
-            },
-            {
-              "title": "Distal enhancement",
-              "detail": "Compare the brighter band below the cyst with tissue beside it.",
-              "clinical": [65, 67, "M39 61 V59 H60 V61 M39 74 V76 H60 V74"],
-              "synthetic": [69, 71, "M47 62 V60 H64 V62 M47 73 V76 H64 V73"]
-            }
-          ]
-        }
-      }
-    }
-  },
-  {"contract": "AuthoredView", "valid": false, "value": []},
-  {
-    "contract": "ProtocolViewFamily",
-    "valid": true,
-    "value": {
-      "version": 1,
-      "family": "breast",
-      "guideline": {
-        "label": "ACR breast ultrasound",
-        "url": "https://gravitas.acr.org/PPTS/GetDocumentView?docId=124&releaseId=2"
-      },
-      "comparison": {
-        "title": "Enhancement behind fluid versus shadow behind the nipple",
-        "terms": "Radial follows a line from the nipple; antiradial crosses that line at right angles. Posterior enhancement means brighter echoes beyond a structure, compared with adjacent tissue at the same depth.",
-        "cases": ["breast-retroareolar-cyst/breast-cyst-anti", "breast-limited/breast-retro-limited-repeat"],
-        "reason": "For the cyst, first locate a bounded dark lumen; then compare the tissue immediately behind it with tissue at the same depth on either side. In the painful limited visit the changed approach shifts the nipple shadow but does not complete the examination. Visible adjacent fat is not a negative assessment of the obscured retroareolar tissue."
-      },
-      "views": [
-        {
-          "id": "breast-cyst-radial",
-          "archetype": "direct-skin-bmode",
-          "mustExclude": ["Reject a false dimension through the nipple."],
-          "title": "Retroareolar cyst · radial",
-          "probe": "Linear",
-          "representative": "breast-retroareolar-cyst/breast-cyst-radial",
-          "governs": ["breast-retroareolar-cyst/breast-cyst-radial"],
-          "landmarks": ["Anechoic interior", "thin wall", "posterior enhancement", "nipple relationship"],
-          "reference": "control:breast-cyst-radial",
-          "status": "active",
-          "tags": ["cohort:proving"],
-          "caution": null,
-          "ask": "Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?",
-          "purpose": "Assess the palpable retroareolar lump along the duct axis. Check cyst wall and distal enhancement, and measure length and depth through the cyst center.",
-          "rubric": {
-            "acousticCues": "Enhancement begins behind the far wall and remains local; internal speckle must not simulate solid tissue.",
-            "anatomy": {
-              "landmarks": ["Anechoic interior", "thin wall", "posterior enhancement", "nipple relationship"],
-              "owners": ["models/breast_cyst_hra", "models/breast_ultrasound", "models/breast_worked_fat"],
-              "qualificationFocus": "Keep the cyst seated behind the papilla, within layered left breast tissue."
-            },
-            "archetype": "grayscale-bmode",
-            "clinicalQuestion": "Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?",
-            "echogenicity": "Bright wall interfaces around an anechoic center; distal tissue brighter than adjacent tissue at equal depth.",
-            "planeAndFraming": "Show long and AP chords through the center in the radial plane, not the orthogonal width.",
-            "reference": {
-              "currentScope": "Ferré Fig. 3b: right retroareolar cyst, thin wall, distal enhancement and nipple relationship. No proven radial acquisition, matched side or dimension.",
-              "referenceQuality": "partial",
-              "sourceKey": "ubm-006a-wave2:breast-cyst-radial",
-              "strongTarget": "Radial retroareolar section showing nipple, long cyst axis, thin wall and distal enhancement.",
-              "upgradeRequired": true
-            },
-            "version": 1
-          },
-          "references": {
-            "primaryClinical": "ubm-006a-wave2:breast-cyst-radial",
-            "quality": "partial",
-            "limits": "Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.",
-            "presentation": "synthetic-first",
-            "clinicalCovers": "Cyst wall, anechoic fluid and localized posterior enhancement beside the nipple.",
-            "missing": "Documented left radial acquisition through the center and long/AP endpoint geometry.",
-            "reason": "Ferré Fig. 3b depicts a right retroareolar cyst. The two clock-face images do not establish an orthogonal pair.",
-            "gradingRule": "After approval, use the radial companion for intended plane and endpoint layout. Keep real echoes as the acoustic comparison. The learner owns saved 12 mm and 8 mm calipers.",
-            "closeWith": "Matched acquired radial/antiradial pair with plane, side, common cyst center and visible boundaries.",
-            "clinicalCompanions": [
-              {
-                "sourceId": "ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti",
-                "role": "Same published lesion in a second clock-face image. Compare cyst wall and enhancement."
-              }
-            ],
-            "synthetic": {
-              "sourceId": "cyst-radial",
-              "cuePins": {
-                "clinicalSha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c",
-                "syntheticSha256": "db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"
-              },
-              "cues": [
-                {
-                  "title": "Radial plane",
-                  "detail": "Center the intended radial cut through the cyst.",
-                  "clinical": "Radial plane unverified",
-                  "synthetic": [74, 42, "M41 40 V37 H70 V40 M41 60 V63 H70 V60"]
-                },
-                {
-                  "title": "Wall & lumen",
-                  "detail": "Look for thin walls around a dark lumen.",
-                  "clinical": [
-                    32,
-                    46,
-                    "M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"
-                  ],
-                  "synthetic": [40, 49, "M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]
-                },
-                {
-                  "title": "Long and AP extents",
-                  "detail": "Find both directions through the center. The modeled proportion is about 12:8.",
-                  "clinical": "Matched dimensions unverified",
-                  "synthetic": [76, 53, "M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]
-                },
-                {
-                  "title": "Distal enhancement",
-                  "detail": "Compare the brighter band below the cyst with tissue beside it.",
-                  "clinical": [65, 67, "M39 61 V59 H60 V61 M39 74 V76 H60 V74"],
-                  "synthetic": [69, 71, "M47 62 V60 H64 V62 M47 73 V76 H64 V73"]
-                }
-              ]
-            }
-          }
-        }
-      ]
-    }
-  },
-  {"contract": "ProtocolViewFamily", "valid": false, "value": []},
-  {
-    "contract": "ClinicalSource",
-    "valid": true,
-    "value": {
-      "credit": "Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle",
-      "doi": "10.3390/cancers9010001",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "limits": "Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.",
-      "notes": "Panel b only, at native scale. Compare the anechoic cyst beside the nipple, its thin wall and the brighter tissue distal to the far wall.",
-      "path": "records/campaigns/ultrasound-bmode-realism/references/ferre-2017-figure-3-retroareolar-simple-cyst.jpg",
-      "selection": {
-        "crop": [0, 594, 757, 1162],
-        "panel": "b",
-        "path": "ubm-006a-breast-wave2/references/breast-cyst-radial.png",
-        "sha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"
-      },
-      "sha256": "5cce3a146f6165691877c808b7ecfb63b7e56ebe639678b35fc943c76f58437f",
-      "sourceMedia": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5295772.1/cancers-09-00001-g003.jpg",
-      "tier": "real-open",
-      "title": "Right retroareolar simple cyst · Figure 3b",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
-      "kind": "clinical",
-      "blobSha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"
-    }
-  },
-  {"contract": "ClinicalSource", "valid": false, "value": []},
-  {
-    "contract": "SyntheticSource",
-    "valid": true,
-    "value": {
-      "kind": "synthetic",
-      "tier": "synthetic",
-      "blobSha256": "db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545",
-      "path": "ubm-006a-generated-targets/cyst-radial.png",
-      "provider": "OpenAI",
-      "badge": "Generated Target (OpenAI)",
-      "banner": "GENERATED TARGET (OPENAI) · NOT A PATIENT SCAN",
-      "title": "Radial long and AP",
-      "conditioningSources": [
-        {
-          "role": "simple cyst wall, dark interior and local enhancement",
-          "path": ".artifacts/ultrasound-bmode-board/ubm-006a-breast-wave2/references/breast-cyst-radial.png",
-          "source": "breast-cyst-radial",
-          "sourceKey": "ubm-006a-wave2:breast-cyst-radial",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
-          "license": "CC BY 4.0",
-          "sha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"
-        },
-        {
-          "role": "same published lesion morphology, no claim of orthogonality",
-          "path": ".artifacts/ultrasound-bmode-board/ubm-006a-breast-wave2/references/breast-retroareolar-cyst--breast-cyst-anti.png",
-          "source": "breast-retroareolar-cyst--breast-cyst-anti",
-          "sourceKey": "ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
-          "license": "CC BY 4.0",
-          "sha256": "1ed1296b3b4fa6f057a76085e3a857f8ab57fedcf7f00dac99576573646b2494"
-        }
-      ],
-      "checklist": [
-        "Flat linear-array field",
-        "Left simple cyst against the retroareolar context",
-        "Radial plane through the center",
-        "Long and AP extents in roughly 12:8 proportion",
-        "Smooth thin walls and anechoic lumen",
-        "Localized distal enhancement compared at equal depth"
-      ],
-      "prompt": "Create exactly one synthetic medical teaching target that looks like a native diagnostic B-mode ultrasound acquisition. The supplied inputs are real clinical acquisition references for texture, echo behavior and indicated cues. Use the case checklist for spatial layout. Invent a distinct synthetic acquisition; do not reproduce any reference’s lettering, segmentation, aliases, arrows, or measurements. Grayscale only. Preserve genuine scanner speckle, subtle depth attenuation, heterogeneous tissue textures and anatomically local acoustic effects. No logos, text, digits, scale annotations, labels, arrows, calipers, ruler, UI frame, white border, or watermark. Nothing outside the ultrasound field except black background and, where explicitly specified, a grayscale PW spectrum. Do not bake in a banner. Use an exact unsteered flat linear array footprint: flat horizontal contact edge at the top, two perfectly vertical parallel sides, and flat horizontal bottom. Rectangular clinical field, never a curved arc, widening fan, trapezoid or beveled corners. Use a black margin around the rectangular field.\nClinical image 1: simple cyst wall, dark interior and local enhancement.\nClinical image 2: same published lesion morphology, no claim of orthogonality.\nUse a single simple oval cyst in the retroareolar plane, just deep to and beside a superficial nipple shadow. This is the long-axis radial cut of the modeled left cyst: a 12 by 8 millimeter ratio, with the long axis along the duct orientation and the vertical AP dimension shorter. Position the lesion slightly right of center, with center depth about 17 millimeters in a 29 by 35 millimeter physical field. Localized brighter tissue just behind its floor should fade into same-depth surrounding tissue. Keep the lesion completely anechoic and its walls thin and gently specular. A close companion orthogonal image will show the same intended cyst, smaller width.\nRequired landmarks: Flat linear-array field; Left simple cyst against the retroareolar context; Radial plane through the center; Long and AP extents in roughly 12:8 proportion; Smooth thin walls and anechoic lumen; Localized distal enhancement compared at equal depth.\n Important: the horizontal black lumen must visibly be ONLY 1.5 times as wide as it is tall, for example 300 pixels wide by 200 pixels high, resembling a modestly oval egg, not a long flattened eye. Draw the thin far wall and then diffuse localized enhancement. Center the lesion at 56% of the field width and 47% of depth.",
-      "attempt": 2,
-      "visualCheck": "An elongated anechoic lumen with thin interfaces and localized enhancement. Endpoint proportions are illustrative; the companion is uncalibrated.",
-      "exemptedCue": "Documented left radial acquisition through the center and long/AP endpoint geometry.",
-      "rawSha256": "f9302b231c9fa9755cf1c032888fd907d6c6893ca8a301191c358606c9906d40",
-      "width": 1377,
-      "height": 1235,
-      "probe": "Linear"
-    }
-  },
-  {"contract": "SyntheticSource", "valid": false, "value": []},
-  {
-    "contract": "ReferenceCatalog",
-    "valid": true,
-    "value": {
-      "version": 1,
-      "sources": {
-        "ubm-006a-wave2:breast-cyst-radial": {
-          "credit": "Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle",
-          "doi": "10.3390/cancers9010001",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-          "limits": "Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.",
-          "notes": "Panel b only, at native scale. Compare the anechoic cyst beside the nipple, its thin wall and the brighter tissue distal to the far wall.",
-          "path": "records/campaigns/ultrasound-bmode-realism/references/ferre-2017-figure-3-retroareolar-simple-cyst.jpg",
-          "selection": {
-            "crop": [0, 594, 757, 1162],
-            "panel": "b",
-            "path": "ubm-006a-breast-wave2/references/breast-cyst-radial.png",
-            "sha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"
-          },
-          "sha256": "5cce3a146f6165691877c808b7ecfb63b7e56ebe639678b35fc943c76f58437f",
-          "sourceMedia": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5295772.1/cancers-09-00001-g003.jpg",
-          "tier": "real-open",
-          "title": "Right retroareolar simple cyst · Figure 3b",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
-          "kind": "clinical",
-          "blobSha256": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"
-        }
-      }
-    }
-  },
-  {"contract": "ReferenceCatalog", "valid": false, "value": []},
-  {"contract": "ReferenceBinding", "valid": true, "value": {"primary": {"kind": "missing"}}},
-  {
-    "contract": "ReferenceBinding",
-    "valid": false,
-    "value": {"primary": {"kind": "missing"}, "unexpected": true}
-  },
-  {
-    "contract": "LandmarkSource",
-    "valid": true,
-    "value": {"kind": "part", "parts": ["right-cortex"]}
-  },
-  {
-    "contract": "LandmarkSource",
-    "valid": false,
-    "value": {"kind": "part", "parts": ["right-cortex", "right-cortex"]}
-  },
-  {
-    "contract": "ChapterSources",
-    "valid": true,
-    "value": {
-      "replace": {"right-cortex": "left-cortex"},
-      "landmarks": {"Hilum": {"kind": "context", "parts": ["left-node"], "limit": "Contour only."}}
-    }
-  },
-  {
-    "contract": "ChapterSources",
-    "valid": false,
-    "value": {"replace": {"right-cortex": null}}
-  },
-  {"contract": "QualificationSave", "valid": true, "value": {"viewId": "fixture", "settings": {"pose": {"contact": [0, 0, 0], "beam": [0, 1, 0], "width": [1, 0, 0], "valid": true, "fieldWidthMm": 40, "fieldDepthMm": 80}, "console": {"frequency": 12, "gain": -0.5, "dynamicRange": 47, "tgc": 11.52, "speckleMix": 0.86, "elevation": 6.4, "mode": 0}, "seed": 8, "windowMm": [100, 0, 70, -50]}, "bundle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "renderer": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "image": "AA==", "previous": null, "binding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
-  {"contract": "QualificationSave", "valid": false, "value": {"viewId": "fixture", "settings": {"pose": {"contact": [0, 0, 0], "beam": [0, 1, 0], "width": [1, 0, 0], "valid": true, "fieldWidthMm": 40, "fieldDepthMm": 80}, "console": {"frequency": 12, "gain": -0.5, "dynamicRange": 47, "tgc": 11.52, "speckleMix": 0.86, "elevation": 6.4, "mode": 0}, "seed": 8, "windowMm": [100, 0, 70, -50]}, "bundle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "renderer": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "image": "AA==", "previous": null, "binding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "unexpected": true}},
-  {"contract": "PreviewSelection", "valid": true, "value": {"viewId": "fixture", "chapter": "case/one", "binding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "identity": null, "target": null, "overlay": null, "settings": null, "state": "missing"}},
-  {"contract": "PreviewSelection", "valid": false, "value": {"viewId": "fixture", "chapter": "case/one", "binding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "identity": null, "target": null, "overlay": null, "settings": null, "state": "missing", "unexpected": true}},
-  {"contract": "QualificationCheck", "valid": true, "value": {"gate": "G6", "id": "neighbors", "status": "MISSING", "observation": "No scan", "action": "Acquire"}},
-  {"contract": "QualificationCheck", "valid": false, "value": {"gate": "G6", "id": "neighbors", "status": "MISSING", "observation": "No scan", "action": "Acquire", "unexpected": true}},
-  {"contract": "QualificationMedia", "valid": true, "value": {"label": "Clinical", "kind": "clinical", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "state": "missing", "credit": "Fixture"}},
-  {"contract": "QualificationMedia", "valid": false, "value": {"label": "Clinical", "kind": "clinical", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "state": "missing", "credit": "Fixture", "unexpected": true}},
-  {"contract": "AnatomyUse", "valid": true, "value": {"view": "fixture", "chapter": "fixture", "landmark": "fixture", "kind": "fixture", "limit": "fixture", "local": "fixture", "exportKey": "fixture", "concept": "fixture", "side": "fixture", "stage": "fixture", "role": "fixture", "condition": "fixture", "identity": "fixture", "origin": "fixture", "detail": "fixture"}},
-  {"contract": "AnatomyUse", "valid": false, "value": {"view": "fixture", "chapter": "fixture", "landmark": "fixture", "kind": "fixture", "limit": "fixture", "local": "fixture", "exportKey": "fixture", "concept": "fixture", "side": "fixture", "stage": "fixture", "role": "fixture", "condition": "fixture", "identity": "fixture", "origin": "fixture", "detail": "fixture", "unexpected": true}},
-  {"contract": "QualificationView", "valid": true, "value": {"viewId": "fixture", "title": "Fixture", "chapter": "case/one", "scope": "active", "selection": {"viewId": "fixture", "chapter": "case/one", "binding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "identity": null, "target": null, "overlay": null, "settings": null, "state": "missing"}, "checks": [{"gate": "G6", "id": "neighbors", "status": "MISSING", "observation": "No scan", "action": "Acquire"}], "question": "What can you see?", "limits": "No review", "hold": "", "media": [], "referenceDecision": "", "blocker": "G6", "gates": {"G6": "MISSING"}, "modeledAcquisition": "case/one"}},
-  {"contract": "QualificationView", "valid": false, "value": {"viewId": "fixture", "title": "Fixture", "chapter": "case/one", "scope": "active", "selection": {"viewId": "fixture", "chapter": "case/one", "binding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "identity": null, "target": null, "overlay": null, "settings": null, "state": "missing"}, "checks": [{"gate": "G6", "id": "neighbors", "status": "MISSING", "observation": "No scan", "action": "Acquire"}], "question": "What can you see?", "limits": "No review", "hold": "", "media": [], "referenceDecision": "", "blocker": "G6", "gates": {"G6": "MISSING"}, "unexpected": true, "modeledAcquisition": "case/one"}},
-  {"contract": "QualificationActor", "valid": true, "value": {"kind": "agent", "name": "A", "id": "a"}},
-  {"contract": "QualificationActor", "valid": false, "value": {"kind": "agent", "name": "A", "id": "a", "unexpected": true}},
-  {"contract": "ReviewProposal", "valid": true, "value": {"gate": "G8", "claim": "test", "question": "Fixture?", "options": ["defer"], "recommendation": "defer", "packet": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "effective": "pending", "evidence": {}}},
-  {"contract": "ReviewProposal", "valid": false, "value": {"gate": "G8", "claim": "test", "question": "Fixture?", "options": ["defer"], "recommendation": "defer", "packet": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "effective": "pending", "evidence": {}, "unexpected": true}},
-  {"contract": "QualificationEvent", "valid": true, "value": {"id": "event", "gate": "G8", "claim": "test", "at": "2026-12-14", "question": "Fixture?", "outcome": "defer", "source": "cli", "reason": "", "prior": "", "decidedBy": {"kind": "agent", "name": "A", "id": "a"}, "recordedBy": {"kind": "agent", "name": "A", "id": "a"}, "packet": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "evidence": {}, "current": true}},
-  {"contract": "QualificationEvent", "valid": false, "value": {"id": "event", "gate": "G8", "claim": "test", "at": "2026-12-14", "question": "Fixture?", "outcome": "defer", "source": "cli", "reason": "", "prior": "", "decidedBy": {"kind": "agent", "name": "A", "id": "a"}, "recordedBy": {"kind": "agent", "name": "A", "id": "a"}, "packet": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "evidence": {}, "current": true, "unexpected": true}},
-  {"contract": "QualificationReport", "valid": true, "value": {"version": 1, "profile": "checkout", "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "views": [], "uses": [], "bundle": "", "renderer": "", "revision": "v0.1", "proposals": [], "history": [], "reviewWritable": false}},
-  {"contract": "QualificationReport", "valid": false, "value": {"version": 1, "profile": "checkout", "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "views": [], "uses": [], "bundle": "", "renderer": "", "revision": "v0.1", "proposals": [], "history": [], "reviewWritable": false, "unexpected": true}}
+  {"contract":"ScopedTag","value":"campaign:wave3","valid":true},
+  {"contract":"ScopedTag","value":"wave3","valid":false},
+  {"contract":"ScopedTag","value":"campaign:wave:3","valid":false},
+  {"contract":"CueMark","valid":true,"value":[74,42,"M41 40 V37 H70 V40 M41 60 V63 H70 V60"]},
+  {"contract":"CueMark","valid":false,"value":[0]},
+  {"contract":"ReferenceCue","valid":true,"value":{"title":"Radial plane","detail":"Center the intended radial cut through the cyst.","clinical":"Radial plane unverified","synthetic":[74,42,"M41 40 V37 H70 V40 M41 60 V63 H70 V60"]}},
+  {"contract":"ReferenceCue","valid":false,"value":[]},
+  {"contract":"SyntheticBinding","valid":true,"value":{"sourceId":"cyst-radial","cuePins":{"clinicalSha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c","syntheticSha256":"db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"},"cues":[{"title":"Radial plane","detail":"Center the intended radial cut through the cyst.","clinical":"Radial plane unverified","synthetic":[74,42,"M41 40 V37 H70 V40 M41 60 V63 H70 V60"]},{"title":"Wall & lumen","detail":"Look for thin walls around a dark lumen.","clinical":[32,46,"M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"],"synthetic":[40,49,"M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]},{"title":"Long and AP extents","detail":"Find both directions through the center. The modeled proportion is about 12:8.","clinical":"Matched dimensions unverified","synthetic":[76,53,"M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]},{"title":"Distal enhancement","detail":"Compare the brighter band below the cyst with tissue beside it.","clinical":[65,67,"M39 61 V59 H60 V61 M39 74 V76 H60 V74"],"synthetic":[69,71,"M47 62 V60 H64 V62 M47 73 V76 H64 V73"]}]}},
+  {"contract":"SyntheticBinding","valid":false,"value":[]},
+  {"contract":"AuthoredReferenceBinding","valid":true,"value":{"primaryClinical":"ubm-006a-wave2:breast-cyst-radial","quality":"partial","limits":"Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.","presentation":"synthetic-first","clinicalCovers":"Cyst wall, anechoic fluid and localized posterior enhancement beside the nipple.","missing":"Documented left radial acquisition through the center and long/AP endpoint geometry.","reason":"Ferré Fig. 3b depicts a right retroareolar cyst. The two clock-face images do not establish an orthogonal pair.","gradingRule":"After approval, use the radial companion for intended plane and endpoint layout. Keep real echoes as the acoustic comparison. The learner owns saved 12 mm and 8 mm calipers.","closeWith":"Matched acquired radial/antiradial pair with plane, side, common cyst center and visible boundaries.","clinicalCompanions":[{"sourceId":"ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti","role":"Same published lesion in a second clock-face image. Compare cyst wall and enhancement."}],"synthetic":{"sourceId":"cyst-radial","cuePins":{"clinicalSha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c","syntheticSha256":"db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"},"cues":[{"title":"Radial plane","detail":"Center the intended radial cut through the cyst.","clinical":"Radial plane unverified","synthetic":[74,42,"M41 40 V37 H70 V40 M41 60 V63 H70 V60"]},{"title":"Wall & lumen","detail":"Look for thin walls around a dark lumen.","clinical":[32,46,"M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"],"synthetic":[40,49,"M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]},{"title":"Long and AP extents","detail":"Find both directions through the center. The modeled proportion is about 12:8.","clinical":"Matched dimensions unverified","synthetic":[76,53,"M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]},{"title":"Distal enhancement","detail":"Compare the brighter band below the cyst with tissue beside it.","clinical":[65,67,"M39 61 V59 H60 V61 M39 74 V76 H60 V74"],"synthetic":[69,71,"M47 62 V60 H64 V62 M47 73 V76 H64 V73"]}]}}},
+  {"contract":"AuthoredReferenceBinding","valid":false,"value":[]},
+  {"contract":"ProtocolViewIndex","valid":true,"value":{"version":1,"families":["breast"],"viewOrder":["breast-cyst-radial"],"inventorySha256":"0000000000000000000000000000000000000000000000000000000000000000"}},
+  {"contract":"ProtocolViewIndex","valid":false,"value":[]},
+  {"contract":"AuthoredRubric","valid":true,"value":{"acousticCues":"Enhancement begins behind the far wall and remains local; internal speckle must not simulate solid tissue.","anatomy":{"landmarks":["Anechoic interior","thin wall","posterior enhancement","nipple relationship"],"owners":["models/breast_cyst_hra","models/breast_ultrasound","models/breast_worked_fat"],"qualificationFocus":"Keep the cyst seated behind the papilla, within layered left breast tissue."},"archetype":"grayscale-bmode","clinicalQuestion":"Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?","echogenicity":"Bright wall interfaces around an anechoic center; distal tissue brighter than adjacent tissue at equal depth.","planeAndFraming":"Show long and AP chords through the center in the radial plane, not the orthogonal width.","reference":{"currentScope":"Ferré Fig. 3b: right retroareolar cyst, thin wall, distal enhancement and nipple relationship. No proven radial acquisition, matched side or dimension.","referenceQuality":"partial","sourceKey":"ubm-006a-wave2:breast-cyst-radial","strongTarget":"Radial retroareolar section showing nipple, long cyst axis, thin wall and distal enhancement.","upgradeRequired":true},"version":1}},
+  {"contract":"AuthoredRubric","valid":false,"value":[]},
+  {"contract":"AuthoredView","valid":true,"value":{"id":"breast-cyst-radial","aliases":["breast-retroareolar-cyst--breast-cyst-radial"],"archetype":"direct-skin-bmode","mustExclude":["Reject a false dimension through the nipple."],"title":"Retroareolar cyst · radial","probe":"Linear","representative":"breast-retroareolar-cyst/breast-cyst-radial","governs":["breast-retroareolar-cyst/breast-cyst-radial"],"landmarks":["Anechoic interior","thin wall","posterior enhancement","nipple relationship"],"reference":"control:breast-cyst-radial","status":"active","tags":["cohort:proving"],"caution":null,"ask":"Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?","purpose":"Assess the palpable retroareolar lump along the duct axis. Check cyst wall and distal enhancement, and measure length and depth through the cyst center.","rubric":{"acousticCues":"Enhancement begins behind the far wall and remains local; internal speckle must not simulate solid tissue.","anatomy":{"landmarks":["Anechoic interior","thin wall","posterior enhancement","nipple relationship"],"owners":["models/breast_cyst_hra","models/breast_ultrasound","models/breast_worked_fat"],"qualificationFocus":"Keep the cyst seated behind the papilla, within layered left breast tissue."},"archetype":"grayscale-bmode","clinicalQuestion":"Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?","echogenicity":"Bright wall interfaces around an anechoic center; distal tissue brighter than adjacent tissue at equal depth.","planeAndFraming":"Show long and AP chords through the center in the radial plane, not the orthogonal width.","reference":{"currentScope":"Ferré Fig. 3b: right retroareolar cyst, thin wall, distal enhancement and nipple relationship. No proven radial acquisition, matched side or dimension.","referenceQuality":"partial","sourceKey":"ubm-006a-wave2:breast-cyst-radial","strongTarget":"Radial retroareolar section showing nipple, long cyst axis, thin wall and distal enhancement.","upgradeRequired":true},"version":1},"references":{"primaryClinical":"ubm-006a-wave2:breast-cyst-radial","quality":"partial","limits":"Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.","presentation":"synthetic-first","clinicalCovers":"Cyst wall, anechoic fluid and localized posterior enhancement beside the nipple.","missing":"Documented left radial acquisition through the center and long/AP endpoint geometry.","reason":"Ferré Fig. 3b depicts a right retroareolar cyst. The two clock-face images do not establish an orthogonal pair.","gradingRule":"After approval, use the radial companion for intended plane and endpoint layout. Keep real echoes as the acoustic comparison. The learner owns saved 12 mm and 8 mm calipers.","closeWith":"Matched acquired radial/antiradial pair with plane, side, common cyst center and visible boundaries.","clinicalCompanions":[{"sourceId":"ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti","role":"Same published lesion in a second clock-face image. Compare cyst wall and enhancement."}],"synthetic":{"sourceId":"cyst-radial","cuePins":{"clinicalSha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c","syntheticSha256":"db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"},"cues":[{"title":"Radial plane","detail":"Center the intended radial cut through the cyst.","clinical":"Radial plane unverified","synthetic":[74,42,"M41 40 V37 H70 V40 M41 60 V63 H70 V60"]},{"title":"Wall & lumen","detail":"Look for thin walls around a dark lumen.","clinical":[32,46,"M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"],"synthetic":[40,49,"M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]},{"title":"Long and AP extents","detail":"Find both directions through the center. The modeled proportion is about 12:8.","clinical":"Matched dimensions unverified","synthetic":[76,53,"M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]},{"title":"Distal enhancement","detail":"Compare the brighter band below the cyst with tissue beside it.","clinical":[65,67,"M39 61 V59 H60 V61 M39 74 V76 H60 V74"],"synthetic":[69,71,"M47 62 V60 H64 V62 M47 73 V76 H64 V73"]}]}}}},
+  {"contract":"AuthoredView","valid":false,"value":[]},
+  {"contract":"ProtocolViewFamily","valid":true,"value":{"version":1,"family":"breast","guideline":{"label":"ACR breast ultrasound","url":"https://gravitas.acr.org/PPTS/GetDocumentView?docId=124&releaseId=2"},"comparison":{"title":"Enhancement behind fluid versus shadow behind the nipple","terms":"Radial follows a line from the nipple; antiradial crosses that line at right angles. Posterior enhancement means brighter echoes beyond a structure, compared with adjacent tissue at the same depth.","cases":["breast-retroareolar-cyst/breast-cyst-anti","breast-limited/breast-retro-limited-repeat"],"reason":"For the cyst, first locate a bounded dark lumen; then compare the tissue immediately behind it with tissue at the same depth on either side. In the painful limited visit the changed approach shifts the nipple shadow but does not complete the examination. Visible adjacent fat is not a negative assessment of the obscured retroareolar tissue."},"views":[{"id":"breast-cyst-radial","archetype":"direct-skin-bmode","mustExclude":["Reject a false dimension through the nipple."],"title":"Retroareolar cyst · radial","probe":"Linear","representative":"breast-retroareolar-cyst/breast-cyst-radial","governs":["breast-retroareolar-cyst/breast-cyst-radial"],"landmarks":["Anechoic interior","thin wall","posterior enhancement","nipple relationship"],"reference":"control:breast-cyst-radial","status":"active","tags":["cohort:proving"],"caution":null,"ask":"Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?","purpose":"Assess the palpable retroareolar lump along the duct axis. Check cyst wall and distal enhancement, and measure length and depth through the cyst center.","rubric":{"acousticCues":"Enhancement begins behind the far wall and remains local; internal speckle must not simulate solid tissue.","anatomy":{"landmarks":["Anechoic interior","thin wall","posterior enhancement","nipple relationship"],"owners":["models/breast_cyst_hra","models/breast_ultrasound","models/breast_worked_fat"],"qualificationFocus":"Keep the cyst seated behind the papilla, within layered left breast tissue."},"archetype":"grayscale-bmode","clinicalQuestion":"Find the cyst center, wall and tissue immediately behind it. Which two dimensions belong to this radial plane?","echogenicity":"Bright wall interfaces around an anechoic center; distal tissue brighter than adjacent tissue at equal depth.","planeAndFraming":"Show long and AP chords through the center in the radial plane, not the orthogonal width.","reference":{"currentScope":"Ferré Fig. 3b: right retroareolar cyst, thin wall, distal enhancement and nipple relationship. No proven radial acquisition, matched side or dimension.","referenceQuality":"partial","sourceKey":"ubm-006a-wave2:breast-cyst-radial","strongTarget":"Radial retroareolar section showing nipple, long cyst axis, thin wall and distal enhancement.","upgradeRequired":true},"version":1},"references":{"primaryClinical":"ubm-006a-wave2:breast-cyst-radial","quality":"partial","limits":"Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.","presentation":"synthetic-first","clinicalCovers":"Cyst wall, anechoic fluid and localized posterior enhancement beside the nipple.","missing":"Documented left radial acquisition through the center and long/AP endpoint geometry.","reason":"Ferré Fig. 3b depicts a right retroareolar cyst. The two clock-face images do not establish an orthogonal pair.","gradingRule":"After approval, use the radial companion for intended plane and endpoint layout. Keep real echoes as the acoustic comparison. The learner owns saved 12 mm and 8 mm calipers.","closeWith":"Matched acquired radial/antiradial pair with plane, side, common cyst center and visible boundaries.","clinicalCompanions":[{"sourceId":"ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti","role":"Same published lesion in a second clock-face image. Compare cyst wall and enhancement."}],"synthetic":{"sourceId":"cyst-radial","cuePins":{"clinicalSha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c","syntheticSha256":"db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"},"cues":[{"title":"Radial plane","detail":"Center the intended radial cut through the cyst.","clinical":"Radial plane unverified","synthetic":[74,42,"M41 40 V37 H70 V40 M41 60 V63 H70 V60"]},{"title":"Wall & lumen","detail":"Look for thin walls around a dark lumen.","clinical":[32,46,"M34 33 Q35 20 43 21 Q49 22 52 30 Q60 31 59 43 Q57 55 47 55 Q37 53 34 44"],"synthetic":[40,49,"M42 48 C43 38 64 37 68 47 C69 60 44 61 42 48"]},{"title":"Long and AP extents","detail":"Find both directions through the center. The modeled proportion is about 12:8.","clinical":"Matched dimensions unverified","synthetic":[76,53,"M44 49 H66 M44 46 V52 M66 46 V52 M55 41 V57 M53 41 H57 M53 57 H57"]},{"title":"Distal enhancement","detail":"Compare the brighter band below the cyst with tissue beside it.","clinical":[65,67,"M39 61 V59 H60 V61 M39 74 V76 H60 V74"],"synthetic":[69,71,"M47 62 V60 H64 V62 M47 73 V76 H64 V73"]}]}}}]}},
+  {"contract":"ProtocolViewFamily","valid":false,"value":[]},
+  {"contract":"ClinicalSource","valid":true,"value":{"credit":"Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle","doi":"10.3390/cancers9010001","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","limits":"Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.","notes":"Panel b only, at native scale. Compare the anechoic cyst beside the nipple, its thin wall and the brighter tissue distal to the far wall.","path":"records/campaigns/ultrasound-bmode-realism/references/ferre-2017-figure-3-retroareolar-simple-cyst.jpg","selection":{"crop":[0,594,757,1162],"panel":"b","path":"ubm-006a-breast-wave2/references/breast-cyst-radial.png","sha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"},"sha256":"5cce3a146f6165691877c808b7ecfb63b7e56ebe639678b35fc943c76f58437f","sourceMedia":"https://pmc-oa-opendata.s3.amazonaws.com/PMC5295772.1/cancers-09-00001-g003.jpg","tier":"real-open","title":"Right retroareolar simple cyst · Figure 3b","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003","kind":"clinical","blobSha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"}},
+  {"contract":"ClinicalSource","valid":false,"value":[]},
+  {"contract":"SyntheticSource","valid":true,"value":{"kind":"synthetic","tier":"synthetic","blobSha256":"db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545","path":"ubm-006a-generated-targets/cyst-radial.png","provider":"OpenAI","badge":"Generated Target (OpenAI)","banner":"GENERATED TARGET (OPENAI) · NOT A PATIENT SCAN","title":"Radial long and AP","conditioningSources":[{"role":"simple cyst wall, dark interior and local enhancement","path":".artifacts/ultrasound-bmode-board/ubm-006a-breast-wave2/references/breast-cyst-radial.png","source":"breast-cyst-radial","sourceKey":"ubm-006a-wave2:breast-cyst-radial","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003","license":"CC BY 4.0","sha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"},{"role":"same published lesion morphology, no claim of orthogonality","path":".artifacts/ultrasound-bmode-board/ubm-006a-breast-wave2/references/breast-retroareolar-cyst--breast-cyst-anti.png","source":"breast-retroareolar-cyst--breast-cyst-anti","sourceKey":"ubm-006a-wave2:breast-retroareolar-cyst--breast-cyst-anti","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003","license":"CC BY 4.0","sha256":"1ed1296b3b4fa6f057a76085e3a857f8ab57fedcf7f00dac99576573646b2494"}],"checklist":["Flat linear-array field","Left simple cyst against the retroareolar context","Radial plane through the center","Long and AP extents in roughly 12:8 proportion","Smooth thin walls and anechoic lumen","Localized distal enhancement compared at equal depth"],"prompt":"Example anatomy illustration for schema testing.","attempt":2,"visualCheck":"An elongated anechoic lumen with thin interfaces and localized enhancement. Endpoint proportions are illustrative; the companion is uncalibrated.","exemptedCue":"Documented left radial acquisition through the center and long/AP endpoint geometry.","rawSha256":"f9302b231c9fa9755cf1c032888fd907d6c6893ca8a301191c358606c9906d40","width":1377,"height":1235,"probe":"Linear"}},
+  {"contract":"SyntheticSource","valid":false,"value":[]},
+  {"contract":"ReferenceCatalog","valid":true,"value":{"version":1,"sources":{"ubm-006a-wave2:breast-cyst-radial":{"credit":"Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle","doi":"10.3390/cancers9010001","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","limits":"Right breast, 6 o’clock label; the model is left-sided. The two published images illustrate different clock-face labels, not proven orthogonal planes. Do not transfer orientation, length, AP or scale.","notes":"Panel b only, at native scale. Compare the anechoic cyst beside the nipple, its thin wall and the brighter tissue distal to the far wall.","path":"records/campaigns/ultrasound-bmode-realism/references/ferre-2017-figure-3-retroareolar-simple-cyst.jpg","selection":{"crop":[0,594,757,1162],"panel":"b","path":"ubm-006a-breast-wave2/references/breast-cyst-radial.png","sha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"},"sha256":"5cce3a146f6165691877c808b7ecfb63b7e56ebe639678b35fc943c76f58437f","sourceMedia":"https://pmc-oa-opendata.s3.amazonaws.com/PMC5295772.1/cancers-09-00001-g003.jpg","tier":"real-open","title":"Right retroareolar simple cyst · Figure 3b","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003","kind":"clinical","blobSha256":"09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c"}}}},
+  {"contract":"ReferenceCatalog","valid":false,"value":[]},
+  {"contract":"LandmarkSource","valid":true,"value":{"kind":"part","parts":["right-cortex"]}},
+  {"contract":"LandmarkSource","valid":false,"value":{"kind":"part","parts":["right-cortex","right-cortex"]}},
+  {"contract":"ChapterSources","valid":true,"value":{"replace":{"right-cortex":"left-cortex"},"landmarks":{"Hilum":{"kind":"context","parts":["left-node"],"limit":"Contour only."}}}},
+  {"contract":"ChapterSources","valid":false,"value":{"replace":{"right-cortex":null}}},
+  {"contract":"QualificationActor","valid":true,"value":{"kind":"agent","name":"A","id":"a"}},
+  {"contract":"QualificationActor","valid":false,"value":{"kind":"agent","name":"A","id":"a","unexpected":true}},
+  {"contract":"QualificationEvent","valid":true,"value":{"id":"event","gate":"G8","claim":"test","at":"2026-12-14","question":"Fixture?","outcome":"defer","source":"cli","reason":"","prior":"","decidedBy":{"kind":"agent","name":"A","id":"a"},"recordedBy":{"kind":"agent","name":"A","id":"a"},"packet":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","evidence":{},"explicit":true,"options":["defer"],"policy":1,"recommendation":"defer","version":0}},
+  {"contract":"QualificationEvent","valid":false,"value":{"id":"event","gate":"G8","claim":"test","at":"2026-12-14","question":"Fixture?","outcome":"defer","source":"cli","reason":"","prior":"","decidedBy":{"kind":"agent","name":"A","id":"a"},"recordedBy":{"kind":"agent","name":"A","id":"a"},"packet":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","evidence":{},"unexpected":true,"explicit":true,"options":["defer"],"policy":1,"recommendation":"defer","version":0}}
 ]

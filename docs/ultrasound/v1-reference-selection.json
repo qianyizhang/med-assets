@@ -1,0 +1,304 @@
+{
+  "status": "candidate",
+  "fallback": "anatomy",
+  "pins": {
+    "cardiac": "e3269372dba428793c547c4c1f7358c51d0d65b0e516e0fc1eeaf204c374ed09",
+    "references": "6a65a1a128b1766d33bead1bdc58cc53274a386cd7793a16a5810ed1becb01c0",
+    "filling": "ef7433274e2fbe4eefae7e2d6a6ee0d685b4a00ca872e44f0a4a2c316a8f0fb5",
+    "guideCatalog": "5efc592f8cc715dc36dea72bcaaed11babeb30e9ac64e344a1cf5824fe64240d",
+    "renderer": "219f8737033c242ec1c656cf69524be6b0c095675b04c8dc4fad7922d45892b8",
+    "illustrations": "5e31428f3b582c0e62869125214b57d7607b2529c5ffdebf920fb1d97299dff9"
+  },
+  "stops": {
+    "#first/0/1": {
+      "preset": "pregnancy-first-normal--crl",
+      "clinical": "e1ee84a9373581b5e1dc44d41887534fb3b13b63e9907b5ca5298f7cde0ab5a5"
+    },
+    "#first/2/0": {
+      "preset": "pregnancy-first-normal--axial-head",
+      "clinical": "78d477e796e4ad00e90d696ecba4db74222e2f6b8dd58b6f7dd246b59b4ff058"
+    },
+    "#pregnancy/0/0": {
+      "preset": "pregnancy-mid-normal--3vt",
+      "clinical": "7109ce57a811e9caa10c037106d1e1f871db2abd6c919a9d751533ee2e40b30d"
+    },
+    "#pregnancy/0/48": {
+      "preset": "pregnancy-mid-normal--3vt",
+      "clinical": "d8456537c6184cc10be320f050abbf1654ea65d964ad42e65b652a0ca748dd0a"
+    },
+    "#pregnancy/1/0": {
+      "preset": "pregnancy-mid-normal--lvot",
+      "clinical": "9f0c4237d41e75d44a5ef1959aea20c1cf08d1a7e505185fb21d12e50898545a"
+    },
+    "#pregnancy/1/1": {
+      "preset": "pregnancy-mid-normal--rvot",
+      "clinical": "b837d3440616a7ca5cac532103e884a5d35d28e5b39fae85665953bc13d3e644"
+    },
+    "#pregnancy/3/0": {
+      "preset": "pregnancy-mid-normal--biometry-head",
+      "clinical": "d6cb11d77d0cfd61922dde5d7d5666452f67eb67aa2d4e938266e7b2fc258d47"
+    },
+    "#pregnancy/4/0": {
+      "preset": "pregnancy-mid-normal--biometry-abdomen",
+      "clinical": "b28b892ed957bd86c497b6682bf9780a183ef41e09874384893216072564dc2a"
+    },
+    "#pregnancy/4/1": {
+      "preset": "pregnancy-mid-normal--kidneys",
+      "clinical": "5f0bb96d7f61b8b30bf649b8634aae0a35f0a11f752368d8c77c2f05e552c236"
+    },
+    "#pregnancy/4/2": {
+      "preset": "pregnancy-mid-normal--biometry-femur",
+      "clinical": "c4c8b606a76937beee573768cb64665f9cf76884df44b3bc6d9ce50928a9fc6a"
+    },
+    "#pregnancy/5/2": {
+      "preset": "pregnancy-mid-normal--four-chamber",
+      "clinical": "7109ce57a811e9caa10c037106d1e1f871db2abd6c919a9d751533ee2e40b30d"
+    },
+    "#pregnancy/7/0": {
+      "preset": "pregnancy-mid-normal--insertion",
+      "clinical": "6317c49b56c3de87199dfac9fc820df5407afdaea937c7b4ee2143f54cec3ab6"
+    },
+    "#pregnancy/8/0": {
+      "preset": "pregnancy-mid-normal--long-spine",
+      "clinical": "2dd239fb271374c66402123422331bc7a64f7ac340854105b6b826fe931f1df5"
+    },
+    "#pregnancy/9/2": {
+      "preset": "pregnancy-mid-normal--right-foot",
+      "clinical": "c7387976e37b4c1a5f631f3c3495bfd4b210f6f9db4fb8b326b105aa6ddccfb5"
+    },
+    "#pregnancy/10/1": {
+      "preset": "pregnancy-mid-normal--mid-cervix",
+      "clinical": "79e46311a71242719ce9640a93c9e46ec701770bd392f4214ec6531b098e7513"
+    },
+    "#pregnancy/10/2": {
+      "preset": "pregnancy-mid-normal--placental-insertion",
+      "clinical": "7ced7862e062412a9697985516933f922eb0fac7fdc6dc800a781230e3f8abfc"
+    },
+    "#late/0/1": {
+      "preset": "pregnancy-late-normal--late-placenta",
+      "illustration": "e4d936b0cce9d6430928cd6f7a773c92b3f12f2a7934c97b0a65b63a25f869d4"
+    },
+    "#abdomen/0/2": {
+      "preset": "abdomen-survey--abd-gb",
+      "clinical": "3c42a197876c0d49ad1fb0f21c5dbfb5ce88b1cfb09692bf89742ae5b87929fc"
+    },
+    "#abdomen/1/0": {
+      "preset": "abdomen-survey--abd-right-kidney",
+      "clinical": "8678964021c83ce8d8b762b22228df419b9724e6c1bbf002f76badee099607de"
+    },
+    "#abdomen/1/1": {
+      "preset": "abdomen-survey--abd-right-kidney-trans",
+      "clinical": "891ed7d04bc241000c993341c42e402a1ed7fd58c6b6eb0d966250df9ce47865"
+    },
+    "#abdomen/1/3": {
+      "preset": "abdomen-survey--abd-left-kidney-trans",
+      "clinical": "7787c0d18572f7472be75ef192f7e52608047d49eb512da83aae4b7a6333b556"
+    },
+    "#abdomen/4/0": {
+      "preset": "abdomen-survey--abd-gb",
+      "clinical": "3c42a197876c0d49ad1fb0f21c5dbfb5ce88b1cfb09692bf89742ae5b87929fc"
+    },
+    "#abdomen/5/0": {
+      "preset": "aaa-negative--mid-aorta",
+      "clinical": "50d832927a0f7cb7ac4e5be959b966bc0c3fea975ae80a2627f3626bed176b78"
+    },
+    "#breast/0/0": {
+      "preset": "breast-cyst-radial",
+      "clinical": "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c",
+      "illustration": "db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545"
+    },
+    "#breast/0/1": {
+      "preset": "breast-retroareolar-cyst--breast-cyst-anti",
+      "illustration": "1d48bff0d495984dd2bbdf938fb31d80d92e58edcca33a7efaf15adda5e6b659"
+    },
+    "#breast/1/0": {
+      "preset": "breast-limited--breast-retro-limited",
+      "clinical": "f73690dfff43054c7a28e67beb5c2fc655bae02993235fa32c0a9aa9c2391342",
+      "illustration": "1ea8e74d5c511dc1d9c2598f224ff4efabd83cc889dca57fc6fdac49a5080dcf"
+    },
+    "#breast/2/0": {
+      "preset": "breast-supplemental-screening--breast-screen-right-0",
+      "illustration": "200c2d5a80b373c95932659b5c583ca6072d6b7dc0421839262ddea5c27f73cd"
+    },
+    "#breast/3/0": {
+      "preset": "breast-axillary-node--axillary-node-long",
+      "illustration": "57b79dd04bacc696e9e59076150597756510cbc5598986c27c1a0aa9fe418bff"
+    },
+    "#carotid/0/1": {
+      "preset": "carotid-normal--right-cca-gray",
+      "clinical": "4380aa98efd55a382960054f4aa56ef207471de82496a8c0404db38701dafdc3"
+    }
+  },
+  "credits": {
+    "e1ee84a9373581b5e1dc44d41887534fb3b13b63e9907b5ca5298f7cde0ab5a5": {
+      "changes": "Cropped, resized, lossless WebP."
+    },
+    "78d477e796e4ad00e90d696ecba4db74222e2f6b8dd58b6f7dd246b59b4ff058": {
+      "changes": "Cropped, resized, lossless WebP."
+    },
+    "7109ce57a811e9caa10c037106d1e1f871db2abd6c919a9d751533ee2e40b30d": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "d8456537c6184cc10be320f050abbf1654ea65d964ad42e65b652a0ca748dd0a": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "9f0c4237d41e75d44a5ef1959aea20c1cf08d1a7e505185fb21d12e50898545a": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "b837d3440616a7ca5cac532103e884a5d35d28e5b39fae85665953bc13d3e644": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "d6cb11d77d0cfd61922dde5d7d5666452f67eb67aa2d4e938266e7b2fc258d47": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "b28b892ed957bd86c497b6682bf9780a183ef41e09874384893216072564dc2a": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "5f0bb96d7f61b8b30bf649b8634aae0a35f0a11f752368d8c77c2f05e552c236": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "c4c8b606a76937beee573768cb64665f9cf76884df44b3bc6d9ce50928a9fc6a": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "6317c49b56c3de87199dfac9fc820df5407afdaea937c7b4ee2143f54cec3ab6": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "2dd239fb271374c66402123422331bc7a64f7ac340854105b6b826fe931f1df5": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "c7387976e37b4c1a5f631f3c3495bfd4b210f6f9db4fb8b326b105aa6ddccfb5": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "79e46311a71242719ce9640a93c9e46ec701770bd392f4214ec6531b098e7513": {
+      "changes": "Extracted from PDF, cropped, lossless WebP."
+    },
+    "7ced7862e062412a9697985516933f922eb0fac7fdc6dc800a781230e3f8abfc": {
+      "changes": "Cropped, lossless WebP."
+    },
+    "e4d936b0cce9d6430928cd6f7a773c92b3f12f2a7934c97b0a65b63a25f869d4": {
+      "conditioning": [
+        {
+          "credit": "Marika Toscano, Thomas J. Marini et al., Fig. 3a, BMC Pregnancy and Childbirth (2021)",
+          "url": "https://link.springer.com/article/10.1186/s12884-021-03720-w/figures/3",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Cropped, resized, lossless WebP."
+        }
+      ]
+    },
+    "3c42a197876c0d49ad1fb0f21c5dbfb5ce88b1cfb09692bf89742ae5b87929fc": {
+      "changes": "Complete still resized and converted to WebP."
+    },
+    "8678964021c83ce8d8b762b22228df419b9724e6c1bbf002f76badee099607de": {
+      "changes": "Cropped, RGB, fit within 960 × 680, Lanczos, WebP 94."
+    },
+    "891ed7d04bc241000c993341c42e402a1ed7fd58c6b6eb0d966250df9ce47865": {
+      "changes": "Cropped, RGB, fit within 960 × 680, Lanczos, WebP 94."
+    },
+    "7787c0d18572f7472be75ef192f7e52608047d49eb512da83aae4b7a6333b556": {
+      "changes": "Cropped, RGB, fit within 960 × 680, Lanczos, WebP 94."
+    },
+    "50d832927a0f7cb7ac4e5be959b966bc0c3fea975ae80a2627f3626bed176b78": {
+      "changes": "Lossless WebP."
+    },
+    "09e956af3faa131bae33ad0c47c5a6a46dff2b008eae14f7cabc9f948998b59c": {
+      "changes": "Panel b, cropped, PNG."
+    },
+    "db8bdfc7b930c5d7f06de249cf32d81b67d0856283f7fc7a59095860629bd545": {
+      "conditioning": [
+        {
+          "credit": "Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Panel b, cropped, PNG."
+        },
+        {
+          "credit": "Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Panel a, cropped, PNG."
+        }
+      ]
+    },
+    "1d48bff0d495984dd2bbdf938fb31d80d92e58edcca33a7efaf15adda5e6b659": {
+      "conditioning": [
+        {
+          "credit": "Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Panel a, cropped, PNG."
+        },
+        {
+          "credit": "Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f003",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Panel b, cropped, PNG."
+        }
+      ]
+    },
+    "f73690dfff43054c7a28e67beb5c2fc655bae02993235fa32c0a9aa9c2391342": {
+      "changes": "Unmodified published panel."
+    },
+    "1ea8e74d5c511dc1d9c2598f224ff4efabd83cc889dca57fc6fdac49a5080dcf": {
+      "conditioning": [
+        {
+          "credit": "Romuald Ferré, Martine Paré, Lisa Smith, Mélanie Thériault, Ann Aldis, Ellen Kao, Benoit Mesurolle",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5295772/#cancers-09-00001-f002",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Unmodified published panel."
+        },
+        {
+          "credit": "Del Riego et al., Fig. 11",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406635/#Fig11",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Panel anterior-shadow."
+        },
+        {
+          "credit": "Del Riego et al., Fig. 11",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406635/#Fig11",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Panel peripheral-duct."
+        }
+      ]
+    },
+    "200c2d5a80b373c95932659b5c583ca6072d6b7dc0421839262ddea5c27f73cd": {
+      "conditioning": [
+        {
+          "credit": "Geeta Shah and Bijal Jankharia, Fig. 2",
+          "url": "https://doi.org/10.4103/0971-3026.63045",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Lossless WebP."
+        },
+        {
+          "credit": "Valerio Di Paola, Giorgio Mazzotta, Vincenza Pignatelli, Enida Bufi, Anna D’Angelo, Marco Conti, Camilla Panico, Vincenzo Fiorentino, Francesco Pierconti, Fleur Kilburn-Toppin, Paolo Belli, Riccardo Manfredi",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454572/#cancers-14-04270-f005",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Panel b, cropped, PNG."
+        }
+      ]
+    },
+    "57b79dd04bacc696e9e59076150597756510cbc5598986c27c1a0aa9fe418bff": {
+      "conditioning": [
+        {
+          "credit": "Valerio Di Paola, Giorgio Mazzotta, Vincenza Pignatelli, Enida Bufi, Anna D’Angelo, Marco Conti, Camilla Panico, Vincenzo Fiorentino, Francesco Pierconti, Fleur Kilburn-Toppin, Paolo Belli, Riccardo Manfredi",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454572/#cancers-14-04270-f005",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Full original figure used for generation."
+        }
+      ]
+    },
+    "4380aa98efd55a382960054f4aa56ef207471de82496a8c0404db38701dafdc3": {
+      "changes": "Lossless WebP."
+    }
+  }
+}

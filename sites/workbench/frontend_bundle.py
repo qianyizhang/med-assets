@@ -22,15 +22,13 @@ def file_hashes(files: Mapping[str, bytes]) -> dict[str, str]:
     return {name: sha256(data).hexdigest() for name, data in files.items()}
 
 
-def compiled_app(distribution: Path) -> dict[str, bytes]:
+def compiled_app(distribution: Path, *, guides_only: bool = False) -> dict[str, bytes]:
     app = files_under(distribution)
     receipt = app.pop(".bundle-sha256.json", None)
-    if not {"index.html", "scanner/index.html"} <= app.keys() or not receipt:
+    pages = {"index.html"} if guides_only else {"index.html", "scanner/index.html"}
+    if not pages <= app.keys() or not receipt:
         raise ValueError("Build the Workbench app before serving")
-    if any(
-        name not in {"index.html", "scanner/index.html"} and not name.startswith("assets/")
-        for name in app
-    ):
+    if any(name not in pages and not name.startswith("assets/") for name in app):
         raise ValueError("Unexpected Workbench bundle path outside assets/")
     if json.loads(receipt) != file_hashes(app):
         raise ValueError("The compiled bundle differs from its build receipt")

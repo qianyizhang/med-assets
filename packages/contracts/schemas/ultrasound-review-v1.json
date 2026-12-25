@@ -3,49 +3,909 @@
   "$id": "https://med-assets.invalid/contracts/ultrasound-review-v1",
   "title": "Ultrasound review contracts v1",
   "$defs": {
-    "QualificationSave": {"type": "object", "properties": {"viewId": {"$ref": "#/$defs/ViewId"}, "settings": {"$ref": "#/$defs/VolumetricSettings"}, "bundle": {"$ref": "#/$defs/Digest"}, "renderer": {"$ref": "#/$defs/Digest"}, "image": {"type": "string", "maxLength": 940000}, "previous": {"anyOf": [{"$ref": "#/$defs/Digest"}, {"type": "null"}]}, "binding": {"$ref": "#/$defs/Digest"}}, "required": ["viewId", "settings", "bundle", "renderer", "image", "previous", "binding"], "additionalProperties": false},
-    "PreviewSelection": {"type": "object", "properties": {"viewId": {"$ref": "#/$defs/ViewId"}, "chapter": {"type": "string"}, "binding": {"$ref": "#/$defs/Digest"}, "identity": {"anyOf": [{"$ref": "#/$defs/Digest"}, {"type": "null"}]}, "target": {"anyOf": [{"$ref": "#/$defs/Digest"}, {"type": "null"}]}, "overlay": {"anyOf": [{"$ref": "#/$defs/Digest"}, {"type": "null"}]}, "settings": {"anyOf": [{"$ref": "#/$defs/VolumetricSettings"}, {"type": "null"}]}, "state": {"type": "string"}}, "required": ["viewId", "chapter", "binding", "identity", "target", "overlay", "settings", "state"], "additionalProperties": false},
-    "QualificationCheck": {"type": "object", "properties": {"gate": {"type": "string"}, "id": {"type": "string"}, "status": {"type": "string"}, "observation": {"type": "string"}, "action": {"type": "string"}}, "required": ["gate", "id", "status", "observation", "action"], "additionalProperties": false},
-    "QualificationMedia": {"type": "object", "properties": {"label": {"type": "string"}, "kind": {"type": "string"}, "sha256": {"$ref": "#/$defs/Digest"}, "state": {"type": "string"}, "credit": {"type": "string"}}, "required": ["label", "kind", "sha256", "state", "credit"], "additionalProperties": false},
-    "AnatomyUse": {"type": "object", "properties": {"view": {"type": "string"}, "chapter": {"type": "string"}, "landmark": {"type": "string"}, "kind": {"type": "string"}, "limit": {"type": "string"}, "local": {"type": "string"}, "exportKey": {"type": "string"}, "concept": {"type": "string"}, "side": {"type": "string"}, "stage": {"type": "string"}, "role": {"type": "string"}, "condition": {"type": "string"}, "identity": {"type": "string"}, "origin": {"type": "string"}, "detail": {"type": "string"}}, "required": ["view", "chapter", "landmark", "kind", "limit", "local", "exportKey", "concept", "side", "stage", "role", "condition", "identity", "origin", "detail"], "additionalProperties": false},
-    "QualificationView": {"type": "object", "properties": {"viewId": {"$ref": "#/$defs/ViewId"}, "aliases": {"type": "array", "items": {"$ref": "#/$defs/ViewId"}, "minItems": 1, "uniqueItems": true}, "title": {"type": "string"}, "chapter": {"type": "string"}, "scope": {"type": "string"}, "selection": {"$ref": "#/$defs/PreviewSelection"}, "checks": {"type": "array", "items": {"$ref": "#/$defs/QualificationCheck"}}, "question": {"type": "string"}, "limits": {"type": "string"}, "hold": {"type": "string"}, "media": {"type": "array", "items": {"$ref": "#/$defs/QualificationMedia"}}, "referenceDecision": {"type": "string"}, "blocker": {"type": "string"}, "gates": {"type": "object", "additionalProperties": {"type": "string"}}, "modeledAcquisition": {"anyOf": [{"type": "string"}, {"type": "null"}]}}, "required": ["viewId", "title", "chapter", "scope", "selection", "checks", "question", "limits", "hold", "media", "referenceDecision", "blocker", "gates", "modeledAcquisition"], "additionalProperties": false},
-    "QualificationActor": {"type": "object", "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "name": {"type": "string"}}, "required": ["id", "kind", "name"], "additionalProperties": false},
-    "ReviewProposal": {"type": "object", "properties": {"gate": {"type": "string"}, "claim": {"type": "string"}, "evidence": {"type": "object", "additionalProperties": {"$ref": "#/$defs/Digest"}}, "question": {"type": "string"}, "recommendation": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}}, "packet": {"$ref": "#/$defs/Digest"}, "effective": {"type": "string"}}, "required": ["gate", "claim", "evidence", "question", "recommendation", "options", "packet", "effective"], "additionalProperties": false},
-    "QualificationEvent": {"type": "object", "properties": {"id": {"type": "string"}, "gate": {"type": "string"}, "claim": {"type": "string"}, "at": {"type": "string"}, "question": {"type": "string"}, "outcome": {"type": "string"}, "source": {"type": "string"}, "reason": {"type": "string"}, "prior": {"type": "string"}, "decidedBy": {"$ref": "#/$defs/QualificationActor"}, "recordedBy": {"$ref": "#/$defs/QualificationActor"}, "packet": {"$ref": "#/$defs/Digest"}, "evidence": {"type": "object", "additionalProperties": {"$ref": "#/$defs/Digest"}}, "current": {"type": "boolean"}}, "required": ["id", "gate", "claim", "at", "question", "outcome", "source", "reason", "prior", "decidedBy", "recordedBy", "packet", "evidence", "current"], "additionalProperties": false},
-    "QualificationReport": {"type": "object", "properties": {"version": {"const": 1}, "profile": {"enum": ["checkout", "baseline", "preview"]}, "snapshot": {"$ref": "#/$defs/Digest"}, "views": {"type": "array", "items": {"$ref": "#/$defs/QualificationView"}}, "uses": {"type": "array", "items": {"$ref": "#/$defs/AnatomyUse"}}, "bundle": {"type": "string"}, "renderer": {"type": "string"}, "revision": {"type": "string"}, "proposals": {"type": "array", "items": {"$ref": "#/$defs/ReviewProposal"}}, "history": {"type": "array", "items": {"$ref": "#/$defs/QualificationEvent"}}, "reviewWritable": {"type": "boolean"}}, "required": ["version", "profile", "snapshot", "views", "uses", "bundle", "renderer", "revision", "proposals", "history", "reviewWritable"], "additionalProperties": false},
-    "VolumetricVector": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
-    "VolumetricWindow": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
-    "VolumetricPose": {"type": "object", "properties": {"contact": {"$ref": "#/$defs/VolumetricVector"}, "beam": {"$ref": "#/$defs/VolumetricVector"}, "width": {"$ref": "#/$defs/VolumetricVector"}, "valid": {"type": "boolean"}, "fieldWidthMm": {"type": "number"}, "fieldDepthMm": {"type": "number"}, "lensRadiusMm": {"type": "number"}, "sectorHalfAngleDeg": {"type": "number"}, "compression": {"type": "number"}, "gelFilmMm": {"type": "number"}, "seatingMm": {"type": "number"}, "free": {"type": "boolean"}, "facesBody": {"type": "boolean"}}, "required": ["contact", "beam", "width", "valid", "fieldWidthMm", "fieldDepthMm"], "additionalProperties": false},
-    "VolumetricConsole": {"type": "object", "properties": {"frequency": {"type": "number"}, "gain": {"type": "number"}, "dynamicRange": {"type": "number"}, "tgc": {"type": "number"}, "speckleMix": {"type": "number"}, "elevation": {"type": "number"}, "mode": {"enum": [0, 1, 2, 3]}}, "required": ["frequency", "gain", "dynamicRange", "tgc", "speckleMix", "elevation", "mode"], "additionalProperties": false},
-    "VolumetricSettings": {"type": "object", "properties": {"pose": {"$ref": "#/$defs/VolumetricPose"}, "console": {"$ref": "#/$defs/VolumetricConsole"}, "seed": {"type": "integer", "minimum": 0}, "windowMm": {"$ref": "#/$defs/VolumetricWindow"}, "patchId": {"$ref": "#/$defs/ViewId"}, "variantId": {"$ref": "#/$defs/ViewId"}, "analytic": {"enum": ["cyst", "calculus"]}}, "required": ["pose", "console", "seed", "windowMm"], "additionalProperties": false},
-    "VolumetricClaim": {"type": "object", "properties": {"sha256": {"$ref": "#/$defs/Digest"}, "bytes": {"type": "integer", "minimum": 1}}, "required": ["sha256", "bytes"], "additionalProperties": false},
-    "VolumetricMesh": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}, "role": {"type": "string", "minLength": 1}, "color": {"type": "string", "minLength": 1}, "patchId": {"$ref": "#/$defs/ViewId"}}, "required": ["path", "role"], "additionalProperties": false},
-    "VolumetricPatch": {"type": "object", "properties": {"id": {"$ref": "#/$defs/ViewId"}, "title": {"type": "string", "minLength": 1}, "stem": {"type": "string", "minLength": 1}, "label": {"type": "integer", "minimum": -1}, "center": {"$ref": "#/$defs/VolumetricVector"}, "size": {"$ref": "#/$defs/VolumetricVector"}, "axes": {"type": "array", "items": {"$ref": "#/$defs/VolumetricVector"}, "minItems": 3, "maxItems": 3}}, "required": ["id", "title", "stem", "label"], "additionalProperties": false},
-    "VolumetricVariant": {"type": "object", "properties": {"id": {"$ref": "#/$defs/ViewId"}, "volumeStem": {"type": "string", "minLength": 1}, "displayMeshes": {"type": "array", "items": {"$ref": "#/$defs/VolumetricMesh"}}, "phase": {"type": "number"}, "skinMeshes": {"type": "array", "items": {"type": "string", "minLength": 1}}}, "required": ["id", "volumeStem", "displayMeshes"], "additionalProperties": false},
-    "DetailTissue": {"type": "object", "properties": {"id": {"type": "integer", "minimum": 1}, "name": {"type": "string", "minLength": 1}, "impedance": {"type": "number", "minimum": 0}, "attenuation": {"type": "number", "minimum": 0}, "scatter": {"type": "number", "minimum": 0}, "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}, "required": ["id", "name", "impedance", "attenuation", "scatter", "color"], "additionalProperties": false},
-    "AnatomicalDetail": {"type": "object", "properties": {"id": {"$ref": "#/$defs/ViewId"}, "path": {"type": "string", "minLength": 1}, "encoding": {"enum": ["labels-deflate", "rgba-deflate"]}, "sha256": {"$ref": "#/$defs/Digest"}, "dims": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 3, "maxItems": 3}, "origin": {"$ref": "#/$defs/VolumetricVector"}, "center": {"$ref": "#/$defs/VolumetricVector"}, "spacing": {"$ref": "#/$defs/VolumetricVector"}, "axes": {"type": "array", "items": {"$ref": "#/$defs/VolumetricVector"}, "minItems": 3, "maxItems": 3}, "tissues": {"type": "array", "items": {"$ref": "#/$defs/DetailTissue"}, "minItems": 1}}, "required": ["id", "path", "encoding", "sha256", "dims", "origin", "center", "spacing", "axes", "tissues"], "additionalProperties": false},
-    "PatientOrientation": {"type": "object", "properties": {"up": {"$ref": "#/$defs/VolumetricVector"}, "front": {"$ref": "#/$defs/VolumetricVector"}}, "required": ["up", "front"], "additionalProperties": false},
-    "ProbeStation": {"type": "object", "properties": {"contact": {"$ref": "#/$defs/VolumetricVector"}, "width": {"$ref": "#/$defs/VolumetricVector"}, "beam": {"$ref": "#/$defs/VolumetricVector"}, "windowMm": {"$ref": "#/$defs/VolumetricWindow"}, "seatingMm": {"type": "number", "minimum": 0}}, "required": ["contact", "width", "beam", "windowMm"], "additionalProperties": false},
-    "ProbeSweep": {"type": "object", "properties": {"id": {"$ref": "#/$defs/ViewId"}, "kind": {"enum": ["registered", "slide", "fan"]}, "target": {"type": "integer", "minimum": 0}, "console": {"$ref": "#/$defs/VolumetricConsole"}, "steps": {"type": "array", "items": {"$ref": "#/$defs/ProbeStation"}, "minItems": 3}}, "required": ["id", "kind", "target", "console", "steps"], "additionalProperties": false},
-    "LegacyVolumetricRegion": {"type": "object", "properties": {"id": {"$ref": "#/$defs/ViewId"}, "title": {"type": "string", "minLength": 1}, "volumeStem": {"type": "string", "minLength": 1}, "dims": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 3, "maxItems": 3}, "spacing": {"$ref": "#/$defs/VolumetricVector"}, "origin": {"$ref": "#/$defs/VolumetricVector"}, "cameraCenter": {"$ref": "#/$defs/VolumetricVector"}, "cameraDistance": {"type": "number"}, "skinMeshes": {"type": "array", "items": {"type": "string", "minLength": 1}}, "displayMeshes": {"type": "array", "items": {"$ref": "#/$defs/VolumetricMesh"}}, "patches": {"type": "array", "items": {"$ref": "#/$defs/VolumetricPatch"}}, "variants": {"type": "array", "items": {"$ref": "#/$defs/VolumetricVariant"}}, "payloads": {"type": "object", "additionalProperties": {"$ref": "#/$defs/VolumetricClaim"}}, "fine": {"type": "boolean"}, "gland": {"type": "boolean"}, "details": {"type": "array", "items": {"$ref": "#/$defs/AnatomicalDetail"}, "minItems": 1}}, "required": ["id", "title", "volumeStem", "dims", "spacing", "origin", "cameraCenter", "cameraDistance", "skinMeshes", "displayMeshes", "patches", "variants", "payloads"], "additionalProperties": false},
-    "VolumetricRegion": {"type": "object", "properties": {"id": {"$ref": "#/$defs/ViewId"}, "title": {"type": "string", "minLength": 1}, "volumeStem": {"type": "string", "minLength": 1}, "dims": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 3, "maxItems": 3}, "spacing": {"$ref": "#/$defs/VolumetricVector"}, "origin": {"$ref": "#/$defs/VolumetricVector"}, "cameraCenter": {"$ref": "#/$defs/VolumetricVector"}, "cameraDistance": {"type": "number"}, "skinMeshes": {"type": "array", "items": {"type": "string", "minLength": 1}}, "displayMeshes": {"type": "array", "items": {"$ref": "#/$defs/VolumetricMesh"}}, "patches": {"type": "array", "items": {"$ref": "#/$defs/VolumetricPatch"}}, "variants": {"type": "array", "items": {"$ref": "#/$defs/VolumetricVariant"}}, "payloads": {"type": "object", "additionalProperties": {"$ref": "#/$defs/VolumetricClaim"}}, "fine": {"type": "boolean"}, "gland": {"type": "boolean"}, "details": {"type": "array", "items": {"$ref": "#/$defs/AnatomicalDetail"}, "minItems": 1}, "orientation": {"$ref": "#/$defs/PatientOrientation"}, "sweeps": {"type": "array", "items": {"$ref": "#/$defs/ProbeSweep"}}}, "required": ["id", "title", "volumeStem", "dims", "spacing", "origin", "cameraCenter", "cameraDistance", "skinMeshes", "displayMeshes", "patches", "variants", "payloads", "orientation", "sweeps"], "additionalProperties": false},
-    "VolumetricImage": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/Digest"}}, "required": ["path", "sha256"], "additionalProperties": false},
-    "VolumetricFinding": {"type": "object", "properties": {"cue": {"type": "string", "minLength": 1}, "mismatch": {"type": "string", "minLength": 1}, "next": {"type": "string", "minLength": 1}, "axes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/Finding"}}}, "required": ["cue", "mismatch", "next", "axes"], "additionalProperties": false},
-    "VolumetricPreset": {"type": "object", "properties": {"reviewOpening": {"$ref": "#/$defs/VolumetricImage"}, "interruptedReceiver": {"type": "boolean"}, "id": {"$ref": "#/$defs/ViewId"}, "regionId": {"$ref": "#/$defs/ViewId"}, "title": {"type": "string", "minLength": 1}, "family": {"type": "string", "minLength": 1}, "probe": {"type": "string", "minLength": 1}, "disposition": {"type": "string", "minLength": 1}, "openCue": {"type": "string", "minLength": 1}, "pose": {"$ref": "#/$defs/VolumetricPose"}, "console": {"$ref": "#/$defs/VolumetricConsole"}, "seed": {"type": "integer", "minimum": 0}, "windowMm": {"$ref": "#/$defs/VolumetricWindow"}, "purpose": {"type": "string", "minLength": 1}, "expected": {"type": "array", "items": {"type": "string", "minLength": 1}}, "registration": {"type": "object", "additionalProperties": true}, "patchId": {"$ref": "#/$defs/ViewId"}, "variantId": {"$ref": "#/$defs/ViewId"}, "displayZoomWindowMm": {"$ref": "#/$defs/VolumetricWindow"}, "phase": {"type": "number"}, "prior": {"$ref": "#/$defs/VolumetricImage"}, "capture": {"$ref": "#/$defs/VolumetricImage"}, "finding": {"$ref": "#/$defs/VolumetricFinding"}}, "required": ["id", "regionId", "title", "family", "probe", "disposition", "openCue", "pose", "console", "seed", "windowMm", "purpose", "expected", "registration"], "additionalProperties": false},
-    "LegacyVolumetricManifest": {"type": "object", "properties": {"schemaVersion": {"const": 1}, "generatorRevision": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "renderer": {"$ref": "#/$defs/Digest"}, "regions": {"type": "array", "items": {"$ref": "#/$defs/LegacyVolumetricRegion"}}, "presets": {"type": "array", "items": {"$ref": "#/$defs/VolumetricPreset"}}, "exploratory": {"type": "array", "items": {"$ref": "#/$defs/VolumetricPreset"}}, "fidelity": {"const": 3}}, "required": ["schemaVersion", "generatorRevision", "renderer", "regions", "presets"], "additionalProperties": false},
-    "VolumetricManifest": {"type": "object", "properties": {"schemaVersion": {"const": 2}, "generatorRevision": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "renderer": {"$ref": "#/$defs/Digest"}, "regions": {"type": "array", "items": {"$ref": "#/$defs/VolumetricRegion"}}, "presets": {"type": "array", "items": {"$ref": "#/$defs/VolumetricPreset"}}, "exploratory": {"type": "array", "items": {"$ref": "#/$defs/VolumetricPreset"}}, "fidelity": {"const": 3}}, "required": ["schemaVersion", "generatorRevision", "renderer", "regions", "presets"], "additionalProperties": false},
-    "VolumetricDocument": {"anyOf": [{"$ref": "#/$defs/LegacyVolumetricManifest"}, {"$ref": "#/$defs/VolumetricManifest"}]},
-    "StudyPlane": {"type": "object", "properties": {"pose": {"$ref": "#/$defs/VolumetricPose"}, "windowMm": {"$ref": "#/$defs/VolumetricWindow"}}, "required": ["pose", "windowMm"], "additionalProperties": false},
-    "StudyDraft": {"type": "object", "properties": {"image": {"$ref": "#/$defs/VolumetricImage"}, "acquired": {"$ref": "#/$defs/Digest"}, "title": {"type": "string", "minLength": 1}, "credit": {"type": "string", "minLength": 1}, "source": {"type": "string", "minLength": 1}, "limit": {"type": "string", "minLength": 1}, "cues": {"type": "array", "items": {"$ref": "#/$defs/ReferenceCue"}, "minItems": 1, "maxItems": 8}}, "required": ["image", "acquired", "title", "credit", "source", "limit", "cues"], "additionalProperties": false},
-    "StudyLayer": {"type": "object", "properties": {"sourceSha256": {"$ref": "#/$defs/Digest"}, "origin": {"$ref": "#/$defs/VolumetricVector"}, "spacing": {"$ref": "#/$defs/VolumetricVector"}, "dims": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 3, "maxItems": 3}, "payload": {"$ref": "#/$defs/VolumetricClaim"}, "decodedSha256": {"$ref": "#/$defs/Digest"}, "sampling": {"$ref": "#/$defs/Digest"}}, "required": ["sourceSha256", "origin", "spacing", "dims", "payload", "decodedSha256"], "additionalProperties": false},
-    "WorkedFrame": {"type": "object", "properties": {"frame": {"type": "integer", "minimum": 0}, "scan": {"$ref": "#/$defs/Digest"}, "overlay": {"$ref": "#/$defs/Digest"}, "phase": {"type": "number"}, "sourceFrame": {"type": "integer", "minimum": 0}}, "required": ["frame", "scan", "overlay"], "additionalProperties": false},
-    "WorkedStudy": {"type": "object", "properties": {"chapter": {"type": "string", "minLength": 1}, "title": {"type": "string", "minLength": 1}, "entry": {"enum": ["original", "candidate"]}, "task": {"type": "string", "minLength": 1}, "unaided": {"type": "string", "minLength": 1}, "aided": {"type": "string", "minLength": 1}, "negative": {"type": "string", "minLength": 1}, "limit": {"type": "string", "minLength": 1}, "original": {"$ref": "#/$defs/WorkedFrame"}, "neighbors": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/WorkedFrame"}}}, "required": ["chapter", "title", "entry", "task", "unaided", "aided", "negative", "limit", "original", "neighbors"], "additionalProperties": false},
-    "StudyNodeContrast": {"type": "object", "properties": {"sourceSha256": {"$ref": "#/$defs/Digest"}, "cortexPercent": {"enum": [20, 30, 40, 50]}, "decodedSha256": {"$ref": "#/$defs/Digest"}}, "required": ["sourceSha256", "cortexPercent", "decodedSha256"], "additionalProperties": false},
-    "StudyView": {"type": "object", "properties": {"nodeContrast": {"$ref": "#/$defs/StudyNodeContrast"}, "original": {"$ref": "#/$defs/Digest"}, "reason": {"type": "string", "minLength": 1}, "entry": {"enum": ["candidate", "original"]}, "neighbors": {"type": "array", "items": {"$ref": "#/$defs/StudyPlane"}, "minItems": 3, "maxItems": 3}, "draft": {"$ref": "#/$defs/StudyDraft"}, "layer": {"enum": ["trunk", "fossa", "canal", "first-head", "strap", "mitral"]}, "console": {"$ref": "#/$defs/VolumetricConsole"}, "worked": {"$ref": "#/$defs/WorkedStudy"}}, "required": ["original", "reason", "entry"], "additionalProperties": false},
-    "StudyCycle": {"type": "object", "properties": {"sourceSha256": {"$ref": "#/$defs/Digest"}, "origin": {"$ref": "#/$defs/VolumetricVector"}, "spacing": {"$ref": "#/$defs/VolumetricVector"}, "dims": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 3, "maxItems": 3}, "rateBpm": {"type": "integer", "minimum": 1}, "frames": {"type": "integer", "minimum": 2}, "indices": {"type": "integer", "minimum": 1}, "payload": {"$ref": "#/$defs/VolumetricClaim"}, "sweep": {"type": "array", "items": {"$ref": "#/$defs/StudyPlane"}, "minItems": 3, "maxItems": 241}, "console": {"$ref": "#/$defs/VolumetricConsole"}, "seed": {"type": "integer", "minimum": 0}, "decodedSha256": {"$ref": "#/$defs/Digest"}, "sampling": {"$ref": "#/$defs/Digest"}}, "required": ["sourceSha256", "origin", "spacing", "dims", "rateBpm", "frames", "indices", "payload", "sweep", "console", "seed"], "additionalProperties": false},
-    "AcquisitionStudy": {"type": "object", "properties": {"schemaVersion": {"const": 1}, "bundle": {"$ref": "#/$defs/Digest"}, "renderer": {"$ref": "#/$defs/Digest"}, "views": {"type": "object", "additionalProperties": {"$ref": "#/$defs/StudyView"}}, "cycle": {"$ref": "#/$defs/StudyCycle"}, "layers": {"type": "object", "additionalProperties": {"$ref": "#/$defs/StudyLayer"}}, "archive": {"type": "object", "properties": {"index": {"$ref": "#/$defs/Digest"}, "gallery": {"$ref": "#/$defs/Digest"}}, "required": ["index", "gallery"], "additionalProperties": false}}, "required": ["schemaVersion", "bundle", "renderer", "views"], "additionalProperties": false},
-    "VolumetricSaved": {"type": "object", "properties": {"iteration": {"$ref": "#/$defs/ViewId"}, "identity": {"$ref": "#/$defs/Digest"}}, "required": ["iteration", "identity"], "additionalProperties": false},
-    "VolumetricReceipt": {"type": "object", "properties": {"bundle": {"$ref": "#/$defs/Digest"}, "renderer": {"$ref": "#/$defs/Digest"}, "anatomy": {"type": "object", "additionalProperties": {"$ref": "#/$defs/Digest"}}, "settings": {"$ref": "#/$defs/VolumetricSettings"}, "referenceBinding": {"$ref": "#/$defs/ReferenceBinding"}, "rubricVersion": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]}, "phase": {"type": "number"}}, "required": ["bundle", "renderer", "anatomy", "settings", "referenceBinding", "rubricVersion"], "additionalProperties": false},
+    "VolumetricVector": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "VolumetricWindow": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "VolumetricPose": {
+      "type": "object",
+      "properties": {
+        "contact": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "beam": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "width": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "fieldWidthMm": {
+          "type": "number"
+        },
+        "fieldDepthMm": {
+          "type": "number"
+        },
+        "lensRadiusMm": {
+          "type": "number"
+        },
+        "sectorHalfAngleDeg": {
+          "type": "number"
+        },
+        "compression": {
+          "type": "number"
+        },
+        "gelFilmMm": {
+          "type": "number"
+        },
+        "seatingMm": {
+          "type": "number"
+        },
+        "free": {
+          "type": "boolean"
+        },
+        "facesBody": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contact",
+        "beam",
+        "width",
+        "valid",
+        "fieldWidthMm",
+        "fieldDepthMm"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricConsole": {
+      "type": "object",
+      "properties": {
+        "frequency": {
+          "type": "number"
+        },
+        "gain": {
+          "type": "number"
+        },
+        "dynamicRange": {
+          "type": "number"
+        },
+        "tgc": {
+          "type": "number"
+        },
+        "speckleMix": {
+          "type": "number"
+        },
+        "elevation": {
+          "type": "number"
+        },
+        "mode": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "required": [
+        "frequency",
+        "gain",
+        "dynamicRange",
+        "tgc",
+        "speckleMix",
+        "elevation",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricSettings": {
+      "type": "object",
+      "properties": {
+        "pose": {
+          "$ref": "#/$defs/VolumetricPose"
+        },
+        "console": {
+          "$ref": "#/$defs/VolumetricConsole"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "windowMm": {
+          "$ref": "#/$defs/VolumetricWindow"
+        },
+        "patchId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "variantId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "analytic": {
+          "enum": [
+            "cyst",
+            "calculus"
+          ]
+        }
+      },
+      "required": [
+        "pose",
+        "console",
+        "seed",
+        "windowMm"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricClaim": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricMesh": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patchId": {
+          "$ref": "#/$defs/ViewId"
+        }
+      },
+      "required": [
+        "path",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricPatch": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "integer",
+          "minimum": -1
+        },
+        "center": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "size": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricVector"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "stem",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricVariant": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "volumeStem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayMeshes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricMesh"
+          }
+        },
+        "phase": {
+          "type": "number"
+        },
+        "skinMeshes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "volumeStem",
+        "displayMeshes"
+      ],
+      "additionalProperties": false
+    },
+    "DetailTissue": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impedance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "attenuation": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scatter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "impedance",
+        "attenuation",
+        "scatter",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "AnatomicalDetail": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "encoding": {
+          "enum": [
+            "labels-deflate",
+            "rgba-deflate"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "dims": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "origin": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "center": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "spacing": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricVector"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "tissues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DetailTissue"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "encoding",
+        "sha256",
+        "dims",
+        "origin",
+        "center",
+        "spacing",
+        "axes",
+        "tissues"
+      ],
+      "additionalProperties": false
+    },
+    "PatientOrientation": {
+      "type": "object",
+      "properties": {
+        "up": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "front": {
+          "$ref": "#/$defs/VolumetricVector"
+        }
+      },
+      "required": [
+        "up",
+        "front"
+      ],
+      "additionalProperties": false
+    },
+    "ProbeStation": {
+      "type": "object",
+      "properties": {
+        "contact": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "width": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "beam": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "windowMm": {
+          "$ref": "#/$defs/VolumetricWindow"
+        },
+        "seatingMm": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "contact",
+        "width",
+        "beam",
+        "windowMm"
+      ],
+      "additionalProperties": false
+    },
+    "ProbeSweep": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "kind": {
+          "enum": [
+            "registered",
+            "slide",
+            "fan"
+          ]
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "console": {
+          "$ref": "#/$defs/VolumetricConsole"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProbeStation"
+          },
+          "minItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "target",
+        "console",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "LegacyVolumetricRegion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "volumeStem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dims": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "spacing": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "origin": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "cameraCenter": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "cameraDistance": {
+          "type": "number"
+        },
+        "skinMeshes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "displayMeshes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricMesh"
+          }
+        },
+        "patches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricPatch"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricVariant"
+          }
+        },
+        "payloads": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/VolumetricClaim"
+          }
+        },
+        "fine": {
+          "type": "boolean"
+        },
+        "gland": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomicalDetail"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "volumeStem",
+        "dims",
+        "spacing",
+        "origin",
+        "cameraCenter",
+        "cameraDistance",
+        "skinMeshes",
+        "displayMeshes",
+        "patches",
+        "variants",
+        "payloads"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricRegion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "volumeStem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dims": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "spacing": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "origin": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "cameraCenter": {
+          "$ref": "#/$defs/VolumetricVector"
+        },
+        "cameraDistance": {
+          "type": "number"
+        },
+        "skinMeshes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "displayMeshes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricMesh"
+          }
+        },
+        "patches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricPatch"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricVariant"
+          }
+        },
+        "payloads": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/VolumetricClaim"
+          }
+        },
+        "fine": {
+          "type": "boolean"
+        },
+        "gland": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomicalDetail"
+          },
+          "minItems": 1
+        },
+        "orientation": {
+          "$ref": "#/$defs/PatientOrientation"
+        },
+        "sweeps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProbeSweep"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "volumeStem",
+        "dims",
+        "spacing",
+        "origin",
+        "cameraCenter",
+        "cameraDistance",
+        "skinMeshes",
+        "displayMeshes",
+        "patches",
+        "variants",
+        "payloads",
+        "orientation",
+        "sweeps"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricImage": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricFinding": {
+      "type": "object",
+      "properties": {
+        "cue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mismatch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1
+        },
+        "axes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Finding"
+          }
+        }
+      },
+      "required": [
+        "cue",
+        "mismatch",
+        "next",
+        "axes"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricPreset": {
+      "type": "object",
+      "properties": {
+        "reviewOpening": {
+          "$ref": "#/$defs/VolumetricImage"
+        },
+        "interruptedReceiver": {
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "regionId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "probe": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "openCue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pose": {
+          "$ref": "#/$defs/VolumetricPose"
+        },
+        "console": {
+          "$ref": "#/$defs/VolumetricConsole"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "windowMm": {
+          "$ref": "#/$defs/VolumetricWindow"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "registration": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "patchId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "variantId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "displayZoomWindowMm": {
+          "$ref": "#/$defs/VolumetricWindow"
+        },
+        "phase": {
+          "type": "number"
+        },
+        "prior": {
+          "$ref": "#/$defs/VolumetricImage"
+        },
+        "capture": {
+          "$ref": "#/$defs/VolumetricImage"
+        },
+        "finding": {
+          "$ref": "#/$defs/VolumetricFinding"
+        }
+      },
+      "required": [
+        "id",
+        "regionId",
+        "title",
+        "family",
+        "probe",
+        "disposition",
+        "openCue",
+        "pose",
+        "console",
+        "seed",
+        "windowMm",
+        "purpose",
+        "expected",
+        "registration"
+      ],
+      "additionalProperties": false
+    },
+    "LegacyVolumetricManifest": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "generatorRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "renderer": {
+          "$ref": "#/$defs/Digest"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LegacyVolumetricRegion"
+          }
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricPreset"
+          }
+        },
+        "exploratory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricPreset"
+          }
+        },
+        "fidelity": {
+          "const": 3
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "generatorRevision",
+        "renderer",
+        "regions",
+        "presets"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricManifest": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "generatorRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "renderer": {
+          "$ref": "#/$defs/Digest"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricRegion"
+          }
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricPreset"
+          }
+        },
+        "exploratory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VolumetricPreset"
+          }
+        },
+        "fidelity": {
+          "const": 3
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "generatorRevision",
+        "renderer",
+        "regions",
+        "presets"
+      ],
+      "additionalProperties": false
+    },
+    "VolumetricDocument": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LegacyVolumetricManifest"
+        },
+        {
+          "$ref": "#/$defs/VolumetricManifest"
+        }
+      ]
+    },
     "Digest": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"
@@ -53,39 +913,6 @@
     "ViewId": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
-    },
-    "Quality": {
-      "enum": [
-        "strong",
-        "partial",
-        "mismatch",
-        "missing"
-      ]
-    },
-    "Score": {
-      "enum": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        null
-      ]
-    },
-    "Archetype": {
-      "enum": [
-        "grayscale-bmode",
-        "duplex-doppler-mmode",
-        "composite-chart"
-      ]
-    },
-    "ReviewScores": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Score"
-      },
-      "minItems": 4,
-      "maxItems": 4
     },
     "Finding": {
       "type": "object",
@@ -110,1579 +937,119 @@
       ],
       "additionalProperties": false
     },
-    "RubricOutcome": {
+    "WorkbenchSession": {
       "type": "object",
       "properties": {
-        "archetype": {
-          "$ref": "#/$defs/Archetype"
+        "mode": {
+          "const": "standalone"
         },
-        "checks": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/$defs/Finding"
-          }
-        },
-        "chapter": {
+        "player": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
-        }
-      },
-      "required": [
-        "archetype",
-        "checks",
-        "chapter"
-      ],
-      "additionalProperties": false
-    },
-    "ProtocolView": {
-      "type": "object",
-      "properties": {
-        "id": {"$ref": "#/$defs/ViewId"},
-        "aliases": {"type": "array", "items": {"$ref": "#/$defs/ViewId"}, "minItems": 1, "uniqueItems": true},
-        "title": {"type": "string", "minLength": 1},
-        "family": {"$ref": "#/$defs/ViewId"},
-        "probe": {"type": "string", "minLength": 1},
-        "representative": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
-        "governs": {
-          "type": "array",
-          "items": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
-          "minItems": 1,
-          "uniqueItems": true
+          "pattern": "^[a-f0-9]{64}$"
         },
-        "landmarks": {"type": "array", "items": {"type": "string"}},
-        "reference": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-        "referenceLimits": {"type": "string", "minLength": 1}
-      },
-      "required": ["id", "title", "family", "probe", "representative", "governs", "landmarks", "reference"],
-      "additionalProperties": true
-    },
-    "Hold": {
-      "type": "object",
-      "properties": {
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reopen": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "reason"
-      ],
-      "additionalProperties": true
-    },
-    "ChartContract": {
-      "type": "object",
-      "properties": {
-        "pass": {
-          "type": "string",
-          "minLength": 1
-        },
-        "sourceViews": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ViewId"
-          },
-          "minItems": 3,
-          "maxItems": 3,
-          "uniqueItems": true
-        }
-      },
-      "required": [
-        "pass",
-        "sourceViews"
-      ],
-      "additionalProperties": false
-    },
-    "ProvingChecks": {
-      "type": "object",
-      "properties": {
-        "unlabeledTask": {
-          "type": "string",
-          "minLength": 1
-        },
-        "aidedTask": {
-          "type": "string",
-          "minLength": 1
-        },
-        "negativeControl": {
-          "type": "string",
-          "minLength": 1
-        },
-        "protectedViews": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ViewId"
-          }
-        }
-      },
-      "required": [
-        "unlabeledTask",
-        "aidedTask",
-        "negativeControl"
-      ],
-      "additionalProperties": false
-    },
-    "Rubric": {
-      "type": "object",
-      "properties": {
-        "archetype": {
-          "$ref": "#/$defs/Archetype"
-        },
-        "clinicalQuestion": {
-          "type": "string",
-          "minLength": 1
-        },
-        "planeAndFraming": {
-          "type": "string",
-          "minLength": 1
-        },
-        "echogenicity": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "acousticCues": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "sandbox": {
+          "type": "null"
         },
         "family": {
-          "$ref": "#/$defs/ViewId"
+          "type": "null"
         },
-        "probe": {
+        "volumetric": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^[a-f0-9]{64}$"
         },
-        "representative": {
-          "type": "string",
-          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
-        },
-        "status": {
-          "enum": [
-            "active",
-            "held"
-          ]
-        },
-        "provingChecks": {
-          "$ref": "#/$defs/ProvingChecks"
-        },
-        "signalContract": {
-          "type": "string",
-          "minLength": 1
-        },
-        "chartContract": {
-          "$ref": "#/$defs/ChartContract"
-        },
-        "anatomy": {
-          "type": "object",
-          "properties": {
-            "landmarks": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "owners": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "qualificationFocus": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "landmarks",
-            "owners",
-            "qualificationFocus"
-          ],
-          "additionalProperties": false
-        },
-        "reference": {
-          "type": "object",
-          "properties": {
-            "currentScope": {
-              "type": "string",
-              "minLength": 1
-            },
-            "referenceQuality": {
-              "$ref": "#/$defs/Quality"
-            },
-            "sourceKey": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "strongTarget": {
-              "type": "string",
-              "minLength": 1
-            },
-            "upgradeRequired": {
-              "type": "boolean"
-            }
-          },
-          "required": [
-            "currentScope",
-            "referenceQuality",
-            "sourceKey",
-            "strongTarget",
-            "upgradeRequired"
-          ],
-          "additionalProperties": false
-        },
-        "holdReason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "signalKind": {
-          "enum": [
-            "pulsed-doppler",
-            "continuous-wave",
-            "color-flow",
-            "m-mode"
-          ]
+        "writable": {
+          "const": false
         }
       },
       "required": [
-        "archetype",
-        "clinicalQuestion",
-        "planeAndFraming",
-        "echogenicity",
-        "acousticCues",
+        "mode",
+        "player",
+        "sandbox",
         "family",
-        "probe",
-        "representative",
-        "status",
-        "anatomy",
-        "reference"
-      ],
-      "additionalProperties": true,
-      "oneOf": [
-        {
-          "properties": {
-            "archetype": {
-              "const": "grayscale-bmode"
-            }
-          }
-        },
-        {
-          "properties": {
-            "archetype": {
-              "const": "duplex-doppler-mmode"
-            }
-          },
-          "required": [
-            "signalContract"
-          ]
-        },
-        {
-          "properties": {
-            "archetype": {
-              "const": "composite-chart"
-            }
-          },
-          "required": [
-            "chartContract"
-          ]
-        }
-      ]
-    },
-    "RubricBook": {
-      "type": "object",
-      "properties": {
-        "version": {
-          "const": 1
-        },
-        "views": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/$defs/Rubric"
-          }
-        }
-      },
-      "required": [
-        "version",
-        "views"
+        "volumetric",
+        "writable"
       ],
       "additionalProperties": false
     },
-    "Reference": {
+    "GuidePreset": {
       "type": "object",
       "properties": {
-        "title": {
-          "type": "string",
-          "minLength": 1
+        "interruptedReceiver": {
+          "type": "boolean"
         },
-        "limits": {
-          "type": "string"
-        },
-        "quality": {
-          "$ref": "#/$defs/Quality"
-        },
-        "path": {
-          "type": "string",
-          "minLength": 1
-        },
-        "sha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "credit": {
-          "type": "string",
-          "minLength": 1
-        },
-        "license": {
-          "type": "string",
-          "minLength": 1
-        },
-        "licenseUrl": {
-          "type": "string",
-          "minLength": 1
-        },
-        "url": {
-          "type": "string",
-          "minLength": 1
-        },
-        "tier": {
-          "enum": [
-            "real-open",
-            "real-local"
-          ]
-        },
-        "sourceKey": {
-          "type": "string",
-          "minLength": 1
-        },
-        "selection": {
-          "type": "object",
-          "properties": {
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "sha256": {
-              "$ref": "#/$defs/Digest"
-            },
-            "panel": {
-              "type": "string",
-              "minLength": 1
-            },
-            "crop": {
-              "type": "array",
-              "items": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "minItems": 4,
-              "maxItems": 4
-            }
-          },
-          "required": [
-            "path",
-            "sha256"
-          ],
-          "additionalProperties": true
-        }
-      },
-      "required": [
-        "title",
-        "limits"
-      ],
-      "additionalProperties": true
-    },
-    "ClinicalCompanion": {
-      "type": "object",
-      "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)*$"},
-        "role": {"type": "string", "minLength": 1},
-        "reference": {"$ref": "#/$defs/Reference"}
-      },
-      "required": ["id", "role", "reference"],
-      "additionalProperties": false
-    },
-    "Exemption": {
-      "type": "object",
-      "properties": {
-        "viewId": {
-          "$ref": "#/$defs/ViewId"
-        },
-        "primarySource": {
-          "type": "string",
-          "minLength": 1
-        },
-        "status": {
-          "type": "string",
-          "minLength": 1
-        },
-        "supported": {
-          "type": "string",
-          "minLength": 1
-        },
-        "gap": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "scope": {
-          "type": "string",
-          "minLength": 1
-        },
-        "closeWith": {
-          "type": "string",
-          "minLength": 1
-        },
-        "targets": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ViewId"
-          }
-        },
-        "clinicalCompanions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "source": {
-                "type": "string",
-                "minLength": 1
-              },
-              "role": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "required": [
-              "source",
-              "role"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "approval": {
-          "type": "object",
-          "properties": {
-            "owner": {
-              "type": "string",
-              "minLength": 1
-            },
-            "decision": {
-              "type": "string",
-              "minLength": 1
-            },
-            "evidence": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/Digest"
-              },
-              "minItems": 1
-            }
-          },
-          "required": [
-            "owner",
-            "decision",
-            "evidence"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "status",
-        "supported",
-        "gap",
-        "reason",
-        "scope",
-        "closeWith"
-      ],
-      "additionalProperties": true
-    },
-    "ExemptionBook": {
-      "type": "object",
-      "properties": {
-        "version": {
-          "const": 1
-        },
-        "baselineSha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "owner": {
-          "type": "string",
-          "minLength": 1
-        },
-        "status": {
-          "type": "string",
-          "minLength": 1
-        },
-        "acousticAuthority": {
-          "type": "string",
-          "minLength": 1
-        },
-        "spatialAuthority": {
-          "type": "string",
-          "minLength": 1
-        },
-        "views": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Exemption"
-          }
-        }
-      },
-      "required": [
-        "version",
-        "baselineSha256",
-        "owner",
-        "status",
-        "acousticAuthority",
-        "spatialAuthority",
-        "views"
-      ],
-      "additionalProperties": false
-    },
-    "Target": {
-      "type": "object",
-      "properties": {
         "id": {
           "$ref": "#/$defs/ViewId"
         },
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "visualCheck": {
-          "type": "string",
-          "minLength": 1
-        },
-        "checklist": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 1
-        },
-        "sha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "file": {
-          "type": "string",
-          "minLength": 1
-        },
-        "width": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "height": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      "required": [
-        "id",
-        "title",
-        "visualCheck",
-        "checklist",
-        "sha256",
-        "file",
-        "width",
-        "height"
-      ],
-      "additionalProperties": true
-    },
-    "GeneratedTarget": {
-      "type": "object",
-      "properties": {
-        "id": {
+        "regionId": {
           "$ref": "#/$defs/ViewId"
         },
-        "viewId": {
-          "$ref": "#/$defs/ViewId"
+        "pose": {
+          "$ref": "#/$defs/VolumetricPose"
         },
-        "title": {
-          "type": "string",
-          "minLength": 1
+        "console": {
+          "$ref": "#/$defs/VolumetricConsole"
         },
-        "visualCheck": {
-          "type": "string",
-          "minLength": 1
-        },
-        "checklist": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 1
-        },
-        "sha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "file": {
-          "type": "string",
-          "minLength": 1
-        },
-        "width": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "height": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "rawSha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "generationRubricSha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "prompt": {
-          "type": "string",
-          "minLength": 1
-        },
-        "attempt": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "exemptedCue": {
-          "type": "string",
-          "minLength": 1
-        },
-        "probe": {
-          "type": "string",
-          "minLength": 1
-        },
-        "conditioningSources": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "role": {
-                "type": "string",
-                "minLength": 1
-              },
-              "path": {
-                "type": "string",
-                "minLength": 1
-              },
-              "source": {
-                "type": "string",
-                "minLength": 1
-              },
-              "sourceKey": {
-                "type": "string",
-                "minLength": 1
-              },
-              "url": {
-                "type": "string",
-                "minLength": 1
-              },
-              "license": {
-                "type": "string",
-                "minLength": 1
-              },
-              "sha256": {
-                "$ref": "#/$defs/Digest"
-              }
-            },
-            "required": [
-              "role",
-              "path",
-              "source",
-              "sourceKey",
-              "url",
-              "license",
-              "sha256"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "id",
-        "viewId",
-        "title",
-        "visualCheck",
-        "checklist",
-        "sha256",
-        "file",
-        "width",
-        "height",
-        "rawSha256",
-        "prompt",
-        "attempt",
-        "exemptedCue",
-        "probe",
-        "conditioningSources"
-      ],
-      "additionalProperties": false
-    },
-    "GeneratedTargetManifest": {
-      "type": "object",
-      "properties": {
-        "version": {
-          "const": 1
-        },
-        "provider": {
-          "type": "string",
-          "minLength": 1
-        },
-        "generator": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reportedModelVersion": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "badge": {
-          "type": "string",
-          "minLength": 1
-        },
-        "banner": {
-          "type": "string",
-          "minLength": 1
-        },
-        "stamp": {
-          "type": "string",
-          "minLength": 1
-        },
-        "rubricSha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "reviewRubricSha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "targets": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/GeneratedTarget"
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "version",
-        "provider",
-        "generator",
-        "reportedModelVersion",
-        "badge",
-        "banner",
-        "stamp",
-        "rubricSha256",
-        "targets"
-      ],
-      "additionalProperties": false
-    },
-    "Media": {
-      "type": "object",
-      "properties": {
-        "path": {
-          "type": "string",
-          "minLength": 1
-        },
-        "sha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "pixels": {
-          "$ref": "#/$defs/Digest"
-        },
-        "width": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "height": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      "required": [
-        "path",
-        "sha256",
-        "pixels",
-        "width",
-        "height"
-      ],
-      "additionalProperties": true
-    },
-    "Rating": {
-      "type": "object",
-      "properties": {
-        "capture": {"$ref": "#/$defs/Digest"},
-        "scores": {"$ref": "#/$defs/ReviewScores"},
-        "notes": {"type": "string"},
-        "tags": {"type": "array", "items": {"type": "string"}},
-        "referenceQuality": {"$ref": "#/$defs/Quality"},
-        "version": {"type": "integer", "minimum": 1},
-        "reviewer": {"type": "string", "minLength": 1},
-        "rubricOutcome": {"$ref": "#/$defs/RubricOutcome"},
-        "rubricVersion": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]},
-        "referenceBinding": {"$ref": "#/$defs/ReferenceBinding"},
-        "sourceCaptureId": {"$ref": "#/$defs/Digest"}
-      },
-      "required": ["capture", "scores", "notes", "tags", "referenceQuality"],
-      "additionalProperties": true
-    },
-    "Capture": {
-      "type": "object",
-      "properties": {
-        "volumetric": {"$ref": "#/$defs/VolumetricReceipt"},
-        "issuedReference": {"$ref": "#/$defs/Reference"},
-        "identity": {
-          "$ref": "#/$defs/Digest"
-        },
-        "backend": {
-          "type": "string",
-          "minLength": 1
-        },
-        "receipt": {
-          "type": "string",
-          "minLength": 1
-        },
-        "receiptSha256": {
-          "$ref": "#/$defs/Digest"
-        },
-        "frame": {
+        "seed": {
           "type": "integer",
           "minimum": 0
         },
-        "playback": {
-          "type": "string",
-          "minLength": 1
+        "windowMm": {
+          "$ref": "#/$defs/VolumetricWindow"
         },
-        "package": {
-          "$ref": "#/$defs/Digest"
-        },
-        "readout": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "modes": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "images": {
-                "type": "object",
-                "properties": {
-                  "scan": {
-                    "$ref": "#/$defs/Media"
-                  },
-                  "overlay": {
-                    "$ref": "#/$defs/Media"
-                  }
-                },
-                "required": [
-                  "scan"
-                ],
-                "additionalProperties": true
-              }
-            },
-            "required": [
-              "images"
-            ],
-            "additionalProperties": true
-          }
-        },
-        "reviews": {
-          "type": "object",
-          "properties": {
-            "human": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Rating"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "agent": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Rating"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            }
-          },
-          "required": [
-            "human",
-            "agent"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "identity",
-        "backend",
-        "receipt",
-        "receiptSha256",
-        "modes",
-        "reviews"
-      ],
-      "additionalProperties": true
-    },
-    "BoardCard": {
-      "type": "object",
-      "properties": {
-        "id": {
+        "patchId": {
           "$ref": "#/$defs/ViewId"
         },
-        "title": {
-          "type": "string",
-          "minLength": 1
+        "variantId": {
+          "$ref": "#/$defs/ViewId"
         },
-        "frame": {
-          "type": "integer",
-          "minimum": 0
+        "displayZoomWindowMm": {
+          "$ref": "#/$defs/VolumetricWindow"
         },
-        "hold": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Hold"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "reference": {
-          "$ref": "#/$defs/Reference"
-        },
-        "clinicalCompanions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ClinicalCompanion"
-          }
-        },
-        "generatedTargets": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Target"
-          }
-        },
-        "referenceExemption": {
-          "$ref": "#/$defs/Exemption"
-        },
-        "iterations": {
-          "type": "object",
-          "additionalProperties": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/Capture"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "supersededReviews": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Capture"
-          }
-        },
-        "governs": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "referenceHistory": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "reference": {
-                "$ref": "#/$defs/Reference"
-              },
-              "source": {
-                "enum": [
-                  "original",
-                  "baseline"
-                ]
-              }
-            },
-            "required": [
-              "reference",
-              "source"
-            ],
-            "additionalProperties": false
-          }
+        "phase": {
+          "type": "number"
         }
       },
       "required": [
         "id",
-        "title",
-        "frame",
-        "hold",
-        "reference",
-        "iterations"
+        "regionId",
+        "pose",
+        "console",
+        "seed",
+        "windowMm"
       ],
-      "additionalProperties": true
+      "additionalProperties": false
     },
-    "Player": {
-      "type": "object",
-      "properties": {
-        "build": {
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_-]+$"
-        },
-        "manifest": {
-          "$ref": "#/$defs/Digest"
-        },
-        "revision": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "build",
-        "manifest",
-        "revision"
-      ],
-      "additionalProperties": true
-    },
-    "ReferencePilot": {
-      "type": "object",
-      "properties": {
-        "presentation": {
-          "const": "synthetic-first"
-        },
-        "status": {
-          "type": "string",
-          "minLength": 1
-        },
-        "owner": {
-          "type": "string",
-          "minLength": 1
-        },
-        "badge": {
-          "type": "string",
-          "minLength": 1
-        },
-        "acousticAuthority": {
-          "type": "string",
-          "minLength": 1
-        },
-        "spatialAuthority": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "status",
-        "owner",
-        "badge",
-        "acousticAuthority",
-        "spatialAuthority"
-      ],
-      "additionalProperties": true
-    },
-    "Board": {
+    "GuideStudy": {
       "type": "object",
       "properties": {
         "schemaVersion": {
-          "const": 1
+          "const": 2
         },
-        "player": {
-          "$ref": "#/$defs/Player"
+        "renderer": {
+          "$ref": "#/$defs/Digest"
         },
-        "cards": {
+        "regions": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/BoardCard"
+            "$ref": "#/$defs/VolumetricRegion"
           }
         },
-        "referencePilot": {
-          "$ref": "#/$defs/ReferencePilot"
-        },
-        "defaultIteration": {
-          "type": "string",
-          "minLength": 1
-        },
-        "migratedPlayback": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string",
-            "minLength": 1
+        "presets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GuidePreset"
           }
         },
-        "controlPlayback": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string",
-            "minLength": 1
-          }
+        "fidelity": {
+          "const": 3
         }
       },
       "required": [
         "schemaVersion",
-        "player",
-        "cards"
+        "renderer",
+        "regions",
+        "presets"
       ],
-      "additionalProperties": true
-    },
-    "Guideline": {
-      "type": "object",
-      "properties": {
-        "label": {
-          "type": "string",
-          "minLength": 1
-        },
-        "url": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "label",
-        "url"
-      ],
-      "additionalProperties": false
-    },
-    "ScopedTag": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"},
-    "CueMark": {
-      "type": "array",
-      "items": {"anyOf": [{"type": "integer", "minimum": 0}, {"type": "string", "minLength": 1}]},
-      "minItems": 3,
-      "maxItems": 3
-    },
-    "ReferenceCue": {
-      "type": "object",
-      "properties": {
-        "title": {"type": "string", "minLength": 1},
-        "detail": {"type": "string", "minLength": 1},
-        "clinical": {"anyOf": [{"$ref": "#/$defs/CueMark"}, {"type": "string", "minLength": 1}]},
-        "synthetic": {"$ref": "#/$defs/CueMark"}
-      },
-      "required": ["title", "detail", "clinical", "synthetic"],
-      "additionalProperties": false
-    },
-    "SyntheticBinding": {
-      "type": "object",
-      "properties": {
-        "sourceId": {"type": "string", "minLength": 1},
-        "cuePins": {
-          "type": "object",
-          "properties": {
-            "clinicalSha256": {"$ref": "#/$defs/Digest"},
-            "syntheticSha256": {"$ref": "#/$defs/Digest"}
-          },
-          "required": ["clinicalSha256", "syntheticSha256"],
-          "additionalProperties": false
-        },
-        "cues": {"type": "array", "items": {"$ref": "#/$defs/ReferenceCue"}, "minItems": 1}
-      },
-      "required": ["sourceId"],
-      "additionalProperties": false
-    },
-    "AuthoredReferenceBinding": {
-      "type": "object",
-      "properties": {
-        "primaryClinical": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-        "quality": {"$ref": "#/$defs/Quality"},
-        "limits": {"type": "string", "minLength": 1},
-        "missingPrimary": {
-          "type": "object",
-          "properties": {
-            "title": {"type": "string", "minLength": 1},
-            "limits": {"type": "string", "minLength": 1},
-            "sourceNeed": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]}
-          },
-          "required": ["title", "limits", "sourceNeed"],
-          "additionalProperties": false
-        },
-        "presentation": {"enum": ["synthetic-first", "clinical-first"]},
-        "clinicalCompanions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "sourceId": {"type": "string", "minLength": 1},
-              "role": {"type": "string", "minLength": 1}
-            },
-            "required": ["sourceId", "role"],
-            "additionalProperties": false
-          }
-        },
-        "gradingRule": {"type": "string", "minLength": 1},
-        "clinicalCovers": {"type": "string", "minLength": 1},
-        "missing": {"type": "string", "minLength": 1},
-        "reason": {"type": "string", "minLength": 1},
-        "closeWith": {"type": "string", "minLength": 1},
-        "targetTissueOverlay": {"$ref": "#/$defs/TargetTissueOverlay"},
-        "synthetic": {"$ref": "#/$defs/SyntheticBinding"},
-        "alternateSynthetic": {"type": "array", "items": {"$ref": "#/$defs/SyntheticBinding"}}
-      },
-      "required": ["primaryClinical", "quality", "limits"],
-      "additionalProperties": false
-    },
-    "ProtocolViewIndex": {
-      "type": "object",
-      "properties": {
-        "version": {"const": 1},
-        "referenceCatalogs": {"type": "array", "items": {"type":"string", "pattern":"^[a-z0-9][a-z0-9-]*$"}, "uniqueItems":true, "minItems":1},
-        "families": {"type": "array", "items": {"$ref": "#/$defs/ViewId"}, "uniqueItems": true, "minItems": 1},
-        "viewOrder": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/ViewId"},
-          "uniqueItems": true,
-          "minItems": 1
-        },
-        "inventorySha256": {"$ref": "#/$defs/Digest"}
-      },
-      "required": ["version", "families", "viewOrder", "inventorySha256"],
-      "additionalProperties": false
-    },
-    "AuthoredRubric": {
-      "type": "object",
-      "properties": {
-        "archetype": {"$ref": "#/$defs/Archetype"},
-        "clinicalQuestion": {"type": "string", "minLength": 1},
-        "planeAndFraming": {"type": "string", "minLength": 1},
-        "echogenicity": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-        "acousticCues": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-        "provingChecks": {"$ref": "#/$defs/ProvingChecks"},
-        "signalContract": {"type": "string", "minLength": 1},
-        "chartContract": {"$ref": "#/$defs/ChartContract"},
-        "anatomy": {
-          "type": "object",
-          "properties": {
-            "landmarks": {"type": "array", "items": {"type": "string"}},
-            "owners": {"type": "array", "items": {"type": "string"}},
-            "qualificationFocus": {"type": "string", "minLength": 1}
-          },
-          "required": ["landmarks", "owners", "qualificationFocus"],
-          "additionalProperties": false
-        },
-        "reference": {
-          "type": "object",
-          "properties": {
-            "currentScope": {"type": "string", "minLength": 1},
-            "referenceQuality": {"$ref": "#/$defs/Quality"},
-            "sourceKey": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-            "strongTarget": {"type": "string", "minLength": 1},
-            "upgradeRequired": {"type": "boolean"}
-          },
-          "required": ["currentScope", "referenceQuality", "sourceKey", "strongTarget", "upgradeRequired"],
-          "additionalProperties": false
-        },
-        "holdReason": {"type": "string", "minLength": 1},
-        "signalKind": {"enum": ["pulsed-doppler", "continuous-wave", "color-flow", "m-mode"]},
-        "version": {"type": "integer", "minimum": 1}
-      },
-      "required": [
-        "archetype",
-        "clinicalQuestion",
-        "planeAndFraming",
-        "echogenicity",
-        "acousticCues",
-        "anatomy",
-        "reference",
-        "version"
-      ],
-      "additionalProperties": false,
-      "oneOf": [
-        {"properties": {"archetype": {"const": "grayscale-bmode"}}},
-        {"properties": {"archetype": {"const": "duplex-doppler-mmode"}}, "required": ["signalContract"]},
-        {"properties": {"archetype": {"const": "composite-chart"}}, "required": ["chartContract"]}
-      ]
-    },
-    "LandmarkSource": {
-      "type": "object",
-      "properties": {
-        "kind": {"enum": ["part", "context", "effect", "measurement", "signal", "absence", "missing", "held", "chart"]},
-        "parts": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
-        "limit": {"type": "string", "minLength": 1}
-      },
-      "required": ["kind", "parts"],
-      "additionalProperties": false
-    },
-    "ChapterSources": {
-      "required": [],
-      "type": "object",
-      "properties": {
-        "replace": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
-        "landmarks": {"type": "object", "additionalProperties": {"$ref": "#/$defs/LandmarkSource"}}
-      },
-      "additionalProperties": false
-    },
-    "TargetTissueOverlay": {
-      "type": "object",
-      "properties": {
-        "sha256": {"$ref": "#/$defs/Digest"},
-        "syntheticSha256": {"$ref": "#/$defs/Digest"},
-        "clinicalSha256": {"$ref": "#/$defs/Digest"},
-        "rubricSha256": {"$ref": "#/$defs/Digest"}
-      },
-      "required": ["sha256", "syntheticSha256", "clinicalSha256", "rubricSha256"],
-      "additionalProperties": false
-    },
-    "AuthoredView": {
-      "type": "object",
-      "properties": {
-        "id": {"$ref": "#/$defs/ViewId"},
-        "aliases": {"type": "array", "items": {"$ref": "#/$defs/ViewId"}, "minItems": 1, "uniqueItems": true},
-        "archetype": {"enum": ["direct-skin-bmode", "duplex-doppler-mmode", "endocavitary", "composite-chart"]},
-        "mustExclude": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
-        "title": {"type": "string", "minLength": 1},
-        "probe": {"type": "string", "minLength": 1},
-        "representative": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
-        "governs": {
-          "type": "array",
-          "items": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "landmarks": {"type": "array", "items": {"type": "string"}},
-        "reference": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-        "status": {"enum": ["active", "held"]},
-        "tags": {"type": "array", "items": {"$ref": "#/$defs/ScopedTag"}, "uniqueItems": true},
-        "purpose": {"type": "string", "minLength": 1},
-        "ask": {"type": "string", "minLength": 1},
-        "caution": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-        "rubric": {"anyOf": [{"$ref": "#/$defs/AuthoredRubric"}, {"type": "null"}]},
-        "landmarkSources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/LandmarkSource"}},
-        "chapterSources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/ChapterSources"}},
-        "references": {"$ref": "#/$defs/AuthoredReferenceBinding"},
-        "referenceLimits": {"type": "string", "minLength": 1}
-      },
-      "required": [
-        "id",
-        "archetype",
-        "mustExclude",
-        "title",
-        "probe",
-        "representative",
-        "governs",
-        "landmarks",
-        "status",
-        "tags",
-        "purpose",
-        "ask",
-        "caution",
-        "rubric",
-        "references"
-      ],
-      "additionalProperties": false
-    },
-    "ProtocolViewFamily": {
-      "type": "object",
-      "properties": {
-        "version": {"const": 1},
-        "family": {"$ref": "#/$defs/ViewId"},
-        "guideline": {"$ref": "#/$defs/Guideline"},
-        "comparison": {
-          "type": "object",
-          "properties": {
-            "title": {"type": "string", "minLength": 1},
-            "cases": {
-              "type": "array",
-              "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"},
-              "minItems": 2,
-              "maxItems": 2,
-              "uniqueItems": true
-            },
-            "reason": {"type": "string", "minLength": 1},
-            "terms": {"type": "string", "minLength": 1}
-          },
-          "required": ["title", "cases", "reason"],
-          "additionalProperties": false
-        },
-        "views": {"type": "array", "items": {"$ref": "#/$defs/AuthoredView"}, "minItems": 1}
-      },
-      "required": ["version", "family", "guideline", "comparison", "views"],
-      "additionalProperties": false
-    },
-    "ClinicalSource": {
-      "type": "object",
-      "properties": {
-        "kind": {"const": "clinical"},
-        "tier": {"enum": ["real-open", "real-local"]},
-        "title": {"type": "string", "minLength": 1},
-        "path": {"type": "string", "minLength": 1},
-        "sha256": {"$ref": "#/$defs/Digest"},
-        "blobSha256": {"$ref": "#/$defs/Digest"},
-        "selection": {
-          "type": "object",
-          "properties": {
-            "path": {"type": "string", "minLength": 1},
-            "sha256": {"$ref": "#/$defs/Digest"},
-            "panel": {"type": "string", "minLength": 1},
-            "crop": {
-              "type": "array",
-              "items": {"type": "integer", "minimum": 0},
-              "minItems": 4,
-              "maxItems": 4
-            }
-          },
-          "required": ["path", "sha256"],
-          "additionalProperties": true
-        },
-        "limits": {"type": "string", "minLength": 1},
-        "credit": {"type": "string", "minLength": 1},
-        "license": {"type": "string", "minLength": 1},
-        "licenseUrl": {"type": "string", "minLength": 1},
-        "url": {"type": "string", "minLength": 1}
-      },
-      "required": [
-        "kind",
-        "tier",
-        "title",
-        "path",
-        "sha256",
-        "blobSha256",
-        "limits",
-        "credit",
-        "license",
-        "url"
-      ],
-      "additionalProperties": true
-    },
-    "SyntheticSource": {
-      "type": "object",
-      "properties": {
-        "kind": {"const": "synthetic"},
-        "tier": {"const": "synthetic"},
-        "title": {"type": "string", "minLength": 1},
-        "path": {"type": "string", "minLength": 1},
-        "blobSha256": {"$ref": "#/$defs/Digest"},
-        "rawSha256": {"$ref": "#/$defs/Digest"},
-        "width": {"type": "integer", "minimum": 1},
-        "height": {"type": "integer", "minimum": 1},
-        "provider": {"type": "string", "minLength": 1},
-        "badge": {"type": "string", "minLength": 1},
-        "banner": {"type": "string", "minLength": 1},
-        "prompt": {"type": "string", "minLength": 1},
-        "checklist": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
-        "visualCheck": {"type": "string", "minLength": 1},
-        "conditioningSources": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "role": {"type": "string", "minLength": 1},
-              "path": {"type": "string", "minLength": 1},
-              "source": {"type": "string", "minLength": 1},
-              "sourceKey": {"type": "string", "minLength": 1},
-              "url": {"type": "string", "minLength": 1},
-              "license": {"type": "string", "minLength": 1},
-              "sha256": {"$ref": "#/$defs/Digest"}
-            },
-            "required": ["role", "path", "source", "sourceKey", "url", "license", "sha256"],
-            "additionalProperties": false
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "kind",
-        "tier",
-        "title",
-        "path",
-        "blobSha256",
-        "rawSha256",
-        "width",
-        "height",
-        "provider",
-        "badge",
-        "banner",
-        "prompt",
-        "checklist",
-        "visualCheck",
-        "conditioningSources"
-      ],
-      "additionalProperties": true
-    },
-    "ReferenceCatalog": {
-      "type": "object",
-      "properties": {
-        "version": {"const": 1},
-        "sources": {
-          "type": "object",
-          "additionalProperties": {
-            "anyOf": [
-              {"$ref": "#/$defs/ClinicalSource"},
-              {"$ref": "#/$defs/SyntheticSource"}
-            ]
-          }
-        }
-      },
-      "required": ["version", "sources"],
-      "additionalProperties": false
-    },
-    "ReferenceBinding": {
-      "type": "object",
-      "properties": {
-        "primary": {
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {"kind": {"const": "image"}, "sha256": {"$ref": "#/$defs/Digest"}},
-              "required": ["kind", "sha256"],
-              "additionalProperties": false
-            },
-            {
-              "type": "object",
-              "properties": {"kind": {"const": "missing"}},
-              "required": ["kind"],
-              "additionalProperties": false
-            }
-          ]
-        },
-        "targetSha256": {"$ref": "#/$defs/Digest"},
-        "companionSha256": {"type": "array", "items": {"$ref": "#/$defs/Digest"}, "uniqueItems": true},
-        "decisionStatus": {"enum": ["Approved", "Proposed exemption", "Parked", "Clinical-only scope note"]},
-        "scopeSha256": {"$ref": "#/$defs/Digest"}
-      },
-      "required": ["primary"],
       "additionalProperties": false
     }
   }

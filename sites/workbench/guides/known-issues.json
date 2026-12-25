@@ -1,0 +1,74 @@
+{
+  "pregnancy-first-normal--nt": {
+    "summary": "The skin and amnion are difficult to separate at the back of the neck.",
+    "retest": "Check that both borders can be followed separately across neighboring cuts."
+  },
+  "pregnancy-first-abnormal--nt": {
+    "summary": "A bright echo interrupts the fluid space. Its thickness is unclear.",
+    "retest": "Follow the fluid space across the center of the image without losing the boundary."
+  },
+  "pregnancy-first-normal--first-spine": {
+    "summary": "The spine blends into the outline of the back.",
+    "retest": "Distinguish individual spinal echoes from the overlying skin on the scan."
+  },
+  "pregnancy-mid-normal--posterior-fossa": {
+    "summary": "The crop cuts off part of the back of the head.",
+    "retest": "Check that the cerebellar outline fits in the field on the saved plane and neighboring cuts."
+  },
+  "pregnancy-mid-normal--upper-lip": {
+    "summary": "Only part of the upper lip is visible in this plane.",
+    "retest": "Follow the lip below the nose across adjacent cuts without a misleading gap."
+  },
+  "pregnancy-mid-normal--profile": {
+    "summary": "The forehead and chin may fall outside the same frame.",
+    "retest": "Trace the facial contour from forehead to chin in one plane."
+  },
+  "abdomen-survey--abd-tail": {
+    "summary": "The tail of the pancreas blends into the darker area beside it.",
+    "retest": "Identify the tail beside the spleen in grayscale before revealing the tissue map."
+  },
+  "aaa-negative--right-iliac-short": {
+    "summary": "Only a short stretch of the iliac vessel is visible. The fork is unclear.",
+    "retest": "Locate the vessel in cross section and follow it on the neighboring cuts."
+  },
+  "aaa-positive--right-iliac-long": {
+    "summary": "The vessel opening is difficult to follow along its full length.",
+    "retest": "Trace a continuous lumen along the long axis and verify the direction against the short axis."
+  },
+  "echo-normal--rv-inflow-section": {
+    "summary": "The tricuspid valve is small, and the tissue map groups several blood spaces together.",
+    "retest": "Locate the valve between the right atrium and ventricle in grayscale and compare the saved phases."
+  },
+  "thyroid-normal--thyroid-node": {
+    "summary": "The large dark oval is a vessel. The smaller node beside it is easy to miss.",
+    "retest": "Distinguish the node from the vessel before using the tissue map to check the identification."
+  },
+  "pregnancy-first-normal--limb-0": {
+    "summary": "The limb is visible as a short strip. The joint is indistinct.",
+    "retest": "Find the joint and follow the segments on both sides across adjacent cuts."
+  },
+  "pregnancy-mid-abnormal--omphalocele-sagittal": {
+    "summary": "The sac outline and the attachment of the cord are unclear.",
+    "retest": "Trace the margins and cord attachment in two planes without relying on the label."
+  },
+  "pregnancy-mid-normal--axial-spine": {
+    "summary": "The vertebral body and paired posterior echoes blend together.",
+    "retest": "Distinguish all three landmarks on the same cross section and a neighboring cut."
+  },
+  "pregnancy-mid-normal--limb-0": {
+    "summary": "Only a short segment and scattered bright echoes are visible.",
+    "retest": "Follow each shaft on neighboring planes before teaching separate shafts."
+  },
+  "pregnancy-mid-normal--right-hand": {
+    "summary": "The hand and individual fingers are difficult to separate.",
+    "retest": "Confirm a distinct hand contour and individual finger echoes through the sweep."
+  },
+  "abdomen-renal-obstruction--renal-right-hydro": {
+    "summary": "Only a short fluid space is clear. Its branches are hard to follow.",
+    "retest": "Trace a continuous dark space into a branch in grayscale and check it in the tissue map."
+  },
+  "carotid-normal--right-bifurcation-gray": {
+    "summary": "The bulb widens, but the two branches are difficult to distinguish.",
+    "retest": "Trace the common channel into two branches across successive cuts."
+  }
+}

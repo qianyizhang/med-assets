@@ -10,7 +10,7 @@ from pathlib import Path
 from med_assets.artifacts import repo_file, source_path, verify_bytes
 from med_assets.viewer import VIEWER, viewer_lock
 from sites.workbench.frontend_bundle import APP_DIST, compiled_app
-from sites.workbench.guides.__main__ import mount, read, selected_sources
+from sites.workbench.guides.__main__ import illustrations, mount, read, selected_sources
 from sites.workbench.regional_player import REPO, SELECTION, selected_study
 
 CATALOG = "lessons/ultrasound-anatomy/protocol-views/references.json"
@@ -46,7 +46,10 @@ def members(data: Path, builds: Path | None = None):
     if read(catalog.read_bytes()) != {"sources": sources}:
         raise ValueError("Recovery requires the selected reference subset only")
     yield "inputs/" + CATALOG, catalog
-    for pin in sorted({r["blobSha256"] for r in sources.values()}):
+    images = illustrations(data / "media", SELECTION["illustrations"])
+    if images:
+        yield "media/illustrations.json", repo_file(data / "media", "illustrations.json")
+    for pin in sorted({r["blobSha256"] for r in sources.values()} | set(images.values())):
         yield "media/" + pin, repo_file(data / "media", pin)
 
 

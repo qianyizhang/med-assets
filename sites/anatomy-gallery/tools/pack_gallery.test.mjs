@@ -164,3 +164,24 @@ test('an interrupted local restore can resume without replacing the previously v
   assert.equal((await stat(packFile(target, first))).ino, existing.ino);
   assert.deepEqual(await readFile(join(target, 'manifest.json')), manifest);
 });
+
+test('Guides recovery binds the SDK inventory, original pack bodies and exact paths', async t => {
+  const root = await mkdtemp(join(await realpath(tmpdir()), 'gallery-guides-'));
+  t.after(() => rm(root, {recursive:true,force:true}));
+  const {guidesPackage} = await import('./guides.mjs');
+  await writeFile(join(root, 'release.json'), '{"version":1}');
+  await assert.rejects(guidesPackage(root, 'a'.repeat(64)), /Private rehearsal/);
+  const page = Buffer.from('entry'), pack = Buffer.from('SDK pack');
+  const inventory = Buffer.from(JSON.stringify({'index.html':sha256(page), 'packs/example.bin':sha256(pack)}));
+  const input = new Map([['index.html',page],['packs/example.bin',pack],['inventory.json',inventory]]);
+  const resources = Array.from(input, ([name, raw]) => ({ ...declaration(raw, name.split('/').at(-1)),
+    url:'/guides/' + name, packOwner:'independent' }));
+  const recovery = {guides:{inventorySha256:sha256(inventory),files:input.size}};
+  const result = await sealRelease(root, {publicIndex:{assets:[]},release:{resources},recovery},
+    entry => input.get(entry.url.slice('/guides/'.length)));
+  assert.deepEqual(await readFile(packFile(root,sha256(pack))),pack);
+  const routes = result.routes;
+  routes['/guides/other.bin'] = routes['/guides/packs/example.bin'];
+  delete routes['/guides/packs/example.bin'];
+  assert.throws(() => checkManifest(result), /differ from the original inventory/);
+});

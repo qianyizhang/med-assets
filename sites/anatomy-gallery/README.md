@@ -21,7 +21,7 @@ and [imported Blender scenes](../../transport/README.md#editable-blender-sources
 
 ### Ultrasound Anatomy
 
-The candidate retains native meshes, provenance, review scores and on-demand figures in Asset Library. It retires the quiz, progress cards and packed playback. The [recorded release](snapshot-reference.json) is unchanged. [Regional Guides](../workbench/guides/README.md) stays local pending explicit promotion.
+The candidate retains native meshes, provenance, review scores and on-demand figures in Asset Library. It retires the quiz, progress cards and packed playback. The [recorded release](snapshot-reference.json) is unchanged. A local build with the [selected Guides package](#include-ultrasound-guides) links to the nine-region player. Without that package Gallery keeps the Library view only. Promotion remains separate. The [launch scope](../../docs/ultrasound/README.md#public-release-scope) records the separate product version and the treatment of earlier learner links.
 
 The former teaching-target and refinement screens share an [offline deck](../../packages/review-deck/README.md). With hydrated evidence, run `node sites/anatomy-gallery/tools/teaching_deck.mjs` from the root and open `.artifacts/teaching-review/index.html`. Choose Teaching targets, Maintained targets, Reopened or Refinements. A retained view has no invented alternative. Notes stay in the browser.
 
@@ -76,9 +76,23 @@ admission. The frozen v10 rehearsal reads its own recorded resources.
 See [Library selections](../../docs/gallery/asset-library.md#making-a-release-selection)
 and the [route and API contract](../../docs/gallery/routes-and-api.md).
 
+### Include Ultrasound Guides
+
+Build the [standalone candidate](../workbench/delivery/README.md#build-the-release-candidate) first. Keep its printed `releaseSha256` as `GUIDES_SHA256` outside the output. Supply the directory and expected digest together.
+
+```sh
+uv run --offline python sites/anatomy-gallery/tools/bootstrap.py --offline \
+  --output .artifacts/gallery-with-guides \
+  --guides .artifacts/guides-release --guides-sha256 "$GUIDES_SHA256"
+```
+
+[Assembly](tools/guides.mjs) verifies the inventory, candidate scope and selected files before enabling the Use Cases link. Each Guides file has one independent Gallery object with its original digest. A precompressed pack remains byte-identical. The Worker serves the canonical `/guides/` entry and its relative assets. The Gallery link adds `?from=gallery` for return navigation. Retired lesson bookmarks explain the change. The former player and data endpoints remain closed.
+
+For recovery, verify the [Gallery release](../../transport/README.md#gallery-release-recovery) against its own manifest digest. The manifest records `recovery.guides.inventorySha256` and the file count. For every `/guides/` route, recover its one-member object under the relative path after that prefix. Include `inventory.json`. Verify the recovered directory with the independent Guides digest before reuse. The two digests identify different artifacts.
+
 ### Packed ultrasound checks
 
-The candidate checks every ultrasound Library download and review figure, rejects retired player routes and checks the study API. Historical Worked delivery has its own [replay records](../../experiments/ultrasound-sweep/gallery-worked/README.md).
+The candidate checks every ultrasound Library download and review figure, rejects retired player assets and checks the study API. With Guides selected it also tests entry, return, redirects, legacy explanations and retry after a missing pack. Historical Worked delivery has its own [replay records](../../experiments/ultrasound-sweep/gallery-worked/README.md).
 
 Build a fresh candidate with bootstrap. Compatible builds reuse verified packs and npm installs from `.local/build-cache/`. Each build checks its own dependency copy before Vite can write to it. Bootstrap rebuilds a missing or damaged npm seed from the lockfile. Use `--clean-build` for a fresh npm install and seal from pinned inputs. Set `MED_ASSETS_GALLERY_BUILD_CACHE` to one local directory to share the cache across isolated worktrees. The cache is local scratch and may be retired when its builders have stopped.
 
@@ -88,7 +102,7 @@ Set the browser environment from [Recipes and checks](#recipes-and-checks), then
 node sites/anatomy-gallery/tools/verify_packed_ultrasound.mjs "$CANDIDATE" "$MANIFEST_SHA256"
 ```
 
-The command starts a disposable preview of the built app, checks the independent manifest pin, and stops the preview after the checks. For a custom slice probe, start the same server with `MODEL_SURVEY_MANIFEST_SHA256="$MANIFEST_SHA256" node sites/anatomy-gallery/tools/preview_gallery.mjs "$CANDIDATE" 8858` and use its loopback URL. See the [packed survey gate](../../docs/ultrasound/asset-map.md#inventory-replay-and-checks) for the corresponding inventory check.
+The command starts a disposable preview of the built app, checks the independent manifest pin, and stops the preview after the checks. For a custom slice probe, start the same server with `MODEL_SURVEY_MANIFEST_SHA256="$MANIFEST_SHA256" node sites/anatomy-gallery/tools/preview_gallery.mjs "$CANDIDATE" 8858` and use its loopback URL. See the [Library selection check](../../docs/ultrasound/asset-map.md#inventory-replay-and-checks) for the corresponding inventory check.
 
 ### Recover a release or export the player
 
@@ -254,7 +268,7 @@ python3.12 -m unittest discover -s tests -p 'test_model_survey_*.py' -v
 node sites/anatomy-gallery/.local/gallery-candidate/scripts/verify-protected-runtime.mjs
 node --test sites/anatomy-gallery/app/tests/r2-assets.test.mjs
 node --test sites/anatomy-gallery/app/tests/fdi31-download.test.mjs
-node --test sites/anatomy-gallery/tools/pack_gallery.test.mjs sites/anatomy-gallery/tools/worked_delivery.test.mjs
+node --test sites/anatomy-gallery/tools/pack_gallery.test.mjs
 node --test sites/anatomy-gallery/tools/preview_gallery.test.mjs
 node sites/anatomy-gallery/tools/verify_gallery.mjs --case authoring
 node sites/anatomy-gallery/tools/verify_gallery.mjs

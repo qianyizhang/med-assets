@@ -4,15 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>Ultrasound · Guided scanning</title>
+    <title>Ultrasound Guides</title>
   </head>
   <body>
     <aside id="rail">
       <div class="brand">
         <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <path d="M15 5q3 2 6 0M12 10q6 4 12 0M9 15q9 6 18 0M6 21q12 8 24 0M3 27q15 10 30 0" /></svg
-        ><strong>Ultrasound</strong
-        ><button
+        >
+        <button id="prototype" aria-haspopup="dialog" title="View known limitations"
+          aria-label="Ultrasound prototype · View known limitations">
+          <strong>Ultrasound</strong>
+          <span>Prototype</span>
+        </button>
+        <button
           id="collapse"
           title="Collapse navigation"
           aria-label="Collapse navigation"
@@ -32,6 +37,7 @@
           <nav id="guides" aria-label="Guides"></nav>
         </div>
       </div>
+      <a id="galleryReturn" href="../#/use-cases" hidden>← Anatomy Gallery</a>
       <div class="about">
         <button id="about" data-icon="info" title="Player help" aria-label="Player help">
           <span>How to scan</span>
@@ -124,7 +130,7 @@
           <div id="tools" class="sheet" popover aria-label="Drag controls" role="group">
             <strong>Drag to</strong>
             <div id="actions"></div>
-            <small>Choose a tool or hold its key while dragging. Scroll to zoom.</small>
+            <small>Press a key once to select a tool, then drag. Scroll to zoom.</small>
             <button id="shortcuts">All shortcuts <kbd>?</kbd></button>
           </div>
           <div id="views" class="sheet" popover aria-label="Anatomy" role="group">
@@ -177,7 +183,8 @@
           <div class="panelbar">
             <div class="switch">
               <button id="target" hidden>Target</button
-              ><button id="reference" aria-pressed="true">Reference</button
+              ><button id="reference" aria-pressed="true">Clinical</button
+              ><button id="illustration" aria-pressed="false" hidden>AI illustration</button
               ><button id="anatomy">Anatomy</button>
             </div>
             <a id="source" target="_blank" rel="noopener">Source ↗</a>
@@ -217,7 +224,7 @@
         <output id="position"></output>
       </footer>
     </main>
-    <dialog id="dialog">
+    <dialog id="dialog" aria-labelledby="dialogTitle">
       <div class="panelbar">
         <h3 id="dialogTitle"></h3>
         <button id="close" data-icon="close" aria-label="Close"></button>

@@ -1,4 +1,5 @@
 // Seal the verified route declarations before the framework builds the client.
+import { guidesPackage } from './guides.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -195,7 +196,7 @@ async function installManifest(project, manifest) {
   await writeFile(join(project, 'src/content/assets/packed-release.json'), JSON.stringify(delivery) + '\n');
 }
 
-async function build(project, site, cache) {
+async function build(project, site, cache, guides) {
   const repo = await realpath(resolve(site, '../..'));
   const assets = join(project, 'src/content/assets');
   const release = await readJson(join(assets, 'gallery-release.json'));
@@ -207,9 +208,14 @@ async function build(project, site, cache) {
     sourceSeedSha256: release.previewSnapshotSha256,
     snapshotSha256: sha256(await readFile(join(project, 'src/data.json'))),
   };
+  if (guides) {
+    release.resources.push(...guides.resources);
+    recovery.guides = guides.recovery;
+    await writeFile(join(project, 'src/content/gallery/guides.json'), JSON.stringify({enabled:true}));
+  }
   const manifest = await sealRelease(join(project, 'release'),
     { publicIndex, release, recovery, cache },
-    entry => read(entry.sources.map(({claim}) => claim), { allowLfs: true }));
+    entry => guides?.files.get(entry.sha256) ?? read(entry.sources.map(({claim}) => claim), { allowLfs: true }));
   await installManifest(project, manifest);
 }
 
@@ -229,11 +235,14 @@ async function finish(project) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [project, option, cache, ...extra] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const withGuides = args.at(-3) === '--guides';
+  const guides = withGuides ? await guidesPackage(args.at(-2), args.at(-1)) : null;
+  const [project, option, cache, ...extra] = withGuides ? args.slice(0,-3) : args;
   if (!project || extra.length || (option !== undefined && option !== '--finish' && option !== '--cache')
     || (option === '--cache') !== (cache !== undefined) || cache === '') {
-    throw Error('Usage: pack_gallery.mjs PROJECT [--cache DIRECTORY | --finish]');
+    throw Error('Usage: pack_gallery.mjs PROJECT [--cache DIRECTORY | --finish] [--guides PATH SHA256]');
   }
   if (option === '--finish') await finish(resolve(project));
-  else await build(resolve(project), fileURLToPath(new URL('../', import.meta.url)), cache && resolve(cache));
+  else await build(resolve(project), fileURLToPath(new URL('../', import.meta.url)), cache && resolve(cache), guides);
 }

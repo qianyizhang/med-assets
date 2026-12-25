@@ -11,7 +11,7 @@ from scipy import ndimage
 
 from assetkit.recipe_inputs import load_recipe_asset
 from med_assets.artifacts import repo_file, verify_bytes
-from med_assets.ultrasound.qualification.ledger import digest, encode, read
+from med_assets.ultrasound.ledger import digest, encode, read
 from models.pregnancy_first_normal_worked import spinal_echoes
 from models.pregnancy_late_ultrasound import maternal_bladder
 from sites.workbench.volumetric import RegionalBundle

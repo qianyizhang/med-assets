@@ -103,7 +103,8 @@ def verified_framework_revision(site, source):
     return commit
 
 
-def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline=True, use_pack_cache=True):
+def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline=True, use_pack_cache=True,
+            guides=None, guides_sha256=None):
     """Create a fresh full project; never overwrite an existing destination."""
     if output.exists() or output.is_symlink():
         raise ValueError('Output already exists; choose a fresh build directory.')
@@ -156,7 +157,8 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
             packer = site / 'tools/pack_gallery.mjs'
             if (gallery.parent / 'shared/r2-assets.js').is_file():
                 pack_cache = ['--cache', str(build_cache(site) / 'packs')] if use_pack_cache else []
-                subprocess.run(['node', str(packer), str(staged), *pack_cache],
+                guide_args = ['--guides', str(guides.absolute()), guides_sha256] if guides else []
+                subprocess.run(['node', str(packer), str(staged), *pack_cache, *guide_args],
                                check=True)
                 # Sites source collection honors Git ignores. Only the Worker manifest is source.
                 with (staged / '.gitignore').open('a', encoding='utf-8') as ignores:

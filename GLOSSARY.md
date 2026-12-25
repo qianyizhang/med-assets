@@ -42,6 +42,9 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 
 | Canonical term | Meaning |
 | --- | --- |
+| Release packaging | Build a versioned distribution and verify that its reader can reconstruct the selected assets. |
+| Release publication | Make an approved distribution available on a named target. **Gallery publication** updates Anatomy Gallery. **Pages publication** deploys static files to GitHub Pages. |
+| Mirror publication | Copy selected public Object Library files to the public distribution mirror and verify the resulting URLs. This optional step leaves site deployment and backup separate. |
 | Object Library | The public Site (`r2-object-library.landy123007.chatgpt.site`) holding immutable collection archives, standalone Gallery backups and the authoritative staged files for public distribution. Avoid *r2-object-storage*, *R2 backup*, *Gallery R2* or *storage site*. |
 | Public distribution mirror | A temporary Vercel Blob copy of selected public Object Library files. A [verified publication receipt](transport/README.md#public-distribution-mirror) supplies direct browser URLs. |
 | Gallery Site R2 | The serving R2 bucket bound to the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`) holding immutable content-addressed release packs and indexed public assets. Avoid *Object Library*, *R2 backup*, *backup bucket* or *storage site*. |
@@ -100,6 +103,10 @@ arm abduction, or supine flattening.
 
 | Term | Meaning |
 | --- | --- |
+| Ultrasound Anatomy | The independently versioned teaching product. [Delivery strategy](docs/ultrasound/README.md#delivery-strategy) |
+| Ultrasound Guides | The learner-facing application, shortened to **Guides** in context. Gallery and Pages deliver the same approved experience. |
+| Workbench Scanner | The local inspection and development interface, shortened to **Scanner**. |
+| Promotion | Approve the teaching selection by merging its [review PR](docs/adr/0008-promote-ultrasound-guides-by-pr.md). Publication requires a separate decision. |
 | Adverse control | A deliberate change used to test whether verification catches a problem. For example, replace an image while keeping its old receipt and check that verification rejects it. For a protected comparison, change the simulation and check that the protected pixels stay identical. |
 | Scan region | A scannable anatomical area or pregnancy stage in the player. A **regional volume** supplies its coordinate frame, contact surfaces, acoustic field and display meshes. Several guides can share the same volume. |
 | Patient orientation | A regional volume stores orthogonal unit vectors for headward (**up**) and anterior (**front**) in its native coordinates. Both viewers use these directions to orient the body. |

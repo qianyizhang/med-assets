@@ -10,7 +10,7 @@ from PIL import Image
 from rebuild import ROOT, UNSEALED, claim, clean_revision
 
 from med_assets.artifacts import repo_file
-from med_assets.ultrasound.qualification.ledger import digest, read
+from med_assets.ultrasound.ledger import digest, read
 from sites.workbench.volumetric import RegionalBundle
 
 
