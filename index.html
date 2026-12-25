@@ -3,8 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="data:," />
-    <title>Ultrasound Guides</title>
+    <meta
+      name="description"
+      content="Practice ultrasound anatomy, landmarks, and probe angles across nine 3D regions."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230f1119'/%3E%3Cg fill='none' stroke='%23ffbe92' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M15 6q3 2 6 0M12 11q6 4 12 0M9 16q9 6 18 0M6 22q12 8 24 0M3 28q15 10 30 0'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Ultrasound Anatomy</title>
     <style>:root {
   color-scheme: dark;
   font:
@@ -778,6 +786,35 @@ body.practicing #lower {
   z-index: 5;
   color: var(--gold);
 }
+#scanTransfer {
+  width: min(320px, 78vw);
+  color: var(--sub);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#scanTransfer div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#scanPercent {
+  color: var(--ink);
+}
+#scanBytes {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 4px 0 10px;
+  border: none;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #393844;
+  accent-color: var(--gold);
+}
+#scanBytes::-webkit-progress-bar { background: #393844; }
+#scanBytes::-webkit-progress-value { background: var(--gold); }
+#scanBytes::-moz-progress-bar { background: var(--gold); }
 #retry {
   border: 1px solid var(--line);
 }
@@ -1584,6 +1621,206 @@ figcaption {
   margin: 1px 0;
   justify-content: flex-start;
 }
+
+.portfolio-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.portfolio-link {
+  font-size: 12.5px;
+  color: var(--sub);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 5px 6px;
+  border-radius: 6px;
+}
+
+.portfolio-link:is(:hover, :focus-visible) {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.lang-btn {
+  min-width: 38px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--sub);
+  font-size: 12.5px;
+  line-height: 1.1;
+}
+
+.lang-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+#mobileMenu {
+  display: none;
+  border: 1px solid var(--line);
+  padding: 6px 9px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+@media (max-width: 1180px) {
+  .portfolio-tools {
+    gap: 4px;
+  }
+  .portfolio-link {
+    font-size: 12px;
+    padding: 4px;
+  }
+}
+
+@media (max-width: 820px) {
+  body,
+  body.slim,
+  body.wide,
+  body:not(.slim):not(.wide) {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+    overflow-x: clip;
+  }
+
+  #rail {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    width: min(300px, 86vw);
+    max-height: 100dvh;
+    box-shadow: 12px 0 40px #000b;
+  }
+
+  body.nav-open #rail {
+    display: flex;
+  }
+
+  #mobileMenu {
+    display: inline-flex;
+  }
+
+  #expand {
+    display: none;
+  }
+
+  main {
+    grid-template-rows: auto auto auto;
+    min-height: 100dvh;
+  }
+
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .crumb {
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .portfolio-tools {
+    margin-left: auto;
+    gap: 6px;
+  }
+
+  .modes {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .modes button {
+    flex: 1;
+    padding: 7px 6px;
+    font-size: 12.5px;
+  }
+
+  #studio,
+  .wide #studio {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(340px, 54dvh) auto;
+  }
+
+  #world {
+    min-height: 340px;
+  }
+
+  #world .intro {
+    top: 10px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+  }
+
+  #world .intro h1 {
+    font-size: 22px;
+  }
+
+  #cue {
+    font-size: 12.5px;
+    max-width: 100%;
+  }
+
+  #phase {
+    top: auto;
+    bottom: 58px;
+    right: 10px;
+  }
+
+  #focus {
+    display: none;
+  }
+
+  #lower {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+  }
+
+  #monitor {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    grid-template-rows: 42px auto 28px 42px auto;
+  }
+
+  .screen {
+    aspect-ratio: 10 / 7;
+    max-height: 280px;
+  }
+
+  #still {
+    min-height: 190px;
+  }
+
+  footer {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .track {
+    flex: 1 1 100%;
+    padding-inline: 8px;
+  }
+
+  #stops {
+    display: none;
+  }
+
+  #practiceHint {
+    right: 12px;
+    left: 12px;
+  }
+}
 #regionMenu #regions span {
   display: flex;
   align-items: baseline;
@@ -1604,18 +1841,27 @@ figcaption {
 }
     </style>
     <script>
+      // The portfolio shares this preference. Show it before the app download.
+      const preferred = new URLSearchParams(location.search).get('lang')
+      let language = /^(en|zh)(-|$)/i.test(preferred) ? preferred : null
+      try { language ||= localStorage.getItem('lang') } catch {}
+      if (/^zh(-|$)/i.test(language)) {
+        document.documentElement.lang = 'zh-Hans'
+        document.title = '超声解剖'
+      }
       // A failed entry module cannot run the viewer's own retry handler.
       window.addEventListener('error', (event) => {
         if (!(event.target instanceof HTMLScriptElement)) return
         document.addEventListener('DOMContentLoaded', () => {
-          document.getElementById('loadText').textContent = 'The viewer could not load. Check your connection.'
+          document.getElementById('loadText').textContent = document.documentElement.lang === 'zh-Hans'
+            ? '无法载入查看器，请检查网络连接。' : 'The viewer could not load. Check your connection.'
           const retry = document.getElementById('retry')
           retry.hidden = false
           retry.onclick = () => location.reload()
         })
       }, true)
     </script>
-    <script type="module" crossorigin src="./assets/index-BnqKWv0L.js"></script>
+    <script type="module" crossorigin src="./assets/index-DtQkIuxa.js"></script>
   <meta name="guides-release" content="c6f495c2368b85e732917a5ef8bbe0c7188d59146cd3f5ce8de4c4558ad2f170"></head>
   <body class="opening">
     <aside id="rail">
@@ -1624,9 +1870,10 @@ figcaption {
           <path d="M15 5q3 2 6 0M12 10q6 4 12 0M9 15q9 6 18 0M6 21q12 8 24 0M3 27q15 10 30 0" /></svg
         >
         <button id="prototype" aria-haspopup="dialog" title="View known limitations"
-          aria-label="Ultrasound prototype · View known limitations">
-          <strong>Ultrasound</strong>
-          <span>Prototype</span>
+          aria-label="Ultrasound prototype · View known limitations"
+          data-zh-aria="超声解剖原型 · 查看已知局限">
+          <strong data-zh="超声解剖">Ultrasound</strong>
+          <span data-zh="原型版">Prototype</span>
         </button>
         <button
           id="collapse"
@@ -1637,40 +1884,60 @@ figcaption {
         ></button>
       </div>
       <div class="browse">
-        <h2>Scan region</h2>
-        <button id="regionButton" popovertarget="regionMenu" aria-label="Choose scan region"></button>
+        <h2 data-zh="扫查区域">Scan region</h2>
+        <button id="regionButton" popovertarget="regionMenu" aria-label="Choose scan region" data-zh-aria="选择扫查区域"></button>
         <div id="regionMenu" popover>
-          <h2>Scan regions</h2>
+          <h2 data-zh="选择扫查区域">Scan regions</h2>
           <nav id="regions" aria-label="Scan regions"></nav>
         </div>
         <div class="guideList">
-          <h2>Guides</h2>
+          <h2 data-zh="引导列表">Guides</h2>
           <nav id="guides" aria-label="Guides"></nav>
         </div>
       </div>
-      <a id="galleryReturn" href="../#/use-cases" hidden>← Anatomy Gallery</a>
+      <a id="galleryReturn" href="../#/use-cases" hidden data-zh="← 解剖图库">← Anatomy Gallery</a>
       <div class="about">
-        <button id="about" data-icon="info" title="Player help" aria-label="Player help">
-          <span>How to scan</span>
+        <button id="about" data-icon="info" title="Player help" aria-label="Player help" data-zh-aria="操作说明">
+          <span data-zh="操作说明">How to scan</span>
         </button>
       </div>
     </aside>
     <main>
       <header>
+        <button
+          type="button"
+          id="mobileMenu" aria-controls="rail"
+          aria-label="Open regions and guides"
+          data-zh-aria="打开扫查区域与引导"
+          aria-expanded="false"
+          data-icon="side"
+        >
+          <span data-zh="区域">Regions</span>
+        </button>
         <div class="crumb">
           <span id="area"></span><span class="separator">/</span><strong id="guide"></strong>
         </div>
         <div class="switch modes" aria-label="Learning mode">
-          <button id="watch" data-icon="play">Watch</button
-          ><button id="practice" data-icon="target" title="Reproduce a saved probe angle">Match angle</button
-          ><button id="explore" data-icon="move" title="Free scan from this position">Explore</button>
+          <button id="watch" data-icon="play"><span data-zh="观看">Watch</span></button
+          ><button id="practice" data-icon="target" title="Reproduce a saved probe angle"><span data-zh="角度练习">Match angle</span></button
+          ><button id="explore" data-icon="move" title="Free scan from this position"><span data-zh="自由扫查">Explore</span></button>
         </div>
-        <button
-          title="Expand workspace"
-          aria-label="Expand workspace"
-          id="expand"
-          data-icon="expand"
-        ></button>
+        <div class="portfolio-tools">
+          <a class="portfolio-link" href="https://qianyizhang.github.io/" data-zh="← 项目索引">← Projects</a>
+          <a
+            class="portfolio-link"
+            href="https://github.com/qianyizhang/med-assets"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub ↗</a>
+          <button type="button" id="lang-toggle" title="Interface language · 界面语言" class="lang-btn" aria-label="切换为中文">中文</button>
+          <button
+            title="Expand workspace"
+            aria-label="Expand workspace"
+            id="expand"
+            data-icon="expand"
+          ></button>
+        </div>
       </header>
       <div id="studio">
         <section id="world" aria-label="Interactive 3D anatomy">
@@ -1687,7 +1954,7 @@ figcaption {
           </div>
           <select id="echoPhase" aria-label="Adult cardiac phase" hidden></select>
           <div id="phase" class="switch">
-            <button id="eject">Ejection</button><button id="fill">Filling</button
+            <button id="eject" data-zh="射血期">Ejection</button><button id="fill" data-zh="充盈期">Filling</button
             ><button
               id="cycle"
               data-icon="cycle"
@@ -1716,7 +1983,7 @@ figcaption {
             </div>
             <div id="dock">
               <button id="viewButton" class="disclosure" popovertarget="views" data-icon="layers">
-                Anatomy
+                <span data-zh="解剖结构">Anatomy</span>
               </button>
               <button
                 id="dragButton"
@@ -1780,25 +2047,25 @@ figcaption {
         </section>
         <section id="monitor" aria-label="Ultrasound and reference">
           <div class="panelbar">
-            <h3><i></i>Simulation</h3>
+            <h3><i></i><span data-zh="模拟超声">Simulation</span></h3>
             <div class="switch">
-              <button id="gray" aria-pressed="true">B-mode</button><button id="overlay">Overlay</button>
+              <button id="gray" aria-pressed="true" data-zh="B 型超声">B-mode</button><button id="overlay" data-zh="叠加标注">Overlay</button>
             </div>
           </div>
           <div class="screen">
             <canvas id="scan" width="500" height="350" aria-label="Live simulated ultrasound"></canvas>
           </div>
           <div class="instrument">
-            <span id="frequency"></span><span id="context"></span><button id="zoom">Full sector</button>
+            <span id="frequency"></span><span id="context"></span><button id="zoom" data-zh="完整扇区">Full sector</button>
           </div>
           <div class="panelbar">
             <div class="switch">
-              <button id="target" hidden>Target</button
-              ><button id="reference" aria-pressed="true">Clinical</button
-              ><button id="illustration" aria-pressed="false" hidden>AI illustration</button
-              ><button id="anatomy">Anatomy</button>
+              <button id="target" hidden data-zh="目标图">Target</button
+              ><button id="reference" aria-pressed="true" data-zh="临床对照">Clinical</button
+              ><button id="illustration" aria-pressed="false" hidden data-zh="AI 示意">AI illustration</button
+              ><button id="anatomy" data-zh="组织切面">Anatomy</button>
             </div>
-            <a id="source" target="_blank" rel="noopener">Source ↗</a>
+            <a id="source" target="_blank" rel="noopener" data-zh="来源 ↗">Source ↗</a>
           </div>
           <figure id="goal" hidden>
             <canvas id="targetScan" width="500" height="350" aria-label="Saved simulated target"></canvas>
@@ -1829,18 +2096,30 @@ figcaption {
                 <path d="M15 70a92 92 0 0 0 130 0"/>
               </g>
             </svg>
-            <h1>Ultrasound Anatomy</h1>
-            <p>Explore 3D anatomy alongside simulated ultrasound scans.</p>
+            <h1 data-zh="超声解剖">Ultrasound Anatomy</h1>
+            <p data-zh="对照三维解剖模型与模拟超声图像，练习扫查。">Explore 3D anatomy alongside simulated ultrasound scans.</p>
           </div>
-          <span id="loadText" role="status">Loading the viewer…</span>
+          <span id="loadText" role="status" data-zh="正在载入查看器…">Loading the viewer…</span>
+          <div id="scanTransfer" hidden>
+            <progress id="scanBytes" aria-labelledby="loadText"></progress>
+            <div><span id="scanAmount"></span><strong id="scanPercent"></strong></div>
+          </div>
           <noscript><style>#loadText { display: none }</style>Enable JavaScript to open the guides.</noscript>
-          <button id="retry" hidden>Retry</button>
+          <button id="retry" data-zh="重试" hidden>Retry</button>
+          <script>
+            if (document.documentElement.lang === 'zh-Hans') {
+              for (const node of document.querySelectorAll('#loading [data-zh]')) {
+                node.dataset.en = node.textContent
+                node.textContent = node.dataset.zh
+              }
+            }
+          </script>
         </div>
       </div>
       <footer>
         <div id="practiceHint" hidden></div>
         <div class="transport">
-          <button id="play" data-icon="play">Play guide</button
+          <button id="play" data-icon="play"><span data-zh="播放引导">Play guide</span></button
           ><button id="previous" data-icon="prev" aria-label="Previous stop" title="Previous stop"></button
           ><button id="next" data-icon="next" aria-label="Next stop" title="Next stop"></button>
         </div>
