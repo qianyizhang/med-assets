@@ -6,7 +6,13 @@ The desktop lesson covers anatomy orientation, landmark identification and probe
 
 ## Pages loading update
 
-[Pages build b74a0102](https://github.com/qianyizhang/med-assets/commit/b74a01027eefd63c07a4c78f484b1e5f2435a17a) shows a loading screen until the first scan opens. The stylesheet now travels inside the HTML. This Pages package has 59 files (69,770,787 bytes) and inventory SHA-256 `4f6737c58c8595bdc846022ce39cded6fff8bcde13bddf8233a834ea1814a615`. The study index, all 24 packs, 29 comparison files, viewer module and notices match the original release. Revert this Pages commit to restore the launch package. Gallery remains on build 18.
+[Pages build c3a494a2](https://github.com/qianyizhang/med-assets/commit/c3a494a213938aada168dc959e4e8af8eecb50aa) adds progress, project links, English and Chinese controls, and navigation for smaller screens. The 59 files total 69,782,240 bytes. Inventory SHA-256 is `86a0ce0301a48fc07f37b0b2a8f05aae187f67aff26fdabf190c4c54264c7176`. Revert this commit to return to `b74a0102`. Gallery and the original source tag remain at the launch version.
+
+Progress covers the compressed scan files for the current selection. It counts each required pack once, labels verified app cache hits separately and switches to preparation while the viewer verifies and decodes the scan. The meter excludes the viewer, catalog and comparison images. The [project index](https://qianyizhang.github.io/) and Guides share the `lang` preference. Use `?lang=zh` or `?lang=en` for a specific visit. The reviewed lesson text and anatomical labels remain in English.
+
+### Previous Pages package
+
+[Pages build b74a0102](https://github.com/qianyizhang/med-assets/commit/b74a01027eefd63c07a4c78f484b1e5f2435a17a) shows a loading screen until the first scan opens. The stylesheet now travels inside the HTML. That package had 59 files (69,770,787 bytes) and inventory SHA-256 `4f6737c58c8595bdc846022ce39cded6fff8bcde13bddf8233a834ea1814a615`. The study index, all 24 packs, 29 comparison files, viewer module and notices match the original release. Revert this Pages commit to restore the launch package. Gallery remains on build 18.
 
 ## Original release identity
 

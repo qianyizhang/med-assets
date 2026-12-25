@@ -2,6 +2,7 @@ import issues from './known-issues.json'
 import { icon } from './icons.js'
 import { createStage } from './stage.js'
 import { regions, target, bindGuides, referenceId } from './guides.js'
+import { initI18n, isZh, localizeRegionName, localizeRegionSubtitle } from './i18n.js'
 import { loadSession, fetchContract } from '../../../packages/ultrasound-runtime/regional/runtime.ts'
 import { regionalManifest } from '../../../packages/ultrasound-runtime/regional/volumetric-data.ts'
 import { openPortable, resource } from '../../../packages/ultrasound-runtime/regional/resources.ts'
@@ -52,9 +53,35 @@ function notice(text) {
   $('notice').textContent = text
   if (text) noticeTimer = setTimeout(() => notice(''), 2300)
 }
-function loading(message) {
+let watchPacks, progressFrame
+function scanProgress(received, cached, total) {
+  cancelAnimationFrame(progressFrame)
+  progressFrame = requestAnimationFrame(() => {
+    const zh = isZh()
+    const amount = n => n < 1000000 ? Math.ceil(n / 1000) + ' kB' : (n / 1000000).toFixed(2) + ' MB'
+    const ready = received + cached
+    const left = total - ready
+    const parts = []
+    if (cached) parts.push(zh ? '已缓存 ' + amount(cached) : amount(cached) + ' cached')
+    if (received || !cached) parts.push(zh ? '已接收 ' + amount(received) : amount(received) + ' received')
+    if (left) parts.push(zh ? '剩余 ' + amount(left) : amount(left) + ' left')
+    else parts.push(zh ? '正在准备图像…' : 'Preparing scan…')
+    const label = parts.join(' · ')
+    $('scanBytes').max = total
+    $('scanBytes').value = ready
+    $('scanBytes').setAttribute('aria-valuetext', label)
+    $('scanAmount').textContent = label
+    $('scanPercent').textContent = Math.floor(100 * ready / total) + '%'
+    $('scanTransfer').hidden = false
+  })
+}
+function loading(message, scan = false) {
+  watchPacks?.(scan ? scanProgress : undefined)
+  cancelAnimationFrame(progressFrame)
+  $('scanTransfer').hidden = true
   busy = !!message
   if (!busy) document.body.classList.remove('opening')
+  $('scanBytes').removeAttribute('value')
   $('loading').hidden = !busy
   $('loadText').textContent = message
   $('retry').hidden = true
@@ -66,24 +93,33 @@ function failure(error) {
   pause()
   stopCycle()
   console.error(error)
-  loading('Could not open the study. ' + error.message)
+  loading((isZh() ? '无法载入学习资料。' : 'Could not open the study. ') + error.message)
   $('retry').hidden = false
   // Keep the region picker available after a failed first acquisition.
   if ($('regions').childElementCount) document.body.classList.remove('opening')
   $('rail').inert = false
 }
+function mobileNavigation(open) {
+  if (!open && !document.body.classList.contains('nav-open')) return
+  document.body.classList.toggle('nav-open', open)
+  $('mobileMenu').setAttribute('aria-expanded', String(open))
+  if (open) $('regionButton').focus()
+  else $('mobileMenu').focus({ preventScroll: true })
+}
 function regionMenu(current) {
   $('regions').replaceChildren()
   for (const [key, r] of Object.entries(regions)) {
     const button = document.createElement('button')
+    const rName = localizeRegionName(r.name)
+    const rSub = localizeRegionSubtitle(r.subtitle)
     button.innerHTML =
       icon(['early', 'first', 'late'].includes(key) ? 'pregnancy' : key) +
       '<span>' +
-      r.name +
+      rName +
       '<small>' +
-      r.subtitle +
+      rSub +
       '</small></span>'
-    button.title = r.name + ' · ' + r.subtitle
+    button.title = rName + ' · ' + rSub
     button.setAttribute('aria-label', button.title)
     button.setAttribute('aria-current', String(key === current))
     if (key === current) {
@@ -93,6 +129,7 @@ function regionMenu(current) {
     button.dataset.region = key
     button.onclick = () => {
       $('regionMenu').hidePopover()
+      mobileNavigation(false)
       if (key === kind && !busy) return
       const [id, n] = locations.get(key) || [0, r.guides[0].opening]
       select(key, id, n, 'watch')
@@ -109,10 +146,14 @@ function menu() {
     b.setAttribute('aria-label', g.title)
     b.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span>' + g.title + '</span>'
     b.setAttribute('aria-current', String(i === guideID))
-    b.onclick = () => select(kind, i, g.opening, mode)
+    b.onclick = () => {
+      mobileNavigation(false)
+      select(kind, i, g.opening, mode)
+    }
     $('guides').append(b)
   })
-  $('area').textContent = regions[kind].name + ' · ' + regions[kind].subtitle
+  $('area').textContent =
+    localizeRegionName(regions[kind].name) + ' · ' + localizeRegionSubtitle(regions[kind].subtitle)
   $('guide').textContent = guide.title
   $('slider').max = guide.last
   const cuts = guide.path ? [] : guide.steps.slice(1).map((s) => ((s.start - 0.5) * 100) / guide.last)
@@ -148,6 +189,7 @@ function menu() {
 }
 function sync() {
   for (const tool of ['watch', 'practice', 'explore']) press(tool, mode === tool)
+  const label = (en, zh) => isZh() ? zh : en
   const index = guide.steps.indexOf(frame.step)
   const special = mode === 'explore'
   $('angleButton').hidden = !special
@@ -157,19 +199,19 @@ function sync() {
   const path = guide.path ?? frame.step.path
   $('position').textContent = path
     ? position - (frame.step.start ?? 0) + 1 + ' / ' + path.steps.length
-    : 'Still'
+    : label('Still', '静帧')
   $('position').title = path ? 'Frame within this sweep' : 'Separate saved plane'
   $('step').textContent = special
-    ? 'Free scan · Start view'
+    ? label('Free scan · Start view', '自由扫查 · 起始切面')
     : mode === 'practice'
-      ? 'Match angle'
+      ? label('Match angle', '角度练习')
       : (guide.path
-          ? 'Guided sweep'
+          ? label('Guided sweep', '引导扫查')
           : frame.step.plane
-            ? 'Saved plane'
+            ? label('Saved plane', '已保存切面')
             : frame.step.path.kind === 'fan'
-              ? 'Fan sweep'
-              : 'Slide sweep') +
+              ? label('Fan sweep', '扇形扫查')
+              : label('Slide sweep', '滑动扫查')) +
         '  ·  ' +
         (index + 1) +
         ' / ' +
@@ -193,14 +235,14 @@ function sync() {
   $('practiceHint').hidden = mode !== 'practice'
   document.body.classList.toggle('practicing', mode === 'practice')
   const playText = special
-    ? 'Resume guide'
+    ? label('Resume guide', '恢复引导')
     : mode === 'practice'
-      ? 'Show target'
+      ? label('Show target', '显示目标')
       : playing
-        ? 'Pause'
+        ? label('Pause', '暂停')
         : position === guide.last
-          ? 'Replay'
-          : 'Play guide'
+          ? label('Replay', '重播')
+          : label('Play guide', '播放引导')
   $('play').innerHTML = icon(playing ? 'pause' : special ? 'reset' : 'play') + playText
   $('phase').hidden = !phases || !['chambers', 'arches', 'veins', 'valves', 'cut'].includes(frame.step.scope)
   locations.set(kind, [guideID, position])
@@ -275,7 +317,7 @@ async function choosePhase(value, cycle = false) {
   pause()
   stopCycle()
   if ((value || cycle) && !phases.ready) {
-    loading('Loading the alternate phase…')
+    loading(isZh() ? '正在载入另一时相…' : 'Loading the alternate phase…', true)
     try {
       await phases.prepare()
     } catch (error) {
@@ -306,7 +348,8 @@ function phaseTo(value) {
 async function load(key, preset) {
   const next = regions[key].id + ':' + (preset.variantId || 'base')
   if (run === next && stage) return false
-  loading('Loading ' + regions[key].name + ' · ' + regions[key].subtitle + '…')
+  const { name, subtitle } = regions[key]
+  loading((isZh() ? '正在载入' : 'Loading ') + localizeRegionName(name) + ' · ' + localizeRegionSubtitle(subtitle) + '…', true)
   const r = manifest.regions.find((item) => item.id === regions[key].id)
   const gl = engine.gl
   const limit = gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)
@@ -666,7 +709,7 @@ function draw() {
     $(key).setAttribute('aria-valuetext', angles[key] + ' degrees')
   }
   $('zoom').hidden = frame.windowMm.every((value, i) => value === frame.preset.windowMm[i])
-  $('zoom').textContent = full ? 'Detail' : 'Full sector'
+  $('zoom').textContent = isZh() ? (full ? '局部' : '完整扇区') : (full ? 'Detail' : 'Full sector')
   if (mode === 'explore') {
     const mm = Math.round(Math.hypot(...sub(pose.contact, frame.pose.contact)))
     $('cue').textContent =
@@ -866,11 +909,31 @@ function bind() {
   bindSheets()
   $('echoPhase').onchange = echoPhase
   $('collapse').onclick = () => {
+    if (narrow.matches) {
+      mobileNavigation(false)
+      return
+    }
     const closed = document.body.classList.toggle('slim')
     $('collapse').setAttribute('aria-expanded', String(!closed))
     $('collapse').title = closed ? 'Expand navigation' : 'Collapse navigation'
     $('collapse').setAttribute('aria-label', $('collapse').title)
   }
+  $('mobileMenu').onclick = () => mobileNavigation(true)
+  const narrow = matchMedia('(max-width: 820px)')
+  narrow.addEventListener('change', () => {
+    mobileNavigation(false)
+    if (narrow.matches) {
+      document.body.classList.remove('slim', 'wide')
+      $('collapse').setAttribute('aria-expanded', 'true')
+      $('collapse').title = 'Collapse navigation'
+      $('expand').title = 'Expand workspace'
+      for (const id of ['collapse', 'expand']) $(id).setAttribute('aria-label', $(id).title)
+      press('expand', false)
+    }
+  })
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#rail, #mobileMenu')) mobileNavigation(false)
+  })
   $('expand').onclick = () => {
     const wide = document.body.classList.toggle('wide')
     press('expand', wide)
@@ -969,6 +1032,10 @@ function bind() {
       e.preventDefault()
       togglePlay()
     }
+    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+      mobileNavigation(false)
+      return
+    }
     if (e.key === 'Escape' && document.body.classList.contains('wide')) $('expand').click()
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault()
@@ -977,7 +1044,7 @@ function bind() {
   })
 }
 async function loadCatalog() {
-  if (import.meta.env.MODE === 'portable') await openPortable(candidate)
+  if (import.meta.env.MODE === 'portable') watchPacks = await openPortable(candidate)
   const session = await loadSession()
   if (
     session.writable ||
@@ -997,7 +1064,14 @@ async function loadCatalog() {
 }
 
 async function boot() {
-  loading('Opening the study…')
+  initI18n(() => {
+    if (kind && guide) menu()
+    if (frame) {
+      sync()
+      draw()
+    }
+  })
+  loading(isZh() ? '正在打开学习资料…' : 'Opening the study…')
   if (candidate && new URLSearchParams(location.search).get('from') === 'gallery') $('galleryReturn').hidden = false
   $('retry').onclick = () => location.reload()
   if (!('showPopover' in HTMLElement.prototype) || !('popoverTargetElement' in HTMLButtonElement.prototype))

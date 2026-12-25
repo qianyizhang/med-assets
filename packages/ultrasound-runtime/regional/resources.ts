@@ -3,10 +3,28 @@ import {openPacks} from './packs'
 type Reader = Awaited<ReturnType<typeof openPacks>>['read']
 let packed: Reader | undefined
 
-async function bytes(url: URL) {
+async function bytes(url: URL, size?: number, received?: (bytes: number) => void) {
   const response = await fetch(url)
   if (!response.ok) throw Error('Could not load ' + url.pathname)
-  return new Uint8Array(await response.arrayBuffer())
+  if (!size || !response.body || !received) return new Uint8Array(await response.arrayBuffer())
+  // Use the verified pack size even when the server omits Content-Length.
+  const reader = response.body.getReader()
+  const data = new Uint8Array(size)
+  let offset = 0
+  try {
+    while (true) {
+      const {done, value} = await reader.read()
+      if (done) break
+      if (offset + value.length > size) throw Error('Wrong pack size')
+      data.set(value, offset)
+      offset += value.length
+      received(offset)
+    }
+  } finally {
+    await reader.cancel()
+  }
+  if (offset !== size) throw Error('Wrong pack size')
+  return data
 }
 
 export async function openPortable(study: string) {
@@ -27,7 +45,10 @@ export async function openPortable(study: string) {
   if (study && (index.candidate?.study !== study || index.members?.['api/volumetric']?.sha256 !== study))
     throw Error('Different Guides candidate')
   const cache = await globalThis.caches?.open('ultrasound-guides-v1').catch(() => undefined)
-  packed = (await openPacks(manifest, pin, key => bytes(new URL(key + '.bin', root)), cache, root)).read
+  const reader = await openPacks(manifest, pin,
+    (key, size, received) => bytes(new URL(key + '.bin', root), size, received), cache, root)
+  packed = reader.read
+  return reader.watch
 }
 
 export async function resource(path: string, signal?: AbortSignal) {

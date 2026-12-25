@@ -11,6 +11,8 @@ type Member = {
 }
 type Bytes = Uint8Array<ArrayBuffer>
 type Source = (pin: string) => Promise<Bytes>
+type PackSource = (pin: string, size: number, received: (bytes: number) => void) => Promise<Bytes>
+type Progress = (received: number, cached: number, total: number) => void
 type Index = { version: 1; packs: Record<string, number>; members: Record<string, Member> }
 
 const hash = (value: unknown) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
@@ -104,14 +106,37 @@ function share(load: Source): Source {
   }
 }
 
-export async function openPacks(raw: Bytes, pin: string, source: Source, cache?: Cache, root?: URL) {
+export async function openPacks(raw: Bytes, pin: string, source: PackSource, cache?: Cache, root?: URL) {
   await verify(raw, pin)
   const index = validate(raw)
+  // Count the unique compressed packs needed for this selection. An XOR
+  // member reads its base later, but the base belongs in the initial total.
+  const transfers = new Map<string, number | 'cached'>()
+  let report: Progress | undefined
+  function watch(listener?: Progress) {
+    transfers.clear()
+    report = listener
+  }
+  function update(key: string, bytes: number | 'cached') {
+    if (!report || !transfers.has(key)) return
+    if (transfers.get(key) === index.packs[key]) return
+    transfers.set(key, bytes)
+    let received = 0, cached = 0, total = 0
+    for (const [id, count] of transfers) {
+      total += index.packs[id]!
+      if (count === 'cached') cached += index.packs[id]!
+      else received += count
+    }
+    report(received, cached, total)
+  }
   // Session, metadata and valve files can be requested in sequence even when
   // persistent storage is unavailable. Retain just the most recent pack.
   let recent: { key: string; bytes: Bytes } | undefined
   const pack = share(async key => {
-    if (recent?.key === key) return recent.bytes
+    if (recent?.key === key) {
+      update(key, 'cached')
+      return recent.bytes
+    }
     const url = root && new URL(key + '.bin', root).href
     const check = async (bytes: Bytes) => {
       if (bytes.length !== index.packs[key]) throw Error('Wrong pack size')
@@ -122,18 +147,31 @@ export async function openPacks(raw: Bytes, pin: string, source: Source, cache?:
     if (cache && url) {
       try {
         const hit = await cache.match(url)
-        if (hit) return await check(new Uint8Array(await hit.arrayBuffer()))
+        if (hit) {
+          const data = await check(new Uint8Array(await hit.arrayBuffer()))
+          update(key, 'cached')
+          return data
+        }
       } catch {
         await cache.delete(url).catch(() => false)
       }
     }
-    const bytes = await check(await source(key))
+    const bytes = await check(await source(key, index.packs[key]!, n => update(key, n)))
+    update(key, bytes.length)
     if (cache && url) await cache.put(url, new Response(bytes)).catch(() => {})
     return bytes
   })
   const read: Source = share(async name => {
     if (!Object.hasOwn(index.members, name)) throw Error('Missing delivery member ' + name)
     const m = index.members[name]!
+    if (report) {
+      for (const key of [m.pack, m.base && index.members[m.base]!.pack]) {
+        if (key && !transfers.has(key)) {
+          transfers.set(key, 0)
+          update(key, 0)
+        }
+      }
+    }
     const body = await pack(m.pack)
     const data = await inflate(body.subarray(m.offset, m.offset + m.length), m.size)
     let out = data
@@ -149,5 +187,5 @@ export async function openPacks(raw: Bytes, pin: string, source: Source, cache?:
     await verify(out, m.sha256)
     return out
   })
-  return {read, names: Object.keys(index.members)}
+  return {read, watch, names: Object.keys(index.members)}
 }
