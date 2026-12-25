@@ -4,11 +4,19 @@
 
 The desktop lesson covers anatomy orientation, landmark identification and probe-to-plane practice. All 123 stops across nine regions remain available. **Prototype** links to the 18 [known visibility limitations](README.md#known-issues-and-the-v11-target). This release has engineering and teaching checks only. It carries no clinical sign-off.
 
+## Simplified Chinese on Pages
+
+[Open 超声解剖](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open in English](https://qianyizhang.github.io/med-assets/?lang=en)
+
+[Pages build 3aec8ea5](https://github.com/qianyizhang/med-assets/commit/3aec8ea5b68b51819a3c87467f6757f3543f5389) localizes the same 44 guides, 123 stops and 18 limitations. Change language in the header to keep the current stop. Search for a structure in either language. English terms remain available on hover. Reference descriptions include a Chinese translation alongside the source title. Original credits, licenses and labels embedded in images remain intact.
+
+The 59 files total 69,834,493 bytes. Inventory SHA-256 is `dfdac3f80aa37544468343eff442fce640e71a3f4a51ffe68415291b44eb6e48`. Only the application script, entry HTML and inventory changed. To restore the previous Pages build, revert this Pages commit. The original v1.0 tag and Gallery build 18 remain independent.
+
 ## Pages loading update
 
 [Pages build c3a494a2](https://github.com/qianyizhang/med-assets/commit/c3a494a213938aada168dc959e4e8af8eecb50aa) adds progress, project links, English and Chinese controls, and navigation for smaller screens. The 59 files total 69,782,240 bytes. Inventory SHA-256 is `86a0ce0301a48fc07f37b0b2a8f05aae187f67aff26fdabf190c4c54264c7176`. Revert this commit to return to `b74a0102`. Gallery and the original source tag remain at the launch version.
 
-Progress covers the compressed scan files for the current selection. It counts each required pack once, labels verified app cache hits separately and switches to preparation while the viewer verifies and decodes the scan. The meter excludes the viewer, catalog and comparison images. The [project index](https://qianyizhang.github.io/) and Guides share the `lang` preference. Use `?lang=zh` or `?lang=en` for a specific visit. The reviewed lesson text and anatomical labels remain in English.
+Progress covers the compressed scan files for the current selection. It counts each required pack once, labels verified app cache hits separately and switches to preparation while the viewer verifies and decodes the scan. The meter excludes the viewer, catalog and comparison images. The [project index](https://qianyizhang.github.io/) and Guides share the `lang` preference. Use `?lang=zh` or `?lang=en` for a specific visit. That earlier build still used English lesson text and anatomical labels.
 
 ### Previous Pages package
 

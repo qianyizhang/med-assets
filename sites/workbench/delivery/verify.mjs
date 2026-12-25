@@ -4,6 +4,10 @@ import {createHash} from 'node:crypto'
 import {lstat, readFile, readdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import {openPacks, verify} from '../../../packages/ultrasound-runtime/regional/packs.ts'
+import {regions} from '../guides/guides.js'
+import {category, viewsFor} from '../guides/anatomy.js'
+import {roleZh, groupZh, tissueZh} from '../guides/anatomy-zh.js'
+import {referenceZh} from '../guides/references-zh.js'
 import selection from '../../../docs/ultrasound/v1-reference-selection.json' with {type:'json'}
 import lock from './candidate-lock.json' with {type:'json'}
 
@@ -39,6 +43,37 @@ const {candidate} = JSON.parse(raw)
 if (expected || names.includes('api/session')) await inventory()
 for (let i = 0; i < names.length; i += 8) await Promise.all(names.slice(i, i + 8).map(read))
 const json = async path => JSON.parse(new TextDecoder().decode(await read(path)))
+
+// The real pack can contain roles and tissue names absent from the source-only fixtures.
+async function checkChineseStudy(study, refs) {
+  const roles = new Set(), groups = new Set(), tissues = new Set(['Muscle', 'Blood space', 'Renal tissue'])
+  const addTissues = list => list.forEach(item => tissues.add(item.name))
+  addTissues((await json('api/filling')).chest.tissues)
+  for (const path of names) {
+    if (path.startsWith('volumetric/') && path.endsWith('.json')) addTissues((await json(path)).tissues)
+  }
+  for (const [key, {id}] of Object.entries(regions)) {
+    const region = study.regions.find(item => item.id === id)
+    for (const detail of region.details ?? []) addTissues(detail.tissues)
+    for (const name of Object.values(viewsFor(key))) groups.add(name)
+    for (const variant of [region, ...region.variants]) {
+      for (const {role} of variant.displayMeshes) {
+        roles.add(role)
+        groups.add(category(role, key))
+      }
+    }
+  }
+  const check = (name, value) => assert.match(value, /\p{Script=Han}/u, 'Missing Chinese text for ' + name)
+  for (const role of roles) check(role, roleZh(role))
+  for (const group of groups) check(group, groupZh(group))
+  for (const tissue of tissues) check(tissue, tissueZh(tissue))
+  for (const row of Object.values(refs)) {
+    for (const text of [row.title, row.limits, row.changes, ...(row.conditioning ?? []).map(r => r.changes)]) {
+      if (text) check(text, referenceZh(text))
+    }
+  }
+  console.log('Verified Chinese labels and reference notes for', roles.size, 'roles and', groups.size, 'groups')
+}
 if (names.includes('api/session')) {
   const session = await json('api/session')
   await verify(await read('api/volumetric'), session.volumetric)
@@ -48,6 +83,7 @@ if (names.includes('api/session')) {
     assert.equal(session.volumetric, lock.study)
     await verify(await read('api/references'), lock.comparisons)
     const study = await json('api/volumetric')
+    await checkChineseStudy(study, refs)
     assert.ok(!study.exploratory && study.presets.every(p => !p.registration && !p.capture && !p.prior))
     const issues = JSON.parse(await readFile(new URL('../guides/known-issues.json', import.meta.url)))
     const scripts = (await readdir(join(root, 'assets'))).filter(name => name.endsWith('.js'))

@@ -19,6 +19,14 @@ Select **Prototype** beneath Ultrasound in the expanded sidebar for the [known l
 
 Use a current desktop browser with popovers, deflate decompression, WebGL 2 and floating-point texture support. A limited graphics device may open some regions but lack the texture capacity for others. Choose a smaller region using the sidebar or switch computers. Use HTTPS for hosted copies and loopback for the local installation.
 
+## Languages
+
+Choose **中文** or **EN** in the header. A URL with `?lang=zh` or `?lang=en` takes precedence over the project index preference. Put the query before the stop fragment, for example [the Chinese heart guide](https://qianyizhang.github.io/med-assets/?lang=zh#heart/0/0). Search by English or Chinese name in the anatomy panel. Keyboard shortcuts keep the same keys.
+
+When adding a lesson, keep the original IDs and English routing data in [guides.js](guides.js). Translate the guide, each station and any limitation in [lessons-zh.js](lessons-zh.js). The same preset can teach several tasks, so the translation key includes the station label. Use [messages.js](messages.js) for controls, status and named parameters, [anatomy-zh.js](anatomy-zh.js) for model roles and tissue names, and [references-zh.js](references-zh.js) for exact published notes. Keep the small initial loading strings in the HTML usable before the module arrives.
+
+Run `node --test sites/workbench/tests/guides.test.mjs` from the repository root. The [selected build](../delivery/README.md#build-the-release-candidate) checks vocabulary against the real packs. Its browser rehearsal switches languages at every stop and checks the scan and URL. Recheck direction, laterality and visibility caveats whenever the English source changes.
+
 ## Control the scene
 
 The highlighted tool says what a drag will do anywhere on the canvas.
