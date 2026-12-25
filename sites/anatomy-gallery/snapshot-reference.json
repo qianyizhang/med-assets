@@ -43,6 +43,49 @@
     "sourceSeedBytes": 520272
   },
   "livePublication": {
+    "version": 18,
+    "productVersion": "0.4.0",
+    "publicationCommit": "ee629eced656e15065e8aca7635b0892f88a2ddf",
+    "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_8a9c2536e2c4819183cdbb5e9f05f7c0",
+    "deploymentId": "appgdep_6b2e0bb9e64081919d5c589746078fa0",
+    "environmentRevision": 12,
+    "publishedAt": "2026-12-25T06:23:03.145030+00:00",
+    "accessMode": "public",
+    "archiveSha256": "cd7c2463463fbb46f1f34a669b923bfbadb53fedd2b6fd50aab7eeb95f5a9a37",
+    "repositoryRevision": "7264bc570954d00d82a718edbf3369c5f017aa0f",
+    "workerSha256": "66dd34d7f191e9bc09822f5a5ae94f0ace04c496790b49610b2d145648d2f4d9",
+    "manifestSha256": "9e8059f9867b644910eba70e1189f408a60851311a730fd7aab768fe0902d2dd",
+    "changelogSha256": "38435ee44291f216b6d7c21500d28bdcff1792f6856fadd29d772d6a93abcbd5",
+    "html": {
+      "key": "data-app/html/53c91c9ec6fd235bdee302af01be0dc547c47e6d691d9ea89de71246619a0100",
+      "bytes": 6760699,
+      "sha256": "53c91c9ec6fd235bdee302af01be0dc547c47e6d691d9ea89de71246619a0100"
+    },
+    "snapshot": {
+      "key": "data-app/snapshot/41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "sha256": "41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "bytes": 409860
+    },
+    "snapshotResponse": {
+      "sha256": "89525017f3873260cbb24a04ce8177c60b63b39cbd8586f36521d283fc1a9984",
+      "bytes": 409860,
+      "queryCount": 4,
+      "rowCount": 238
+    },
+    "studiesResponseSha256": "1a05160b61c464cb6601aaccf9ea6c2d0f6da9a0a42dc9148cf43011fdd68827",
+    "presentationRevision": 0,
+    "backupArchive": {
+      "key": "library/med-assets/gallery/002b4f33-4762-4903-b086-762437d5df9d--gallery-release-9e8059f9867b.tar",
+      "bytes": 1082572800,
+      "sha256": "a43d9ea17b8b97d60a4c858fbf6743b33913e74737637f9a3e45a352e0a3318b"
+    },
+    "guides": {
+      "inventorySha256": "f6536d21877a76fc391f28ac17e8b984af6fd981d1bddab22ec83bf98d20faee",
+      "files": 60
+    },
+    "rollbackVersion": "previousGalleryPublication"
+  },
+  "previousGalleryPublication": {
     "version": 16,
     "publicationCommit": "c59279639cf37b00de30c2ce5cd55f20bcffd947",
     "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_eb7947a00eb88191bd688187ffa22eab",
