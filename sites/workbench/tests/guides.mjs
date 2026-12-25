@@ -86,8 +86,21 @@ try {
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     )
   }
-  await page.goto(url.href)
+  if (portable) {
+    // The opening screen and recovery action must work before the viewer runs.
+    await page.route('**/assets/index-*.js', route => route.abort(), { times: 1 })
+    await page.goto(url.href)
+    await page.locator('#retry').waitFor()
+    assert.match(await page.locator('#loadText').innerText(), /viewer could not load/)
+    assert.ok(await page.locator('.welcome').isVisible())
+    assert.ok(await page.locator('#rail').isHidden())
+    await Promise.all([page.waitForEvent('domcontentloaded'), click('retry')])
+  } else {
+    await page.goto(url.href)
+  }
   await ready()
+  assert.ok(await page.locator('.welcome').isHidden())
+  assert.ok(await page.locator('#rail').isVisible())
   const inset = () => page.locator('#locator').evaluate((c) => c.toDataURL())
   const swapLabel = () => page.locator('#swapLabel').innerText()
   const first = await hash()

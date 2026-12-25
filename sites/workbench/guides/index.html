@@ -5,8 +5,23 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Ultrasound Guides</title>
+    <style>
+      @import './style.css';
+    </style>
+    <script>
+      // A failed entry module cannot run the viewer's own retry handler.
+      window.addEventListener('error', (event) => {
+        if (!(event.target instanceof HTMLScriptElement)) return
+        document.addEventListener('DOMContentLoaded', () => {
+          document.getElementById('loadText').textContent = 'The viewer could not load. Check your connection.'
+          const retry = document.getElementById('retry')
+          retry.hidden = false
+          retry.onclick = () => location.reload()
+        })
+      }, true)
+    </script>
   </head>
-  <body>
+  <body class="opening">
     <aside id="rail">
       <div class="brand">
         <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -206,8 +221,24 @@
             <div id="key"></div>
           </div>
         </section>
-        <div id="loading" role="status">
-          <span id="loadText">Opening the study…</span><button id="retry" hidden>Retry</button>
+        <div id="loading">
+          <div class="welcome">
+            <svg viewBox="0 0 160 108" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+              <path opacity=".32" stroke-dasharray="2 5" d="M80 5 5 80M80 5l75 75M80 5v98"/>
+              <g stroke-width="3">
+                <path d="M67 18a18.4 18.4 0 0 0 26 0"/>
+                <path d="M54 31a36.8 36.8 0 0 0 52 0"/>
+                <path d="M41 44a55.2 55.2 0 0 0 78 0"/>
+                <path d="M28 57a73.6 73.6 0 0 0 104 0"/>
+                <path d="M15 70a92 92 0 0 0 130 0"/>
+              </g>
+            </svg>
+            <h1>Ultrasound Anatomy</h1>
+            <p>Explore 3D anatomy alongside simulated ultrasound scans.</p>
+          </div>
+          <span id="loadText" role="status">Loading the viewer…</span>
+          <noscript><style>#loadText { display: none }</style>Enable JavaScript to open the guides.</noscript>
+          <button id="retry" hidden>Retry</button>
         </div>
       </div>
       <footer>

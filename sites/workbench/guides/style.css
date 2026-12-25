@@ -712,6 +712,54 @@ body.practicing #lower {
 .wide #practiceHint {
   right: 31%;
 }
+/* Preserve the stage dimensions for the first WebGL frame. */
+.opening {
+  visibility: hidden;
+  overflow: hidden;
+}
+.welcome {
+  display: none;
+}
+.opening #loading {
+  position: fixed;
+  visibility: visible;
+  background: radial-gradient(ellipse at 50% 41%, #211e2c, #10121c 51%, #0a0b10);
+  padding: 24px;
+  overflow: auto;
+  text-align: center;
+}
+.opening .welcome {
+  display: block;
+  margin-bottom: 22px;
+}
+.welcome svg {
+  width: 122px;
+  height: auto;
+  margin-bottom: 22px;
+}
+.welcome h1 {
+  color: var(--ink);
+  font: 500 clamp(34px, 4vw, 56px)/1.15 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+.welcome p {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--sub);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening #loading:has(#retry[hidden]) .welcome g path {
+    animation: echo 2s ease-in-out var(--delay, 0s) infinite both;
+  }
+  .welcome g path:nth-child(2) { --delay: .16s; }
+  .welcome g path:nth-child(3) { --delay: .32s; }
+  .welcome g path:nth-child(4) { --delay: .48s; }
+  .welcome g path:nth-child(5) { --delay: .64s; }
+}
+@keyframes echo {
+  0%, 70%, 100% { opacity: .32; }
+  30% { opacity: 1; }
+}
 #loading {
   position: absolute;
   inset: 0;

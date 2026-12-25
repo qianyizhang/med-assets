@@ -1,4 +1,3 @@
-import './style.css'
 import issues from './known-issues.json'
 import { icon } from './icons.js'
 import { createStage } from './stage.js'
@@ -55,6 +54,7 @@ function notice(text) {
 }
 function loading(message) {
   busy = !!message
+  if (!busy) document.body.classList.remove('opening')
   $('loading').hidden = !busy
   $('loadText').textContent = message
   $('retry').hidden = true
@@ -68,6 +68,8 @@ function failure(error) {
   console.error(error)
   loading('Could not open the study. ' + error.message)
   $('retry').hidden = false
+  // Keep the region picker available after a failed first acquisition.
+  if ($('regions').childElementCount) document.body.classList.remove('opening')
   $('rail').inert = false
 }
 function regionMenu(current) {
@@ -304,7 +306,7 @@ function phaseTo(value) {
 async function load(key, preset) {
   const next = regions[key].id + ':' + (preset.variantId || 'base')
   if (run === next && stage) return false
-  loading('Loading ' + regions[key].name.toLowerCase() + ' anatomy…')
+  loading('Loading ' + regions[key].name + ' · ' + regions[key].subtitle + '…')
   const r = manifest.regions.find((item) => item.id === regions[key].id)
   const gl = engine.gl
   const limit = gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)
