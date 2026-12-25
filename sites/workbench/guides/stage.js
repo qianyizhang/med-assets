@@ -704,47 +704,44 @@ export function createStage(T, actions) {
   }
   const tools = {
     orbit: ['C', 'Orbit camera', 'Drag around the center · Click a part', 'orbit'],
-    pan: ['Shift', 'Pan camera', 'Drag to shift the orbit center', 'move'],
+    pan: ['P', 'Pan camera', 'Drag to shift the orbit center', 'move'],
     move: ['M', 'Slide probe', 'Drag anywhere to slide on skin', 'move'],
     tilt: ['T', 'Tilt / rock', 'Drag ↕ to tilt or ↔ to rock', 'tilt'],
     roll: ['R', 'Rotate probe', 'Drag ↔ to turn the probe', 'rotate'],
   }
-  let held
-  const current = () => drag?.action || held || tool
+  const current = () => drag?.action || tool
   function describe() {
     const activeTool = current(),
       [key, label, hint, symbol] = tools[activeTool]
     $('dragButton').innerHTML = icon(symbol) + label + '<kbd>' + key + '</kbd>'
     $('dragButton').dataset.tool = activeTool
     $('hint').textContent = hint
-    $('pivot').hidden = !(activeTool === 'orbit' && (held || drag))
+    $('pivot').hidden = drag?.action !== 'orbit'
     for (const b of $('actions').children) b.setAttribute('aria-pressed', String(tool === b.value))
   }
   for (const [id, [key, label, , symbol]] of Object.entries(tools)) {
     const b = document.createElement('button')
     b.innerHTML = icon(symbol) + label + '<kbd>' + key + '</kbd>'
     b.value = id
-    b.onclick = () => {
-      $('tools').hidePopover()
-      setTool(id)
-      canvas.focus({ preventScroll: true })
-    }
+    b.setAttribute('aria-keyshortcuts', key)
+    b.onclick = () => selectTool(id)
     $('actions').append(b)
   }
-  function shortcut(key, down) {
-    const id = Object.keys(tools).find((id) => tools[id][0].toLowerCase() === key.toLowerCase())
+  function selectTool(id) {
+    if ($('tools').matches(':popover-open')) $('tools').hidePopover()
+    setTool(id)
+    canvas.focus({ preventScroll: true })
+  }
+  function shortcut(key) {
+    const id = Object.keys(tools).find((id) => tools[id][0] === key.toUpperCase())
     if (!id) return false
-    if (down) held = id
-    else if (held === id) held = null
-    if (!drag) {
-      hideHover()
-      describe()
-      labels()
-    }
+    selectTool(id)
     return true
   }
   function setTool(next) {
     tool = next
+    // A captured drag finishes with its original action. Pointer up displays the next tool.
+    if (drag) return
     hideHover()
     describe()
     visibility()
@@ -955,7 +952,6 @@ export function createStage(T, actions) {
   }
   function cancel() {
     drag = null
-    held = null
     hideHover()
     describe()
     labels()
@@ -967,7 +963,6 @@ export function createStage(T, actions) {
     if (e.pointerId === drag?.id) cancel()
   }
   window.addEventListener('blur', cancel)
-  window.addEventListener('keyup', (e) => shortcut(e.key, false))
   function zoom(factor) {
     cancelAnimationFrame(transition)
     twin.distance = clamp(twin.distance * factor, 6, 1350)

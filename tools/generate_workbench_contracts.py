@@ -28,7 +28,7 @@ def check_node(node, names):
     if unsupported:
         raise ValueError(f"Unsupported portable schema keywords: {sorted(unsupported)}")
     if "$ref" in node and not (
-        node["$ref"].startswith("#/$defs/") and node["$ref"][8:] in names
+        node["$ref"] in names
     ):
         raise ValueError(f"Unknown portable schema reference: {node['$ref']}")
     allowed = PRIMITIVES.keys() | {"object", "array"}
@@ -117,15 +117,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    # The benchmark imports common regional definitions. Its private authoring
+    # records must never become runtime types or browser validation inputs.
+    schemas = PACKAGE / "schemas"
+    runtime = json.loads((schemas / "ultrasound-review-v1.json").read_text())
+    benchmark = json.loads((schemas / "protocol-benchmark-v1.json").read_text())
     defs = {}
-    for source in sorted((PACKAGE / "schemas").glob("*.json")):
-        entries = json.loads(source.read_text())["$defs"]
+    for document in (runtime, benchmark):
+        entries = document["$defs"]
+        refs = {f"#/$defs/{name}" for name in entries}
+        if document is benchmark:
+            refs.update(f"{runtime['$id']}#/$defs/{name}" for name in runtime["$defs"])
         if duplicates := defs.keys() & entries.keys():
             raise ValueError(f"Duplicate Workbench contract names: {sorted(duplicates)}")
         for schema in entries.values():
-            check_node(schema, entries)
+            check_node(schema, refs)
         defs.update(entries)
-    for path, content in ((PACKAGE / "types.ts", typescript(defs)), (PYTHON / "generated.py", python(defs))):
+    for path, content in ((PACKAGE / "types.ts", typescript(runtime["$defs"])), (PYTHON / "generated.py", python(defs))):
         if args.check:
             if not path.is_file() or path.read_text() != content:
                 parser.exit(1, f"Stale bindings: {path.relative_to(ROOT)}\n")

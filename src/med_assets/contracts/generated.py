@@ -4,127 +4,6 @@ from __future__ import annotations
 
 from typing import Literal, NotRequired, TypedDict
 
-class QualificationSave(TypedDict):
-    viewId: ViewId
-    settings: VolumetricSettings
-    bundle: Digest
-    renderer: Digest
-    image: str
-    previous: Digest | None
-    binding: Digest
-
-
-class PreviewSelection(TypedDict):
-    viewId: ViewId
-    chapter: str
-    binding: Digest
-    identity: Digest | None
-    target: Digest | None
-    overlay: Digest | None
-    settings: VolumetricSettings | None
-    state: str
-
-
-class QualificationCheck(TypedDict):
-    gate: str
-    id: str
-    status: str
-    observation: str
-    action: str
-
-
-class QualificationMedia(TypedDict):
-    label: str
-    kind: str
-    sha256: Digest
-    state: str
-    credit: str
-
-
-class AnatomyUse(TypedDict):
-    view: str
-    chapter: str
-    landmark: str
-    kind: str
-    limit: str
-    local: str
-    exportKey: str
-    concept: str
-    side: str
-    stage: str
-    role: str
-    condition: str
-    identity: str
-    origin: str
-    detail: str
-
-
-class QualificationView(TypedDict):
-    viewId: ViewId
-    aliases: NotRequired[list[ViewId]]
-    title: str
-    chapter: str
-    scope: str
-    selection: PreviewSelection
-    checks: list[QualificationCheck]
-    question: str
-    limits: str
-    hold: str
-    media: list[QualificationMedia]
-    referenceDecision: str
-    blocker: str
-    gates: dict[str, str]
-    modeledAcquisition: str | None
-
-
-class QualificationActor(TypedDict):
-    id: str
-    kind: str
-    name: str
-
-
-class ReviewProposal(TypedDict):
-    gate: str
-    claim: str
-    evidence: dict[str, Digest]
-    question: str
-    recommendation: str
-    options: list[str]
-    packet: Digest
-    effective: str
-
-
-class QualificationEvent(TypedDict):
-    id: str
-    gate: str
-    claim: str
-    at: str
-    question: str
-    outcome: str
-    source: str
-    reason: str
-    prior: str
-    decidedBy: QualificationActor
-    recordedBy: QualificationActor
-    packet: Digest
-    evidence: dict[str, Digest]
-    current: bool
-
-
-class QualificationReport(TypedDict):
-    version: Literal[1]
-    profile: Literal['checkout', 'baseline', 'preview']
-    snapshot: Digest
-    views: list[QualificationView]
-    uses: list[AnatomyUse]
-    bundle: str
-    renderer: str
-    revision: str
-    proposals: list[ReviewProposal]
-    history: list[QualificationEvent]
-    reviewWritable: bool
-
-
 type VolumetricVector = list[float]
 
 
@@ -341,115 +220,73 @@ class VolumetricManifest(TypedDict):
 type VolumetricDocument = LegacyVolumetricManifest | VolumetricManifest
 
 
-class StudyPlane(TypedDict):
-    pose: VolumetricPose
-    windowMm: VolumetricWindow
-
-
-class StudyDraft(TypedDict):
-    image: VolumetricImage
-    acquired: Digest
-    title: str
-    credit: str
-    source: str
-    limit: str
-    cues: list[ReferenceCue]
-
-
-class StudyLayer(TypedDict):
-    sourceSha256: Digest
-    origin: VolumetricVector
-    spacing: VolumetricVector
-    dims: list[int]
-    payload: VolumetricClaim
-    decodedSha256: Digest
-    sampling: NotRequired[Digest]
-
-
-class WorkedFrame(TypedDict):
-    frame: int
-    scan: Digest
-    overlay: Digest
-    phase: NotRequired[float]
-    sourceFrame: NotRequired[int]
-
-
-class WorkedStudy(TypedDict):
-    chapter: str
-    title: str
-    entry: Literal['original', 'candidate']
-    task: str
-    unaided: str
-    aided: str
-    negative: str
-    limit: str
-    original: WorkedFrame
-    neighbors: list[WorkedFrame]
-
-
-class StudyNodeContrast(TypedDict):
-    sourceSha256: Digest
-    cortexPercent: Literal[20, 30, 40, 50]
-    decodedSha256: Digest
-
-
-class StudyView(TypedDict):
-    nodeContrast: NotRequired[StudyNodeContrast]
-    original: Digest
-    reason: str
-    entry: Literal['candidate', 'original']
-    neighbors: NotRequired[list[StudyPlane]]
-    draft: NotRequired[StudyDraft]
-    layer: NotRequired[Literal['trunk', 'fossa', 'canal', 'first-head', 'strap', 'mitral']]
-    console: NotRequired[VolumetricConsole]
-    worked: NotRequired[WorkedStudy]
-
-
-class StudyCycle(TypedDict):
-    sourceSha256: Digest
-    origin: VolumetricVector
-    spacing: VolumetricVector
-    dims: list[int]
-    rateBpm: int
-    frames: int
-    indices: int
-    payload: VolumetricClaim
-    sweep: list[StudyPlane]
-    console: VolumetricConsole
-    seed: int
-    decodedSha256: NotRequired[Digest]
-    sampling: NotRequired[Digest]
-
-
-class AcquisitionStudy(TypedDict):
-    schemaVersion: Literal[1]
-    bundle: Digest
-    renderer: Digest
-    views: dict[str, StudyView]
-    cycle: NotRequired[StudyCycle]
-    layers: NotRequired[dict[str, StudyLayer]]
-    archive: NotRequired[dict[str, object]]
-
-
-class VolumetricSaved(TypedDict):
-    iteration: ViewId
-    identity: Digest
-
-
-class VolumetricReceipt(TypedDict):
-    bundle: Digest
-    renderer: Digest
-    anatomy: dict[str, Digest]
-    settings: VolumetricSettings
-    referenceBinding: ReferenceBinding
-    rubricVersion: int | None
-    phase: NotRequired[float]
-
-
 type Digest = str
 
 
 type ViewId = str
+
+
+class Finding(TypedDict):
+    status: Literal['pass', 'failed', 'unassessable', 'withheld']
+    note: str
+
+
+class WorkbenchSession(TypedDict):
+    mode: Literal['standalone']
+    player: str
+    sandbox: None
+    family: None
+    volumetric: str
+    writable: Literal[False]
+
+
+class GuidePreset(TypedDict):
+    interruptedReceiver: NotRequired[bool]
+    id: ViewId
+    regionId: ViewId
+    pose: VolumetricPose
+    console: VolumetricConsole
+    seed: int
+    windowMm: VolumetricWindow
+    patchId: NotRequired[ViewId]
+    variantId: NotRequired[ViewId]
+    displayZoomWindowMm: NotRequired[VolumetricWindow]
+    phase: NotRequired[float]
+
+
+class GuideStudy(TypedDict):
+    schemaVersion: Literal[2]
+    renderer: Digest
+    regions: list[VolumetricRegion]
+    presets: list[GuidePreset]
+    fidelity: NotRequired[Literal[3]]
+
+
+class QualificationActor(TypedDict):
+    id: str
+    kind: str
+    name: str
+
+
+class QualificationEvent(TypedDict):
+    id: str
+    gate: str
+    claim: str
+    at: str
+    question: str
+    outcome: str
+    source: str
+    reason: str
+    prior: str
+    decidedBy: QualificationActor
+    recordedBy: QualificationActor
+    packet: Digest
+    evidence: dict[str, Digest]
+    explicit: Literal[True]
+    options: list[str]
+    policy: Literal[1]
+    recommendation: str
+    version: int
 
 
 type Quality = Literal['strong', 'partial', 'mismatch', 'missing']
@@ -464,17 +301,6 @@ type Archetype = Literal['grayscale-bmode', 'duplex-doppler-mmode', 'composite-c
 type ReviewScores = list[Score]
 
 
-class Finding(TypedDict):
-    status: Literal['pass', 'failed', 'unassessable', 'withheld']
-    note: str
-
-
-class RubricOutcome(TypedDict):
-    archetype: Archetype
-    checks: dict[str, Finding]
-    chapter: str
-
-
 class ProtocolView(TypedDict):
     id: ViewId
     aliases: NotRequired[list[ViewId]]
@@ -486,12 +312,6 @@ class ProtocolView(TypedDict):
     landmarks: list[str]
     reference: str | None
     referenceLimits: NotRequired[str]
-
-
-class Hold(TypedDict):
-    reason: str
-    evidence: NotRequired[str]
-    reopen: NotRequired[str]
 
 
 ChartContract = TypedDict('ChartContract', {'pass': str, 'sourceViews': list[ViewId]})
@@ -523,11 +343,6 @@ class Rubric(TypedDict):
     signalKind: NotRequired[Literal['pulsed-doppler', 'continuous-wave', 'color-flow', 'm-mode']]
 
 
-class RubricBook(TypedDict):
-    version: Literal[1]
-    views: dict[str, Rubric]
-
-
 class Reference(TypedDict):
     title: str
     limits: str
@@ -550,27 +365,13 @@ class ClinicalCompanion(TypedDict):
 
 
 class Exemption(TypedDict):
-    viewId: NotRequired[ViewId]
-    primarySource: NotRequired[str]
     status: str
     supported: str
     gap: str
     reason: str
     scope: str
     closeWith: str
-    targets: NotRequired[list[ViewId]]
-    clinicalCompanions: NotRequired[list[dict[str, object]]]
     approval: NotRequired[dict[str, object]]
-
-
-class ExemptionBook(TypedDict):
-    version: Literal[1]
-    baselineSha256: Digest
-    owner: str
-    status: str
-    acousticAuthority: str
-    spatialAuthority: str
-    views: list[Exemption]
 
 
 class Target(TypedDict):
@@ -582,115 +383,6 @@ class Target(TypedDict):
     file: str
     width: int
     height: int
-
-
-class GeneratedTarget(TypedDict):
-    id: ViewId
-    viewId: ViewId
-    title: str
-    visualCheck: str
-    checklist: list[str]
-    sha256: Digest
-    file: str
-    width: int
-    height: int
-    rawSha256: Digest
-    generationRubricSha256: NotRequired[Digest]
-    prompt: str
-    attempt: int
-    exemptedCue: str
-    probe: str
-    conditioningSources: list[dict[str, object]]
-
-
-class GeneratedTargetManifest(TypedDict):
-    version: Literal[1]
-    provider: str
-    generator: str
-    reportedModelVersion: str | None
-    badge: str
-    banner: str
-    stamp: str
-    rubricSha256: Digest
-    reviewRubricSha256: NotRequired[Digest]
-    targets: list[GeneratedTarget]
-
-
-class Media(TypedDict):
-    path: str
-    sha256: Digest
-    pixels: Digest
-    width: int
-    height: int
-
-
-class Rating(TypedDict):
-    capture: Digest
-    scores: ReviewScores
-    notes: str
-    tags: list[str]
-    referenceQuality: Quality
-    version: NotRequired[int]
-    reviewer: NotRequired[str]
-    rubricOutcome: NotRequired[RubricOutcome]
-    rubricVersion: NotRequired[int | None]
-    referenceBinding: NotRequired[ReferenceBinding]
-    sourceCaptureId: NotRequired[Digest]
-
-
-class Capture(TypedDict):
-    volumetric: NotRequired[VolumetricReceipt]
-    issuedReference: NotRequired[Reference]
-    identity: Digest
-    backend: str
-    receipt: str
-    receiptSha256: Digest
-    frame: NotRequired[int]
-    playback: NotRequired[str]
-    package: NotRequired[Digest]
-    readout: NotRequired[str | None]
-    modes: dict[str, dict[str, object]]
-    reviews: dict[str, object]
-
-
-class BoardCard(TypedDict):
-    id: ViewId
-    title: str
-    frame: int
-    hold: Hold | None
-    reference: Reference
-    clinicalCompanions: NotRequired[list[ClinicalCompanion]]
-    generatedTargets: NotRequired[list[Target]]
-    referenceExemption: NotRequired[Exemption]
-    iterations: dict[str, Capture | None]
-    supersededReviews: NotRequired[list[Capture]]
-    governs: NotRequired[list[str]]
-    referenceHistory: NotRequired[dict[str, dict[str, object]]]
-
-
-class Player(TypedDict):
-    build: str
-    manifest: Digest
-    revision: str
-
-
-class ReferencePilot(TypedDict):
-    presentation: NotRequired[Literal['synthetic-first']]
-    status: str
-    owner: str
-    badge: str
-    acousticAuthority: str
-    spatialAuthority: str
-
-
-class Board(TypedDict):
-    schemaVersion: Literal[1]
-    player: Player
-    cards: list[BoardCard]
-    referencePilot: NotRequired[ReferencePilot]
-    defaultIteration: NotRequired[str]
-    migratedPlayback: NotRequired[dict[str, str]]
-    controlPlayback: NotRequired[dict[str, str]]
 
 
 class Guideline(TypedDict):
@@ -845,387 +537,20 @@ class ReferenceCatalog(TypedDict):
     sources: dict[str, ClinicalSource | SyntheticSource]
 
 
-class ReferenceBinding(TypedDict):
-    primary: dict[str, object] | dict[str, object]
-    targetSha256: NotRequired[Digest]
-    companionSha256: NotRequired[list[Digest]]
-    decisionStatus: NotRequired[Literal['Approved', 'Proposed exemption', 'Parked', 'Clinical-only scope note']]
-    scopeSha256: NotRequired[Digest]
-
-
-class SweepKeyframe(TypedDict):
-    frame: int
-    label: str
-    referenceId: str
-    referenceLabel: NotRequired[str]
-
-
-class Sweep(TypedDict):
-    id: str
-    title: str
-    bodyRegion: NotRequired[str]
-    assetRoot: str
-    referenceContext: NotRequired[str]
-    keyframes: list[SweepKeyframe]
-
-
-type SweepCatalogue = list[Sweep]
-
-
-class SweepReference(TypedDict):
-    title: NotRequired[str]
-    label: NotRequired[str]
-    note: NotRequired[str]
-    credit: NotRequired[str]
-    url: NotRequired[str]
-    license: NotRequired[str]
-    licenseUrl: NotRequired[str]
-    depthLabel: NotRequired[str]
-    path: NotRequired[str]
-
-
-type SweepReferences = dict[str, SweepReference]
-
-
-class SweepComparisonRow(TypedDict):
-    referenceId: str
-    before: str
-    after: str
-    reference: str
-    changed: bool
-
-
-class SweepComparison(TypedDict):
-    version: Literal[1]
-    beforeLabel: str
-    afterLabel: str
-    rows: dict[str, SweepComparisonRow]
-
-
-class WorkbenchSession(TypedDict):
-    mode: Literal['qualification', 'standalone']
-    player: str
-    sandbox: dict[str, str] | None
-    family: str | None
-    volumetric: NotRequired[str]
-    acquisitionStudy: NotRequired[str]
-    writable: bool
-
-
-class WorkbenchPose(TypedDict):
-    contact: list[str]
-    beam: list[str]
-    width: list[str]
-
-
-class WorkbenchSubstitution(TypedDict):
-    binding: str
-    frame: int
-    observation: str
-
-
-class WorkbenchMeshUse(TypedDict):
-    key: str
-    sweep: str
-    part: str
-    binding: str
-    geometry: str
-    sha256: str
-    mesh: str
-    stage: str | None
-    label: str
-    title: str
-    batch: str | None
-    frames: list[int]
-    task: str | None
-    witness: str | None
-    scores: dict[str, int]
-    scaleMm: str
-    anatomyPose: str | None
-    pose: WorkbenchPose | None
-    substitutions: list[WorkbenchSubstitution]
-    acquisition: str
-
-
-class WorkbenchAssetUse(TypedDict):
-    title: str
-    part: str
-    acquisition: str
-    key: NotRequired[str]
-
-
-class WorkbenchAsset(TypedDict):
-    id: str
-    owner: str
-    revision: str
-    export: str
-    path: str
-    recipe: str | None
-    uses: list[WorkbenchAssetUse]
-
-
-class WorkbenchCoverageScope(TypedDict):
-    surface: str
-    wave: str
-    unit: str
-    total: int
-    gaps: int
-
-
-class WorkbenchCoveragePart(TypedDict):
-    id: str
-    state: Literal['ready', 'pending', 'gap', 'exception', 'below']
+class HistoricalException(TypedDict):
+    viewId: str
+    gate: str
+    status: str
+    category: str
     reason: str
-    approval: dict[str, object] | None
+    permittedScope: str
+    owner: str
+    graduationCondition: str
+    evidencePath: str
+    evidenceSha256: Digest
 
 
-class WorkbenchCoverageSweep(TypedDict):
-    id: str
-    title: str
-    state: Literal['ready', 'pending', 'gap']
-    parts: list[WorkbenchCoveragePart]
-
-
-class WorkbenchWorkedRoute(TypedDict):
-    visit: str
-    chapter: str
-    acquisition: str
-    held: bool
-
-
-class WorkbenchCoverage(TypedDict):
-    wave: str
-    scopes: list[WorkbenchCoverageScope]
-    sweeps: list[WorkbenchCoverageSweep]
-    worked: list[WorkbenchWorkedRoute]
-
-
-class WorkbenchInventory(TypedDict):
-    version: Literal[1]
-    uses: list[WorkbenchMeshUse]
-    assets: list[WorkbenchAsset]
-    coverage: WorkbenchCoverage | None
-
-
-class WorkbenchCheckpoint(TypedDict):
-    revision: str
-    sha256: str
-
-
-class WorkbenchClips(TypedDict):
-    mode: Literal['baseline', 'sandbox', None]
-    files: list[str]
-
-
-SCHEMAS = {'QualificationSave': {'type': 'object',
-                       'properties': {'viewId': {'$ref': '#/$defs/ViewId'},
-                                      'settings': {'$ref': '#/$defs/VolumetricSettings'},
-                                      'bundle': {'$ref': '#/$defs/Digest'},
-                                      'renderer': {'$ref': '#/$defs/Digest'},
-                                      'image': {'type': 'string', 'maxLength': 940000},
-                                      'previous': {'anyOf': [{'$ref': '#/$defs/Digest'},
-                                                             {'type': 'null'}]},
-                                      'binding': {'$ref': '#/$defs/Digest'}},
-                       'required': ['viewId',
-                                    'settings',
-                                    'bundle',
-                                    'renderer',
-                                    'image',
-                                    'previous',
-                                    'binding'],
-                       'additionalProperties': False},
- 'PreviewSelection': {'type': 'object',
-                      'properties': {'viewId': {'$ref': '#/$defs/ViewId'},
-                                     'chapter': {'type': 'string'},
-                                     'binding': {'$ref': '#/$defs/Digest'},
-                                     'identity': {'anyOf': [{'$ref': '#/$defs/Digest'},
-                                                            {'type': 'null'}]},
-                                     'target': {'anyOf': [{'$ref': '#/$defs/Digest'}, {'type': 'null'}]},
-                                     'overlay': {'anyOf': [{'$ref': '#/$defs/Digest'},
-                                                           {'type': 'null'}]},
-                                     'settings': {'anyOf': [{'$ref': '#/$defs/VolumetricSettings'},
-                                                            {'type': 'null'}]},
-                                     'state': {'type': 'string'}},
-                      'required': ['viewId',
-                                   'chapter',
-                                   'binding',
-                                   'identity',
-                                   'target',
-                                   'overlay',
-                                   'settings',
-                                   'state'],
-                      'additionalProperties': False},
- 'QualificationCheck': {'type': 'object',
-                        'properties': {'gate': {'type': 'string'},
-                                       'id': {'type': 'string'},
-                                       'status': {'type': 'string'},
-                                       'observation': {'type': 'string'},
-                                       'action': {'type': 'string'}},
-                        'required': ['gate', 'id', 'status', 'observation', 'action'],
-                        'additionalProperties': False},
- 'QualificationMedia': {'type': 'object',
-                        'properties': {'label': {'type': 'string'},
-                                       'kind': {'type': 'string'},
-                                       'sha256': {'$ref': '#/$defs/Digest'},
-                                       'state': {'type': 'string'},
-                                       'credit': {'type': 'string'}},
-                        'required': ['label', 'kind', 'sha256', 'state', 'credit'],
-                        'additionalProperties': False},
- 'AnatomyUse': {'type': 'object',
-                'properties': {'view': {'type': 'string'},
-                               'chapter': {'type': 'string'},
-                               'landmark': {'type': 'string'},
-                               'kind': {'type': 'string'},
-                               'limit': {'type': 'string'},
-                               'local': {'type': 'string'},
-                               'exportKey': {'type': 'string'},
-                               'concept': {'type': 'string'},
-                               'side': {'type': 'string'},
-                               'stage': {'type': 'string'},
-                               'role': {'type': 'string'},
-                               'condition': {'type': 'string'},
-                               'identity': {'type': 'string'},
-                               'origin': {'type': 'string'},
-                               'detail': {'type': 'string'}},
-                'required': ['view',
-                             'chapter',
-                             'landmark',
-                             'kind',
-                             'limit',
-                             'local',
-                             'exportKey',
-                             'concept',
-                             'side',
-                             'stage',
-                             'role',
-                             'condition',
-                             'identity',
-                             'origin',
-                             'detail'],
-                'additionalProperties': False},
- 'QualificationView': {'type': 'object',
-                       'properties': {'viewId': {'$ref': '#/$defs/ViewId'},
-                                      'aliases': {'type': 'array',
-                                                  'items': {'$ref': '#/$defs/ViewId'},
-                                                  'minItems': 1,
-                                                  'uniqueItems': True},
-                                      'title': {'type': 'string'},
-                                      'chapter': {'type': 'string'},
-                                      'scope': {'type': 'string'},
-                                      'selection': {'$ref': '#/$defs/PreviewSelection'},
-                                      'checks': {'type': 'array',
-                                                 'items': {'$ref': '#/$defs/QualificationCheck'}},
-                                      'question': {'type': 'string'},
-                                      'limits': {'type': 'string'},
-                                      'hold': {'type': 'string'},
-                                      'media': {'type': 'array',
-                                                'items': {'$ref': '#/$defs/QualificationMedia'}},
-                                      'referenceDecision': {'type': 'string'},
-                                      'blocker': {'type': 'string'},
-                                      'gates': {'type': 'object',
-                                                'additionalProperties': {'type': 'string'}},
-                                      'modeledAcquisition': {'anyOf': [{'type': 'string'},
-                                                                       {'type': 'null'}]}},
-                       'required': ['viewId',
-                                    'title',
-                                    'chapter',
-                                    'scope',
-                                    'selection',
-                                    'checks',
-                                    'question',
-                                    'limits',
-                                    'hold',
-                                    'media',
-                                    'referenceDecision',
-                                    'blocker',
-                                    'gates',
-                                    'modeledAcquisition'],
-                       'additionalProperties': False},
- 'QualificationActor': {'type': 'object',
-                        'properties': {'id': {'type': 'string'},
-                                       'kind': {'type': 'string'},
-                                       'name': {'type': 'string'}},
-                        'required': ['id', 'kind', 'name'],
-                        'additionalProperties': False},
- 'ReviewProposal': {'type': 'object',
-                    'properties': {'gate': {'type': 'string'},
-                                   'claim': {'type': 'string'},
-                                   'evidence': {'type': 'object',
-                                                'additionalProperties': {'$ref': '#/$defs/Digest'}},
-                                   'question': {'type': 'string'},
-                                   'recommendation': {'type': 'string'},
-                                   'options': {'type': 'array', 'items': {'type': 'string'}},
-                                   'packet': {'$ref': '#/$defs/Digest'},
-                                   'effective': {'type': 'string'}},
-                    'required': ['gate',
-                                 'claim',
-                                 'evidence',
-                                 'question',
-                                 'recommendation',
-                                 'options',
-                                 'packet',
-                                 'effective'],
-                    'additionalProperties': False},
- 'QualificationEvent': {'type': 'object',
-                        'properties': {'id': {'type': 'string'},
-                                       'gate': {'type': 'string'},
-                                       'claim': {'type': 'string'},
-                                       'at': {'type': 'string'},
-                                       'question': {'type': 'string'},
-                                       'outcome': {'type': 'string'},
-                                       'source': {'type': 'string'},
-                                       'reason': {'type': 'string'},
-                                       'prior': {'type': 'string'},
-                                       'decidedBy': {'$ref': '#/$defs/QualificationActor'},
-                                       'recordedBy': {'$ref': '#/$defs/QualificationActor'},
-                                       'packet': {'$ref': '#/$defs/Digest'},
-                                       'evidence': {'type': 'object',
-                                                    'additionalProperties': {'$ref': '#/$defs/Digest'}},
-                                       'current': {'type': 'boolean'}},
-                        'required': ['id',
-                                     'gate',
-                                     'claim',
-                                     'at',
-                                     'question',
-                                     'outcome',
-                                     'source',
-                                     'reason',
-                                     'prior',
-                                     'decidedBy',
-                                     'recordedBy',
-                                     'packet',
-                                     'evidence',
-                                     'current'],
-                        'additionalProperties': False},
- 'QualificationReport': {'type': 'object',
-                         'properties': {'version': {'const': 1},
-                                        'profile': {'enum': ['checkout', 'baseline', 'preview']},
-                                        'snapshot': {'$ref': '#/$defs/Digest'},
-                                        'views': {'type': 'array',
-                                                  'items': {'$ref': '#/$defs/QualificationView'}},
-                                        'uses': {'type': 'array',
-                                                 'items': {'$ref': '#/$defs/AnatomyUse'}},
-                                        'bundle': {'type': 'string'},
-                                        'renderer': {'type': 'string'},
-                                        'revision': {'type': 'string'},
-                                        'proposals': {'type': 'array',
-                                                      'items': {'$ref': '#/$defs/ReviewProposal'}},
-                                        'history': {'type': 'array',
-                                                    'items': {'$ref': '#/$defs/QualificationEvent'}},
-                                        'reviewWritable': {'type': 'boolean'}},
-                         'required': ['version',
-                                      'profile',
-                                      'snapshot',
-                                      'views',
-                                      'uses',
-                                      'bundle',
-                                      'renderer',
-                                      'revision',
-                                      'proposals',
-                                      'history',
-                                      'reviewWritable'],
-                         'additionalProperties': False},
- 'VolumetricVector': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 3, 'maxItems': 3},
+SCHEMAS = {'VolumetricVector': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 3, 'maxItems': 3},
  'VolumetricWindow': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 4, 'maxItems': 4},
  'VolumetricPose': {'type': 'object',
                     'properties': {'contact': {'$ref': '#/$defs/VolumetricVector'},
@@ -1544,192 +869,102 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                         'additionalProperties': False},
  'VolumetricDocument': {'anyOf': [{'$ref': '#/$defs/LegacyVolumetricManifest'},
                                   {'$ref': '#/$defs/VolumetricManifest'}]},
- 'StudyPlane': {'type': 'object',
-                'properties': {'pose': {'$ref': '#/$defs/VolumetricPose'},
-                               'windowMm': {'$ref': '#/$defs/VolumetricWindow'}},
-                'required': ['pose', 'windowMm'],
-                'additionalProperties': False},
- 'StudyDraft': {'type': 'object',
-                'properties': {'image': {'$ref': '#/$defs/VolumetricImage'},
-                               'acquired': {'$ref': '#/$defs/Digest'},
-                               'title': {'type': 'string', 'minLength': 1},
-                               'credit': {'type': 'string', 'minLength': 1},
-                               'source': {'type': 'string', 'minLength': 1},
-                               'limit': {'type': 'string', 'minLength': 1},
-                               'cues': {'type': 'array',
-                                        'items': {'$ref': '#/$defs/ReferenceCue'},
-                                        'minItems': 1,
-                                        'maxItems': 8}},
-                'required': ['image', 'acquired', 'title', 'credit', 'source', 'limit', 'cues'],
-                'additionalProperties': False},
- 'StudyLayer': {'type': 'object',
-                'properties': {'sourceSha256': {'$ref': '#/$defs/Digest'},
-                               'origin': {'$ref': '#/$defs/VolumetricVector'},
-                               'spacing': {'$ref': '#/$defs/VolumetricVector'},
-                               'dims': {'type': 'array',
-                                        'items': {'type': 'integer', 'minimum': 1},
-                                        'minItems': 3,
-                                        'maxItems': 3},
-                               'payload': {'$ref': '#/$defs/VolumetricClaim'},
-                               'decodedSha256': {'$ref': '#/$defs/Digest'},
-                               'sampling': {'$ref': '#/$defs/Digest'}},
-                'required': ['sourceSha256', 'origin', 'spacing', 'dims', 'payload', 'decodedSha256'],
-                'additionalProperties': False},
- 'WorkedFrame': {'type': 'object',
-                 'properties': {'frame': {'type': 'integer', 'minimum': 0},
-                                'scan': {'$ref': '#/$defs/Digest'},
-                                'overlay': {'$ref': '#/$defs/Digest'},
-                                'phase': {'type': 'number'},
-                                'sourceFrame': {'type': 'integer', 'minimum': 0}},
-                 'required': ['frame', 'scan', 'overlay'],
-                 'additionalProperties': False},
- 'WorkedStudy': {'type': 'object',
-                 'properties': {'chapter': {'type': 'string', 'minLength': 1},
-                                'title': {'type': 'string', 'minLength': 1},
-                                'entry': {'enum': ['original', 'candidate']},
-                                'task': {'type': 'string', 'minLength': 1},
-                                'unaided': {'type': 'string', 'minLength': 1},
-                                'aided': {'type': 'string', 'minLength': 1},
-                                'negative': {'type': 'string', 'minLength': 1},
-                                'limit': {'type': 'string', 'minLength': 1},
-                                'original': {'$ref': '#/$defs/WorkedFrame'},
-                                'neighbors': {'type': 'array',
-                                              'minItems': 3,
-                                              'maxItems': 3,
-                                              'items': {'$ref': '#/$defs/WorkedFrame'}}},
-                 'required': ['chapter',
-                              'title',
-                              'entry',
-                              'task',
-                              'unaided',
-                              'aided',
-                              'negative',
-                              'limit',
-                              'original',
-                              'neighbors'],
-                 'additionalProperties': False},
- 'StudyNodeContrast': {'type': 'object',
-                       'properties': {'sourceSha256': {'$ref': '#/$defs/Digest'},
-                                      'cortexPercent': {'enum': [20, 30, 40, 50]},
-                                      'decodedSha256': {'$ref': '#/$defs/Digest'}},
-                       'required': ['sourceSha256', 'cortexPercent', 'decodedSha256'],
-                       'additionalProperties': False},
- 'StudyView': {'type': 'object',
-               'properties': {'nodeContrast': {'$ref': '#/$defs/StudyNodeContrast'},
-                              'original': {'$ref': '#/$defs/Digest'},
-                              'reason': {'type': 'string', 'minLength': 1},
-                              'entry': {'enum': ['candidate', 'original']},
-                              'neighbors': {'type': 'array',
-                                            'items': {'$ref': '#/$defs/StudyPlane'},
-                                            'minItems': 3,
-                                            'maxItems': 3},
-                              'draft': {'$ref': '#/$defs/StudyDraft'},
-                              'layer': {'enum': ['trunk',
-                                                 'fossa',
-                                                 'canal',
-                                                 'first-head',
-                                                 'strap',
-                                                 'mitral']},
-                              'console': {'$ref': '#/$defs/VolumetricConsole'},
-                              'worked': {'$ref': '#/$defs/WorkedStudy'}},
-               'required': ['original', 'reason', 'entry'],
-               'additionalProperties': False},
- 'StudyCycle': {'type': 'object',
-                'properties': {'sourceSha256': {'$ref': '#/$defs/Digest'},
-                               'origin': {'$ref': '#/$defs/VolumetricVector'},
-                               'spacing': {'$ref': '#/$defs/VolumetricVector'},
-                               'dims': {'type': 'array',
-                                        'items': {'type': 'integer', 'minimum': 1},
-                                        'minItems': 3,
-                                        'maxItems': 3},
-                               'rateBpm': {'type': 'integer', 'minimum': 1},
-                               'frames': {'type': 'integer', 'minimum': 2},
-                               'indices': {'type': 'integer', 'minimum': 1},
-                               'payload': {'$ref': '#/$defs/VolumetricClaim'},
-                               'sweep': {'type': 'array',
-                                         'items': {'$ref': '#/$defs/StudyPlane'},
-                                         'minItems': 3,
-                                         'maxItems': 241},
-                               'console': {'$ref': '#/$defs/VolumetricConsole'},
-                               'seed': {'type': 'integer', 'minimum': 0},
-                               'decodedSha256': {'$ref': '#/$defs/Digest'},
-                               'sampling': {'$ref': '#/$defs/Digest'}},
-                'required': ['sourceSha256',
-                             'origin',
-                             'spacing',
-                             'dims',
-                             'rateBpm',
-                             'frames',
-                             'indices',
-                             'payload',
-                             'sweep',
-                             'console',
-                             'seed'],
-                'additionalProperties': False},
- 'AcquisitionStudy': {'type': 'object',
-                      'properties': {'schemaVersion': {'const': 1},
-                                     'bundle': {'$ref': '#/$defs/Digest'},
-                                     'renderer': {'$ref': '#/$defs/Digest'},
-                                     'views': {'type': 'object',
-                                               'additionalProperties': {'$ref': '#/$defs/StudyView'}},
-                                     'cycle': {'$ref': '#/$defs/StudyCycle'},
-                                     'layers': {'type': 'object',
-                                                'additionalProperties': {'$ref': '#/$defs/StudyLayer'}},
-                                     'archive': {'type': 'object',
-                                                 'properties': {'index': {'$ref': '#/$defs/Digest'},
-                                                                'gallery': {'$ref': '#/$defs/Digest'}},
-                                                 'required': ['index', 'gallery'],
-                                                 'additionalProperties': False}},
-                      'required': ['schemaVersion', 'bundle', 'renderer', 'views'],
-                      'additionalProperties': False},
- 'VolumetricSaved': {'type': 'object',
-                     'properties': {'iteration': {'$ref': '#/$defs/ViewId'},
-                                    'identity': {'$ref': '#/$defs/Digest'}},
-                     'required': ['iteration', 'identity'],
-                     'additionalProperties': False},
- 'VolumetricReceipt': {'type': 'object',
-                       'properties': {'bundle': {'$ref': '#/$defs/Digest'},
-                                      'renderer': {'$ref': '#/$defs/Digest'},
-                                      'anatomy': {'type': 'object',
-                                                  'additionalProperties': {'$ref': '#/$defs/Digest'}},
-                                      'settings': {'$ref': '#/$defs/VolumetricSettings'},
-                                      'referenceBinding': {'$ref': '#/$defs/ReferenceBinding'},
-                                      'rubricVersion': {'anyOf': [{'type': 'integer', 'minimum': 1},
-                                                                  {'type': 'null'}]},
-                                      'phase': {'type': 'number'}},
-                       'required': ['bundle',
-                                    'renderer',
-                                    'anatomy',
-                                    'settings',
-                                    'referenceBinding',
-                                    'rubricVersion'],
-                       'additionalProperties': False},
  'Digest': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'},
  'ViewId': {'type': 'string', 'pattern': '^[a-z0-9][a-z0-9-]*$'},
- 'Quality': {'enum': ['strong', 'partial', 'mismatch', 'missing']},
- 'Score': {'enum': [0, 1, 2, 3, 4, None]},
- 'Archetype': {'enum': ['grayscale-bmode', 'duplex-doppler-mmode', 'composite-chart']},
- 'ReviewScores': {'type': 'array', 'items': {'$ref': '#/$defs/Score'}, 'minItems': 4, 'maxItems': 4},
  'Finding': {'type': 'object',
              'properties': {'status': {'enum': ['pass', 'failed', 'unassessable', 'withheld']},
                             'note': {'type': 'string', 'minLength': 1, 'pattern': '\\S'}},
              'required': ['status', 'note'],
              'additionalProperties': False},
- 'RubricOutcome': {'type': 'object',
-                   'properties': {'archetype': {'$ref': '#/$defs/Archetype'},
-                                  'checks': {'type': 'object',
-                                             'additionalProperties': {'$ref': '#/$defs/Finding'}},
-                                  'chapter': {'type': 'string', 'pattern': '^[a-z0-9-]+/[a-z0-9-]+$'}},
-                   'required': ['archetype', 'checks', 'chapter'],
-                   'additionalProperties': False},
+ 'WorkbenchSession': {'type': 'object',
+                      'properties': {'mode': {'const': 'standalone'},
+                                     'player': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'},
+                                     'sandbox': {'type': 'null'},
+                                     'family': {'type': 'null'},
+                                     'volumetric': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'},
+                                     'writable': {'const': False}},
+                      'required': ['mode', 'player', 'sandbox', 'family', 'volumetric', 'writable'],
+                      'additionalProperties': False},
+ 'GuidePreset': {'type': 'object',
+                 'properties': {'interruptedReceiver': {'type': 'boolean'},
+                                'id': {'$ref': '#/$defs/ViewId'},
+                                'regionId': {'$ref': '#/$defs/ViewId'},
+                                'pose': {'$ref': '#/$defs/VolumetricPose'},
+                                'console': {'$ref': '#/$defs/VolumetricConsole'},
+                                'seed': {'type': 'integer', 'minimum': 0},
+                                'windowMm': {'$ref': '#/$defs/VolumetricWindow'},
+                                'patchId': {'$ref': '#/$defs/ViewId'},
+                                'variantId': {'$ref': '#/$defs/ViewId'},
+                                'displayZoomWindowMm': {'$ref': '#/$defs/VolumetricWindow'},
+                                'phase': {'type': 'number'}},
+                 'required': ['id', 'regionId', 'pose', 'console', 'seed', 'windowMm'],
+                 'additionalProperties': False},
+ 'GuideStudy': {'type': 'object',
+                'properties': {'schemaVersion': {'const': 2},
+                               'renderer': {'$ref': '#/$defs/Digest'},
+                               'regions': {'type': 'array',
+                                           'items': {'$ref': '#/$defs/VolumetricRegion'}},
+                               'presets': {'type': 'array', 'items': {'$ref': '#/$defs/GuidePreset'}},
+                               'fidelity': {'const': 3}},
+                'required': ['schemaVersion', 'renderer', 'regions', 'presets'],
+                'additionalProperties': False},
+ 'QualificationActor': {'type': 'object',
+                        'properties': {'id': {'type': 'string'},
+                                       'kind': {'type': 'string'},
+                                       'name': {'type': 'string'}},
+                        'required': ['id', 'kind', 'name'],
+                        'additionalProperties': False},
+ 'QualificationEvent': {'type': 'object',
+                        'properties': {'id': {'type': 'string'},
+                                       'gate': {'type': 'string'},
+                                       'claim': {'type': 'string'},
+                                       'at': {'type': 'string'},
+                                       'question': {'type': 'string'},
+                                       'outcome': {'type': 'string'},
+                                       'source': {'type': 'string'},
+                                       'reason': {'type': 'string'},
+                                       'prior': {'type': 'string'},
+                                       'decidedBy': {'$ref': '#/$defs/QualificationActor'},
+                                       'recordedBy': {'$ref': '#/$defs/QualificationActor'},
+                                       'packet': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
+                                       'evidence': {'type': 'object',
+                                                    'additionalProperties': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'}},
+                                       'explicit': {'const': True},
+                                       'options': {'type': 'array', 'items': {'type': 'string'}},
+                                       'policy': {'const': 1},
+                                       'recommendation': {'type': 'string'},
+                                       'version': {'type': 'integer', 'minimum': 0}},
+                        'required': ['id',
+                                     'gate',
+                                     'claim',
+                                     'at',
+                                     'question',
+                                     'outcome',
+                                     'source',
+                                     'reason',
+                                     'prior',
+                                     'decidedBy',
+                                     'recordedBy',
+                                     'packet',
+                                     'evidence',
+                                     'explicit',
+                                     'options',
+                                     'policy',
+                                     'recommendation',
+                                     'version'],
+                        'additionalProperties': False},
+ 'Quality': {'enum': ['strong', 'partial', 'mismatch', 'missing']},
+ 'Score': {'enum': [0, 1, 2, 3, 4, None]},
+ 'Archetype': {'enum': ['grayscale-bmode', 'duplex-doppler-mmode', 'composite-chart']},
+ 'ReviewScores': {'type': 'array', 'items': {'$ref': '#/$defs/Score'}, 'minItems': 4, 'maxItems': 4},
  'ProtocolView': {'type': 'object',
-                  'properties': {'id': {'$ref': '#/$defs/ViewId'},
+                  'properties': {'id': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                  'aliases': {'type': 'array',
-                                             'items': {'$ref': '#/$defs/ViewId'},
+                                             'items': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                              'minItems': 1,
                                              'uniqueItems': True},
                                  'title': {'type': 'string', 'minLength': 1},
-                                 'family': {'$ref': '#/$defs/ViewId'},
+                                 'family': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                  'probe': {'type': 'string', 'minLength': 1},
                                  'representative': {'type': 'string',
                                                     'pattern': '^[a-z0-9-]+/[a-z0-9-]+$'},
@@ -1751,16 +986,10 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                'landmarks',
                                'reference'],
                   'additionalProperties': True},
- 'Hold': {'type': 'object',
-          'properties': {'reason': {'type': 'string', 'minLength': 1},
-                         'evidence': {'type': 'string', 'minLength': 1},
-                         'reopen': {'type': 'string', 'minLength': 1}},
-          'required': ['reason'],
-          'additionalProperties': True},
  'ChartContract': {'type': 'object',
                    'properties': {'pass': {'type': 'string', 'minLength': 1},
                                   'sourceViews': {'type': 'array',
-                                                  'items': {'$ref': '#/$defs/ViewId'},
+                                                  'items': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                                   'minItems': 3,
                                                   'maxItems': 3,
                                                   'uniqueItems': True}},
@@ -1771,7 +1000,7 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                   'aidedTask': {'type': 'string', 'minLength': 1},
                                   'negativeControl': {'type': 'string', 'minLength': 1},
                                   'protectedViews': {'type': 'array',
-                                                     'items': {'$ref': '#/$defs/ViewId'}}},
+                                                     'items': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'}}},
                    'required': ['unlabeledTask', 'aidedTask', 'negativeControl'],
                    'additionalProperties': False},
  'Rubric': {'type': 'object',
@@ -1782,7 +1011,7 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                                       {'type': 'null'}]},
                            'acousticCues': {'anyOf': [{'type': 'string', 'minLength': 1},
                                                       {'type': 'null'}]},
-                           'family': {'$ref': '#/$defs/ViewId'},
+                           'family': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                            'probe': {'type': 'string', 'minLength': 1},
                            'representative': {'type': 'string', 'pattern': '^[a-z0-9-]+/[a-z0-9-]+$'},
                            'status': {'enum': ['active', 'held']},
@@ -1836,18 +1065,12 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                        'required': ['signalContract']},
                       {'properties': {'archetype': {'const': 'composite-chart'}},
                        'required': ['chartContract']}]},
- 'RubricBook': {'type': 'object',
-                'properties': {'version': {'const': 1},
-                               'views': {'type': 'object',
-                                         'additionalProperties': {'$ref': '#/$defs/Rubric'}}},
-                'required': ['version', 'views'],
-                'additionalProperties': False},
  'Reference': {'type': 'object',
                'properties': {'title': {'type': 'string', 'minLength': 1},
                               'limits': {'type': 'string'},
                               'quality': {'$ref': '#/$defs/Quality'},
                               'path': {'type': 'string', 'minLength': 1},
-                              'sha256': {'$ref': '#/$defs/Digest'},
+                              'sha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
                               'credit': {'type': 'string', 'minLength': 1},
                               'license': {'type': 'string', 'minLength': 1},
                               'licenseUrl': {'type': 'string', 'minLength': 1},
@@ -1856,7 +1079,7 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                               'sourceKey': {'type': 'string', 'minLength': 1},
                               'selection': {'type': 'object',
                                             'properties': {'path': {'type': 'string', 'minLength': 1},
-                                                           'sha256': {'$ref': '#/$defs/Digest'},
+                                                           'sha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
                                                            'panel': {'type': 'string', 'minLength': 1},
                                                            'crop': {'type': 'array',
                                                                     'items': {'type': 'integer',
@@ -1875,252 +1098,35 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                        'required': ['id', 'role', 'reference'],
                        'additionalProperties': False},
  'Exemption': {'type': 'object',
-               'properties': {'viewId': {'$ref': '#/$defs/ViewId'},
-                              'primarySource': {'type': 'string', 'minLength': 1},
-                              'status': {'type': 'string', 'minLength': 1},
+               'properties': {'status': {'type': 'string', 'minLength': 1},
                               'supported': {'type': 'string', 'minLength': 1},
                               'gap': {'type': 'string', 'minLength': 1},
                               'reason': {'type': 'string', 'minLength': 1},
                               'scope': {'type': 'string', 'minLength': 1},
                               'closeWith': {'type': 'string', 'minLength': 1},
-                              'targets': {'type': 'array', 'items': {'$ref': '#/$defs/ViewId'}},
-                              'clinicalCompanions': {'type': 'array',
-                                                     'items': {'type': 'object',
-                                                               'properties': {'source': {'type': 'string',
-                                                                                         'minLength': 1},
-                                                                              'role': {'type': 'string',
-                                                                                       'minLength': 1}},
-                                                               'required': ['source', 'role'],
-                                                               'additionalProperties': False}},
                               'approval': {'type': 'object',
                                            'properties': {'owner': {'type': 'string', 'minLength': 1},
                                                           'decision': {'type': 'string', 'minLength': 1},
                                                           'evidence': {'type': 'array',
-                                                                       'items': {'$ref': '#/$defs/Digest'},
+                                                                       'items': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
                                                                        'minItems': 1}},
                                            'required': ['owner', 'decision', 'evidence'],
                                            'additionalProperties': False}},
                'required': ['status', 'supported', 'gap', 'reason', 'scope', 'closeWith'],
                'additionalProperties': True},
- 'ExemptionBook': {'type': 'object',
-                   'properties': {'version': {'const': 1},
-                                  'baselineSha256': {'$ref': '#/$defs/Digest'},
-                                  'owner': {'type': 'string', 'minLength': 1},
-                                  'status': {'type': 'string', 'minLength': 1},
-                                  'acousticAuthority': {'type': 'string', 'minLength': 1},
-                                  'spatialAuthority': {'type': 'string', 'minLength': 1},
-                                  'views': {'type': 'array', 'items': {'$ref': '#/$defs/Exemption'}}},
-                   'required': ['version',
-                                'baselineSha256',
-                                'owner',
-                                'status',
-                                'acousticAuthority',
-                                'spatialAuthority',
-                                'views'],
-                   'additionalProperties': False},
  'Target': {'type': 'object',
-            'properties': {'id': {'$ref': '#/$defs/ViewId'},
+            'properties': {'id': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                            'title': {'type': 'string', 'minLength': 1},
                            'visualCheck': {'type': 'string', 'minLength': 1},
                            'checklist': {'type': 'array',
                                          'items': {'type': 'string', 'minLength': 1},
                                          'minItems': 1},
-                           'sha256': {'$ref': '#/$defs/Digest'},
+                           'sha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
                            'file': {'type': 'string', 'minLength': 1},
                            'width': {'type': 'integer', 'minimum': 1},
                            'height': {'type': 'integer', 'minimum': 1}},
             'required': ['id', 'title', 'visualCheck', 'checklist', 'sha256', 'file', 'width', 'height'],
             'additionalProperties': True},
- 'GeneratedTarget': {'type': 'object',
-                     'properties': {'id': {'$ref': '#/$defs/ViewId'},
-                                    'viewId': {'$ref': '#/$defs/ViewId'},
-                                    'title': {'type': 'string', 'minLength': 1},
-                                    'visualCheck': {'type': 'string', 'minLength': 1},
-                                    'checklist': {'type': 'array',
-                                                  'items': {'type': 'string', 'minLength': 1},
-                                                  'minItems': 1},
-                                    'sha256': {'$ref': '#/$defs/Digest'},
-                                    'file': {'type': 'string', 'minLength': 1},
-                                    'width': {'type': 'integer', 'minimum': 1},
-                                    'height': {'type': 'integer', 'minimum': 1},
-                                    'rawSha256': {'$ref': '#/$defs/Digest'},
-                                    'generationRubricSha256': {'$ref': '#/$defs/Digest'},
-                                    'prompt': {'type': 'string', 'minLength': 1},
-                                    'attempt': {'type': 'integer', 'minimum': 1},
-                                    'exemptedCue': {'type': 'string', 'minLength': 1},
-                                    'probe': {'type': 'string', 'minLength': 1},
-                                    'conditioningSources': {'type': 'array',
-                                                            'items': {'type': 'object',
-                                                                      'properties': {'role': {'type': 'string',
-                                                                                              'minLength': 1},
-                                                                                     'path': {'type': 'string',
-                                                                                              'minLength': 1},
-                                                                                     'source': {'type': 'string',
-                                                                                                'minLength': 1},
-                                                                                     'sourceKey': {'type': 'string',
-                                                                                                   'minLength': 1},
-                                                                                     'url': {'type': 'string',
-                                                                                             'minLength': 1},
-                                                                                     'license': {'type': 'string',
-                                                                                                 'minLength': 1},
-                                                                                     'sha256': {'$ref': '#/$defs/Digest'}},
-                                                                      'required': ['role',
-                                                                                   'path',
-                                                                                   'source',
-                                                                                   'sourceKey',
-                                                                                   'url',
-                                                                                   'license',
-                                                                                   'sha256'],
-                                                                      'additionalProperties': False},
-                                                            'minItems': 1}},
-                     'required': ['id',
-                                  'viewId',
-                                  'title',
-                                  'visualCheck',
-                                  'checklist',
-                                  'sha256',
-                                  'file',
-                                  'width',
-                                  'height',
-                                  'rawSha256',
-                                  'prompt',
-                                  'attempt',
-                                  'exemptedCue',
-                                  'probe',
-                                  'conditioningSources'],
-                     'additionalProperties': False},
- 'GeneratedTargetManifest': {'type': 'object',
-                             'properties': {'version': {'const': 1},
-                                            'provider': {'type': 'string', 'minLength': 1},
-                                            'generator': {'type': 'string', 'minLength': 1},
-                                            'reportedModelVersion': {'anyOf': [{'type': 'string',
-                                                                                'minLength': 1},
-                                                                               {'type': 'null'}]},
-                                            'badge': {'type': 'string', 'minLength': 1},
-                                            'banner': {'type': 'string', 'minLength': 1},
-                                            'stamp': {'type': 'string', 'minLength': 1},
-                                            'rubricSha256': {'$ref': '#/$defs/Digest'},
-                                            'reviewRubricSha256': {'$ref': '#/$defs/Digest'},
-                                            'targets': {'type': 'array',
-                                                        'items': {'$ref': '#/$defs/GeneratedTarget'},
-                                                        'minItems': 1}},
-                             'required': ['version',
-                                          'provider',
-                                          'generator',
-                                          'reportedModelVersion',
-                                          'badge',
-                                          'banner',
-                                          'stamp',
-                                          'rubricSha256',
-                                          'targets'],
-                             'additionalProperties': False},
- 'Media': {'type': 'object',
-           'properties': {'path': {'type': 'string', 'minLength': 1},
-                          'sha256': {'$ref': '#/$defs/Digest'},
-                          'pixels': {'$ref': '#/$defs/Digest'},
-                          'width': {'type': 'integer', 'minimum': 1},
-                          'height': {'type': 'integer', 'minimum': 1}},
-           'required': ['path', 'sha256', 'pixels', 'width', 'height'],
-           'additionalProperties': True},
- 'Rating': {'type': 'object',
-            'properties': {'capture': {'$ref': '#/$defs/Digest'},
-                           'scores': {'$ref': '#/$defs/ReviewScores'},
-                           'notes': {'type': 'string'},
-                           'tags': {'type': 'array', 'items': {'type': 'string'}},
-                           'referenceQuality': {'$ref': '#/$defs/Quality'},
-                           'version': {'type': 'integer', 'minimum': 1},
-                           'reviewer': {'type': 'string', 'minLength': 1},
-                           'rubricOutcome': {'$ref': '#/$defs/RubricOutcome'},
-                           'rubricVersion': {'anyOf': [{'type': 'integer', 'minimum': 1},
-                                                       {'type': 'null'}]},
-                           'referenceBinding': {'$ref': '#/$defs/ReferenceBinding'},
-                           'sourceCaptureId': {'$ref': '#/$defs/Digest'}},
-            'required': ['capture', 'scores', 'notes', 'tags', 'referenceQuality'],
-            'additionalProperties': True},
- 'Capture': {'type': 'object',
-             'properties': {'volumetric': {'$ref': '#/$defs/VolumetricReceipt'},
-                            'issuedReference': {'$ref': '#/$defs/Reference'},
-                            'identity': {'$ref': '#/$defs/Digest'},
-                            'backend': {'type': 'string', 'minLength': 1},
-                            'receipt': {'type': 'string', 'minLength': 1},
-                            'receiptSha256': {'$ref': '#/$defs/Digest'},
-                            'frame': {'type': 'integer', 'minimum': 0},
-                            'playback': {'type': 'string', 'minLength': 1},
-                            'package': {'$ref': '#/$defs/Digest'},
-                            'readout': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                            'modes': {'type': 'object',
-                                      'additionalProperties': {'type': 'object',
-                                                               'properties': {'images': {'type': 'object',
-                                                                                         'properties': {'scan': {'$ref': '#/$defs/Media'},
-                                                                                                        'overlay': {'$ref': '#/$defs/Media'}},
-                                                                                         'required': ['scan'],
-                                                                                         'additionalProperties': True}},
-                                                               'required': ['images'],
-                                                               'additionalProperties': True}},
-                            'reviews': {'type': 'object',
-                                        'properties': {'human': {'anyOf': [{'$ref': '#/$defs/Rating'},
-                                                                           {'type': 'null'}]},
-                                                       'agent': {'anyOf': [{'$ref': '#/$defs/Rating'},
-                                                                           {'type': 'null'}]}},
-                                        'required': ['human', 'agent'],
-                                        'additionalProperties': False}},
-             'required': ['identity', 'backend', 'receipt', 'receiptSha256', 'modes', 'reviews'],
-             'additionalProperties': True},
- 'BoardCard': {'type': 'object',
-               'properties': {'id': {'$ref': '#/$defs/ViewId'},
-                              'title': {'type': 'string', 'minLength': 1},
-                              'frame': {'type': 'integer', 'minimum': 0},
-                              'hold': {'anyOf': [{'$ref': '#/$defs/Hold'}, {'type': 'null'}]},
-                              'reference': {'$ref': '#/$defs/Reference'},
-                              'clinicalCompanions': {'type': 'array',
-                                                     'items': {'$ref': '#/$defs/ClinicalCompanion'}},
-                              'generatedTargets': {'type': 'array', 'items': {'$ref': '#/$defs/Target'}},
-                              'referenceExemption': {'$ref': '#/$defs/Exemption'},
-                              'iterations': {'type': 'object',
-                                             'additionalProperties': {'anyOf': [{'$ref': '#/$defs/Capture'},
-                                                                                {'type': 'null'}]}},
-                              'supersededReviews': {'type': 'array',
-                                                    'items': {'$ref': '#/$defs/Capture'}},
-                              'governs': {'type': 'array', 'items': {'type': 'string', 'minLength': 1}},
-                              'referenceHistory': {'type': 'object',
-                                                   'additionalProperties': {'type': 'object',
-                                                                            'properties': {'reference': {'$ref': '#/$defs/Reference'},
-                                                                                           'source': {'enum': ['original',
-                                                                                                               'baseline']}},
-                                                                            'required': ['reference',
-                                                                                         'source'],
-                                                                            'additionalProperties': False}}},
-               'required': ['id', 'title', 'frame', 'hold', 'reference', 'iterations'],
-               'additionalProperties': True},
- 'Player': {'type': 'object',
-            'properties': {'build': {'type': 'string', 'pattern': '^[a-zA-Z0-9_-]+$'},
-                           'manifest': {'$ref': '#/$defs/Digest'},
-                           'revision': {'type': 'string', 'minLength': 1}},
-            'required': ['build', 'manifest', 'revision'],
-            'additionalProperties': True},
- 'ReferencePilot': {'type': 'object',
-                    'properties': {'presentation': {'const': 'synthetic-first'},
-                                   'status': {'type': 'string', 'minLength': 1},
-                                   'owner': {'type': 'string', 'minLength': 1},
-                                   'badge': {'type': 'string', 'minLength': 1},
-                                   'acousticAuthority': {'type': 'string', 'minLength': 1},
-                                   'spatialAuthority': {'type': 'string', 'minLength': 1}},
-                    'required': ['status', 'owner', 'badge', 'acousticAuthority', 'spatialAuthority'],
-                    'additionalProperties': True},
- 'Board': {'type': 'object',
-           'properties': {'schemaVersion': {'const': 1},
-                          'player': {'$ref': '#/$defs/Player'},
-                          'cards': {'type': 'array', 'items': {'$ref': '#/$defs/BoardCard'}},
-                          'referencePilot': {'$ref': '#/$defs/ReferencePilot'},
-                          'defaultIteration': {'type': 'string', 'minLength': 1},
-                          'migratedPlayback': {'type': 'object',
-                                               'additionalProperties': {'type': 'string',
-                                                                        'minLength': 1}},
-                          'controlPlayback': {'type': 'object',
-                                              'additionalProperties': {'type': 'string',
-                                                                       'minLength': 1}}},
-           'required': ['schemaVersion', 'player', 'cards'],
-           'additionalProperties': True},
  'Guideline': {'type': 'object',
                'properties': {'label': {'type': 'string', 'minLength': 1},
                               'url': {'type': 'string', 'minLength': 1}},
@@ -2142,8 +1148,8 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
  'SyntheticBinding': {'type': 'object',
                       'properties': {'sourceId': {'type': 'string', 'minLength': 1},
                                      'cuePins': {'type': 'object',
-                                                 'properties': {'clinicalSha256': {'$ref': '#/$defs/Digest'},
-                                                                'syntheticSha256': {'$ref': '#/$defs/Digest'}},
+                                                 'properties': {'clinicalSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
+                                                                'syntheticSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'}},
                                                  'required': ['clinicalSha256', 'syntheticSha256'],
                                                  'additionalProperties': False},
                                      'cues': {'type': 'array',
@@ -2199,14 +1205,14 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                                             'uniqueItems': True,
                                                             'minItems': 1},
                                       'families': {'type': 'array',
-                                                   'items': {'$ref': '#/$defs/ViewId'},
+                                                   'items': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                                    'uniqueItems': True,
                                                    'minItems': 1},
                                       'viewOrder': {'type': 'array',
-                                                    'items': {'$ref': '#/$defs/ViewId'},
+                                                    'items': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                                     'uniqueItems': True,
                                                     'minItems': 1},
-                                      'inventorySha256': {'$ref': '#/$defs/Digest'}},
+                                      'inventorySha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'}},
                        'required': ['version', 'families', 'viewOrder', 'inventorySha256'],
                        'additionalProperties': False},
  'AuthoredRubric': {'type': 'object',
@@ -2290,16 +1296,16 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                                  'additionalProperties': {'$ref': '#/$defs/LandmarkSource'}}},
                     'additionalProperties': False},
  'TargetTissueOverlay': {'type': 'object',
-                         'properties': {'sha256': {'$ref': '#/$defs/Digest'},
-                                        'syntheticSha256': {'$ref': '#/$defs/Digest'},
-                                        'clinicalSha256': {'$ref': '#/$defs/Digest'},
-                                        'rubricSha256': {'$ref': '#/$defs/Digest'}},
+                         'properties': {'sha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
+                                        'syntheticSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
+                                        'clinicalSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
+                                        'rubricSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'}},
                          'required': ['sha256', 'syntheticSha256', 'clinicalSha256', 'rubricSha256'],
                          'additionalProperties': False},
  'AuthoredView': {'type': 'object',
-                  'properties': {'id': {'$ref': '#/$defs/ViewId'},
+                  'properties': {'id': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                  'aliases': {'type': 'array',
-                                             'items': {'$ref': '#/$defs/ViewId'},
+                                             'items': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                              'minItems': 1,
                                              'uniqueItems': True},
                                  'archetype': {'enum': ['direct-skin-bmode',
@@ -2358,7 +1364,7 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                   'additionalProperties': False},
  'ProtocolViewFamily': {'type': 'object',
                         'properties': {'version': {'const': 1},
-                                       'family': {'$ref': '#/$defs/ViewId'},
+                                       'family': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId'},
                                        'guideline': {'$ref': '#/$defs/Guideline'},
                                        'comparison': {'type': 'object',
                                                       'properties': {'title': {'type': 'string',
@@ -2385,12 +1391,12 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                    'tier': {'enum': ['real-open', 'real-local']},
                                    'title': {'type': 'string', 'minLength': 1},
                                    'path': {'type': 'string', 'minLength': 1},
-                                   'sha256': {'$ref': '#/$defs/Digest'},
-                                   'blobSha256': {'$ref': '#/$defs/Digest'},
+                                   'sha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
+                                   'blobSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
                                    'selection': {'type': 'object',
                                                  'properties': {'path': {'type': 'string',
                                                                          'minLength': 1},
-                                                                'sha256': {'$ref': '#/$defs/Digest'},
+                                                                'sha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
                                                                 'panel': {'type': 'string',
                                                                           'minLength': 1},
                                                                 'crop': {'type': 'array',
@@ -2421,8 +1427,8 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                     'tier': {'const': 'synthetic'},
                                     'title': {'type': 'string', 'minLength': 1},
                                     'path': {'type': 'string', 'minLength': 1},
-                                    'blobSha256': {'$ref': '#/$defs/Digest'},
-                                    'rawSha256': {'$ref': '#/$defs/Digest'},
+                                    'blobSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
+                                    'rawSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'},
                                     'width': {'type': 'integer', 'minimum': 1},
                                     'height': {'type': 'integer', 'minimum': 1},
                                     'provider': {'type': 'string', 'minLength': 1},
@@ -2447,7 +1453,7 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                                                                              'minLength': 1},
                                                                                      'license': {'type': 'string',
                                                                                                  'minLength': 1},
-                                                                                     'sha256': {'$ref': '#/$defs/Digest'}},
+                                                                                     'sha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'}},
                                                                       'required': ['role',
                                                                                    'path',
                                                                                    'source',
@@ -2480,242 +1486,25 @@ SCHEMAS = {'QualificationSave': {'type': 'object',
                                                                                     {'$ref': '#/$defs/SyntheticSource'}]}}},
                       'required': ['version', 'sources'],
                       'additionalProperties': False},
- 'ReferenceBinding': {'type': 'object',
-                      'properties': {'primary': {'anyOf': [{'type': 'object',
-                                                            'properties': {'kind': {'const': 'image'},
-                                                                           'sha256': {'$ref': '#/$defs/Digest'}},
-                                                            'required': ['kind', 'sha256'],
-                                                            'additionalProperties': False},
-                                                           {'type': 'object',
-                                                            'properties': {'kind': {'const': 'missing'}},
-                                                            'required': ['kind'],
-                                                            'additionalProperties': False}]},
-                                     'targetSha256': {'$ref': '#/$defs/Digest'},
-                                     'companionSha256': {'type': 'array',
-                                                         'items': {'$ref': '#/$defs/Digest'},
-                                                         'uniqueItems': True},
-                                     'decisionStatus': {'enum': ['Approved',
-                                                                 'Proposed exemption',
-                                                                 'Parked',
-                                                                 'Clinical-only scope note']},
-                                     'scopeSha256': {'$ref': '#/$defs/Digest'}},
-                      'required': ['primary'],
-                      'additionalProperties': False},
- 'SweepKeyframe': {'type': 'object',
-                   'properties': {'frame': {'type': 'integer', 'minimum': 0},
-                                  'label': {'type': 'string'},
-                                  'referenceId': {'type': 'string'},
-                                  'referenceLabel': {'type': 'string'}},
-                   'required': ['frame', 'label', 'referenceId'],
-                   'additionalProperties': True},
- 'Sweep': {'type': 'object',
-           'properties': {'id': {'type': 'string', 'pattern': '^[a-z0-9][a-z0-9-]*$'},
-                          'title': {'type': 'string'},
-                          'bodyRegion': {'type': 'string'},
-                          'assetRoot': {'type': 'string',
-                                        'pattern': '^(?:\\./)?(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*$'},
-                          'referenceContext': {'type': 'string'},
-                          'keyframes': {'type': 'array', 'items': {'$ref': '#/$defs/SweepKeyframe'}}},
-           'required': ['id', 'title', 'assetRoot', 'keyframes'],
-           'additionalProperties': True},
- 'SweepCatalogue': {'type': 'array', 'items': {'$ref': '#/$defs/Sweep'}},
- 'SweepReference': {'type': 'object',
-                    'properties': {'title': {'type': 'string'},
-                                   'label': {'type': 'string'},
-                                   'note': {'type': 'string'},
-                                   'credit': {'type': 'string'},
-                                   'url': {'type': 'string'},
-                                   'license': {'type': 'string'},
-                                   'licenseUrl': {'type': 'string'},
-                                   'depthLabel': {'type': 'string'},
-                                   'path': {'type': 'string',
-                                            'pattern': '^(?:\\./)?(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*$'}},
-                    'required': [],
-                    'additionalProperties': True},
- 'SweepReferences': {'type': 'object', 'additionalProperties': {'$ref': '#/$defs/SweepReference'}},
- 'SweepComparisonRow': {'type': 'object',
-                        'properties': {'referenceId': {'type': 'string'},
-                                       'before': {'type': 'string',
-                                                  'pattern': '^(?:\\./)?(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*$'},
-                                       'after': {'type': 'string',
-                                                 'pattern': '^(?:\\./)?(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*$'},
-                                       'reference': {'type': 'string',
-                                                     'pattern': '^(?:\\./)?(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*$'},
-                                       'changed': {'type': 'boolean'}},
-                        'required': ['referenceId', 'before', 'after', 'reference', 'changed'],
-                        'additionalProperties': False},
- 'SweepComparison': {'type': 'object',
-                     'properties': {'version': {'const': 1},
-                                    'beforeLabel': {'type': 'string'},
-                                    'afterLabel': {'type': 'string'},
-                                    'rows': {'type': 'object',
-                                             'additionalProperties': {'$ref': '#/$defs/SweepComparisonRow'}}},
-                     'required': ['version', 'beforeLabel', 'afterLabel', 'rows'],
-                     'additionalProperties': False},
- 'WorkbenchSession': {'type': 'object',
-                      'properties': {'mode': {'enum': ['qualification', 'standalone']},
-                                     'player': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'},
-                                     'sandbox': {'anyOf': [{'type': 'object',
-                                                            'additionalProperties': {'type': 'string',
-                                                                                     'pattern': '^[a-f0-9]{64}$'}},
-                                                           {'type': 'null'}]},
-                                     'family': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                                     'volumetric': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'},
-                                     'acquisitionStudy': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'},
-                                     'writable': {'type': 'boolean'}},
-                      'required': ['mode', 'player', 'sandbox', 'family', 'writable'],
-                      'additionalProperties': False},
- 'WorkbenchPose': {'type': 'object',
-                   'properties': {'contact': {'type': 'array',
-                                              'items': {'type': 'string'},
-                                              'minItems': 3,
-                                              'maxItems': 3},
-                                  'beam': {'type': 'array',
-                                           'items': {'type': 'string'},
-                                           'minItems': 3,
-                                           'maxItems': 3},
-                                  'width': {'type': 'array',
-                                            'items': {'type': 'string'},
-                                            'minItems': 3,
-                                            'maxItems': 3}},
-                   'required': ['contact', 'beam', 'width'],
-                   'additionalProperties': False},
- 'WorkbenchSubstitution': {'type': 'object',
-                           'properties': {'binding': {'type': 'string'},
-                                          'frame': {'type': 'integer', 'minimum': 0},
-                                          'observation': {'type': 'string'}},
-                           'required': ['binding', 'frame', 'observation'],
-                           'additionalProperties': False},
- 'WorkbenchMeshUse': {'type': 'object',
-                      'properties': {'key': {'type': 'string'},
-                                     'sweep': {'type': 'string'},
-                                     'part': {'type': 'string'},
-                                     'binding': {'type': 'string'},
-                                     'geometry': {'type': 'string'},
-                                     'sha256': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'},
-                                     'mesh': {'type': 'string'},
-                                     'stage': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                                     'label': {'type': 'string'},
-                                     'title': {'type': 'string'},
-                                     'batch': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                                     'frames': {'type': 'array',
-                                                'items': {'type': 'integer', 'minimum': 0}},
-                                     'task': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                                     'witness': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                                     'scores': {'type': 'object',
-                                                'additionalProperties': {'type': 'integer'}},
-                                     'scaleMm': {'type': 'string'},
-                                     'anatomyPose': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                                     'pose': {'anyOf': [{'$ref': '#/$defs/WorkbenchPose'},
-                                                        {'type': 'null'}]},
-                                     'substitutions': {'type': 'array',
-                                                       'items': {'$ref': '#/$defs/WorkbenchSubstitution'}},
-                                     'acquisition': {'type': 'string'}},
-                      'required': ['key',
-                                   'sweep',
-                                   'part',
-                                   'binding',
-                                   'geometry',
-                                   'sha256',
-                                   'mesh',
-                                   'stage',
-                                   'label',
-                                   'title',
-                                   'batch',
-                                   'frames',
-                                   'task',
-                                   'witness',
-                                   'scores',
-                                   'scaleMm',
-                                   'anatomyPose',
-                                   'pose',
-                                   'substitutions',
-                                   'acquisition'],
-                      'additionalProperties': False},
- 'WorkbenchAssetUse': {'type': 'object',
-                       'properties': {'title': {'type': 'string'},
-                                      'part': {'type': 'string'},
-                                      'acquisition': {'type': 'string'},
-                                      'key': {'type': 'string'}},
-                       'required': ['title', 'part', 'acquisition'],
-                       'additionalProperties': False},
- 'WorkbenchAsset': {'type': 'object',
-                    'properties': {'id': {'type': 'string'},
-                                   'owner': {'type': 'string'},
-                                   'revision': {'type': 'string'},
-                                   'export': {'type': 'string'},
-                                   'path': {'type': 'string'},
-                                   'recipe': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
-                                   'uses': {'type': 'array',
-                                            'items': {'$ref': '#/$defs/WorkbenchAssetUse'}}},
-                    'required': ['id', 'owner', 'revision', 'export', 'path', 'recipe', 'uses'],
-                    'additionalProperties': False},
- 'WorkbenchCoverageScope': {'type': 'object',
-                            'properties': {'surface': {'type': 'string'},
-                                           'wave': {'type': 'string'},
-                                           'unit': {'type': 'string'},
-                                           'total': {'type': 'integer', 'minimum': 0},
-                                           'gaps': {'type': 'integer', 'minimum': 0}},
-                            'required': ['surface', 'wave', 'unit', 'total', 'gaps'],
-                            'additionalProperties': False},
- 'WorkbenchCoveragePart': {'type': 'object',
-                           'properties': {'id': {'type': 'string'},
-                                          'state': {'enum': ['ready',
-                                                             'pending',
-                                                             'gap',
-                                                             'exception',
-                                                             'below']},
-                                          'reason': {'type': 'string'},
-                                          'approval': {'anyOf': [{'type': 'object',
-                                                                  'properties': {'by': {'type': 'string'},
-                                                                                 'reason': {'type': 'string'}},
-                                                                  'required': ['by', 'reason'],
-                                                                  'additionalProperties': False},
-                                                                 {'type': 'null'}]}},
-                           'required': ['id', 'state', 'reason', 'approval'],
-                           'additionalProperties': False},
- 'WorkbenchCoverageSweep': {'type': 'object',
-                            'properties': {'id': {'type': 'string'},
-                                           'title': {'type': 'string'},
-                                           'state': {'enum': ['ready', 'pending', 'gap']},
-                                           'parts': {'type': 'array',
-                                                     'items': {'$ref': '#/$defs/WorkbenchCoveragePart'}}},
-                            'required': ['id', 'title', 'state', 'parts'],
-                            'additionalProperties': False},
- 'WorkbenchWorkedRoute': {'type': 'object',
-                          'properties': {'visit': {'type': 'string'},
-                                         'chapter': {'type': 'string'},
-                                         'acquisition': {'type': 'string'},
-                                         'held': {'type': 'boolean'}},
-                          'required': ['visit', 'chapter', 'acquisition', 'held'],
-                          'additionalProperties': False},
- 'WorkbenchCoverage': {'type': 'object',
-                       'properties': {'wave': {'type': 'string'},
-                                      'scopes': {'type': 'array',
-                                                 'items': {'$ref': '#/$defs/WorkbenchCoverageScope'}},
-                                      'sweeps': {'type': 'array',
-                                                 'items': {'$ref': '#/$defs/WorkbenchCoverageSweep'}},
-                                      'worked': {'type': 'array',
-                                                 'items': {'$ref': '#/$defs/WorkbenchWorkedRoute'}}},
-                       'required': ['wave', 'scopes', 'sweeps', 'worked'],
-                       'additionalProperties': False},
- 'WorkbenchInventory': {'type': 'object',
-                        'properties': {'version': {'const': 1},
-                                       'uses': {'type': 'array',
-                                                'items': {'$ref': '#/$defs/WorkbenchMeshUse'}},
-                                       'assets': {'type': 'array',
-                                                  'items': {'$ref': '#/$defs/WorkbenchAsset'}},
-                                       'coverage': {'anyOf': [{'$ref': '#/$defs/WorkbenchCoverage'},
-                                                              {'type': 'null'}]}},
-                        'required': ['version', 'uses', 'assets', 'coverage'],
-                        'additionalProperties': False},
- 'WorkbenchCheckpoint': {'type': 'object',
-                         'properties': {'revision': {'type': 'string', 'pattern': '^[a-f0-9]{40}$'},
-                                        'sha256': {'type': 'string', 'pattern': '^[a-f0-9]{64}$'}},
-                         'required': ['revision', 'sha256'],
-                         'additionalProperties': False},
- 'WorkbenchClips': {'type': 'object',
-                    'properties': {'mode': {'enum': ['baseline', 'sandbox', None]},
-                                   'files': {'type': 'array', 'items': {'type': 'string'}}},
-                    'required': ['mode', 'files'],
-                    'additionalProperties': False}}
+ 'HistoricalException': {'type': 'object',
+                         'properties': {'viewId': {'type': 'string', 'minLength': 1},
+                                        'gate': {'type': 'string', 'minLength': 1},
+                                        'status': {'type': 'string', 'minLength': 1},
+                                        'category': {'type': 'string', 'minLength': 1},
+                                        'reason': {'type': 'string', 'minLength': 1},
+                                        'permittedScope': {'type': 'string', 'minLength': 1},
+                                        'owner': {'type': 'string', 'minLength': 1},
+                                        'graduationCondition': {'type': 'string', 'minLength': 1},
+                                        'evidencePath': {'type': 'string', 'minLength': 1},
+                                        'evidenceSha256': {'$ref': 'https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest'}},
+                         'required': ['viewId',
+                                      'gate',
+                                      'status',
+                                      'category',
+                                      'reason',
+                                      'permittedScope',
+                                      'owner',
+                                      'graduationCondition',
+                                      'evidencePath',
+                                      'evidenceSha256'],
+                         'additionalProperties': False}}

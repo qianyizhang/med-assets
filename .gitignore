@@ -8,7 +8,6 @@ __pycache__/
 /.local/recovery/backup-stage/
 .venv/
 node_modules/
-/sites/workbench/app/dist/
 /sites/workbench/guides/dist/
 .env*
 

@@ -1,4 +1,4 @@
-"""Stable serialization shared by local capture and decision records."""
+"""Canonical JSON and byte identities for regional study builders."""
 
 import hashlib
 import json

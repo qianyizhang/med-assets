@@ -10,7 +10,7 @@ from med_assets.artifacts import repo_file
 from med_assets.ultrasound.protocol_specs import SPECS, ProtocolSpecs
 
 from .ledger import Row, digest
-from .overlay import check_overlay, rubric_digest
+from .protocol_overlay import check_overlay, rubric_digest
 
 
 def references(specs: ProtocolSpecs, view: str) -> list[Row]:

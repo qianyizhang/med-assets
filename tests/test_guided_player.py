@@ -68,6 +68,36 @@ class GuideLaunchTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing clinical reference"):
                 guides.selected_sources(presets, catalog, pin)
 
+    def test_illustrations_are_optional_pinned_and_scoped(self):
+        with TemporaryDirectory() as folder:
+            media = Path(folder)
+            self.assertEqual(guides.illustrations(media, "unused"), {})
+            image = b"\x89PNG\r\n\x1a\nfixture"
+            pin = hashlib.sha256(image).hexdigest()
+            manifest = json.dumps({"view": pin}).encode()
+            path = media / "illustrations.json"
+            path.write_bytes(manifest)
+            expected = hashlib.sha256(manifest).hexdigest()
+            selection = guides.illustrations(media, expected)
+            refs = {"view": {"image": "/refs/view.jpg"}}
+            app = Mock(assets={})
+            with self.assertRaisesRegex(ValueError, "matching clinical view"):
+                guides.mount_illustrations(app, {}, media, selection)
+            with self.assertRaisesRegex(ValueError, "Missing artifact file"):
+                guides.mount_illustrations(app, refs, media, selection)
+            (media / pin).write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Changed guide illustration"):
+                guides.mount_illustrations(app, refs, media, selection)
+            self.assertEqual(app.assets, {})
+            (media / pin).write_bytes(image)
+            guides.mount_illustrations(app, refs, media, selection)
+            self.assertEqual(refs["view"]["image"], "/refs/view.jpg")
+            self.assertEqual(refs["view"]["illustration"], "/illustrations/view.png")
+            self.assertEqual(app.assets, {"illustrations/view.png": image})
+            path.write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "Changed guide illustration selection"):
+                guides.illustrations(media, expected)
+
     def test_standalone_mount_cannot_enable_candidate_saves(self):
         with self.assertRaisesRegex(TypeError, "writable"):
             guides.player_assets(ROOT, ROOT, None, writable=True)

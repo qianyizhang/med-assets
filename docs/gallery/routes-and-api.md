@@ -6,7 +6,7 @@ Assembly builds the candidate. The [frozen v10 rehearsal](../../sites/anatomy-ga
 
 Both selections serve the exact tracheal cutaway GLB. In v10 One Breath opens its storyboard. The candidate adds interactive tracheal Stage presets and retains the storyboard. A v10 visitor can still use the adrenal Stage.
 
-The current candidate has no ultrasound teaching routes, progress dashboard or `/ultrasound-player/` assets. Existing published links remain tied to their recorded release. The current local study has a separate [promotion decision](../adr/0008-promote-ultrasound-guides-by-pr.md).
+With the [selected Guides package](../../sites/anatomy-gallery/README.md#include-ultrasound-guides), Use Cases links to `/guides/?from=gallery`. The Worker redirects `/guides` to `/guides/` with HTTP 308 so deep links keep their fragment and assets resolve inside the package. Previous ultrasound, sweep and teaching comparison bookmarks explain their retirement and link to Guides. Without the package there is no learner entry. No build restores the old dashboard or `/ultrasound-player/` assets. Existing published links remain tied to their recorded release. The current local study has a separate [promotion decision](../adr/0008-promote-ultrasound-guides-by-pr.md).
 
 ## Page links
 

@@ -97,7 +97,16 @@ class ProtocolSpecs:
                 if (source.get("selection") or source)["sha256"] != source["blobSha256"]:
                     raise ValueError(f"Source digest differs from served selection: {key}")
         for target in self.synthetic_bindings(row["id"]):
-            self._source(target["sourceId"], "synthetic")
+            source = self._source(target["sourceId"], "synthetic")
+            if "cuePins" in target and (
+                not primary
+                or target["cuePins"]
+                != {
+                    "clinicalSha256": self.sources[primary]["blobSha256"],
+                    "syntheticSha256": source["blobSha256"],
+                }
+            ):
+                raise ValueError(f"Stale clinical or synthetic cue pin: {target['sourceId']}")
             if ("cuePins" in target) != ("cues" in target):
                 raise ValueError(f"Cue coordinates need a paired image pin: {target['sourceId']}")
             for cue in target.get("cues", []):

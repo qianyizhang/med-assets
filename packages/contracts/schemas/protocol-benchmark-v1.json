@@ -1,0 +1,1705 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://med-assets.invalid/contracts/protocol-benchmark-v1",
+  "title": "Local Protocol View benchmarking",
+  "$defs": {
+    "QualificationActor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "QualificationEvent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "gate": {
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "prior": {
+          "type": "string"
+        },
+        "decidedBy": {
+          "$ref": "#/$defs/QualificationActor"
+        },
+        "recordedBy": {
+          "$ref": "#/$defs/QualificationActor"
+        },
+        "packet": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+          }
+        },
+        "explicit": {
+          "const": true
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "policy": {
+          "const": 1
+        },
+        "recommendation": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "gate",
+        "claim",
+        "at",
+        "question",
+        "outcome",
+        "source",
+        "reason",
+        "prior",
+        "decidedBy",
+        "recordedBy",
+        "packet",
+        "evidence",
+        "explicit",
+        "options",
+        "policy",
+        "recommendation",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Quality": {
+      "enum": [
+        "strong",
+        "partial",
+        "mismatch",
+        "missing"
+      ]
+    },
+    "Score": {
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        null
+      ]
+    },
+    "Archetype": {
+      "enum": [
+        "grayscale-bmode",
+        "duplex-doppler-mmode",
+        "composite-chart"
+      ]
+    },
+    "ReviewScores": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Score"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "ProtocolView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+        },
+        "probe": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representative": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+        },
+        "governs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referenceLimits": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "family",
+        "probe",
+        "representative",
+        "governs",
+        "landmarks",
+        "reference"
+      ],
+      "additionalProperties": true
+    },
+    "ChartContract": {
+      "type": "object",
+      "properties": {
+        "pass": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceViews": {
+          "type": "array",
+          "items": {
+            "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "pass",
+        "sourceViews"
+      ],
+      "additionalProperties": false
+    },
+    "ProvingChecks": {
+      "type": "object",
+      "properties": {
+        "unlabeledTask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aidedTask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "negativeControl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protectedViews": {
+          "type": "array",
+          "items": {
+            "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+          }
+        }
+      },
+      "required": [
+        "unlabeledTask",
+        "aidedTask",
+        "negativeControl"
+      ],
+      "additionalProperties": false
+    },
+    "Rubric": {
+      "type": "object",
+      "properties": {
+        "archetype": {
+          "$ref": "#/$defs/Archetype"
+        },
+        "clinicalQuestion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planeAndFraming": {
+          "type": "string",
+          "minLength": 1
+        },
+        "echogenicity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "acousticCues": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "family": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+        },
+        "probe": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representative": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "held"
+          ]
+        },
+        "provingChecks": {
+          "$ref": "#/$defs/ProvingChecks"
+        },
+        "signalContract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chartContract": {
+          "$ref": "#/$defs/ChartContract"
+        },
+        "anatomy": {
+          "type": "object",
+          "properties": {
+            "landmarks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "owners": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "qualificationFocus": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "landmarks",
+            "owners",
+            "qualificationFocus"
+          ],
+          "additionalProperties": false
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "currentScope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "referenceQuality": {
+              "$ref": "#/$defs/Quality"
+            },
+            "sourceKey": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "strongTarget": {
+              "type": "string",
+              "minLength": 1
+            },
+            "upgradeRequired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "currentScope",
+            "referenceQuality",
+            "sourceKey",
+            "strongTarget",
+            "upgradeRequired"
+          ],
+          "additionalProperties": false
+        },
+        "holdReason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signalKind": {
+          "enum": [
+            "pulsed-doppler",
+            "continuous-wave",
+            "color-flow",
+            "m-mode"
+          ]
+        }
+      },
+      "required": [
+        "archetype",
+        "clinicalQuestion",
+        "planeAndFraming",
+        "echogenicity",
+        "acousticCues",
+        "family",
+        "probe",
+        "representative",
+        "status",
+        "anatomy",
+        "reference"
+      ],
+      "additionalProperties": true,
+      "oneOf": [
+        {
+          "properties": {
+            "archetype": {
+              "const": "grayscale-bmode"
+            }
+          }
+        },
+        {
+          "properties": {
+            "archetype": {
+              "const": "duplex-doppler-mmode"
+            }
+          },
+          "required": [
+            "signalContract"
+          ]
+        },
+        {
+          "properties": {
+            "archetype": {
+              "const": "composite-chart"
+            }
+          },
+          "required": [
+            "chartContract"
+          ]
+        }
+      ]
+    },
+    "Reference": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limits": {
+          "type": "string"
+        },
+        "quality": {
+          "$ref": "#/$defs/Quality"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "credit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenseUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tier": {
+          "enum": [
+            "real-open",
+            "real-local"
+          ]
+        },
+        "sourceKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+            },
+            "panel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "crop": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "title",
+        "limits"
+      ],
+      "additionalProperties": true
+    },
+    "ClinicalCompanion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)*$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "$ref": "#/$defs/Reference"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "Exemption": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supported": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gap": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closeWith": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "type": "string",
+              "minLength": 1
+            },
+            "decision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "owner",
+            "decision",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "supported",
+        "gap",
+        "reason",
+        "scope",
+        "closeWith"
+      ],
+      "additionalProperties": true
+    },
+    "Target": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visualCheck": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "sha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "visualCheck",
+        "checklist",
+        "sha256",
+        "file",
+        "width",
+        "height"
+      ],
+      "additionalProperties": true
+    },
+    "Guideline": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "ScopedTag": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*:[a-z0-9][a-z0-9-]*$"
+    },
+    "CueMark": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "ReferenceCue": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clinical": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CueMark"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "synthetic": {
+          "$ref": "#/$defs/CueMark"
+        }
+      },
+      "required": [
+        "title",
+        "detail",
+        "clinical",
+        "synthetic"
+      ],
+      "additionalProperties": false
+    },
+    "SyntheticBinding": {
+      "type": "object",
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cuePins": {
+          "type": "object",
+          "properties": {
+            "clinicalSha256": {
+              "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+            },
+            "syntheticSha256": {
+              "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+            }
+          },
+          "required": [
+            "clinicalSha256",
+            "syntheticSha256"
+          ],
+          "additionalProperties": false
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReferenceCue"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "sourceId"
+      ],
+      "additionalProperties": false
+    },
+    "AuthoredReferenceBinding": {
+      "type": "object",
+      "properties": {
+        "primaryClinical": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quality": {
+          "$ref": "#/$defs/Quality"
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missingPrimary": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "limits": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceNeed": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "limits",
+            "sourceNeed"
+          ],
+          "additionalProperties": false
+        },
+        "presentation": {
+          "enum": [
+            "synthetic-first",
+            "clinical-first"
+          ]
+        },
+        "clinicalCompanions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "sourceId",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "gradingRule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clinicalCovers": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missing": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closeWith": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetTissueOverlay": {
+          "$ref": "#/$defs/TargetTissueOverlay"
+        },
+        "synthetic": {
+          "$ref": "#/$defs/SyntheticBinding"
+        },
+        "alternateSynthetic": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SyntheticBinding"
+          }
+        }
+      },
+      "required": [
+        "primaryClinical",
+        "quality",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "ProtocolViewIndex": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "referenceCatalogs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "viewOrder": {
+          "type": "array",
+          "items": {
+            "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "inventorySha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        }
+      },
+      "required": [
+        "version",
+        "families",
+        "viewOrder",
+        "inventorySha256"
+      ],
+      "additionalProperties": false
+    },
+    "AuthoredRubric": {
+      "type": "object",
+      "properties": {
+        "archetype": {
+          "$ref": "#/$defs/Archetype"
+        },
+        "clinicalQuestion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planeAndFraming": {
+          "type": "string",
+          "minLength": 1
+        },
+        "echogenicity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "acousticCues": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provingChecks": {
+          "$ref": "#/$defs/ProvingChecks"
+        },
+        "signalContract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chartContract": {
+          "$ref": "#/$defs/ChartContract"
+        },
+        "anatomy": {
+          "type": "object",
+          "properties": {
+            "landmarks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "owners": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "qualificationFocus": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "landmarks",
+            "owners",
+            "qualificationFocus"
+          ],
+          "additionalProperties": false
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "currentScope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "referenceQuality": {
+              "$ref": "#/$defs/Quality"
+            },
+            "sourceKey": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "strongTarget": {
+              "type": "string",
+              "minLength": 1
+            },
+            "upgradeRequired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "currentScope",
+            "referenceQuality",
+            "sourceKey",
+            "strongTarget",
+            "upgradeRequired"
+          ],
+          "additionalProperties": false
+        },
+        "holdReason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signalKind": {
+          "enum": [
+            "pulsed-doppler",
+            "continuous-wave",
+            "color-flow",
+            "m-mode"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "archetype",
+        "clinicalQuestion",
+        "planeAndFraming",
+        "echogenicity",
+        "acousticCues",
+        "anatomy",
+        "reference",
+        "version"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "archetype": {
+              "const": "grayscale-bmode"
+            }
+          }
+        },
+        {
+          "properties": {
+            "archetype": {
+              "const": "duplex-doppler-mmode"
+            }
+          },
+          "required": [
+            "signalContract"
+          ]
+        },
+        {
+          "properties": {
+            "archetype": {
+              "const": "composite-chart"
+            }
+          },
+          "required": [
+            "chartContract"
+          ]
+        }
+      ]
+    },
+    "LandmarkSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "part",
+            "context",
+            "effect",
+            "measurement",
+            "signal",
+            "absence",
+            "missing",
+            "held",
+            "chart"
+          ]
+        },
+        "parts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "parts"
+      ],
+      "additionalProperties": false
+    },
+    "ChapterSources": {
+      "required": [],
+      "type": "object",
+      "properties": {
+        "replace": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "landmarks": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/LandmarkSource"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "TargetTissueOverlay": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "syntheticSha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "clinicalSha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "rubricSha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        }
+      },
+      "required": [
+        "sha256",
+        "syntheticSha256",
+        "clinicalSha256",
+        "rubricSha256"
+      ],
+      "additionalProperties": false
+    },
+    "AuthoredView": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "archetype": {
+          "enum": [
+            "direct-skin-bmode",
+            "duplex-doppler-mmode",
+            "endocavitary",
+            "composite-chart"
+          ]
+        },
+        "mustExclude": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "probe": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representative": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+        },
+        "governs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "held"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScopedTag"
+          },
+          "uniqueItems": true
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caution": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rubric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthoredRubric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "landmarkSources": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/LandmarkSource"
+          }
+        },
+        "chapterSources": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ChapterSources"
+          }
+        },
+        "references": {
+          "$ref": "#/$defs/AuthoredReferenceBinding"
+        },
+        "referenceLimits": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "archetype",
+        "mustExclude",
+        "title",
+        "probe",
+        "representative",
+        "governs",
+        "landmarks",
+        "status",
+        "tags",
+        "purpose",
+        "ask",
+        "caution",
+        "rubric",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "ProtocolViewFamily": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "family": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/ViewId"
+        },
+        "guideline": {
+          "$ref": "#/$defs/Guideline"
+        },
+        "comparison": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cases": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "terms": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "title",
+            "cases",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuthoredView"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "version",
+        "family",
+        "guideline",
+        "comparison",
+        "views"
+      ],
+      "additionalProperties": false
+    },
+    "ClinicalSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "clinical"
+        },
+        "tier": {
+          "enum": [
+            "real-open",
+            "real-local"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "blobSha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "selection": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+            },
+            "panel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "crop": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": true
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "credit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenseUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "tier",
+        "title",
+        "path",
+        "sha256",
+        "blobSha256",
+        "limits",
+        "credit",
+        "license",
+        "url"
+      ],
+      "additionalProperties": true
+    },
+    "SyntheticSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "synthetic"
+        },
+        "tier": {
+          "const": "synthetic"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blobSha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "rawSha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "badge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "banner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "visualCheck": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditioningSources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+              }
+            },
+            "required": [
+              "role",
+              "path",
+              "source",
+              "sourceKey",
+              "url",
+              "license",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "tier",
+        "title",
+        "path",
+        "blobSha256",
+        "rawSha256",
+        "width",
+        "height",
+        "provider",
+        "badge",
+        "banner",
+        "prompt",
+        "checklist",
+        "visualCheck",
+        "conditioningSources"
+      ],
+      "additionalProperties": true
+    },
+    "ReferenceCatalog": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ClinicalSource"
+              },
+              {
+                "$ref": "#/$defs/SyntheticSource"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "version",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "HistoricalException": {
+      "type": "object",
+      "properties": {
+        "viewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "permittedScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "graduationCondition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidencePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceSha256": {
+          "$ref": "https://med-assets.invalid/contracts/ultrasound-review-v1#/$defs/Digest"
+        }
+      },
+      "required": [
+        "viewId",
+        "gate",
+        "status",
+        "category",
+        "reason",
+        "permittedScope",
+        "owner",
+        "graduationCondition",
+        "evidencePath",
+        "evidenceSha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

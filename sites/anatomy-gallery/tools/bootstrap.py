@@ -140,7 +140,9 @@ def install_dependencies(project, cache, *, offline):
 
 
 def bootstrap(site, output, *, source=None, seed_input=None,
-              viewer_inputs=None, backup=None, offline=False, clean_build=False):
+              viewer_inputs=None, backup=None, offline=False, clean_build=False, guides=None, guides_sha256=None):
+    if bool(guides) != bool(guides_sha256):
+        raise ValueError("Supply both --guides and --guides-sha256")
     if present(output):
         raise ValueError('Output already exists; choose a fresh build directory.')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -178,7 +180,8 @@ def bootstrap(site, output, *, source=None, seed_input=None,
             reference = json.loads((site / 'snapshot-reference.json').read_text())
             read_seed(site, reference, seed)
             restore_viewer(site, inputs)
-        prepare(site, source, project, inputs, seed_path=seed, offline=offline, use_pack_cache=not clean_build)
+        prepare(site, source, project, inputs, seed_path=seed, offline=offline, use_pack_cache=not clean_build,
+                guides=guides, guides_sha256=guides_sha256)
 
         dependency_cache = None if clean_build else build_cache(site) / 'npm'
         install_dependencies(project, dependency_cache, offline=offline)
@@ -202,11 +205,14 @@ if __name__ == '__main__':
     parser.add_argument('--backup', type=Path, help='Frozen ZIP from framework.lock.json for missing framework or seed')
     parser.add_argument('--offline', action='store_true', help='Use verified local inputs and populated npm and uv caches')
     parser.add_argument('--clean-build', action='store_true', help='Run an independent seal and npm ci.')
+    parser.add_argument('--guides', type=Path, help='Verified selected static Guides directory')
+    parser.add_argument('--guides-sha256', help='Expected external release inventory digest')
     args = parser.parse_args()
     try:
         result = bootstrap(SITE, args.output, source=args.source,
                            seed_input=args.seed, viewer_inputs=args.viewer_inputs, backup=args.backup,
-                           offline=args.offline, clean_build=args.clean_build)
+                           offline=args.offline, clean_build=args.clean_build,
+                           guides=args.guides, guides_sha256=args.guides_sha256)
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         parser.exit(1, f'Gallery bootstrap failed: {error}\n')
     print(f'Built Anatomy Gallery candidate: {result}')

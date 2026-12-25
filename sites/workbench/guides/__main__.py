@@ -40,10 +40,42 @@ def selected_sources(presets, catalog: Path, pin: str) -> dict:
     return selected
 
 
-def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) -> Player:
+def illustrations(media: Path, pin: str) -> dict[str, str]:
+    """Older local installations may omit the entire optional illustration set."""
+    manifest = repo_file(media, "illustrations.json", exists=False)
+    if not manifest.exists():
+        return {}
+    data = manifest.read_bytes()
+    if sha256(data).hexdigest() != pin:
+        raise ValueError("Changed guide illustration selection")
+    return read(data)
+
+
+def mount_illustrations(app: Player, refs: dict, media: Path, selection: dict[str, str]):
+    for view, pin in selection.items():
+        if view not in refs:
+            raise ValueError(f"Illustration needs a matching clinical view: {view}")
+        data = repo_file(media, pin).read_bytes()
+        if sha256(data).hexdigest() != pin or not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError(f"Changed guide illustration: {view}")
+        path = f"illustrations/{view}.png"
+        app.assets[path] = data
+        refs[view]["illustration"] = "/" + path
+
+
+def mount(
+    build: Path,
+    inputs: Path,
+    study: Path,
+    filling: Path,
+    media: Path,
+    *,
+    guides_only: bool = False,
+    references: bool = True,
+) -> Player:
     volume = selected_study(study)
     guided = SELECTION
-    app = Player(player_assets(build, inputs / VIEWER, volume), volume)
+    app = Player(player_assets(build, inputs / VIEWER, volume, guides_only=guides_only), volume)
     raw = repo_file(filling, "filling.json").read_bytes()
     if sha256(raw).hexdigest() != guided["filling"]:
         raise ValueError("Different valve study")
@@ -54,6 +86,10 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
         if sha256(data).hexdigest() != item["fileSha256"]:
             raise ValueError("Changed filling surface or field")
         app.assets["filling/" + item["path"]] = data
+
+    if not references:
+        app.assets["api/references"] = b"{}"
+        return app
 
     catalog = repo_file(inputs, "lessons/ultrasound-anatomy/protocol-views/references.json")
     sources = selected_sources(volume.presets.values(), catalog, guided["references"])
@@ -74,12 +110,16 @@ def mount(build: Path, inputs: Path, study: Path, filling: Path, media: Path) ->
             raise ValueError(f"Hydrate {path} or supply the verified reference at {media / pin}")
         if sha256(data).hexdigest() != record["blobSha256"]:
             raise ValueError("Reference image changed for " + view)
+        if reference["quality"] == "mismatch":
+            continue
         resource = "refs/" + view + "." + image_type(data).split("/")[1]
         app.assets[resource] = data
         refs[view] = {
             k: record[k] for k in ("credit", "license", "licenseUrl", "url", "title", "limits")
         }
         refs[view]["image"] = "/" + resource
+        refs[view]["limits"] = reference["limits"]
+    mount_illustrations(app, refs, media, illustrations(media, guided["illustrations"]))
     app.assets["api/references"] = json.dumps(refs, allow_nan=False).encode()
     return app
 

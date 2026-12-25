@@ -8,7 +8,7 @@ import numpy as np
 from bake_regional_volumes import unpack
 
 from med_assets.artifacts import repo_file
-from med_assets.ultrasound.qualification.ledger import digest, read
+from med_assets.ultrasound.ledger import digest, read
 
 RECIPE = "ec617a2244165cb33923d14f1222c2ba52553f6696802f0ef9f3a24f2f77f38d"
 MID = "pregnancy-mid"

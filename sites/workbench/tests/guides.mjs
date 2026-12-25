@@ -1,6 +1,8 @@
 // Exercise the local guide player against the registered, read-only nine-region study.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { openPacks } from '../../../packages/ultrasound-runtime/regional/packs.ts'
+import issues from '../guides/known-issues.json' with { type: 'json' }
 import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with { type: 'json' }
 import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with { type: 'json' }
 import orientation from '../../../packages/ultrasound-runtime/regional/regional-orientation.json' with { type: 'json' }
@@ -14,14 +16,46 @@ for (const { up, front } of Object.values(orientation)) {
 const url = new URL(process.argv[2])
 assert.equal(url.hostname, '127.0.0.1')
 assert.equal(url.protocol, 'http:')
-const session = await (await fetch(new URL('/api/session', url))).json()
+import lock from '../delivery/candidate-lock.json' with { type: 'json' }
+import plan from '../../../docs/ultrasound/v1-reference-selection.json' with { type: 'json' }
+
+let candidate = false
+const portable = process.argv[3] === '--portable'
+let readJSON = async name => (await fetch(new URL(name, url))).json()
+let missing = '**/abdomen-s1233/base.usvol.bin'
+let alternate = '**/filling/*.bin'
+if (portable) {
+  const bytes = async path => new Uint8Array(await (await fetch(new URL(path, url))).arrayBuffer())
+  const html = await (await fetch(url)).text()
+  const pin = html.match(/name="guides-release" content="([a-f0-9]{64})"/)?.[1]
+  const manifest = await bytes('release.json')
+  const { read } = await openPacks(manifest, pin, key => bytes('packs/' + key + '.bin'))
+  readJSON = async path => JSON.parse(new TextDecoder().decode(await read(path)))
+  const index = JSON.parse(new TextDecoder().decode(manifest))
+  if (index.candidate) {
+    candidate = true
+    assert.deepEqual(index.candidate, lock)
+    const study = await readJSON('api/volumetric')
+    assert.equal(study.presets.length, 116)
+    assert.ok(!study.exploratory && study.presets.every(p => !p.registration && !p.capture && !p.prior))
+    assert.equal(study.regions.flatMap(r => r.sweeps).length, 116)
+  }
+  const control = await readJSON('api/filling')
+  alternate = '**/packs/' + index.members['filling/' + control.chest.path].pack + '.bin'
+  missing = '**/packs/' + index.members['volumetric/abdomen-s1233/base.usvol.bin'].pack + '.bin'
+  for (const path of ['api/session', 'scanner/index.html']) {
+    assert.equal((await fetch(new URL(path, url))).status, 404)
+  }
+} else {
+  for (const path of ['/api/qualification', '/api/export', '/selected/example']) {
+    assert.equal((await fetch(new URL(path, url))).status, 404, path)
+  }
+  assert.equal((await fetch(new URL('/api/volumetric/candidate', url), { method: 'POST' })).status, 403)
+}
+const session = await readJSON('api/session')
 assert.equal(session.mode, 'standalone')
 assert.equal(session.writable, false)
-for (const path of ['/api/qualification', '/api/export', '/selected/example']) {
-  assert.equal((await fetch(new URL(path, url))).status, 404, path)
-}
-assert.equal((await fetch(new URL('/api/volumetric/candidate', url), { method: 'POST' })).status, 403)
-assert.equal(session.volumetric, guided.cardiac)
+assert.equal(session.volumetric, candidate ? lock.study : guided.cardiac)
 const { chromium } = await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright')
 const browser = await chromium.launch({
   executablePath: process.env.MODEL_SURVEY_BROWSER,
@@ -57,6 +91,13 @@ try {
   const inset = () => page.locator('#locator').evaluate((c) => c.toDataURL())
   const swapLabel = () => page.locator('#swapLabel').innerText()
   const first = await hash()
+  await click('prototype')
+  assert.equal(await page.locator('#dialogTitle').innerText(), 'Known limitations')
+  const summaries = await page.locator('#dialogContent a span').allTextContents()
+  for (const issue of Object.values(issues)) assert.ok(summaries.includes(issue.summary))
+  await page.keyboard.press('Escape')
+  assert.equal(await hash(), first)
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'prototype')
   const active = () => page.locator('#dragButton').getAttribute('data-tool')
   const centers = () =>
     page.locator('#names button').evaluateAll((tags) => tags.map((tag) => [tag.style.left, tag.style.top]))
@@ -67,6 +108,9 @@ try {
   await page.selectOption('#scope', 'chambers')
   assert.deepEqual(await centers(), beforeViews)
   await click('viewButton')
+  await page.locator('#search').pressSequentially('mtprc')
+  assert.equal(await page.locator('#search').inputValue(), 'mtprc')
+  assert.equal(await active(), 'orbit')
   await page.fill('#search', 'nonsense')
   assert.match(await page.locator('#inspect').innerText(), /No matching/)
   await page.fill('#search', 'left inferior pulmonary')
@@ -80,16 +124,46 @@ try {
   assert.deepEqual(await centers(), beforeViews)
   assert.equal(await hash(), first)
   await click('dragButton')
+  await page.keyboard.press('p')
+  assert.equal(await active(), 'pan')
+  assert.equal(await page.locator('#tools').isVisible(), false)
+  assert.equal(await page.locator('#actions [aria-pressed=true]').getAttribute('value'), 'pan')
+  await page.keyboard.press('Shift+Tab')
+  assert.equal(await active(), 'pan')
+  await page.keyboard.press('c')
+  assert.equal(await active(), 'orbit')
+  await click('dragButton')
   await click('shortcuts')
   await page.locator('#dialog').waitFor()
   assert.match(await page.locator('#dialogTitle').innerText(), /Shortcuts/)
   assert.match(await page.locator('.keyHelp').innerText(), /Fixed in space/)
+  assert.match(await page.locator('.keyHelp').innerText(), /Press once, then drag/)
+  await page.keyboard.press('m')
+  assert.equal(await active(), 'orbit')
   await click('close')
   console.log('Verified anatomy groups, search and camera stability')
-  await click('fill')
-  assert.notEqual(await hash(), first)
+  // A missing companion must leave the original scan usable. Retry and
+  // cycling should share the first successful texture until the next mount.
+  let reads = 0
+  await page.route(alternate, route => ++reads === 1 ? route.abort() : route.continue())
+  await open(page.locator('#fill'))
+  assert.equal(reads, 1)
+  assert.equal(await hash(), first)
+  assert.match(await page.locator('#notice').innerText(), /retry/)
+  assert.equal(await page.locator('#eject').getAttribute('aria-pressed'), 'true')
+  await open(page.locator('#fill'))
+  const filled = await hash()
+  assert.notEqual(filled, first)
   await click('eject')
   assert.equal(await hash(), first)
+  await click('cycle')
+  assert.equal(await hash(), filled)
+  await click('cycle')
+  await click('eject')
+  assert.equal(await hash(), first)
+  assert.equal(reads, 2)
+  await page.unroute(alternate)
+  console.log('Verified deferred phase, missing companion recovery and cycle reuse')
   const regions = page.locator('#regions button'),
     guides = page.locator('#guides button'),
     stops = page.locator('#stops button')
@@ -113,12 +187,17 @@ try {
   await page.keyboard.press('Escape')
   assert.ok(await page.locator('#regionMenu').isHidden())
   // A failed volume fetch must expose recovery instead of showing stale anatomy as the new region.
-  await page.route('**/abdomen-s1233/base.usvol.bin', (route) => route.abort(), { times: 1 })
+  await page.route(missing, (route) => route.abort(), { times: 1 })
   await click('regionButton')
   await region('abdomen').click()
   await page.locator('#retry').waitFor()
   await open(page.locator('#retry'))
   assert.match(await page.locator('#area').innerText(), /Abdomen/)
+  const sources = await readJSON('api/references')
+  for (const id of ['abdomen-survey--liver-trans', 'carotid-plaque--right-transverse', 'pregnancy-mid-normal--fluid']) {
+    assert.ok(!sources[id])
+  }
+  let illustrated = 0
   let seen = 0,
     visited = 0
   for (const key of order) {
@@ -129,6 +208,7 @@ try {
     await click('practice')
     assert.ok(await page.locator('#goal').isVisible())
     assert.equal(await active(), 'tilt')
+    assert.match(await page.locator('#practiceHint').innerText(), /Press T, then drag/)
     assert.notEqual(await hash(), baseline)
     await drag(x + w * 0.5, y + h * 0.5, 0, -77)
     assert.equal(await hash(), baseline)
@@ -141,12 +221,13 @@ try {
     assert.equal(before, baseline)
     await page.mouse.click(x + w * 0.28, y + h * 0.48)
     assert.equal(await hash(), before)
-    await page.keyboard.down('c')
+    await page.keyboard.press('c')
     assert.equal(await active(), 'orbit')
-    assert.ok(await page.locator('#pivot').isVisible())
     await page.mouse.move(x + w * 0.5, y + h * 0.21)
     await page.mouse.down()
-    await page.keyboard.up('c')
+    assert.ok(await page.locator('#pivot').isVisible())
+    // Selecting M during an orbit changes the next drag without altering this one.
+    await page.keyboard.press('m')
     assert.equal(await active(), 'orbit')
     await page.mouse.move(x + w * 0.5, y + h * 0.83, { steps: 12 })
     await page.mouse.up()
@@ -226,12 +307,54 @@ try {
       visited++
       for (let k = 0; k < (await stops.count()); k++) {
         await open(stops.nth(k))
-        if (await page.locator('#reference').isDisabled()) {
+        const route = new URL(page.url()).hash
+        const unavailable = await page.locator('#reference').isDisabled()
+        if (['#pregnancy/2/0', '#pregnancy/2/40', '#abdomen/5/2', '#heart/2/3'].includes(route)) {
+          assert.ok(unavailable, route)
+        }
+        if (!candidate && Object.keys(sources).length && ['#pregnancy/2/20', '#abdomen/5/1'].includes(route)) assert.ok(!unavailable, route)
+        assert.ok(await page.locator('#cue').evaluate((el) =>
+          el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1), route)
+        const selection = plan.stops[route]
+        if (candidate) {
+          assert.equal(!unavailable, !!selection?.clinical, route)
+          assert.equal(await page.locator('#illustration').isVisible(), !!selection?.illustration, route)
+          if (selection) {
+            const pin = selection.clinical || selection.illustration
+            assert.ok((await page.locator('#ref').getAttribute('src')).includes(pin), route)
+            assert.ok(await page.locator('#still').isVisible(), route)
+          }
+        }
+        if (unavailable && candidate && selection?.illustration) {
+          assert.equal(await page.locator('#illustration').getAttribute('aria-pressed'), 'true', route)
+        } else if (unavailable) {
           assert.ok(await page.locator('#section').isVisible())
           assert.ok(await page.locator('#source').isHidden())
         } else {
           await page.locator('#ref').evaluate((img) => img.decode())
           assert.match(await page.locator('#source').getAttribute('href'), /^https?:/)
+        }
+        if (await page.locator('#illustration').isVisible()) {
+          illustrated++
+          const scan = await hash()
+          await click('illustration')
+          await page.locator('#ref').evaluate((img) => img.decode())
+          assert.match(await page.locator('#refCaption').innerText(), /AI illustration.*Not a patient scan/)
+          assert.ok(await page.locator('#source').isHidden())
+          await click('still')
+          assert.match(await page.locator('#dialogContent').innerText(), /Not a patient scan/)
+          const links = candidate ? plan.credits[selection.illustration].conditioning.length * 2 : 0
+          assert.equal(await page.locator('#dialogContent a').count(), links)
+          await click('close')
+          if (unavailable) {
+            await click('anatomy')
+            assert.ok(await page.locator('#section').isVisible())
+          } else {
+            await click('reference')
+            await page.locator('#ref').evaluate((img) => img.decode())
+            assert.ok(await page.locator('#source').isVisible())
+          }
+          assert.equal(await hash(), scan)
         }
         assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth))
         seen++
@@ -239,7 +362,8 @@ try {
     }
     console.log('Verified', await page.locator('#area').innerText())
   }
-  console.log('Guides', visited, 'stops', seen)
+  assert.equal(illustrated, Object.values(sources).filter(r => r.illustration).length)
+  console.log('Guides', visited, 'stops', seen, 'illustrations', illustrated)
   assert.equal(visited, 44)
   assert.equal(seen, 123)
   // Compare every B-mode frame with the corresponding Workbench path.
@@ -304,16 +428,139 @@ try {
   assert.equal(await page.locator('#watch').getAttribute('aria-pressed'), 'true')
   await click('focus')
   assert.equal(await active(), 'orbit')
-  await page.keyboard.down('m')
+  await page.keyboard.press('m')
   await drag(cx, cy, 25, 0)
-  await page.keyboard.up('m')
+  assert.equal(await active(), 'move')
+  await page.keyboard.press('t')
+  await drag(cx, cy, 0, 35)
+  const tilt = Number(await page.locator('#tilt').inputValue())
+  assert.ok(tilt > 0)
+  await drag(cx, cy, 0, 35)
+  assert.ok(Number(await page.locator('#tilt').inputValue()) > tilt)
+  assert.equal(await active(), 'tilt')
+  await page.keyboard.press('r')
+  await drag(cx, cy, 40, 0)
+  assert.ok(Number(await page.locator('#rotate').inputValue()) > 0)
+  assert.equal(await active(), 'roll')
+  const rotated = await hash()
+  await page.keyboard.press('p')
+  await drag(cx, cy, 20, 10)
+  assert.equal(await active(), 'pan')
+  await page.keyboard.press('c')
+  await drag(cx, cy, 15, 0)
   assert.equal(await active(), 'orbit')
+  assert.equal(await hash(), rotated)
+  console.log('Verified persistent tool shortcuts and repeated drags')
   assert.equal(await page.locator('#explore').getAttribute('aria-pressed'), 'true')
   await click('play')
   await ready()
   assert.equal(await hash(), abdomen)
   console.log('Verified direct inspection, popovers and return to the abdomen')
   assert.deepEqual(errors, [])
+  if (portable) {
+    await checkHost(browser, url, candidate)
+    if (candidate) await checkCapabilities(browser, url)
+    await page.goto(url.href.slice(0, -1) + '#late/0/1')
+    await ready()
+    assert.equal(page.url(), url.href + '#late/0/1')
+    await click('prototype')
+    const license = await page.locator('a[href$="three-LICENSE.txt"]').getAttribute('href')
+    assert.match(await (await fetch(new URL(license, url))).text(), /MIT License/)
+  }
 } finally {
   await browser.close()
+}
+
+// Exercise a regular HTTPS origin and nested path without ever contacting a remote host.
+async function checkHost(browser, local, candidate) {
+  const page = await browser.newPage({viewport: {width: 990, height: 675}, serviceWorkers: 'block'})
+  const base = 'https://preview.invalid/gallery/ultrasound/'
+  const blocked = []
+  const errors = []
+  let failMedia = false
+  page.setDefaultTimeout(20000)
+  page.on('pageerror', e => errors.push(e.message))
+  await page.route('**/*', async route => {
+    const path = route.request().url()
+    if (!path.startsWith(base)) {
+      blocked.push(path)
+      return route.abort()
+    }
+    const name = path.slice(base.length)
+    if (failMedia && name.startsWith('media/')) return route.abort()
+    const response = await fetch(new URL(name, local))
+    await route.fulfill({status: response.status, contentType: response.headers.get('content-type') || 'application/octet-stream',
+      body: Buffer.from(await response.arrayBuffer())})
+  })
+  await page.goto(base + '#late/0/1')
+  if (!candidate) {
+    await page.locator('#retry').waitFor()
+    assert.match(await page.locator('#loadText').innerText(), /requires a local server/)
+  } else {
+    await page.locator('#loading').waitFor({state: 'hidden'})
+    await page.locator('#ref').evaluate(img => img.decode())
+    assert.equal(await page.locator('#illustration').getAttribute('aria-pressed'), 'true')
+    assert.ok(await page.locator('#reference').isDisabled())
+    await page.click('#still')
+    assert.ok(await page.locator('#dialogContent a').count() >= 2)
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth))
+    await page.keyboard.press('Escape')
+    failMedia = true
+    for (const stop of ['#breast/0/1', '#abdomen/1/0']) {
+      await page.goto(base + stop)
+      await page.locator('#loading').waitFor({state: 'hidden'})
+      await page.locator('#section').waitFor()
+      assert.ok(await page.locator('#source').isHidden())
+      assert.ok(await page.locator('#illustration').isHidden())
+      assert.ok(await page.locator('#reference').isDisabled())
+    }
+  }
+  assert.deepEqual(blocked, [])
+  assert.deepEqual(errors, [])
+  await page.close()
+  console.log(candidate ? 'Verified nested host, AI default and media fallback' : 'Private host guard passed')
+}
+
+async function checkCapabilities(browser, local) {
+  const cases = [
+    ['http:', null, /HTTPS/],
+    ['https:', () => { delete globalThis.DecompressionStream }, /decompress/],
+    ['https:', () => { delete HTMLElement.prototype.showPopover }, /popover/],
+    ['https:', () => {
+      const get = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+        return type === 'webgl2' ? null : get.call(this, type, ...args)
+      }
+    }, /hardware acceleration/],
+    ['https:', () => {
+      const get = WebGL2RenderingContext.prototype.getParameter
+      WebGL2RenderingContext.prototype.getParameter = function(key) {
+        return key === this.MAX_3D_TEXTURE_SIZE ? 256 : get.call(this, key)
+      }
+    }, /another region/],
+  ]
+  for (const [protocol, setup, message] of cases) {
+    const page = await browser.newPage({serviceWorkers:'block'})
+    page.setDefaultTimeout(18000)
+    const base = protocol + '//device.invalid/project/guides/'
+    if (setup) await page.addInitScript(setup)
+    await page.route('**/*', async route => {
+      const path = route.request().url()
+      if (!path.startsWith(base)) return route.abort()
+      const response = await fetch(new URL(path.slice(base.length), local))
+      await route.fulfill({status:response.status, contentType:response.headers.get('content-type') || 'application/octet-stream',
+        body:Buffer.from(await response.arrayBuffer())})
+    })
+    await page.goto(base)
+    await page.locator('#retry').waitFor()
+    assert.match(await page.locator('#loadText').innerText(), message)
+    if (message.source === 'another region') {
+      await page.click('#regionButton')
+      await page.click('[data-region="early"]')
+      await page.locator('#loading').waitFor({state:'hidden'})
+      assert.match(await page.locator('#area').innerText(), /Early/)
+    }
+    await page.close()
+  }
+  console.log('Verified HTTPS, deflate, popover, WebGL and 256-voxel device fallback messages')
 }

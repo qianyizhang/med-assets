@@ -73,6 +73,23 @@ export function checkManifest(manifest) {
     if (!slices.has(member.pack)) slices.set(member.pack, []);
     slices.get(member.pack).push([digest, member]);
   }
+  const guides = manifest.recovery.guides;
+  if (guides) {
+    const files = Object.entries(manifest.routes).filter(([url]) => url.startsWith('/guides/'));
+    if (!HASH.test(guides.inventorySha256) || manifest.routes['/guides/inventory.json']?.sha256 !== guides.inventorySha256
+        || !manifest.routes['/guides/index.html'] || files.length !== guides.files)
+      throw Error('Incomplete Guides recovery mapping');
+    const inventory = Object.fromEntries(files.filter(([url]) => url !== '/guides/inventory.json')
+      .map(([url, asset]) => [url.slice('/guides/'.length), asset.sha256])
+      .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+    if (sha256(JSON.stringify(inventory)) !== guides.inventorySha256)
+      throw Error('Guides routes differ from the original inventory');
+    for (const [url, asset] of files) {
+      const part = memberSlice(manifest, asset);
+      if (!part || part.offset || part.sha256 !== asset.sha256 || part.bytes !== asset.bytes)
+        throw Error('Expected a standalone Guides object: ' + url);
+    }
+  }
   const html = manifest.recovery.html;
   if (html && (!HASH.test(html.sha256) || html.bytes !== manifest.packs[html.sha256]?.bytes)) {
     throw Error('Gallery HTML recovery pack does not match.');
