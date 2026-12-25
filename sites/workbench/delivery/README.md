@@ -78,7 +78,7 @@ The two builds must have identical pack indexes, including any candidate lock. A
 
 [The Guides adapter](__main__.py) groups each region's base, shared meshes, details and patches. Extra variant meshes, individual volume differences, valve data and catalog data load separately. Scan motion stays local. Optional comparisons use digest-named static paths. [The reader](../../../packages/ultrasound-runtime/regional/packs.ts) accepts a manifest, expected digest and pack loader. The current loader requests whole packs, shares concurrent reads and validates cached bytes. Each member has its own compressed slice, original length and digest. The pack format version is independent of the regional study format.
 
-The portable build compiles the two verified Three.js modules into one on-demand viewer chunk, carries the pinned license and loads the viewer alongside the catalog. The local Workbench still serves the original modules.
+The portable build compiles the two verified Three.js modules into one on-demand viewer chunk, carries the pinned license and the model notices from the retired player and loads the viewer alongside the catalog. The local Workbench still serves the original modules.
 
 Guides owns the decoded fields for each mount. After WebGL texture upload it evicts the field promises and [releases their backing buffers](../../../packages/ultrasound-runtime/regional/upload.ts). Call `releaseUploaded` only after synchronous upload with exclusive ownership. Keep metadata, meshes and GPU textures for the active scan. Remounts reconstruct bytes from the verified packs. Scanner retains its own loader lifecycle. Optional phase data is matched to a detail ID and requested on first use.
 

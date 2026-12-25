@@ -2,10 +2,11 @@
 
 A learner can answer an anatomy question by following a sequence of authored views. Each collection owns the question, the order of views and the action a learner should be able to complete.
 
-The Gallery candidate keeps Body Systems in Use Cases. Ultrasound lessons from Gallery 0.3.0 are available in the frozen release. The [regional candidate](../../ultrasound/README.md) is local.
+Gallery 0.4.0 links to [Ultrasound Anatomy v1.0](../../ultrasound/README.md). The earlier 0.3.0 players remain in the frozen release.
 
 | Collection | What the learner does |
 | --- | --- |
+| [Ultrasound Guides](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) | Find landmarks, follow a sweep and match the probe angle to a plane. |
 | [Body Systems](body-systems.md) | Orient in one of eleven system assemblies, then inspect a detail or follow a relationship. |
 | [Head & Neck](head-and-neck.md) | Locate the major salivary glands, trace the supported parotid duct course or distinguish the oral spaces. |
 | [Regional locators](regional-locators.md) | Place a local structure in its region and interpret the corresponding close-up. |

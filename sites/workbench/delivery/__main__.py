@@ -18,6 +18,24 @@ from ..regional_player import REPO, Player, viewer_files
 from .candidate import field_metadata, pinned_inputs, prepare
 from .packs import Member, PackWriter, canonical, digest
 
+# Retain the prior player's model credits at the portable viewer's existing notices URL.
+MODEL_NOTICES = (
+    "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
+    "body/anatomy-workshop-r1/docs/licenses/TotalSegmentator-v2.0.1-LICENSE.txt",
+    "body/anatomy-workshop-r1/docs/licenses/CC-BY-4.0.txt",
+    "models/skin/exports/bp3d-envelope-r01/ATTRIBUTION.md",
+    "models/breasts_hra/exports/source-candidate-02/ATTRIBUTION.md",
+    "models/lymph_node/ATTRIBUTION.md",
+    "models/placenta/ATTRIBUTION.md",
+    "experiments/ultrasound-sweep/cardiac/CC-BY-SA-3.0.txt",
+)
+
+
+def model_notices() -> bytes:
+    return b"\n\n".join(
+        name.encode() + b"\n\n" + repo_file(REPO, name).read_bytes() for name in MODEL_NOTICES
+    )
+
 
 def scan_packs(writer: PackWriter, app: Player, candidate: bool) -> None:
     volume = app.volume
@@ -205,7 +223,11 @@ def build(data: Path, output: Path, *, media: str = "none", previous: Path | Non
         )
         if lock:
             prepare(app, data, lock)
-        app.assets["assets/three-LICENSE.txt"] = license_text
+        app.assets["assets/three-LICENSE.txt"] = (
+            license_text
+            + b"\n\nUltrasound Anatomy - model notices and licenses\n\n"
+            + model_notices()
+        )
         site = Path(tmp) / "site"
         site.mkdir(mode=0o700)
         report = assemble(

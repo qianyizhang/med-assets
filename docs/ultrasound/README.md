@@ -1,4 +1,6 @@
-# Ultrasound Anatomy v1.0 candidate
+# Ultrasound Anatomy v1.0
+
+[Open Guides on GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Open Guides in Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Release and recovery](release-v1.md)
 
 Use [Guides](../../sites/workbench/guides/README.md) to teach and [Scanner](../../sites/workbench/README.md) to inspect the same private regional study. Both use regional format v2. The product version, the file format and Gallery’s published version have independent lifecycles.
 
@@ -16,20 +18,20 @@ Use the [local packaging and rehearsal SDK](../../sites/workbench/delivery/READM
 
 ## Public release scope
 
-Ultrasound Anatomy v1.0 has a desktop-first local candidate linked from [Gallery builds with Guides](../../sites/anatomy-gallery/README.md#include-ultrasound-guides). Gallery keeps its own version. The installed study is a private candidate. Promotion requires a [separate PR](../adr/0008-promote-ultrasound-guides-by-pr.md).
+Ultrasound Anatomy v1.0 is a desktop-first teaching release. [PR #323](https://github.com/qianyizhang/med-assets/pull/323) promoted the selection. Gallery 0.4.0 uses the same files as Pages. The private installation retains the full comparison set. Future changes follow the [promotion process](../adr/0008-promote-ultrasound-guides-by-pr.md).
 
 - **Teaching.** Cover orientation, landmark identification and probe-to-plane practice across nine regions. Keep supported sweeps and phase comparisons. Use authored prompts for every stop. Teach pathological examples as anatomical variations. Exclude measurement, diagnosis and flow assessment. Fix bounded visibility problems and defer major remodeling. Review all stops in the [private deck](../../sites/workbench/guides/README.md#review-every-stop-privately). State each relevant limit at the point of use.
-- **Selection.** Review the exact saved planes and sweep stations. A second reviewer checks visibility and misleading cues. Record the maintainer’s decision on exceptions in the promotion PR. Keep all 123 stops for anatomy practice. The maintainer accepted the original 11 visibility limits and requested narrower cues where the sweep review found additional concerns. Record any new concern against the exact plane and learner task.
+- **Selection.** Review the exact saved planes and sweep stations. A second reviewer checks visibility and misleading cues. Record the maintainer’s decision on exceptions in the promotion PR. Keep all 123 stops for anatomy practice. The maintainer accepted all 18 documented visibility limits for anatomy and probe practice. Record any new concern against the exact plane and learner task.
 - **References.** Offer a clearly labeled AI illustration where it clarifies anatomy, independently of clinical availability. Keep the provider banner and identify it as generated in both the panel and enlarged comparison. Use only individually reviewed, cleared images. Show the tissue slice when no suitable comparison is available. Verify public eligibility for all included assets and exclude private inputs, review metadata and exploratory controls.
 - **Cutover.** Prepare the public build after teaching review and selection clearance. Review measured delivery and rollback before authorizing publication. Keep Scanner and Development local. Earlier learner pages should explain the retirement and link to Guides or the Library. Retire old data and frame requests. Rehearse public routes, recovery and rollback before publishing.
 
 ## Teaching freeze
 
-The local candidate retains the study, rendering, probe paths and valve states from `811eb05f`. Three independent agent reviewers inspected the 123 saved stops and available neighboring cuts. Of ten prompts that asked for an unclear landmark, three concerned existing issues and seven exposed additional visibility limits. We narrowed all ten prompts, clarified 39 others and kept 74 unchanged. All 363 scan and tissue pairs matched the earlier capture after the edits. This review covers appearance and teaching scope only. Clinical sign-off and public delivery remain separate.
+The released lesson retains the study, rendering, probe paths and valve states from `811eb05f`. Three independent agent reviewers inspected the 123 saved stops and available neighboring cuts. Of ten prompts that asked for an unclear landmark, three concerned existing issues and seven exposed additional visibility limits. We narrowed all ten prompts, clarified 39 others and kept 74 unchanged. All 363 scan and tissue pairs matched the earlier capture after the edits. This review covers appearance and teaching scope only. See the [release record](release-v1.md) for delivery checks. There is no clinical sign-off.
 
-The [candidate reference list](v1-reference-selection.json) pairs each permitted comparison with an exact route, preset and file digest under the frozen [selection](../../packages/ultrasound-runtime/regional/guided-studies.json). A missing role, different digest or different stop gives no permission to reuse an image. Keep the tissue slice available throughout. The selected build enforces this list. The installed private player retains the local comparisons.
+The [v1.0 reference list](v1-reference-selection.json) pairs each permitted comparison with an exact route, preset and file digest under the frozen [selection](../../packages/ultrasound-runtime/regional/guided-studies.json). A missing role, different digest or different stop gives no permission to reuse an image. Keep the tissue slice available throughout. The selected build enforces this list. The installed private player retains the local comparisons.
 
-| Candidate comparison | Files | Stops |
+| Released comparison | Files | Stops |
 | --- | ---: | ---: |
 | Clinical | 23 | 25 |
 | Stamped AI illustration | 6 | 6 |
@@ -55,11 +57,11 @@ For v1.1, aim for fewer than 11 affected presets with the same coverage. Edit th
 
 | Topic | Disposition | What would change it |
 | --- | --- | --- |
-| Teaching selection | Local candidate only. Existing technical checks support reproducibility. | Record the accepted visibility limits and independent review in the promotion PR. |
+| Teaching selection | Promoted in PR #323 with 18 documented limitations. | Compare the same stops and neighboring cuts for v1.1. |
 | RV inflow | The replacement matches the checked image with 85/85 ventricular and 16/16 tricuspid paths clear. The obstructed control remains separate. | Keep the current angle for orientation. Recheck valve visibility before retiring the limitation. The earlier hold applies to its original acquisition. |
 | Motion and measurements | Authored probe paths and discrete valve states. Continuous cardiac motion, flow and measurement qualification remain outside scope. | A new task needs independent evidence and acceptance criteria. |
-| Reference media | 83 local clinical files cover 89 primary bindings. Three mismatches and four further stop-specific comparisons are withheld. The private candidate adds 16 optional, stamped AI illustrations for breast, axilla and late pregnancy. | Recheck the exact files against the candidate list and attribution records before publication. |
-| Previous playback | The [frozen local snapshot](../../sites/workbench/README.md#development) owns old scans, Worked visits and coverage results. The Gallery candidate keeps exact [Library exports](../../sites/anatomy-gallery/README.md#ultrasound-anatomy). | Reopen only a named task that warrants a new acquisition. Historical deferred counts are not a release checklist. |
+| Reference media | 83 local clinical files cover 89 primary bindings. Three mismatches and four further stop-specific comparisons are withheld. The private installation adds 16 optional, stamped AI illustrations for breast, axilla and late pregnancy. | Recheck the exact files against the candidate list and attribution records before publication. |
+| Previous playback | The [frozen local snapshot](../../sites/workbench/README.md#development) owns old scans, Worked visits and coverage results. Gallery keeps exact [Library exports](../../sites/anatomy-gallery/README.md#ultrasound-anatomy). | Reopen only a named task that warrants a new acquisition. Historical deferred counts are not a release checklist. |
 | Recovery | The verified installation and private recovery ZIP are on the same machine. | An independently verified second copy is needed for protection against loss of this machine. |
 
 The [asset map](asset-map.md) and [decision ledger](../../records/campaigns/ultrasound-refinement/README.md) identify evidence retained for older acquisitions. The [Library record](../../reviews/ultrasound/README.md) preserves exact exports and assessment bindings independently of historical assembly. Keep the evaluated source and decisions while those readers remain. The regional player starts and restores without those archives.

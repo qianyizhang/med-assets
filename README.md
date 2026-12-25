@@ -18,7 +18,9 @@ Open the [live Gallery](https://med-assets-model-survey.landy123007.chatgpt.site
 
 ### Ultrasound entry points
 
-- [Guides and Scanner](sites/workbench/README.md) open the same private [regional v1.0 candidate](docs/ultrasound/README.md).
+- Open **[Ultrasound Anatomy v1.0](https://qianyizhang.github.io/med-assets/)** on GitHub Pages or in [Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery). Practice anatomy orientation, landmarks and probe angles across nine regions. See [scope and known limitations](docs/ultrasound/README.md).
+- [Echo Atlas](https://qianyizhang.github.io/med-assets/echo-atlas/) retains the original frame-based demonstration.
+- [Workbench Guides and Scanner](sites/workbench/README.md) share a private installation for authoring and review.
 - [Gallery](sites/anatomy-gallery/README.md#ultrasound-anatomy) retains ultrasound models in Asset Library. The older player is available through [frozen local Development](sites/workbench/README.md#development).
 
 ## Local checkout

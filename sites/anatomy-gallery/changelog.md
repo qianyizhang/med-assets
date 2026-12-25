@@ -1,6 +1,13 @@
 # Anatomy Gallery changelog
 
-**The current Gallery release is 0.3.0.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+**The current Gallery release is 0.4.0.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+
+## 0.4.0 · Ultrasound Anatomy v1.0 · December 25, 2026
+
+- Open [Ultrasound Guides](/guides/?from=gallery) from Use Cases. Explore 123 stops in nine regions, practice probe angles and compare landmarks with the live tissue slice.
+- Switch tools with a single keypress. Selected views also include clinical examples or clearly labeled AI illustrations. Open an image for its sources and license information.
+- Select **Prototype** for 18 known visibility limitations. The simulations support anatomy and orientation practice only.
+- Guides replaces the earlier quiz, sweep tours and worked ultrasound exams. Earlier Gallery bookmarks explain the change. Models and supporting figures remain available in Asset Library.
 
 ## 0.3.0 · Packed Gallery and ultrasound playback · November 30, 2026
 

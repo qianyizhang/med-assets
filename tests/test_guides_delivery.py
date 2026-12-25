@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
-    from sites.workbench.delivery.__main__ import build
+    from sites.workbench.delivery.__main__ import build, model_notices
     from sites.workbench.delivery.packs import Member, PackWriter, canonical, digest
 
 VERIFY = ROOT / "sites/workbench/delivery/verify.mjs"
@@ -46,6 +46,13 @@ class PortableGuides(unittest.TestCase):
             self.assertIn(error, result.stderr)
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_model_credits_match_the_predecessor_player(self):
+        # The v1.0 release retains the complete model notice bundle from Gallery 0.3.
+        self.assertEqual(
+            digest(model_notices()),
+            "857de434a3d79a9515b15b49a2e963dd54df370343570d381eaf8e98f40265c1",
+        )
 
     def test_round_trip_and_reuse(self):
         root, writer = self.sample("one")

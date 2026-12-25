@@ -15,7 +15,7 @@ last stop until reload. A link such as [adult heart](http://127.0.0.1:8866/#hear
 opens a guide at the indicated position. A reload restores the stop and
 its original settings.
 
-Select **Prototype** beneath Ultrasound in the expanded sidebar for the [known limitations](../../../docs/ultrasound/README.md#known-issues-and-the-v11-target). Each entry links to the affected stop. In a portable build this panel also links to the Three.js license. Close with Escape to keep the current view.
+Select **Prototype** beneath Ultrasound in the expanded sidebar for the [known limitations](../../../docs/ultrasound/README.md#known-issues-and-the-v11-target). Each entry links to the affected stop. In a portable build this panel also links to the Three.js license and model notices. Close with Escape to keep the current view.
 
 Use a current desktop browser with popovers, deflate decompression, WebGL 2 and floating-point texture support. A limited graphics device may open some regions but lack the texture capacity for others. Choose a smaller region using the sidebar or switch computers. Use HTTPS for hosted copies and loopback for the local installation.
 
