@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import {CARDIAC_VIEWS, heartFrame, heartSection, probePlane, measurementContour} from './heart-geometry.js';
 import {bmodeCalibration} from './heart-poses.js';
 import {polygonArea} from './heart-slice.js';
+import {readFileSync} from 'node:fs';
+import {phaseDescription} from './reading.js';
+import {cineFrame} from './references.js';
+
+const source = file => JSON.parse(readFileSync(new URL(file, import.meta.url)));
+const references = [source('acquisition.json'), ...Object.values(source('reference/sources.json').cine)];
+for (const cine of references.filter(row => row.landmarks)) {
+  for (const [phase, frame] of cine.landmarks) {
+    assert.equal(cineFrame(cine, phase), frame % cine.frameCount);
+  }
+  assert.equal(cineFrame(cine, 0), cineFrame(cine, 1));
+}
+assert.throws(() => cineFrame(references[0], -0.1), RangeError);
+assert.equal(phaseDescription(0)[0], 'End diastole');
+assert.equal(phaseDescription(.35)[0], 'End systole');
+for (let i = 0; i < 100; i++) assert.ok(phaseDescription(i / 100).every(Boolean));
 
 const area = contours => contours.reduce((total, contour) => total + polygonArea(contour), 0);
 const dot = (a, b) => a.reduce((total, value, axis) => total + value * b[axis], 0);

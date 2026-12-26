@@ -1,8 +1,6 @@
-# Ultrasound anatomy tours
+# Ultrasound case sources and acquisition replay
 
-This is the frozen playback and historical acquisition workspace. Start new scan work from the [v1.0 candidate](../../docs/ultrasound/README.md). The [review deck](#review-a-renderer-change) remains available for matched comparisons.
-
-Building or changing a sweep or tour starts with the [3D modeling standard](../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours). This README owns the local replay commands and review workflow.
+Use [Guides and Scanner](../../sites/workbench/README.md) for current teaching and regional authoring. This directory retains [Worked case records, evidence and simulations](cases/README.md), source reconstruction and the [3D modeling standard](../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) for those acquisitions. The legacy player, tour builders and Development dashboard generator are retired. The installed snapshot remains available for replay.
 
 Start [Development on demand](../../sites/workbench/README.md#build-and-serve). Open the [local tour](http://127.0.0.1:8874/index.html) for abdomen, thyroid, carotid, breast and pregnancy. The [bilateral carotid duplex exam](http://127.0.0.1:8874/carotid-survey/) adds gated velocity measurements and a reconstructed volume from recorded transverse sections. The [pregnancy sequence](http://127.0.0.1:8874/index.html?sweep=pregnancy-early) includes eleven sweeps across four gestational windows. The stage links open the early pregnancy, first-trimester anatomy, mid-trimester survey and third-trimester sequences. The probe, patient and imaging field occupy one 3D scene, with simulated and acquired ultrasound images below. The camera orbits the selected organ or the named region of a larger vessel. **Oblique**, **Axial**, **Coronal** and **Sagittal** set the 3D viewing direction. Select a preset again after orbiting to restore its framing. Changing the camera preserves the selected ultrasound frame and torso opacity.
 
@@ -20,7 +18,7 @@ Use [matched regional controls](../../sites/workbench/README.md#check-both-launc
 
 ## Replay
 
-Use the original source checkout for historical assembly. The [earlier procedure](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/README.md#replay) documents the inputs. For the frozen local release, use the revision in its source receipt. Keep the acquisition modules, clinical source records and supporting packages that named asset recipes still consume.
+For the original player use the [assembly checkout](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/README.md#replay) at `5af68c19` with its matching inputs. The [earlier procedure](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/README.md#replay) documents the inputs. For the frozen local release, use the revision in its source receipt. Keep the acquisition modules, clinical source records and supporting packages that named asset recipes still consume.
 
 ### Source and authoring dispositions
 

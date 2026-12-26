@@ -1,3 +1,5 @@
+import {cardiacMotion} from './heart-geometry.js';
+
 // What to look for on the neutral section. Probe coordinates and labels live in heart-poses.js.
 export const readings = {
   plax: 'Follow the left ventricle through its outflow tract into the aortic root. The mitral valve opens behind the outflow tract during filling.',
@@ -26,3 +28,19 @@ export const contactNotes = {
   Subcostal: 'Below the xiphoid · supine position',
   Suprasternal: 'Suprasternal notch · supine position',
 };
+
+const flowByStage = {
+  'isovolumetric-contraction': 'Inlet and outlet valves are closed as ventricular pressure rises.',
+  ejection: 'Blood leaves the ventricles through the aortic and pulmonary valves.',
+  'isovolumetric-relaxation': 'Inlet and outlet valves are closed as ventricular pressure falls.',
+  'early-filling': 'The inlet valves reopen as blood moves from atria to ventricles.',
+  diastasis: 'Forward inflow slows as atrial and ventricular pressures approach each other.',
+  'atrial-filling': 'The atria deliver the final portion of ventricular filling.',
+};
+
+export function phaseDescription(p) {
+  const {stage} = cardiacMotion(p);
+  if (p === 0 || p === 1) return ['End diastole', 'Ventricles full. The inlet leaflets have come together.'];
+  if (Math.abs(p - .35) < .0001) return ['End systole', 'Ejection has ended. The inlet valves are still closed.'];
+  return [stage.label, flowByStage[stage.key]];
+}

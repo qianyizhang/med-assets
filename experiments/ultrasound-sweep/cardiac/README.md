@@ -1,6 +1,6 @@
 # Adult transthoracic echocardiography
 
-Open **Study → Heart → Adult echocardiography**. Use the view picker or arrows to walk through the exam. The default **Torso pose** shows where the lens meets the body. **Close-up** keeps the selected contact centered, and **Chest landmarks** reveals the ribs, heart and beam beneath the skin. The teal probe marker corresponds to screen right. **Heart section** opens the tissue cutaway. [Torso placement review](torso/placement.webp) · [Captured beat](review/beat.webp)
+In [frozen Development](../../../sites/workbench/README.md#build-and-serve), open **Study → Heart → Adult echocardiography**. Use the view picker or arrows to walk through the exam. The default **Torso pose** shows where the lens meets the body. **Close-up** keeps the selected contact centered, and **Chest landmarks** reveals the ribs, heart and beam beneath the skin. The teal probe marker corresponds to screen right. **Heart section** opens the tissue cutaway. [Torso placement review](torso/placement.webp) · [Captured beat](review/beat.webp)
 
 | Window | Views | What to inspect or measure |
 | --- | --- | --- |
@@ -36,30 +36,22 @@ These matches use visible changes in shape and leaflet motion across independent
 
 **Cine rights.** I.A.C. van der Bilt, MD (Vdbilt), Department of Echocardiography, AMC, via CardioNetworks / ECHOpedia. The eight phase-matched sheets are complete frames resized and tiled under CC BY-SA 3.0. The arch WebM is the original. [A4C source, transform and landmark indices](acquisition.json) · [Additional source identities, frame selections and URLs](reference/sources.json) · [License](CC-BY-SA-3.0.txt)
 
-**Published example rights.** Robinson et al., © 2021 the authors. The BSE table images are included for noncommercial teaching under CC BY-NC-ND 4.0. The assembler verifies the original archive hash and extracts all 88 JPEGs byte-for-byte. The filenames in its inventory identify the actual image pixels. For example, file 52 displays an MR continuous-wave spectrum and file 88 displays mitral annular tissue velocities. The interface classifies them by the visible acquisition, since the numbering and XML row context do not always agree. Some cases demonstrate findings beyond normal anatomy. [Original publication](https://doi.org/10.1530/ERP-20-0026) · [Source and panel inventory](reference/sources.json) · [License](reference/CC-BY-NC-ND-4.0.txt)
+**Published example rights.** Robinson et al., © 2021 the authors. The BSE table images are included for noncommercial teaching under CC BY-NC-ND 4.0. The historical assembler verifies the original archive hash and extracts all 88 JPEGs byte-for-byte. The filenames in its inventory identify the actual image pixels. For example, file 52 displays an MR continuous-wave spectrum and file 88 displays mitral annular tissue velocities. The interface classifies them by the visible acquisition, since the numbering and XML row context do not always agree. Some cases demonstrate findings beyond normal anatomy. [Original publication](https://doi.org/10.1530/ERP-20-0026) · [Source and panel inventory](reference/sources.json) · [License](reference/CC-BY-NC-ND-4.0.txt)
 
 The [earlier idealized heart package](../../../heart/synthetic-imaging/beating-heart/imaging/README.md) samples its atlas at end diastole. Echodemo’s Views and Cycle chapters informed the interaction. The new cardiac geometry, renderer, signal profiles and controls are original. [Echodemo](https://github.com/douyang/echodemo)
 
 ## Local replay
 
-Use the [gallery Python environment and prepared stage](../README.md#replay) with the cardiac LFS files hydrated. From the repository root, assemble into a fresh directory and serve on loopback.
+Start [frozen Development](../../../sites/workbench/README.md#build-and-serve) for playback. The [original assembly procedure](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/cardiac/README.md#local-replay) applies only to that checkout.
 
-```sh
-python experiments/ultrasound-sweep/assemble_tours.py "$STUDY_OUTPUT" --delivery "$ECHO_GALLERY"
-python3 -m http.server 8887 --bind 127.0.0.1 --directory "$ECHO_GALLERY"
-```
-
-Open [the first protocol view](http://127.0.0.1:8887/cardiac/?view=plax) or [the original A4C entry](http://127.0.0.1:8887/cardiac/). The short-axis views use the parasternal contact, the apical set shares its chest window, and the separate projection bases determine the modeled plane. The probe, section, color map and calipers share the same fan calibration.
+Open [the first protocol view](http://127.0.0.1:8874/cardiac/?view=plax) or [the original A4C entry](http://127.0.0.1:8874/cardiac/). The short-axis views use the parasternal contact, the apical set shares its chest window, and the separate projection bases determine the modeled plane. The probe, section, color map and calipers share the same fan calibration.
 
 Seven additional sheets reproduce from the pinned original WebM with FFmpeg 8.1 and Pillow 11.3.0. For example, run `python reference/rebuild_cine.py plax PLAXnormal.webm plax.webp` in this directory. For the original A4C sheet, decode all 50 frames with `ffmpeg -i a4c-normal.webm -vf 'scale=520:400:flags=lanczos,tile=10x5' -frames:v 1 sheet.png`, then use Pillow to save the sheet as WebP at quality 90, method 6.
 
-Run the geometry and signal checks with Node 24+. The browser checks use the same Playwright environment as the shared gallery. Supply a capture directory as a second argument to a browser check to retain the rendered evidence.
+From this directory with Node 24 and hydrated cardiac inputs, check the moving surfaces, torso contacts and measurements independently of playback.
 
 ```sh
 node verify-cycle.mjs
 node torso/verify-contact.mjs
 node measure/verify-measure.mjs
-node verify-exam.mjs 'http://127.0.0.1:8887/cardiac/?view=plax'
-node verify-browser.mjs http://127.0.0.1:8887/
-node measure/verify-ui.mjs 'http://127.0.0.1:8887/cardiac/?view=a4c'
 ```

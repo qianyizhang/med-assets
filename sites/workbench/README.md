@@ -1,6 +1,6 @@
 # Ultrasound Workbench
 
-[Guides](guides/README.md) teaches the selected study. Scanner opens the same scans with additional probe, console and anatomy controls. [Development](#development) reopens an earlier local snapshot on demand. See the [v1.0 candidate, review method and limits](../../docs/ultrasound/README.md).
+[Guides](guides/README.md) teaches the selected study. Scanner opens the same scans with additional probe, console and anatomy controls. [Development](#development) reopens an earlier local snapshot on demand. See the [v1.0 release, review method and limits](../../docs/ultrasound/README.md).
 
 ## Open a prepared Workbench on macOS
 
@@ -58,6 +58,8 @@ The first check compares registered sweeps on both screens and verifies isolatio
 
 ## Development
 
+The Development dashboard is retired from authoring. Its last read-only copy travels with the frozen player. Use [Guides and Scanner](#prepare-a-guided-study) for new work, `uv run python -m assetkit.ultrasound.gallery` to check admitted exports and reviewed uses, and the [Worked checks](../../experiments/ultrasound-sweep/cases/README.md#replay-and-review) for case evidence and acquisition behavior.
+
 After starting the [Development server](#build-and-serve), open the [local Workbench](http://127.0.0.1:8874/development/) to see which sweeps reuse a mesh and what the saved assessment supports for the selected sweep. The [pregnancy torso comparison](http://127.0.0.1:8874/development/assets.html?panel=review&batch=asset-reviews%2Fpregnancy-torsos-wave-5a%2Freviews.json&compare=1#sweep/pregnancy-early//torso/1) has three shapes and eleven separate teaching uses. The [right internal jugular vein review](http://127.0.0.1:8874/development/assets.html?panel=review#sweep/carotid-right//internal_jugular_vein_right/1) opens directly to its saved evidence.
 
 - **Review** groups teaching uses by verified mesh digest and physical scale. Expand a group or step through one use at a time. Each use retains its exact export, task, frame and witness. Compare keeps one physical scale across the shapes. The centered overlay aligns bounding-box centers. Read any recorded substitution evidence before drawing conclusions about reuse across stages.
@@ -72,7 +74,13 @@ Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-c
 
 Run `sites/workbench/workbench serve` and open [Development](http://127.0.0.1:8874/development/). The verified installation under `.local/ultrasound/development/current` includes the old player, so its recorded frame links work offline. Use `--output` to select another verified snapshot root. Stop with Control–C. The v1.0 study and Gallery build have no dependency on this server.
 
-With the browser environment above, `sites/workbench/workbench check` exercises Review and playback. Use `sites/workbench/workbench check-assets` for the extended inventory checks. For the original build procedure, read the local snapshot with `git show 5af68c19:sites/workbench/README.md`.
+With the browser environment above, `sites/workbench/workbench check` exercises the archived review, chapter evidence, coverage, geometry provenance and playback together. The separate `check-assets` command has retired. For the original build procedure, read `git show 5af68c19:sites/workbench/README.md`.
+
+### Recover the frozen player
+
+Keep the private playback ZIP, checksum, source revision and replay inputs together. Follow the private recovery receipt under `.local/ultrasound/recovery/`. Verify the ZIP against the receipt and extract it to an empty directory. Link the extracted build's `portable/ultrasound-player` directory as `current` within that directory. Pass the directory containing the link to `sites/workbench/workbench serve --output "$RESTORED" --port 0`. Run `sites/workbench/workbench check "$ORIGIN"` against the printed loopback origin, then the three [Worked geometry checks](../../experiments/ultrasound-sweep/cases/README.md#replay-and-review).
+
+Keep the installed copy until an approved private backup on independent storage passes this restore and playback check. The local ZIP shares the installation disk. Preserve private studies and licensed media outside public distribution.
 
 ## Worked coverage
 

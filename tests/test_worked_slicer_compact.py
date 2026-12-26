@@ -1,22 +1,17 @@
-"""Check compact visit authoring and exact expansion through the Worked page writer."""
+"""Check compact visit authoring and exact expansion of Worked records and export bindings."""
 
 import json
-import sys
 import tempfile
 import unittest
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
-from unittest.mock import patch
 
 from assetkit import AssetRegistry
+from assetkit.ultrasound import compact, schema
 
 REPO = Path(__file__).resolve().parents[1]
-STUDY = REPO / 'experiments/ultrasound-sweep'
 VISITS = REPO / 'lessons/ultrasound-anatomy/visits'
-with patch.object(sys, 'path', [str(STUDY), *sys.path]):
-    from exam_sweep import sweep_page
-    from assetkit.ultrasound import compact, schema
 
 
 def chapters(visit):
@@ -37,15 +32,15 @@ class CompactVisitTests(unittest.TestCase):
             self.assertEqual(digest, sha256(raw).hexdigest())
             return expanded
 
-    def compare_page(self, original, resolved):
+    def compare_visit(self, original, resolved):
         registry = AssetRegistry.discover(REPO)
         expected, expected_exports = schema.visit_data(original, registry)
         actual, exports = schema.visit_data(resolved, registry)
         self.assertEqual(exports, expected_exports)
-        self.assertEqual(
-            sweep_page(actual, resolved['owner'], resolved['familyTitle']),
-            sweep_page(expected, original['owner'], original['familyTitle']),
-        )
+        self.assertEqual(resolved['owner'], original['owner'])
+        self.assertEqual(resolved['familyTitle'], original['familyTitle'])
+        self.assertEqual(actual, expected)
+        self.assertEqual(compact.encoded(actual), compact.encoded(expected))
 
     def runtime_fixture(self):
         source = VISITS / 'breast-supplemental-screening/visit.json'
@@ -63,7 +58,7 @@ class CompactVisitTests(unittest.TestCase):
                 chapter.update(rewritten)
         return source, original, authoring
 
-    def test_runtime_compacts_saved_pose_and_expands_exact_page(self):
+    def test_runtime_compacts_saved_pose_and_expands_exact_record(self):
         _, original, authoring = self.runtime_fixture()
         table = chapters(authoring)[0]['poseTimeline']
         lines = compact.encoded(authoring).decode().splitlines()
@@ -71,7 +66,7 @@ class CompactVisitTests(unittest.TestCase):
         row = json.dumps(table['rows'][0], ensure_ascii=False)
         rows = next(i for i, line in enumerate(lines) if '"rows": [' in line)
         self.assertEqual(lines[rows + 1].strip().removesuffix(','), row)
-        self.compare_page(original, self.resolve(authoring))
+        self.compare_visit(original, self.resolve(authoring))
 
     def test_ct_table_expands_source_frames_and_paths_exactly(self):
         original, _ = compact.load_visit(VISITS / 'abdomen-survey/visit.json')
@@ -92,7 +87,7 @@ class CompactVisitTests(unittest.TestCase):
         }
         chapter['ct'] = {('frameTable' if key == 'frames' else key): (table if key == 'frames' else value)
                          for key, value in ct.items()}
-        self.compare_page(original, self.resolve(authoring))
+        self.compare_visit(original, self.resolve(authoring))
 
         table['scan'] = '../../../sweeps/liver/media/scan-{frame.__class__}.webp'
         with self.assertRaisesRegex(ValueError, 'one frame placeholder'):

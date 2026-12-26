@@ -24,12 +24,8 @@ case "$command" in
         node "$site/tests/review.mjs" "$url"
         exec node "$site/tests/playback.mjs" "$url" "${WORKBENCH_SCREENSHOT_DIR:-}"
         ;;
-    check-assets)
-        url=${1:-http://127.0.0.1:8874/}
-        exec node "$site/tests/assets.mjs" "$url" "${WORKBENCH_SCREENSHOT_DIR:-}"
-        ;;
     *)
-        echo 'Usage: sites/workbench/workbench {guides|scanner|serve|recovery|check|check-assets} [arguments]' >&2
+        echo 'Usage: sites/workbench/workbench {guides|scanner|serve|recovery|check} [arguments]' >&2
         exit 2
         ;;
 esac

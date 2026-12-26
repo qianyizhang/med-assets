@@ -13,23 +13,23 @@ The [ten surveyed scenarios](../../../docs/gallery/use-cases/ultrasound-anatomy.
 
 ## Replay and review
 
-Run the [usual tour assembly](../README.md#replay) with the desired regional sweeps and hydrated echo and case-comparison media. It writes each visit under `tours/<family>/` and its worked reading page under `cases/`. The shared timeline runs across the visit’s acquisitions. A report link seeks to its saved frame, and **Open standalone sweep** opens that acquisition at the displayed frame. Direct case links and the reading sequence also work with JavaScript disabled. A partial assembly includes the case pages and only offers locally available sweep comparisons.
+The four families supply 32 cases across ten scenarios for future Exams work. The [case reader](../../../src/assetkit/ultrasound/cases.py) validates each presentation, source and comparison. The [chapter reader](../../../packages/ultrasound-runtime/tours/case-evidence.mjs) uses the family simulation modules. Preserve the corresponding [visit declarations](../../../lessons/ultrasound-anatomy/visits/), held chapters, acquired comparison rights and [teaching evidence](../development/asset-reviews/).
 
-From the repository root, run:
+From the repository root with Node 24, run the headless simulation checks. Hydrate LFS for the second command, which replays the illustrated cases and exercises malformed inputs.
 
 ```sh
-python3.12 experiments/ultrasound-sweep/cases/verify_cases.py
-python3.12 experiments/ultrasound-sweep/verify_assembly.py "$STUDY_OUTPUT"
-node experiments/ultrasound-sweep/tours/aaa/verify-tours.mjs http://127.0.0.1:8874/ "$AAA_CAPTURES"
-node experiments/ultrasound-sweep/tours/verify-case-geometry.mjs "$STUDY_DELIVERY"
-node experiments/ultrasound-sweep/cases/vascular/verify-surfaces.mjs "$STUDY_DELIVERY"
-node experiments/ultrasound-sweep/tours/verify-case-tours.mjs http://127.0.0.1:8874/ "$EXAM_CAPTURES"
-node experiments/ultrasound-sweep/cases/verify-browser.mjs http://127.0.0.1:8874/ "$REVIEW_CAPTURES"
+uv run python -m unittest discover -s tests -p test_worked_simulation.py
+uv run python experiments/ultrasound-sweep/cases/verify_cases.py
 ```
 
-Set `STUDY_DELIVERY` to the complete assembled study directory. The geometry check inspects scan axes, crop registration and sampled external probe contacts against the delivered meshes. The cardiac package supplies its own chest-contact check. Use the same Python environment and Playwright configuration as the sweep package. The replay check covers the case records and diagrams. The browser check opens every case from the assembled family index, decodes its illustrations and checks the study entry points and laptop layout. Its optional capture directory receives the catalogue, selected worked cases and plate contact sheets.
+The [frozen Workbench](../../../sites/workbench/README.md#build-and-serve) owns playback. Its original asset review frames and registered playback frames can differ for the same chapter. Use the saved route and frame together. For a restored snapshot, set `WORKED` to its absolute `portable/ultrasound-player/worked` directory. These checks read the archived meshes, viewer dependencies and scan poses without running the old UI.
 
-The AAA check exercises the composed tours, their standalone sweeps and finding links. The case tour browser check advances every sampled frame on the shared timeline. It follows saved evidence into the standalone sweeps and verifies that changing sections preserves orbit and overlay settings. The package records document geometry, calibration and known fidelity limits. [Acquired finding sources and original-media replay](acquired/README.md)
+```sh
+cases=experiments/ultrasound-sweep/cases
+node "$cases/verify-geometry.mjs" "$WORKED"
+node "$cases/vascular/verify-surfaces.mjs" "$WORKED"
+node "$cases/echo/verify-leaflets.mjs" "$WORKED"
+```
 
 ## Editable anatomy and B-mode assets
 

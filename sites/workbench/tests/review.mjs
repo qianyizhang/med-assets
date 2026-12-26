@@ -1,5 +1,6 @@
 // Check the exact use and its evidence through the normal Workbench routes.
 import assert from 'node:assert/strict';
+import {verifyCoverage} from './assets.mjs';
 
 const base = new URL(process.argv[2]);
 const url = new URL('development/assets.html', base);
@@ -15,6 +16,7 @@ try {
   assert.match(new URL(page.url()).pathname, /\/development\/assets\.html$/);
   const manifest = await (await page.request.get(new URL('asset-inventory.json', page.url()).href)).json();
   await page.locator('#build-identity').filter({hasText:manifest.preview.manifestSha256.slice(0, 12)}).waitFor();
+  await verifyCoverage(page, manifest);
   const {reviewSnapshot: snapshot} = manifest;
   const batch = 'asset-reviews/pregnancy-torsos-wave-5a/reviews.json';
   const groups = snapshot.batches[batch].torso;
