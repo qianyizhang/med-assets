@@ -126,6 +126,37 @@ class VerificationTests(unittest.TestCase):
                                b'import test from "node:test"; test("retired", () => {});\n',
                                lambda: verify.run_gallery_suites(self.root))
 
+    def test_new_runtime_suite_can_block_offline_verification(self):
+        self.offline_checkout()
+        path = self.root / 'packages/ultrasound-runtime/new.test.mjs'
+        path.parent.mkdir(parents=True)
+        path.write_text('throw Error("runtime regression")\n')
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors), self.assertRaises(subprocess.CalledProcessError):
+            verify.run_gallery_suites(self.root)
+        self.assertIn('runtime regression', errors.getvalue())
+        path.write_text('import test from "node:test"; test("new", () => {});\n')
+        self.assertEqual(verify.run_gallery_suites(self.root), 2)
+
+    def test_compact_python_suite_replays_failures_and_verbose_shows_success(self):
+        path = self.fixture_suite('class Required(unittest.TestCase):\n'
+                                  ' def test_report(self): print("receipt")\n')
+        for verbose in (False, True):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                self.assertEqual(verify.run_suite(path, verbose=verbose), 1)
+            self.assertEqual('receipt' in output.getvalue(), verbose)
+            self.assertEqual('Ran 1 test' in output.getvalue(), verbose)
+        for action, detail in [('self.fail("broken")', 'broken'),
+                               ('self.skipTest("no fixture")', 'no fixture')]:
+            path = self.fixture_suite('class Required(unittest.TestCase):\n'
+                                      f' def test_failure(self): print("evidence"); {action}\n')
+            errors = io.StringIO()
+            with contextlib.redirect_stderr(errors), self.assertRaises(ValueError):
+                verify.run_suite(path)
+            for expected in ['test_failure', 'evidence', detail]:
+                self.assertIn(expected, errors.getvalue())
+
     def test_pointer_requires_complete_canonical_fields(self):
         self.assertEqual(verify.parse_pointer(self.pointer), (self.digest, len(self.data)))
         for bad in (self.pointer.replace(b'sha256:', b'sha1:'), self.pointer + b'extra\n',

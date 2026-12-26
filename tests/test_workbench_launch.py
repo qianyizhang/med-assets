@@ -1,5 +1,6 @@
 """Verify that Scanner cannot silently switch away from the Guides selection."""
 
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -11,10 +12,31 @@ with patch.object(sys, "path", [str(ROOT), *sys.path]):
 
 
 class ScannerTest(unittest.TestCase):
+    def test_quiet_player_keeps_rejections_and_server_errors(self):
+        handler = object.__new__(regional_player.PlayerHandler)
+        handler.requestline = "GET /api/session HTTP/1.1"
+        with patch.object(handler, "log_message") as log, patch.dict(os.environ):
+            os.environ.pop("WORKBENCH_LOG_REQUESTS", None)
+            handler.log_request(200)
+            log.assert_called_once()
+            log.reset_mock()
+            os.environ["WORKBENCH_LOG_REQUESTS"] = "errors"
+            handler.log_request(200)
+            log.assert_not_called()
+            for code in (403, 404, 409, 500):
+                handler.log_request(code)
+                log.assert_called_once()
+                log.reset_mock()
+            os.environ["WORKBENCH_LOG_REQUESTS"] = "all"
+            handler.log_request(200)
+            log.assert_called_once()
+
     def test_wrong_default_study_rejected(self):
-        with patch.object(regional_player, "RegionalBundle", return_value=Mock(digest="other")):
-            with self.assertRaisesRegex(ValueError, "registered"):
-                launch.prepare(ROOT)
+        with (
+            patch.object(regional_player, "RegionalBundle", return_value=Mock(digest="other")),
+            self.assertRaisesRegex(ValueError, "registered"),
+        ):
+            launch.prepare(ROOT)
 
     def test_launch_uses_only_selected_study_and_viewer(self):
         volume = Mock(presets={launch.CHAMBER: {}})
@@ -48,6 +70,11 @@ class ScannerTest(unittest.TestCase):
         ):
             launch.main()
             prepare.assert_called_once_with(ROOT, None, launch.APP_DIST)
-            with patch.object(sys, "argv", ["launch", "--port", "65536"]), self.assertRaises(SystemExit):
+            with (
+                patch.object(sys, "argv", ["launch", "--port", "65536"]),
+                patch("sys.stderr") as errors,
+                self.assertRaises(SystemExit),
+            ):
                 launch.main()
+            self.assertIn("Port must be between 0 and 65535", str(errors.write.call_args_list))
             serve.assert_not_called()

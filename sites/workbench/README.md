@@ -14,6 +14,12 @@ sites/workbench/workbench guides
 
 Open [Guides](http://127.0.0.1:8866/) or [Scanner](http://127.0.0.1:8866/scanner/). Both screens share one read-only server and compiled bundle. Control–C stops a foreground server. Use [launch.command](launch.command) for a separate Scanner session on a free port.
 
+### Check or refresh a running preview
+
+After building, run `sites/workbench/workbench guides --check-live` (add `--port PORT` for another listener). This validates the local inputs and compares both served pages, compiled assets and session against the verified build mounted with those inputs. The server keeps the frontend in memory. A browser reload alone cannot pick up a rebuild. Use `--check` for an offline preflight.
+
+If the check reports a mismatch, confirm the intended checkout and study before interrupting a preview. Restart a foreground server with Control–C and `sites/workbench/workbench guides`. For the installed macOS job, confirm its command points to this checkout, then explicitly refresh it with `launchctl kickstart -k "gui/$(id -u)/local.med-assets.guides-8866"`. Once it is listening, repeat `--check-live` and reload the browser. Neither check restarts a service.
+
 ## Prepare a guided study
 
 Both screens use `$WORKBENCH_DATA/v1`, defaulting to `.local/ultrasound/v1`. Pass `--data` for the exact folder containing [the four input directories](guides/README.md#build-and-serve). Only authorized local users can supply clinical media. Keep private packages and their checksums outside Git. Use a fresh output path for each command.
@@ -43,6 +49,10 @@ With Chrome and Playwright configured via `MODEL_SURVEY_BROWSER` and `MODEL_SURV
 node sites/workbench/tests/prepared.mjs .local/ultrasound/replay/cardiac
 node sites/workbench/tests/fidelity.mjs http://127.0.0.1:8866/scanner/ "$FRESH_OUTPUT"
 ```
+
+Automated checks that launch Guides or Scanner omit HTTP 200 access lines.
+Set `WORKBENCH_LOG_REQUESTS=all` to trace every request. Errors and rejected
+requests stay visible in both modes. Manually launched servers log all requests by default.
 
 The first check compares registered sweeps on both screens and verifies isolation of the trial session. The second runs frequency comparisons and GPU timing in the test page. For current scan comparisons, use the [local Protocol View benchmark](../../docs/ultrasound/protocol-benchmark.md) with the trial study. For historical qualification reports and preparation commands, use [the prior checkout](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/sites/workbench/README.md#read-only-qualification).
 

@@ -85,6 +85,10 @@ Follow [local checkout](../README.md#local-checkout) for Python 3.12, uv, Git LF
 Node 24, npm, `cc` and the isolated raster environment. Run from the repository
 root with assertions enabled. Use `uv run` for project Python commands.
 
+The verifier summarizes passing checks, keeps command stderr visible and
+shows captured output for failures. Add `--verbose` for individual Python
+tests and full command output. Use `pytest -v` for per-test AssetKit results.
+
 | When | Gate | Acceptance |
 | --- | --- | --- |
 | Every change | `uv run python tools/verify.py offline` | [Verifier](../tools/verify.py) runs regressions, lint, types, builds, teaching, recipe, ultrasound, LFS and staging metadata checks. Supports shallow pointer checkouts. |
@@ -200,6 +204,18 @@ for ignored `.artifacts/<outcome>/` workspaces, reuse, ownership and retirement.
 Use fresh outputs for each check. Record why any isolated checkout is needed and
 when to retire it. Reuse a verified Gallery seal only for identical selections
 and inputs unless an independent rebuild is the check. Record the manifest identity.
+
+Run `uv run python tools/cleanup_local.py --top 15` for a read-only review of
+`.artifacts/` and Gallery's `.local/`. Use `--json` for every entry and the
+references found. The audit checks literal paths in tracked Markdown, JSON,
+TOML and YAML, the private ultrasound installation and recovery READMEs, and
+symlinks between scanned entries. It holds those targets, reserved directories,
+top-level symlinks and Git checkouts for review. Check other readers separately.
+
+Age follows the newest file, directory or link. Logical totals count each inode
+once within each reported set. Reclaimable estimates include file blocks only
+when every hard link is in the same review set (aged scratch or unprotected
+Gallery builds). Shared blocks and open files can reduce actual savings.
 
 Check readers, running previews and symlink targets at closeout. Remove stale
 test pointers with obsolete builds. Delete reproducible scratch without
