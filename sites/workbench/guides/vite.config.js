@@ -4,6 +4,20 @@ import {join} from 'node:path';
 import {readdirSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
+import {messages} from './messages.js';
+import {dragKeys, zoomKey} from './shortcuts.js';
+
+// Inline both languages so the guide is readable while the entry module downloads.
+function openingKeys(rows) {
+  const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+  function localized(id, tag) {
+    const {en, zh} = messages[id];
+    return `<${tag} data-zh="${escape(zh)}">${escape(en)}</${tag}>`;
+  }
+  return rows.map(([key, label]) =>
+    (messages[key] ? localized(key, 'kbd') : `<kbd>${key}</kbd>`) + localized(label, 'span')
+  ).join('');
+}
 
 // Match the baker's ordered module digest, including relative dependencies.
 const engine = fileURLToPath(new URL('../../../packages/ultrasound-runtime/volumetric/', import.meta.url));
@@ -28,6 +42,13 @@ export default defineConfig(({mode}) => ({
     'import.meta.env.VITE_VOLUMETRIC_RENDERER': JSON.stringify(renderer),
   },
   plugins: [{
+    name: 'opening-shortcuts',
+    transformIndexHtml(html) {
+      return html
+        .replace('<!-- camera-keys -->', openingKeys([dragKeys.orbit, dragKeys.pan, zoomKey]))
+        .replace('<!-- probe-keys -->', openingKeys([dragKeys.move, dragKeys.tilt, dragKeys.roll]));
+    },
+  }, {
     name: 'learner-limitations',
     enforce: 'pre',
     load(id) {

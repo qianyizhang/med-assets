@@ -717,7 +717,8 @@ body.practicing #lower {
   visibility: hidden;
   overflow: hidden;
 }
-.welcome {
+.welcome,
+.openingKeys {
   display: none;
 }
 .opening #loading {
@@ -726,16 +727,17 @@ body.practicing #lower {
   background: radial-gradient(ellipse at 50% 41%, #211e2c, #10121c 51%, #0a0b10);
   padding: 24px;
   overflow: auto;
+  align-content: safe center;
   text-align: center;
 }
 .opening .welcome {
   display: block;
-  margin-bottom: 22px;
+  margin-bottom: 10px;
 }
 .welcome svg {
-  width: 122px;
+  width: clamp(68px, 13vh, 122px);
   height: auto;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 .welcome h1 {
   color: var(--ink);
@@ -746,6 +748,52 @@ body.practicing #lower {
   margin-top: 12px;
   font-size: 16px;
   color: var(--sub);
+}
+.opening #loading:has(#retry[hidden]) .openingKeys {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 22px clamp(20px, 5vw, 64px);
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.openingKeys > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-items: start;
+  gap: 8px 12px;
+  text-align: left;
+}
+.openingKeys strong,
+.openingKeys p {
+  grid-column: 1 / -1;
+}
+.openingKeys strong {
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.openingKeys kbd {
+  color: var(--ink);
+  justify-self: center;
+}
+.openingKeys p {
+  color: var(--sub);
+}
+@media (max-height: 480px) {
+  .opening #loading {
+    padding-block: 12px;
+    gap: 6px;
+  }
+  .welcome svg {
+    display: none;
+  }
+  .opening #loading:has(#retry[hidden]) .openingKeys {
+    margin-top: 4px;
+    padding-top: 10px;
+    row-gap: 12px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .opening #loading:has(#retry[hidden]) .welcome g path {

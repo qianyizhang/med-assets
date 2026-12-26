@@ -114,6 +114,10 @@ arm abduction, or supine flattening.
 | Guide step | A named stop with a cue and a target, such as a protocol view. The same step supports demonstration (**Watch**), a probe orientation exercise with a simulated target (**Match angle**) and free scanning (**Explore**). Moving independently retains the selected stop for return. |
 | Protocol View | A reusable acquisition target with its required landmarks. Different cases and probe poses can illustrate the same target. A saved preset records one specific acquisition. |
 | Probe pose | Position and orientation of the transducer relative to the patient, including its contact point and indicator direction. Orbiting the viewing camera preserves the probe pose. |
+| Probe grip | The point on the probe housing grabbed for a slide. **Grip slip** is its on-screen separation from the cursor. |
+| Contact point | The skin location that anchors the probe pose. A slide moves this point along the skin. |
+| Aperture support | The fraction of the probe's imaging line in contact with the skin. Full support along this line can coexist with gaps elsewhere on the probe face. |
+| Slide orientation | **Follow skin** turns the probe with the local surface. **Fixed in space** preserves its orientation relative to the patient. |
 | Scan plane | The two-dimensional slice through the anatomy defined by the beam direction and the lateral axis of the probe. |
 | Imaging field | The part of the scan plane sampled by the probe. In the thyroid tour a linear array samples parallel lines across a rectangle of specified width and depth. |
 | Imaging sector | A fan-shaped imaging field produced by a curved or phased array. Its opening angle and depth determine how much of the slice appears in the image. |

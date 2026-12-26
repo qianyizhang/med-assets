@@ -1,6 +1,7 @@
 import issues from './known-issues.json'
 import { icon } from './icons.js'
 import { createStage } from './stage.js'
+import { dragKeys, zoomKey } from './shortcuts.js'
 import { regions, target, bindGuides, referenceId } from './guides.js'
 import { guideZh, stepZh, issueZh } from './lessons-zh.js'
 import { tissueZh } from './anatomy-zh.js'
@@ -112,6 +113,7 @@ function failureDetail(message) {
 function failure(error) {
   pause()
   stopCycle()
+  stage?.cancel()
   console.error(error)
   loading(t('openFailure', { detail: failureDetail(error.message) }))
   $('retry').hidden = false
@@ -402,6 +404,7 @@ async function load(key, preset) {
       steer,
       pause,
       notice,
+      presetId: () => frame.step.id,
       scope: () => frame.step.scope,
       base: () => manual || frame.pose,
       angles: () => ({ ...angles }),
@@ -508,7 +511,8 @@ async function select(key, id, n, how, autoplay = false) {
   clearTimeout(timer)
   closeSheets()
   stopCycle()
-  stage?.cancel()
+  // Camera drags can span playback frames. Explicit navigation still ends them.
+  if (!autoplay) stage?.cancel()
   notice('')
   playing = autoplay
   const g = regions[key].guides[id],
@@ -608,27 +612,32 @@ function move(pose) {
   draw()
 }
 function steer(tool, base, x, y) {
-  if (mode !== 'practice') detach()
+  const next = { ...base }
   if (tool === 'roll')
-    angles.rotate = ((((base.rotate + Math.round(x * 0.46) + 180) % 360) + 360) % 360) - 180
+    next.rotate = ((((base.rotate + Math.round(x * 0.46) + 180) % 360) + 360) % 360) - 180
   else {
-    angles.tilt = clamp(base.tilt + Math.round(y * 0.13), -55, 55)
-    angles.rock = clamp(base.rock + Math.round(x * 0.13), -55, 55)
+    next.tilt = clamp(base.tilt + Math.round(y * 0.13), -55, 55)
+    next.rock = clamp(base.rock + Math.round(x * 0.13), -55, 55)
   }
+  if (next.rotate === angles.rotate && next.tilt === angles.tilt && next.rock === angles.rock) return
+  if (mode !== 'practice') detach()
+  angles = next
   draw()
 }
 function practice(pose) {
   if (mode !== 'practice') return
   const angle = (axis) => (Math.acos(clamp(dot(pose[axis], frame.pose[axis]), -1, 1)) * 180) / Math.PI
   const d = Math.max(angle('beam'), angle('width'))
-  const [key, direction, action] = angles.tilt
-    ? ['T', angles.tilt > 0 ? 'up' : 'down', 'verbTilt']
-    : angles.rock
-      ? ['T', angles.rock > 0 ? 'leftward' : 'rightward', 'verbRock']
-      : ['R', angles.rotate > 0 ? 'leftward' : 'rightward', 'verbRotate']
+  // Grade the physical axes together, but suggest only the largest remaining
+  // control adjustment. A compound error is not a distance to drag on one axis.
+  const [delta, key, direction, action] = [
+    [angles.tilt, 'T', angles.tilt > 0 ? 'up' : 'down', 'verbTilt'],
+    [angles.rock, 'T', angles.rock > 0 ? 'leftward' : 'rightward', 'verbRock'],
+    [angles.rotate, 'R', angles.rotate > 0 ? 'leftward' : 'rightward', 'verbRotate'],
+  ].sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]))[0]
   $('practiceHint').textContent = d <= 2.000001
     ? t('matched')
-    : t('practiceHint', { key, direction: t(direction), action: t(action), degrees: Math.round(d) })
+    : t('practiceHint', { key, direction: t(direction), action: t(action), degrees: Math.abs(delta) })
 }
 function inspectSlice() {
   const {
@@ -843,8 +852,8 @@ function dialog(kind) {
     const list = document.createElement('div')
     list.className = 'keyHelp'
     for (const [key, action] of [
-      [null, 'keyTitle'], ['C', 'orbit'], ['P', 'pan'], ['M', 'move'], ['T', 'tiltRock'], ['R', 'roll'],
-      [null, 'more'], ['F', 'direction'], [t('inset'), 'swap'], [t('scroll'), 'zoom'],
+      [null, 'keyTitle'], ...Object.values(dragKeys),
+      [null, 'more'], ['F', 'direction'], [t('inset'), 'swap'], [t(zoomKey[0]), zoomKey[1]],
       [t('arrows'), 'nudge'], ['Esc', 'close'],
     ]) {
       const item = document.createElement(key ? 'kbd' : 'strong')

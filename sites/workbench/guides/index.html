@@ -204,7 +204,7 @@
               </select></label
             >
             <small id="orientationHint"></small>
-            <div><strong data-i18n="angle">Probe angle</strong><button id="neutral" data-i18n="reset">Reset</button></div>
+            <div><strong data-i18n="angle">Manual adjustments</strong><button id="neutral" data-i18n="reset">Reset</button></div>
             <label
               ><span data-i18n="tilt">Tilt</span><output for="tilt"></output><input id="tilt" type="range" min="-55" max="55" value="0"
             /></label>
@@ -277,7 +277,18 @@
             <progress id="scanBytes" aria-labelledby="loadText"></progress>
             <div><span id="scanAmount"></span><strong id="scanPercent"></strong></div>
           </div>
-          <noscript><style>#loadText { display: none }</style>Enable JavaScript to open the guides. 请启用 JavaScript 以打开引导。</noscript>
+          <div class="openingKeys">
+            <div>
+              <strong data-zh="视角">Camera</strong>
+              <!-- camera-keys -->
+            </div>
+            <div>
+              <strong data-zh="探头">Probe</strong>
+              <!-- probe-keys -->
+            </div>
+            <p><span data-zh="载入后按">Once loaded, press</span> <kbd>?</kbd> <span data-zh="查看全部快捷键。">for all shortcuts.</span></p>
+          </div>
+          <noscript><style>#loadText, .openingKeys { display: none !important }</style>Enable JavaScript to open the guides. 请启用 JavaScript 以打开引导。</noscript>
           <button id="retry" data-zh="重试" hidden>Retry</button>
           <script>
             if (document.documentElement.lang === 'zh-Hans') {
