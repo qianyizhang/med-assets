@@ -10,6 +10,7 @@ from sites.workbench.regional_player import (
     SELECTION,
     VIEWER,
     Player,
+    check_live,
     image_type,
     player_assets,
     selected_study,
@@ -134,8 +135,14 @@ def main() -> None:
     for name in names:
         parser.add_argument("--" + name, type=Path, help=f"Override the {name} directory")
     parser.add_argument("--port", type=int, default=8866)
-    parser.add_argument("--check", action="store_true", help="Verify inputs without serving")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify inputs without serving")
+    mode.add_argument(
+        "--check-live", action="store_true", help="Verify inputs and compare the running preview"
+    )
     args = parser.parse_args()
+    if not 0 <= args.port <= 65535 or (args.check_live and args.port == 0):
+        parser.error("Use port 1–65535, or 0 to serve on a free port")
     folders = []
     for name in names:
         folder = getattr(args, name)
@@ -152,6 +159,10 @@ def main() -> None:
         parser.error("Missing guide build. Run npm run workbench:build or specify --build.")
     try:
         app = mount(args.build.resolve(), *folders)
+        if args.check_live:
+            check_live(app, args.port)
+            print(f"Verified live Guides and Scanner on port {args.port}")
+            return
     except (ValueError, OSError, KeyError, RuntimeError) as error:
         parser.error(str(error))
     if args.check:

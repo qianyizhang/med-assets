@@ -399,7 +399,7 @@ Do not touch Object Library during Gallery retirement.
 2. **Dry-run and approval.** For each candidate key, report its SHA-256 and byte size, every
    alias or consumer still referencing it, and where a verified recovery copy lives. Check
    Ultrasound Anatomy, Body Systems, restore manifests, release packs and
-   `uv run python tools/verify.py retained`. Skip anything still in use, shared with a
+   `uv run python tools/verify.py retained PATH` for each corresponding [repository path](../docs/WORKFLOW.md#retention). Skip anything still in use, shared with a
    retained asset or pack, or lacking a verified recovery copy. Obtain explicit user approval
    on the exact remaining keys before permanent deletion.
 3. **Unlist, verify, then exact-key delete.** After approval, remove obsolete Gallery

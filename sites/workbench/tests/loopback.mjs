@@ -7,7 +7,10 @@ import {createInterface} from 'node:readline';
 
 const site = resolve(import.meta.dirname, '..');
 export async function serve(command, args, check) {
-  const proc = spawn(join(site, command), args, {stdio: ['ignore', 'pipe', 'inherit']});
+  const proc = spawn(join(site, command), args, {
+    stdio: ['ignore', 'pipe', 'inherit'],
+    env: {WORKBENCH_LOG_REQUESTS: 'errors', ...process.env},
+  });
   const lines = createInterface({input: proc.stdout});
   try {
     const [line] = await Promise.race([

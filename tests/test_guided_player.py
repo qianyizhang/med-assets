@@ -10,10 +10,63 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
+    from sites.workbench import regional_player
     from sites.workbench.guides import __main__ as guides
 
 
 class GuideLaunchTest(unittest.TestCase):
+    def test_live_check_rejects_stale_pages_assets_and_session_without_serving(self):
+        assets = {
+            "index.html": b"guide",
+            "scanner/index.html": b"scanner",
+            "assets/app.js": b"current",
+            "api/session": b'{"volumetric":"checked"}',
+            "refs/private.jpg": b"excluded",
+        }
+        live = {
+            "/": b"guide",
+            "/scanner/": b"scanner",
+            "/assets/app.js": b"current",
+            "/api/session": assets["api/session"],
+        }
+        with (
+            TemporaryDirectory() as folder,
+            patch.object(guides, "mount", return_value=guides.Player(assets, None)),
+            patch.object(guides, "serve") as serve,
+            patch.object(regional_player, "HTTPConnection") as connection,
+            patch.object(
+                sys,
+                "argv",
+                ["guides", "--data", folder, "--build", folder, "--check-live", "--port", "8123"],
+            ),
+            patch("builtins.print"),
+        ):
+            for name in ("inputs", "study", "filling", "media"):
+                (Path(folder) / name).mkdir()
+            (Path(folder) / "index.html").touch()
+            client = connection.return_value
+            response = client.getresponse.return_value
+            response.status = 200
+            response.read.side_effect = lambda size: live[client.request.call_args.args[1]][:size]
+            guides.main()
+            connection.assert_called_with("127.0.0.1", 8123, timeout=5)
+            for route in live:
+                with (
+                    self.subTest(route=route),
+                    patch.dict(live, {route: live[route] + b"!"}),
+                    self.assertRaisesRegex(SystemExit, "2"),
+                    patch("sys.stderr") as error,
+                ):
+                    guides.main()
+                self.assertIn("Live Workbench mismatch", str(error.write.call_args_list))
+            response.status = 302
+            with self.assertRaisesRegex(ValueError, "HTTP 302"):
+                guides.check_live(guides.Player(assets, None), 8123)
+            client.request.side_effect = ConnectionRefusedError()
+            with self.assertRaisesRegex(ValueError, "Cannot check Workbench"):
+                guides.check_live(guides.Player(assets, None), 8123)
+            serve.assert_not_called()
+
     def test_check_resolves_prepared_directories_without_serving(self):
         with TemporaryDirectory() as folder:
             root = Path(folder).resolve()

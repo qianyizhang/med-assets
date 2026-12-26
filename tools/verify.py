@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Local verification with explicit metadata, payload and dental boundaries. No network."""
 import argparse
+from contextlib import redirect_stdout
+from functools import partial
 import importlib.util
 import io
 import json
@@ -19,9 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GALLERY_NODE_TESTS = (
     'sites/anatomy-gallery/app/tests/*.test.mjs',
     'sites/anatomy-gallery/tools/pack_gallery.test.mjs',
-    'packages/ultrasound-runtime/mesh-slicer.test.mjs',
-    'packages/ultrasound-runtime/volumetric.test.mjs',
-    'packages/ultrasound-runtime/fidelity-codec.test.mjs',
+    'packages/ultrasound-runtime/*.test.mjs',
 )
 PAYLOAD_CHECKS = (
     ('tools/restore_textures.py', 'workshop', '--check'),
@@ -102,7 +102,7 @@ def index_pointers(root, entries=None):
     return pointers
 
 
-def run_suite(path, stream=None):
+def run_suite(path, stream=None, *, verbose=False):
     require(path.is_file(), 'Required suite missing: ' + str(path))
     original_path = sys.path[:]
     module_name = path.stem
@@ -118,10 +118,18 @@ def run_suite(path, stream=None):
         suite = unittest.defaultTestLoader.loadTestsFromModule(module)
         discovered = suite.countTestCases()
         require(discovered > 0, 'Required suite empty: ' + str(path))
-        result = unittest.TextTestRunner(stream=stream or sys.stderr, verbosity=1).run(suite)
-        require(result.wasSuccessful() and not result.skipped and not result.expectedFailures,
-                'Required suite failed, skipped or expected-failed: ' + str(path))
-        require(result.testsRun == discovered, 'Required suite execution incomplete: ' + str(path))
+        details = io.StringIO()
+        runner = unittest.TextTestRunner(stream=stream or (sys.stderr if verbose else details),
+                                         verbosity=2)
+        try:
+            with redirect_stdout(sys.stdout if verbose else details):
+                result = runner.run(suite)
+            require(result.wasSuccessful() and not result.skipped and not result.expectedFailures,
+                    'Required suite failed, skipped or expected-failed: ' + str(path))
+            require(result.testsRun == discovered, 'Required suite execution incomplete: ' + str(path))
+        except Exception:
+            print(details.getvalue(), file=stream or sys.stderr, end='')
+            raise
         return result.testsRun
     finally:
         sys.path[:] = original_path
@@ -163,76 +171,88 @@ def validate_lfs_policy(root, pointers):
     return len(exempt_zips), len(exempt_large)
 
 
-def run_gallery_suites(root):
+def run_check(root, *command, verbose=False):
+    """Keep stderr live. Replay captured stdout only when the command fails."""
+    try:
+        subprocess.run(list(command), cwd=root, check=True, stdout=None if verbose else subprocess.PIPE)
+    except subprocess.CalledProcessError as error:
+        if error.stdout:
+            print(error.stdout.decode(errors='replace'), file=sys.stderr, end='')
+        raise
+
+
+def run_gallery_suites(root, *, verbose=False):
     suites = selected_files(root, *GALLERY_NODE_TESTS)
     require(suites, 'No portable Gallery Node test suites found; full checkout required')
-    subprocess.run(['node', '--test', *(str(path.relative_to(root)) for path in suites)], cwd=root, check=True)
+    run_check(root, 'node', '--test', *(str(path.relative_to(root)) for path in suites), verbose=verbose)
     return len(suites)
 
 
-def check_recipe_dependencies(root):
-    subprocess.run([sys.executable, 'tools/verify_recipe_dependencies.py'], cwd=root, check=True)
+def check_recipe_dependencies(root, *, verbose=False):
+    run_check(root, sys.executable, 'tools/verify_recipe_dependencies.py', verbose=verbose)
 
 
-def check_teaching(root):
-    subprocess.run([sys.executable, '-m', 'assetkit', 'review', 'check'], cwd=root, check=True)
+def check_teaching(root, *, verbose=False):
+    run_check(root, sys.executable, '-m', 'assetkit', 'review', 'check', verbose=verbose)
 
 
-def check_backup_stage(root, *, blobs):
+def check_backup_stage(root, *, blobs, verbose=False):
     mode = '--blobs' if blobs else '--metadata-only'
-    subprocess.run([sys.executable, 'transport/tools/stage_backup.py', 'verify', mode], cwd=root, check=True)
+    run_check(root, sys.executable, 'transport/tools/stage_backup.py', 'verify', mode, verbose=verbose)
 
 
-def check_workbench(root):
-    subprocess.run(['node', '--test', 'packages/review-deck/build.test.mjs'], cwd=root, check=True)
+def check_workbench(root, *, verbose=False):
+    run = partial(run_check, root, verbose=verbose)
+    run('node', '--test', 'packages/review-deck/build.test.mjs')
     with (root / 'pyproject.toml').open('rb') as config:
         sources = tomllib.load(config)['tool']['ty']['src']['include']
-    subprocess.run(['ruff', 'check', *sources], cwd=root, check=True)
-    subprocess.run(['ruff', 'format', '--check', '--force-exclude', *sources], cwd=root, check=True)
-    subprocess.run(['ty', 'check'], cwd=root, check=True)
-    subprocess.run([sys.executable, 'tools/generate_workbench_contracts.py', '--check'], cwd=root, check=True)
-    subprocess.run(['npm', '--offline', 'test', '--workspace', '@med-assets/contracts'], cwd=root, check=True)
-    subprocess.run(['node', '--test', 'sites/workbench/tests/guides.test.mjs',
-                    'sites/workbench/tests/regional-scan.test.mjs'], cwd=root, check=True)
+    run('ruff', 'check', *sources)
+    run('ruff', 'format', '--check', '--force-exclude', *sources)
+    run('ty', 'check')
+    run(sys.executable, 'tools/generate_workbench_contracts.py', '--check')
+    run('npm', '--offline', 'test', '--workspace', '@med-assets/contracts')
+    run('node', '--test', 'sites/workbench/tests/guides.test.mjs',
+        'sites/workbench/tests/regional-scan.test.mjs')
     for script in ('workbench:check', 'workbench:build'):
-        subprocess.run(['npm', '--offline', 'run', script], cwd=root, check=True)
+        run('npm', '--offline', 'run', script)
     raster = 'experiments/ultrasound-sweep/volumetric/test_raster.py'
-    subprocess.run(['uv', 'run', '--offline', '--script', raster], cwd=root, check=True)
+    run('uv', 'run', '--offline', '--script', raster)
 
 
-def offline(root):
+def offline(root, *, verbose=False):
     suites = selected_files(root, 'tests/test_*.py')
     require(suites, 'No offline test suites found; full checkout required')
     entries = index_entries(root)
     pointers = index_pointers(root, entries)
     validate_lfs_policy(root, pointers)
     validate_repo_hygiene(root, git, entries, pointers)
-    check_backup_stage(root, blobs=False)
+    check_backup_stage(root, blobs=False, verbose=verbose)
     check_asset_recoveries(root)
-    subprocess.run([sys.executable, 'tools/format_governance.py'], cwd=root, check=True)
-    subprocess.run([sys.executable, '-m', 'assetkit.ultrasound.gallery'], cwd=root, check=True)
-    count = sum(run_suite(path) for path in suites)
-    check_workbench(root)
-    gallery_suites = run_gallery_suites(root)
-    check_teaching(root)
-    check_recipe_dependencies(root)
-    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; review deck, Workbench type check and build, regional scan, guide catalog and shared build, native raster tests; accepted teaching, '
-          f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; regional selection and Library geometry and reviewed uses; '
-          f'backup-stage ledger; {len(pointers)} LFS pointer identities and indexed repository hygiene.',
-          flush=True)
+    run_check(root, sys.executable, 'tools/format_governance.py', verbose=verbose)
+    run_check(root, sys.executable, '-m', 'assetkit.ultrasound.gallery', verbose=verbose)
+    print(f'PASS  {len(pointers)} LFS pointer identities, hygiene, recovery, ledgers and ultrasound Library', flush=True)
+    count = sum(run_suite(path, verbose=verbose) for path in suites)
+    print(f'PASS  {count} Python tests', flush=True)
+    check_workbench(root, verbose=verbose)
+    print('PASS  Review deck, lint, types, contracts, Workbench tests and build, native raster', flush=True)
+    gallery_suites = run_gallery_suites(root, verbose=verbose)
+    print(f'PASS  {gallery_suites} Gallery and runtime Node suites', flush=True)
+    check_teaching(root, verbose=verbose)
+    check_recipe_dependencies(root, verbose=verbose)
+    print('PASS offline: accepted teaching, register, scorecard and recipe graph verified.', flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '
           'Dental, replay, visual/anatomy/runtime and remote transport have separate checks.', flush=True)
     return pointers
 
 
-def payload_integrity(root, pointers):
-    check_backup_stage(root, blobs=True)
+def payload_integrity(root, pointers, *, verbose=False):
+    check_backup_stage(root, blobs=True, verbose=verbose)
     total = 0
     for name, (digest, size) in pointers.items():
         verify_payload(repo_file(root, name), {'path': name, 'sha256': digest, 'bytes': size})
         total += size
     for command in PAYLOAD_CHECKS:
-        subprocess.run([sys.executable, *command], cwd=root, check=True)
+        run_check(root, sys.executable, *command, verbose=verbose)
     print(f'PASS payload-integrity: staged blobs, {len(pointers)} local LFS files / {total} bytes and Workshop/Cardiac texture checks. '
           'No dental suite, reconstruction, visual/anatomy/runtime or remote-availability claim.', flush=True)
 
@@ -241,6 +261,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('offline', 'payload-integrity', 'dental', 'retained'))
     parser.add_argument('paths', nargs='*', help='Exact repository paths for retained')
+    parser.add_argument('-v', '--verbose', action='store_true', help='Show passing test and command output')
     args = parser.parse_args()
     if args.mode == 'retained':
         if not args.paths:
@@ -252,12 +273,12 @@ def main():
         parser.error('Path arguments are only available for retained')
     require(not sys.flags.optimize, 'Do not use Python -O: package checks require assertions')
     if args.mode == 'dental':
-        count = run_suite(ROOT / 'tests/dental/test_uff_tomo1b.py')
+        count = run_suite(ROOT / 'tests/dental/test_uff_tomo1b.py', verbose=args.verbose)
         print(f'PASS dental: {count} required tests including actual pinned GLB hash; no source replay or anatomy approval.')
     else:
-        pointers = offline(ROOT)
+        pointers = offline(ROOT, verbose=args.verbose)
         if args.mode == 'payload-integrity':
-            payload_integrity(ROOT, pointers)
+            payload_integrity(ROOT, pointers, verbose=args.verbose)
 
 
 if __name__ == '__main__':

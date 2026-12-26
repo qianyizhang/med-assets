@@ -2,13 +2,15 @@
 
 import json
 import mimetypes
+import os
 import webbrowser
 from dataclasses import dataclass
 from functools import partial
 from hashlib import sha256
+from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes
 from med_assets.contracts import validate
@@ -102,7 +104,36 @@ class Player:
         return mime or "application/octet-stream", raw
 
 
+def check_live(app: Player, port: int) -> None:
+    """Compare the verified frontend as mounted, including the active renderer marker."""
+    pages = {"index.html": "/", "scanner/index.html": "/scanner/"}
+    for name, expected in app.assets.items():
+        if name not in pages and name != "api/session" and not name.startswith("assets/"):
+            continue
+        route = pages.get(name, "/" + quote(name))
+        connection = HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            connection.request("GET", route)
+            response = connection.getresponse()
+            if response.status != 200 or response.read(len(expected) + 1) != expected:
+                raise ValueError(
+                    f"Live Workbench mismatch on port {port} at {route} (HTTP {response.status}). "
+                    "Check the build and study, restart the preview and rerun --check-live."
+                )
+        except (OSError, HTTPException) as error:
+            raise ValueError(
+                f"Cannot check Workbench on port {port} at {route}: {error}"
+            ) from error
+        finally:
+            connection.close()
+
+
 class PlayerHandler[T: Player](BaseHTTPRequestHandler):
+    def log_request(self, code: int | str = "-", size: int | str = "-") -> None:
+        if code == 200 and os.environ.get("WORKBENCH_LOG_REQUESTS") == "errors":
+            return
+        super().log_request(code, size)
+
     def __init__(self, *args, workbench: T, **kwargs):
         self.workbench = workbench
         super().__init__(*args, **kwargs)

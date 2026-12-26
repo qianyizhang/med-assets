@@ -1,9 +1,12 @@
 """Verify read-only local hygiene reporting in tools/cleanup_local.py."""
+
 import importlib.util
 import os
+import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,6 +24,86 @@ cleanup_local = load_tool("cleanup_local")
 
 
 class CleanupLocalTests(unittest.TestCase):
+    def test_linked_scratch_root_stops_the_audit(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".artifacts").symlink_to(root, target_is_directory=True)
+            with patch.object(cleanup_local, "ROOT", root), patch("sys.stderr") as error:
+                with self.assertRaises(SystemExit) as failure:
+                    cleanup_local.main(["--json"])
+                self.assertEqual(failure.exception.code, 2)
+                self.assertIn("linked root", str(error.write.call_args_list))
+
+    def test_recent_nested_bytes_override_old_directory_age(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            trial = root / ".artifacts/trial"
+            trial.mkdir(parents=True)
+            blob = trial / "blob"
+            blob.write_bytes(b"first")
+            now = blob.stat().st_mtime
+            os.utime(trial, (1, 1))
+            report = cleanup_local.collect_report(root, now=now)
+            self.assertEqual(report["artifacts"]["agedCount"], 0)
+            self.assertEqual(report["artifacts"]["entries"][0]["ageDays"], 0)
+
+    def test_inode_counting_across_entries_roots_and_external_links(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scratch = root / ".artifacts"
+            gallery = root / "sites/anatomy-gallery/.local"
+            gallery.mkdir(parents=True)
+            scratch.mkdir()
+            blob = scratch / "original"
+            blob.write_bytes(b"x" * 4096)
+            os.link(blob, scratch / "alias")
+            report = cleanup_local.collect_report(root, min_age_days=0)
+            self.assertEqual(report["artifacts"]["totalBytes"], 4096)
+            self.assertEqual(report["artifacts"]["agedBytes"], 4096)
+            self.assertEqual(
+                report["artifacts"]["estimatedReclaimableBytes"], blob.stat().st_blocks * 512
+            )
+            os.link(blob, gallery / "retained-copy")
+            os.link(blob, root / "outside")
+            report = cleanup_local.collect_report(root, min_age_days=0)
+            self.assertEqual(report["totalBytes"], 4096)
+            for key in ("artifacts", "galleryLocal"):
+                self.assertEqual(report[key]["estimatedReclaimableBytes"], 0)
+            self.assertEqual((root / "outside").read_bytes(), b"x" * 4096)
+
+    def test_known_references_and_symlink_targets_are_held(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            env = {
+                k: v
+                for k, v in os.environ.items()
+                if k not in ("GIT_INDEX_FILE", "GIT_DIR", "GIT_WORK_TREE")
+            }
+            with patch.dict(os.environ, env, clear=True):
+                subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+                scratch = root / ".artifacts"
+                (scratch / "review").mkdir(parents=True)
+                (scratch / "review-old").mkdir()
+                (scratch / "review-old/internal").symlink_to("other")
+                (scratch / "mounted").mkdir()
+                (scratch / "checkout").mkdir()
+                (scratch / "checkout/.git").touch()
+                (scratch / "rollback").mkdir()
+                receipt = root / ".local/ultrasound/recovery/README.md"
+                receipt.parent.mkdir(parents=True)
+                receipt.write_text("Preserve `.artifacts/rollback/backup.zip`")
+                (scratch / "current").symlink_to("mounted", target_is_directory=True)
+                (root / "README.md").write_text("[evidence](.artifacts/review/scan.png)\n")
+                subprocess.run(["git", "add", "README.md"], cwd=root, check=True)
+                report = cleanup_local.collect_report(root, min_age_days=0)
+            rows = {r["name"]: r for r in report["artifacts"]["entries"]}
+            self.assertEqual(rows["review"]["references"], ["README.md"])
+            self.assertFalse(rows["review-old"]["protected"])
+            for name in ("review", "current", "mounted", "checkout", "rollback"):
+                self.assertTrue(rows[name]["protected"])
+            self.assertEqual(report["artifacts"]["agedCount"], 1)
+            self.assertTrue((scratch / "current").is_symlink())
+
     def test_collect_report_classifies_age_and_protected_builds_without_deleting(self):
         with TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -29,6 +112,7 @@ class CleanupLocalTests(unittest.TestCase):
             old_art = repo / ".artifacts/old-trial"
             old_art.mkdir(parents=True)
             (old_art / "blob.bin").write_bytes(b"x" * 2048)
+            os.utime(old_art / "blob.bin", (now - 20 * 86400, now - 20 * 86400))
             os.utime(old_art, (now - 20 * 86400, now - 20 * 86400))
 
             new_art = repo / ".artifacts/recent-trial"
