@@ -11,11 +11,66 @@ import axes from '../../../packages/ultrasound-runtime/regional/regional-orienta
 import paths from '../../../packages/ultrasound-runtime/regional/probe-paths.json' with { type: 'json' }
 import issues from '../guides/known-issues.json' with { type: 'json' }
 import { bindGuides, regions, referenceId, target } from '../guides/guides.js'
+import { edgeTurn, tangentStep } from '../guides/probe-grip.js'
+import { samePose, sameScan, tracking } from './guide-motion-metrics.mjs'
 
 const catalog = Object.values(regions)
 const guides = catalog.flatMap((region) => region.guides)
 const stops = guides.flatMap((guide) => guide.steps)
 const ids = new Set(stops.map((step) => step.id))
+
+test('a linear grip can turn toward one lifted end only with a measured opposite support', () => {
+  const pose = { contact: [0, 0, 0], width: [1, 0, 0], beam: [0, 1, 0], fieldWidthMm: 40 }
+  function turn(left, right, compression = 0) {
+    return edgeTurn({
+      hit([x], beam) {
+        assert.equal(Math.abs(x), 20)
+        assert.deepEqual(beam, pose.beam)
+        const distance = x < 0 ? left : right
+        return distance == null ? null : { distance }
+      },
+    }, { ...pose, compression })
+  }
+  assert.equal(turn(2, -1), Math.atan2(2, 20))
+  assert.equal(turn(-1, 2), -Math.atan2(2, 20))
+  assert.equal(turn(0.3, -1), 0)
+  assert.ok(turn(0.3, -1, 9) > 0)
+  for (const pair of [[2, 1], [null, 2], [1, null], [null, null], [-1, -1]]) {
+    assert.equal(turn(...pair), 0)
+  }
+})
+
+test('a grip inverts observed screen motion and drops an invisible axis at the silhouette', () => {
+  const x = { x: 1, y: 0 }, y = { x: 0, y: 1 }, zero = { x: 0, y: 0 }
+  const [a, b] = tangentStep(y, { x: -0.5, y: 0 }, { x: 2, y: 3 })
+  assert.ok(Math.abs(a - 3) < 0.05 && Math.abs(b + 4) < 0.2)
+  assert.deepEqual(tangentStep(x, x, y), [0, 0])
+  assert.deepEqual(tangentStep(zero, zero, x), [0, 0])
+  const [u, v] = tangentStep(x, { x: 1, y: 1e-6 }, { x: 1, y: 3 })
+  assert.ok(Math.abs(u - 0.5) < 0.01 && Math.abs(v - 0.5) < 0.01)
+})
+
+test('repeatability allows rounding but rejects different positions, axes, limits and scans', () => {
+  const start = { contact: [1, 0, 0], beam: [0, 0, 1], width: [1, 0, 0], limit: false }
+  assert.ok(samePose(start, { ...start, contact: [1.000001, 0, 0] }))
+  for (const change of [
+    { contact: [1.051, 0, 0] }, { limit: true }, { width: [0, 1, 0] },
+    { beam: [Math.sin(0.005), 0, Math.cos(0.005)] }, { contact: [NaN, 0, 0] },
+  ]) assert.ok(!samePose(start, { ...start, ...change }))
+  assert.ok(sameScan({ max: 1, mean: 79 / 175000 }))
+  assert.ok(!sameScan({ max: 3, mean: 0.001 }))
+  assert.ok(!sameScan({ max: 1, mean: 0.03 }))
+})
+
+test('review cues catch transient jumps even if the final point is correct', () => {
+  const at = (x, turn = 0) => ({ p: [x, 0], beam: [Math.sin(turn), 0, Math.cos(turn)] })
+  const score = (middle, orbit = false) => tracking([at(0), middle, at(12)], [12, 0], 'p', { orbit, beam: true })
+  assert.deepEqual(score(at(6)).flags, [])
+  assert.deepEqual(score(at(-3)).flags, ['slip', 'reversal'])
+  assert.deepEqual(score(at(-3), true).flags, ['reversal'])
+  assert.deepEqual(score(at(6, Math.PI / 3)).flags, ['turn'])
+  assert.equal(score({ ...at(0), limit: true }).travel, 0)
+})
 
 test('Chinese lessons cover every guide, distinct station and published limitation', () => {
   const han = /\p{Script=Han}/u

@@ -29,26 +29,45 @@ Run `node --test sites/workbench/tests/guides.test.mjs` from the repository root
 
 ## Control the scene
 
-The highlighted tool says what a drag will do anywhere on the canvas.
-Click the tool menu or press a key once, release it and drag. The selection
-stays active across drags. If you change tools during a drag, the new tool
-takes effect on the next drag. Changing learning mode or region selects
-its default tool. Press **?** for help.
+Press a tool key once or choose it from the menu. The tool and the point
+you press determine the drag, even if you cross another object or leave
+the canvas. Tool and orientation changes apply to the next drag. Changing
+learning mode or region selects its default tool. Press **?** for help.
 
 | Press once | Effect |
 | --- | --- |
-| C | Orbit around the center marker in screen coordinates |
-| P | Pan the camera and move the orbit center |
-| M | Slide from the current skin contact |
+| C | Orbit at the depth of the part you grab. Drag the background to orbit around the scene center. |
+| P | Pan at the depth of the grabbed point or at the default camera scale on the background. |
+| M | Grab the probe to steer the housing, or drag elsewhere to slide from the current skin contact. |
 | T | Tilt vertically or rock horizontally |
 | R | Rotate the probe with a horizontal drag |
 
+With **Slide probe**, grab the housing to keep the picked point near the
+cursor. The [grip](probe-grip.js) preserves the starting level of
+[aperture support](../../../GLOSSARY.md#ultrasound-acquisition). At a steep
+angle or a scan limit it may lag or stop. Retrace a short drag to return
+along the same path. Zooming or resizing starts a new path at the same
+grip. Drag beside the probe to steer the skin contact directly.
+
+Press **F** to switch between **Follow skin** and **Fixed in space**.
+The first turns with the surface. When you grip a fully supported linear
+probe, it can also rock slightly to keep both ends in contact over a ridge.
+The second keeps both axes fixed relative to the patient, so a slide may
+stop sooner. Tilt, rock and rotate use the same axes wherever the drag begins.
+
 Right-drag or Alt-drag temporarily orbits. Shift-drag or middle-drag
-temporarily pans. Scroll to zoom. With the canvas focused, use the arrows for small steps.
+temporarily pans. Both camera tools stay active as playback advances.
+Scroll over the canvas to zoom. With the canvas focused, use the arrows for small steps.
 Click the inset to swap the body and anatomy views. Each keeps its own
 orbit, zoom and pan. Swapping leaves the probe, image and drag tool alone.
 The guide can change the saved probe pose. Its detail camera reframes
-when the guide moves to another fetal area.
+when the guide moves to another fetal area unless a drag is in progress.
+
+In **Carotid**, the body view starts farther around the side of the neck
+at the two Transverse stops and at Internal. This keeps more of a lateral
+slide visible as the neck curves. Orbit, pan or zoom to keep your own body
+view across stops. Reset the body camera to resume the stop-specific views.
+These views change only the camera.
 
 The overview and skin grid use the orientation stored in the region. The
 [scanner and guide camera](../../../packages/ultrasound-runtime/regional/regional-camera.ts) share the same
@@ -63,16 +82,17 @@ and fields remain in their native registered coordinates.
   The two registered fetal paths also have named intermediate landmarks.
   The pulmonary fork remains a separate saved plane. The frame counter
   refers to the current sweep. Opening a linked stop preserves its position.
-- **Match angle** introduces one angular offset. Use the drag hint to match
-  the simulated target within 2° on the beam and width axes. **Show target**
+- **Match angle** introduces one angular offset. The hint gives the direction
+  and amount for one adjustment at a time, starting with the largest.
+  Match the simulated target within 2° on the beam and width axes. **Show target**
   returns to the saved pose. This checks positioning only. Choose **Clinical** to compare an independent scan, **AI illustration** for
   a generated example where available, or **Anatomy** for the live tissue slice.
   The saved simulation stays under **Target** during angle practice.
 - **Explore** opens the body with the probe at its current pose. The detail
   view tracks the center of the live scan window. The grid marks the sampled
-  skin. Sliding stops at its boundary. Press **F** to toggle **Follow skin**
-  and **Fixed in space**. This changes how the next slide turns the probe.
-  Open the orientation control for exact angles. Reset clears manual angles.
+  skin. Sliding stops at its boundary.
+  The angle readout and sliders show manual adjustments. **Follow skin** can
+  change the beam direction even with all three at zero. Reset clears manual angles.
   **Resume guide** restores the saved stop. Comparisons stay anchored to the selected stop.
 - **Anatomy** shows the tissue slice. Color denotes model labels. Blood
   space can represent multiple vessels or chambers. In the fetal heart,
@@ -145,6 +165,61 @@ with Chrome and Playwright configured as for the Workbench tests, run
 interrupts one load in its own browser, checks recovery, free manipulation,
 phase changes, return to the guide and reference availability, then
 compares both complete ordered B-mode sequences with Workbench.
+
+## Check movement against the scene
+
+Run after `npm run workbench:build` with the [prepared study and browser](../README.md#check-both-launchers).
+The [motion check](../tests/guides-motion.mjs) starts and stops its own local
+server and disposable browser. It writes measurements to stdout and progress
+to stderr. Keep JSON local. Use fresh filenames for each review.
+
+```sh
+mkdir -p .artifacts/guide-motion
+node sites/workbench/tests/guides-motion.mjs --hints > .artifacts/guide-motion/desktop.json
+node sites/workbench/tests/guides-motion.mjs --laptop > .artifacts/guide-motion/laptop.json
+```
+
+Both runs cover the nine regional openings. The default window is 1440 × 900.
+`--laptop` uses 1101 × 746. Add `--hints` to follow the English and Chinese
+Match angle instructions at every stop and require the saved scan back.
+Keep the [playback checks](../tests/guides.mjs) for camera drags across frame
+changes, temporary controls, compound corrections and full sweep comparisons.
+
+**Failures** exit nonzero. The runner picks actual scene geometry, checks
+hover, selection and tool capture, and compares drags on and off the target.
+A ray can miss the target even where translucent tissue is visible.
+
+| Check | Required behavior |
+| --- | --- |
+| Orbit and pan | A picked landmark tracks an 18 px right and down drag within 4 px for orbit and 1 px for pan. The scan stays unchanged. |
+| Slide | Replay each path with different event counts. Compare pose, limit and scan within each mapping. Direct grips and relative slides can reach different contacts. |
+| Grip after orbit | Five views per region, both orientations. Hold the camera still and retain aperture support. Return within 1 px of the starting grip and restore the pose. Peak gaps include blocked samples. |
+| Interrupted grip | A click or blur must not steer. Zoom and resize preserve the scan and the next 12 px movement tracks within 1 px. **F** leaves the active slide unchanged. |
+| Breast | At Radial, drag down and back, then repeat diagonally in both directions. Follow skin must stay within 5 px throughout. Both modes must preserve full imaging-line support. |
+| Carotid | [Named gestures](../tests/guides-motion.mjs) check Transverse and Internal separately, including a constrained slide at the silhouette. |
+
+[Repeatability tolerances](../tests/guide-motion-metrics.mjs) are 0.05 mm,
+0.25° and two levels per 8-bit channel with a mean absolute difference of
+at most 0.02 levels across RGBA. These are separate from the 2° practice target.
+
+**Review flags** leave the exit status unchanged. Inspect each region's
+`review` and the corresponding paths in CSS pixels. Replay the flagged drag
+using `targets` and the recorded delta. The grip follows the same point on
+the probe housing throughout. The contact tracks the skin separately.
+
+| Flag | Starting heuristic | What to inspect |
+| --- | --- | --- |
+| `slip` | Peak cursor separation exceeds half the unblocked drag length | Does the housing run ahead while contact stays aligned? Compare `grab` with `fixedGrab`. |
+| `reversal` | A point moves more than 2 px against the drag in one sample | Check depth relative to the orbit center. A deeper landmark can reverse even with correct camera controls. |
+| `turn` | Beam turns more than 15° per 6 px of travel | Inspect surface curvature, seating and scan continuity around that step. |
+
+Review flags stop at the first scan limit. Orbit follows a pivot, so only
+reversal applies to it. These are local review heuristics, without clinical or
+usability validation. Ask a learner to repeat flagged gestures before changing
+the mapping. [Direct manipulation](https://www.nngroup.com/articles/direct-manipulation/),
+[Virtual Trackballs Revisited](https://pubmed.ncbi.nlm.nih.gov/15384645/)
+and [pointer capture](https://www.w3.org/TR/pointerevents3/#pointer-capture)
+motivate the scenarios. They do not prescribe these numbers.
 
 ## Review every stop privately
 

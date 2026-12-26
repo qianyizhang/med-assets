@@ -2,6 +2,8 @@ import { overview, patientView } from '../../../packages/ultrasound-runtime/regi
 import { belongs, cardiac, category, color, hide, names, opacity, skin, title, viewsFor } from './anatomy.js'
 import { groupZh, roleZh } from './anatomy-zh.js'
 import { isZh, t } from './i18n.js'
+import { tools } from './shortcuts.js'
+import { probeGrip } from './probe-grip.js'
 import { icon } from './icons.js'
 import { AnatomyScene, ContactSurface } from '../../../packages/ultrasound-runtime/volumetric/index.js'
 import { scanOrigin, clamp } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
@@ -33,6 +35,16 @@ const terms = {
   cavum: 'Cavum septi pellucidi (CSP)',
 }
 const englishName = (role) => terms[role] ?? title(role)
+
+// Look across the neck where a front view would send a lateral slide
+// mostly into depth. Elevate the transverse views to reveal the handle.
+// These are body camera angles in the patient frame, never probe angles.
+const transverseView = [(55 * Math.PI) / 180, (20 * Math.PI) / 180]
+const carotidViews = new Map([
+  ['carotid-normal--right-transverse', transverseView],
+  ['carotid-plaque--right-transverse', transverseView],
+  ['carotid-normal--right-ica-gray', [Math.PI / 3, 0.1]],
+])
 
 export function createStage(T, actions) {
   const canvas = $('twin'),
@@ -145,6 +157,7 @@ export function createStage(T, actions) {
     plane = true,
     drag,
     pose,
+    aperture,
     patch,
     active = [],
     frame,
@@ -169,7 +182,10 @@ export function createStage(T, actions) {
       .setFromMatrix4(new T.Matrix4().makeBasis(front.clone().cross(up).normalize(), front, up))
       .transpose()
     pose = null
-    selected = solo = drag = null
+    // Playback can replace a variant while the user is moving the camera.
+    // Explicit navigation cancels the gesture before installing the region.
+    selected = solo = null
+    slideState = null
     lower.fromArray(r.origin)
     upper.fromArray(r.origin.map((x, i) => x + r.spacing[i] * (r.dims[i] - 1)))
     const entries = assets.displays.filter((m) => !hide.test(m.role)).map((m) => ({ ...m, color: color(m) }))
@@ -253,11 +269,23 @@ export function createStage(T, actions) {
   }
   // Keep the renderer's spherical coordinates as an output only. Camera-local
   // increments carry the up vector through either pole without a lookAt flip.
-  function orbit(base, dx, dy) {
-    const q = base
-      .clone()
-      .multiply(new T.Quaternion().setFromEuler(new T.Euler(dy * 0.008, -dx * 0.008, 0, 'YXZ')))
+  const radiansPerPixel = 0.008
+  const pixelScale = (depth) =>
+    (2 * depth * Math.tan(T.MathUtils.degToRad(twin.camera.fov / 2))) / canvas.clientHeight
+  function orbit(base, dx, dy, depth) {
+    const angles = new T.Euler(-dy * radiansPerPixel, -dx * radiansPerPixel, 0, 'YXZ')
+    const q = base.clone().multiply(new T.Quaternion().setFromEuler(angles))
     const eye = new T.Vector3(0, 0, 1).applyQuaternion(q)
+    if (depth) {
+      // Put the temporary pivot behind the picked surface. Its lever arm
+      // gives roughly one pixel of motion per pixel dragged near the center.
+      // Shift along the view axis without changing zoom or jumping on press.
+      const pivotDepth = depth + pixelScale(depth) / radiansPerPixel
+      const previous = new T.Vector3(0, 0, 1).applyQuaternion(base)
+      twin.target = vector(twin.target)
+        .addScaledVector(previous.sub(eye), twin.distance - pivotDepth)
+        .toArray()
+    }
     twin.yaw = Math.atan2(eye.x, eye.y)
     twin.pitch = Math.atan2(eye.z, Math.hypot(eye.x, eye.y))
     twin.camera.up.set(0, 1, 0).applyQuaternion(q)
@@ -272,7 +300,8 @@ export function createStage(T, actions) {
   }
   // The active camera lives in the scene. Keep the other camera and
   // the pre-exploration view separate from the saved probe pose.
-  let bodyCamera, detailCamera, guideCamera
+  let bodyCamera, detailCamera, guideCamera, bodyAngles
+  let bodyAdjusted = false
   let focusPoint,
     detailDistance,
     exploring = false
@@ -298,11 +327,12 @@ export function createStage(T, actions) {
   function defaultCamera(full) {
     const [target, distance] = framing(full ? 'body' : actions.scope())
     const [, , azimuth, elevation] = bodyFrame
+    const angles = full && bodyAngles ? bodyAngles : [azimuth, elevation]
     const state = {
       bodyView: full,
       target,
       distance: distance * Math.max(1, (0.92 * canvas.clientHeight) / canvas.clientWidth),
-      ...patientView(axes, azimuth, elevation),
+      ...patientView(axes, ...angles),
     }
     if (!full && kind === 'pregnancy')
       Object.assign(state, { up: [0.61, -0.78, 0.16], yaw: -1.56, pitch: -0.4 })
@@ -321,6 +351,16 @@ export function createStage(T, actions) {
     visibility()
   }
   function explore(on, openBody = false) {
+    if (kind === 'carotid') {
+      const next = carotidViews.get(actions.presetId())
+      if (bodyAngles !== next) {
+        bodyAngles = next
+        if (!bodyAdjusted && !drag) {
+          bodyCamera = null
+          if (body) home()
+        }
+      }
+    }
     if (on === exploring) return
     exploring = on
     if (on) {
@@ -399,6 +439,7 @@ export function createStage(T, actions) {
     else tick(t0 + 350)
   }
   function home() {
+    if (body) bodyAdjusted = false
     restore(defaultCamera(body))
   }
   // A bounding-box center can fall outside a curved vessel. Anchor the
@@ -641,11 +682,14 @@ export function createStage(T, actions) {
     renderScope()
     if (initial) {
       bodyCamera = detailCamera = guideCamera = null
+      bodyAngles = undefined
+      bodyAdjusted = false
       exploring = false
       focusPoint = null
       body = false
       home()
     } else if (
+      !drag &&
       !body &&
       !exploring &&
       guideScope &&
@@ -708,6 +752,7 @@ export function createStage(T, actions) {
   }
   function update(seated, profile, lesion, windowMm, groupsInPlane) {
     pose = seated
+    aperture = profile.apertureFraction
     active = groupsInPlane
     if (patch !== lesion.patchId) {
       patch = lesion.patchId
@@ -741,13 +786,6 @@ export function createStage(T, actions) {
     }
     visibility()
   }
-  const tools = {
-    orbit: ['C', 'orbit', 'orbitHint', 'orbit'],
-    pan: ['P', 'pan', 'panHint', 'move'],
-    move: ['M', 'move', 'moveHint', 'move'],
-    tilt: ['T', 'tiltTool', 'tiltHint', 'tilt'],
-    roll: ['R', 'roll', 'rollHint', 'rotate'],
-  }
   function toolButton(id) {
     const [key, label, , symbol] = tools[id]
     return icon(symbol) + t(label) + '<kbd>' + key + '</kbd>'
@@ -757,7 +795,10 @@ export function createStage(T, actions) {
     const activeTool = current()
     $('dragButton').innerHTML = toolButton(activeTool)
     $('dragButton').dataset.tool = activeTool
-    $('hint').textContent = t(tools[activeTool][2])
+    let hint = tools[activeTool][2]
+    if (drag?.action === 'move') hint = drag.grip ? 'gripHint' : 'relativeHint'
+    if (drag?.action === 'orbit') hint = drag.depth ? 'gripOrbit' : 'centerOrbit'
+    $('hint').textContent = t(hint)
     $('pivot').hidden = drag?.action !== 'orbit'
     for (const b of $('actions').children) b.setAttribute('aria-pressed', String(tool === b.value))
   }
@@ -800,89 +841,145 @@ export function createStage(T, actions) {
   }
   // Move in small tangent steps from the current contact. A camera ray through the
   // pointer can hit a completely different side of the body (or miss the skin).
-  let contactPose, contactNormal
-  function slide(dx, dy) {
+  let slideState
+  const gripStride = 3
+  const pixelEpsilon = 1e-8 // avoid an extra step at a rounded diagonal endpoint
+  function slide(dx, dy, { grip, follow = $('orientation').value === 'skin' } = {}) {
     if (!dx && !dy) return
     const start = actions.base()
     const cast = (point, n, radius) =>
       twin.skinHit(point.toArray(), n.clone().negate().toArray(), -radius, radius)
-    let point = vector(start.contact)
+    const radius = 4
     // Estimate a local tangent across neighboring facets. A single triangle's
     // normal can change abruptly at its edge even during a sub-mm slide.
-    function smooth(at, n) {
+    function surfacePatch(at, n) {
       const x = new T.Vector3(1, 0, 0)
       if (Math.abs(n.x) > 0.8) x.set(0, 1, 0)
       x.cross(n).normalize()
       const y = n.clone().cross(x)
       const tangent = (axis) => {
-        const a = cast(at.clone().addScaledVector(axis, -4), n, 3)
-        const b = cast(at.clone().addScaledVector(axis, 4), n, 3)
-        return a && b ? vector(b.contact).sub(vector(a.contact)) : axis
+        const a = cast(at.clone().addScaledVector(axis, -radius), n, 3)
+        const b = cast(at.clone().addScaledVector(axis, radius), n, 3)
+        return a && b ? vector(b.contact).sub(vector(a.contact)) : null
       }
-      return tangent(x).cross(tangent(y)).normalize()
+      const u = tangent(x), v = tangent(y)
+      return { normal: (u ?? x).cross(v ?? y).normalize(), incomplete: !u || !v }
     }
-    const seed = cast(point, start === contactPose ? contactNormal : vector(start.beam).negate(), 8)
-    if (!seed) return actions.notice(t('noSkin'))
-    const offset = point.clone().sub(vector(seed.contact))
-    point = vector(seed.contact)
-    let normal = start === contactPose ? contactNormal : smooth(point, vector(seed.normal))
+    if (start !== slideState?.pose) {
+      const seed = cast(vector(start.contact), vector(start.beam).negate(), 8)
+      if (!seed) return actions.notice(t('noSkin'))
+      const point = vector(seed.contact)
+      const { normal } = surfacePatch(point, vector(seed.normal))
+      slideState = { point, normal, pose: start }
+    }
+    let state = slideState
     const facing = new T.Vector3(0, 0, 1).applyQuaternion(twin.camera.quaternion)
-    // Mirror the depth convention on the far side so right still means screen right.
-    if (facing.dot(normal) < 0) facing.negate()
-    const delta = new T.Vector3(dx, -dy, 0)
-      .applyQuaternion(twin.camera.quaternion)
-      .applyQuaternion(new T.Quaternion().setFromUnitVectors(facing, normal))
-      .multiplyScalar((twin.distance * 0.67) / canvas.clientHeight)
-    const steps = Math.max(1, Math.ceil(delta.length() / 1.5))
-    delta.divideScalar(steps)
-    const turn = new T.Quaternion()
-    let moved = false
-    for (let i = 0; i < steps; i++) {
-      const hit = cast(point.clone().add(delta), normal, 3)
-      if (
-        !hit ||
-        !hit.contact.every((v, k) => v >= lower.getComponent(k) && v <= upper.getComponent(k)) ||
-        vector(hit.normal).dot(normal) < 0.65
-      ) {
-        actions.notice(t('slideLimit'))
+    // Sample the same screen path regardless of how the browser batches moves.
+    // Subdivide even one pixel when zoomed out to keep steps at most 1 mm.
+    const length = Math.hypot(dx, dy)
+    const mmPerPixel = (twin.distance * 0.67) / canvas.clientHeight
+    const step = grip ? gripStride : 1 / Math.ceil(mmPerPixel)
+    const direction = new T.Vector3(dx, -dy, 0).normalize()
+    // Pointer coordinates are single precision. Snap sub-per-mille noise
+    // before it gets amplified by a foreshortened projection.
+    if (grip) direction.multiplyScalar(1000).round().normalize()
+    const rotation = new T.Quaternion()
+    // Explore a local move without committing it. Both steering modes use
+    // the same mesh, extent checks and curvature limits.
+    function trial(delta, pixels, edgeAdjusted = false) {
+      const count = Math.max(1, Math.ceil(delta.length()))
+      const maxTurn = Math.min(delta.length() / (2 * radius), T.MathUtils.degToRad(2) * pixels)
+      let at = state.point, n = state.normal
+      const change = new T.Quaternion()
+      const surfaceTurn = new T.Quaternion()
+      for (let j = 0; j < count; j++) {
+        const tangent = delta.clone().applyQuaternion(surfaceTurn).divideScalar(count)
+        const hit = cast(at.clone().add(tangent), n, 3)
+        if (!hit || !hit.contact.every((v, k) => v >= lower.getComponent(k) && v <= upper.getComponent(k))) return
+        const facet = vector(hit.normal)
+        if (facet.dot(n) < 0.65) return
+        at = vector(hit.contact)
+        const patch = surfacePatch(at, n)
+        const target = rotation.setFromUnitVectors(n, patch.normal)
+        const increment = new T.Quaternion().rotateTowards(target, maxTurn / count)
+        change.premultiply(increment)
+        const prior = n
+        n = n.clone().applyQuaternion(increment).normalize()
+        if (edgeAdjusted && patch.incomplete) {
+          // A missing neighbor can leave the tangent pointing off a ridge.
+          // Use the measured facet for the next cast, weighted by sin² of
+          // the disagreement. This extra correction never turns the probe.
+          n.lerp(facet, 1 - n.dot(facet) ** 2).normalize()
+          surfaceTurn.premultiply(rotation.setFromUnitVectors(prior, n))
+        } else surfaceTurn.premultiply(increment)
+      }
+      const base = state.pose
+      const offset = vector(base.contact).sub(state.point).applyQuaternion(change)
+      const transport = axis => follow ? vector(axis).applyQuaternion(change).toArray() : axis
+      const pose = {
+        ...base,
+        contact: at.clone().add(offset).toArray(),
+        beam: transport(base.beam),
+        width: transport(base.width),
+        free: false,
+        valid: true,
+      }
+      return { point: at, normal: n, turn: change, maxTurn, pose }
+    }
+    let limited = false
+    for (let i = 0; i * step < length - pixelEpsilon; i++) {
+      const remaining = length - i * step
+      const pixels = remaining + pixelEpsilon >= step ? step : remaining
+      if (grip) {
+        const result = grip({
+          direction, pixels, mmPerPixel, state, follow,
+          trial: (delta, edgeAdjusted) => trial(delta, pixels, edgeAdjusted),
+        })
+        state = result.state
+        limited = result.limited
+        continue
+      }
+      const { normal } = state
+      if (facing.dot(normal) < 0) facing.negate()
+      const delta = direction.clone()
+        .applyQuaternion(twin.camera.quaternion)
+        .applyQuaternion(rotation.setFromUnitVectors(facing, normal))
+        .multiplyScalar(pixels * mmPerPixel)
+      const next = trial(delta, pixels)
+      if (!next) {
+        limited = true
         break
       }
-      moved = true
-      point = vector(hit.contact)
-      const next = smooth(point, vector(hit.normal))
-      const q = new T.Quaternion().setFromUnitVectors(normal, next)
-      delta.applyQuaternion(q)
-      turn.premultiply(q)
-      normal = next
+      state = next
     }
-    if (!moved) return
-    const transport = (axis) =>
-      $('orientation').value === 'skin' ? vector(axis).applyQuaternion(turn).toArray() : axis
-    contactNormal = normal
-    contactPose = {
-      ...start,
-      contact: point.add(offset.applyQuaternion(turn)).toArray(),
-      beam: transport(start.beam),
-      width: transport(start.width),
-      free: false,
-      valid: true,
-    }
-    actions.move(contactPose)
+    if (limited) actions.notice(t('slideLimit'))
+    else if ($('notice').textContent === t('slideLimit')) actions.notice('')
+    if (state === slideState) return
+    slideState = state
+    actions.move(state.pose)
   }
-  function flush() {
+  function flush(final = false) {
     cancelAnimationFrame(frame)
     frame = 0
     if (queued) {
       const [x, y] = queued
       queued = null
-      slide(x - drag.x, y - drag.y)
-      drag.x = x
-      drag.y = y
+      const dx = x - drag.x,
+        dy = y - drag.y
+      const length = Math.hypot(dx, dy)
+      if (!length) return
+      // Carry incomplete steps into the next frame, including diagonal drags.
+      const stride = drag.grip ? gripStride : 1
+      const fraction = final ? 1 : Math.floor((length + pixelEpsilon) / stride) * stride / length
+      slide(dx * fraction, dy * fraction, drag)
+      drag.x += dx * fraction
+      drag.y += dy * fraction
+      if (fraction < 1) queued = [x, y]
     }
   }
   function queue(e) {
     queued = [e.clientX, e.clientY]
-    if (!frame) frame = requestAnimationFrame(flush)
+    if (!frame) frame = requestAnimationFrame(() => flush())
   }
   function ray(e) {
     const rect = canvas.getBoundingClientRect()
@@ -895,13 +992,23 @@ export function createStage(T, actions) {
     )
     return twin.raycaster
   }
-  function partAt(e) {
+  function probeHit(e) {
+    if (!twin.probe.visible) return
+    // The gel film is a visual effect, not a handle.
+    const solid = twin.probe.children.filter((o) => o.material.isMeshStandardMaterial)
+    return ray(e).intersectObjects(solid, false)[0]
+  }
+  function anatomyHit(e) {
     const objects = items.filter((o) => o.mesh.visible && o.mesh.material.opacity > 0.24)
-    const hit = ray(e).intersectObjects(
+    return ray(e).intersectObjects(
       objects.map((o) => o.mesh),
       false,
     )[0]
-    return objects.find((o) => o.mesh === hit?.object)
+  }
+  function partAt(e) {
+    if (probeHit(e)) return
+    const hit = anatomyHit(e)
+    return items.find((o) => o.mesh === hit?.object)
   }
   // Only decide what is being dragged on pointer down. Keep that choice when
   // the pointer crosses another mesh, including during a captured drag.
@@ -914,6 +1021,7 @@ export function createStage(T, actions) {
   function hideHover() {
     cancelAnimationFrame(hoverFrame)
     $('hover').hidden = true
+    if (drag) return
     canvas.style.cursor =
       { tilt: 'crosshair', roll: 'ew-resize', move: 'move', pan: 'move' }[current()] || 'grab'
   }
@@ -923,16 +1031,13 @@ export function createStage(T, actions) {
     hoverFrame = requestAnimationFrame(() => {
       const action = actionAt(e)
       const part = action === 'orbit' && !solo ? partAt(e) : null
-      canvas.style.cursor =
-        action === 'move' || action === 'pan'
-          ? 'move'
-          : action === 'tilt'
-            ? 'crosshair'
-            : action === 'roll'
-              ? 'ew-resize'
-              : part
-                ? 'pointer'
-                : 'grab'
+      canvas.style.cursor = {
+        move: action === 'move' && probeHit(e) ? 'grab' : 'move',
+        pan: 'move',
+        tilt: 'crosshair',
+        roll: 'ew-resize',
+        orbit: part ? 'pointer' : 'grab',
+      }[action]
       const tip = $('hover')
       tip.hidden = !part
       if (!part) return
@@ -947,11 +1052,16 @@ export function createStage(T, actions) {
     if (drag || !pose) return
     hideHover()
     const action = actionAt(e)
+    const handle = action === 'tilt' || action === 'roll' ? null : probeHit(e)
+    const hit = action === 'orbit' || action === 'pan' ? handle ?? anatomyHit(e) : null
     cancelAnimationFrame(transition)
     canvas.style.cursor = 'grabbing'
     drag = {
       id: e.pointerId,
       action,
+      follow: $('orientation').value === 'skin',
+      depth: hit && -twin.camera.worldToLocal(hit.point.clone()).z,
+      grip: action === 'move' && handle ? probeGrip(twin, canvas, pose, handle, aperture) : null,
       x: e.clientX,
       y: e.clientY,
       target: [...twin.target],
@@ -969,21 +1079,23 @@ export function createStage(T, actions) {
       dy = e.clientY - drag.y
     if (!drag.moved && Math.hypot(dx, dy) < 3) return
     drag.moved = true
+    if (body && (drag.action === 'pan' || drag.action === 'orbit')) bodyAdjusted = true
     if (drag.action === 'move') {
       queue(e)
       return
     }
     if (drag.action === 'pan') {
       const m = twin.camera.matrixWorld.elements
+      const scale = drag.depth ? pixelScale(drag.depth) : twin.distance * 0.65 / canvas.clientHeight
       twin.target = drag.target.map(
-        (v, i) => v + ((-dx * m[i] + dy * m[i + 4]) * twin.distance * 0.65) / canvas.clientHeight,
+        (v, i) => v + (-dx * m[i] + dy * m[i + 4]) * scale,
       )
     } else if (drag.action === 'orbit') {
       // Rebase after each movement so a sideways turn still follows
       // the screen even halfway through a vertical orbit.
       drag.x = e.clientX
       drag.y = e.clientY
-      return orbit(twin.camera.quaternion, dx, dy)
+      return orbit(twin.camera.quaternion, dx, dy, drag.depth)
     } else {
       actions.steer(drag.action, drag.base, dx, dy)
       return
@@ -992,7 +1104,7 @@ export function createStage(T, actions) {
   }
   canvas.onpointerup = (e) => {
     if (e.pointerId !== drag?.id) return
-    if (drag.action === 'move') flush()
+    if (drag.action === 'move') flush(true)
     else if (!drag.moved && drag.action === 'orbit' && e.button === 0) {
       const part = partAt(e)
       choose(part === selected ? null : part)
@@ -1017,6 +1129,7 @@ export function createStage(T, actions) {
   window.addEventListener('blur', cancel)
   function zoom(factor) {
     cancelAnimationFrame(transition)
+    if (body) bodyAdjusted = true
     twin.distance = clamp(twin.distance * factor, 6, 1350)
     twin.draw()
   }
@@ -1032,6 +1145,7 @@ export function createStage(T, actions) {
     e.preventDefault()
     if (drag) return
     const id = current()
+    if (body && (id === 'pan' || id === 'orbit')) bodyAdjusted = true
     if (id === 'move') slide(dx * 6, dy * 6)
     else if (id === 'orbit') orbit(twin.camera.quaternion, dx * 10, dy * 10)
     else if (id === 'pan') {

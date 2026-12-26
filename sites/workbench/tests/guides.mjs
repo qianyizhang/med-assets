@@ -79,28 +79,38 @@ try {
     await item.click()
     await ready()
   }
-  const drag = async (x, y, dx, dy, button = 'left') => {
+  const drag = async (x, y, dx, dy, button = 'left', steps = 6) => {
     await page.mouse.move(x, y)
     await page.mouse.down({ button })
-    await page.mouse.move(x + dx, y + dy, { steps: 6 })
+    await page.mouse.move(x + dx, y + dy, { steps })
     await page.mouse.up({ button })
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     )
   }
-  if (portable) {
-    // The opening screen and recovery action must work before the viewer runs.
-    await page.route('**/assets/index-*.js', route => route.abort(), { times: 1 })
-    await page.goto(url.href)
+  // Hold the entry module to inspect the actual first paint, then exercise recovery.
+  const openingKeys = page.locator('.openingKeys')
+  for (const lang of ['zh', 'en']) {
+    const entry = new URL(url)
+    entry.searchParams.set('lang', lang)
+    const hold = Promise.withResolvers()
+    await page.route('**/assets/index-*.js', route => hold.promise.then(() => route.abort()), { times: 1 })
+    await page.goto(entry.href, {waitUntil: 'commit'})
+    await openingKeys.waitFor()
+    assert.deepEqual(await openingKeys.locator('kbd').allTextContents(),
+      ['C', 'P', lang === 'zh' ? '滚动滚轮' : 'Scroll', 'M', 'T', 'R', '?'])
+    assert.match(await openingKeys.innerText(), lang === 'zh' ? /平移探头/ : /Slide probe/)
+    assert.match(await openingKeys.innerText(), lang === 'zh' ? /载入后按/ : /Once loaded, press/)
+    hold.resolve()
     await page.locator('#retry').waitFor()
-    assert.match(await page.locator('#loadText').innerText(), /viewer could not load/)
+    assert.match(await page.locator('#loadText').innerText(), lang === 'zh' ? /无法载入查看器/ : /viewer could not load/)
+    assert.ok(await openingKeys.isHidden())
     assert.ok(await page.locator('.welcome').isVisible())
     assert.ok(await page.locator('#rail').isHidden())
-    await Promise.all([page.waitForEvent('domcontentloaded'), click('retry')])
-  } else {
-    await page.goto(url.href)
   }
+  await Promise.all([page.waitForEvent('domcontentloaded'), click('retry')])
   await ready()
+  assert.ok(await openingKeys.isHidden())
   assert.ok(await page.locator('.welcome').isHidden())
   assert.ok(await page.locator('#rail').isVisible())
   const inset = () => page.locator('#locator').evaluate((c) => c.toDataURL())
@@ -171,6 +181,13 @@ try {
   await page.keyboard.press('m')
   assert.equal(await active(), 'orbit')
   await click('close')
+  await page.keyboard.press('?')
+  await page.locator('.keyHelp').waitFor()
+  const help = await page.locator('.keyHelp').innerText()
+  for (const action of await openingKeys.locator('div span').allTextContents()) {
+    assert.ok(help.includes(action), action)
+  }
+  await page.keyboard.press('Escape')
   console.log('Verified anatomy groups, search and camera stability')
   // A missing companion must leave the original scan usable. Retry and
   // cycling should share the first successful texture until the next mount.
@@ -194,6 +211,31 @@ try {
   assert.equal(reads, 2)
   await page.unroute(alternate)
   console.log('Verified deferred phase, missing companion recovery and cycle reuse')
+  // A temporary camera tool must remain active until release, even when the
+  // guide advances underneath it. Explicit navigation still cancels the drag.
+  const twin = page.locator('#twin')
+  const box = await twin.boundingBox()
+  const mx = box.x + box.width / 2, my = box.y + box.height / 2
+  await page.keyboard.press('t')
+  for (const [button, action] of [['right', 'orbit'], ['middle', 'pan']]) {
+    await click('play')
+    await page.mouse.move(mx, my)
+    await page.mouse.down({ button })
+    await page.mouse.move(mx + 10, my + 10)
+    const at = await page.locator('#slider').inputValue()
+    await page.waitForFunction(n => document.getElementById('slider').value !== n, at)
+    await page.mouse.move(mx + 35, my + 35)
+    assert.equal(await active(), action)
+    assert.equal(await page.locator('#pivot').isVisible(), action === 'orbit')
+    await page.mouse.up({ button })
+    assert.equal(await active(), 'tilt')
+    await click('watch')
+    await open(page.locator('#guides button').first())
+    await click('home')
+    assert.equal(await hash(), first)
+  }
+  await page.keyboard.press('c')
+  console.log('Verified orbit and pan across playback frames')
   const regions = page.locator('#regions button'),
     guides = page.locator('#guides button'),
     stops = page.locator('#stops button')
@@ -221,6 +263,7 @@ try {
   await click('regionButton')
   await region('abdomen').click()
   await page.locator('#retry').waitFor()
+  assert.ok(await openingKeys.isHidden())
   await open(page.locator('#retry'))
   assert.match(await page.locator('#area').innerText(), /Abdomen/)
   const sources = await readJSON('api/references')
@@ -238,12 +281,52 @@ try {
     await click('practice')
     assert.ok(await page.locator('#goal').isVisible())
     assert.equal(await active(), 'tilt')
-    assert.match(await page.locator('#practiceHint').innerText(), /Press T, then drag/)
+    const hint = () => page.locator('#practiceHint').innerText()
+    assert.match(await hint(), /Press T, then drag up to tilt 10°/)
     assert.notEqual(await hash(), baseline)
     await drag(x + w * 0.5, y + h * 0.5, 0, -77)
     assert.equal(await hash(), baseline)
-    assert.match(await page.locator('#practiceHint').innerText(), /Angle matched/)
+    assert.match(await hint(), /Angle matched/)
+    // Leave two manual offsets. The hint must give the exact correction
+    // on one axis and then switch to the other, in either language.
+    const steer = (dx, dy) => drag(x + w / 2, y + h / 2, dx, dy)
+    await steer(-69, -46)
+    assert.match(await hint(), /Press T, then drag right to rock 9°/)
+    await click('lang-toggle')
+    assert.match(await hint(), /按 T 键，向右拖动，使探头摆动 9°/)
+    await steer(69, 0)
+    assert.match(await hint(), /按 T 键，向下拖动，使探头倾斜 6°/)
+    await steer(0, 46)
+    assert.equal(await hash(), baseline)
+    await page.keyboard.press('r')
+    await steer(39, 0)
+    assert.match(await hint(), /按 R 键，向左拖动，使探头旋转 18°/)
+    await click('lang-toggle')
+    assert.match(await hint(), /Press R, then drag left to rotate 18°/)
+    await steer(0, 46)
+    assert.equal(await page.locator('#rotate').inputValue(), '18')
+    await steer(-39, 0)
+    assert.match(await hint(), /Angle matched/)
+    assert.equal(await hash(), baseline)
     await click('watch')
+    // Changing the event spacing must not select a different surface or
+    // produce a different scan. The thyroid opening crosses a sharp edge.
+    const slide = async steps => {
+      await click('explore')
+      await drag(Math.round(x + w / 2), Math.round(y + h / 2), 0, -36, 'left', steps)
+      const scan = await hash()
+      assert.notEqual(scan, baseline, key)
+      const limit = await page.locator('#notice').innerText()
+      if (limit) {
+        assert.match(limit, /Scan limit/)
+        await steer(0, 6)
+        assert.notEqual(await hash(), scan)
+        assert.ok(await page.locator('#notice').isHidden())
+      }
+      await click('watch')
+      return { scan, limit }
+    }
+    assert.deepEqual(await slide(6), await slide(9), key)
     await click('explore')
     assert.equal(await active(), 'move')
     assert.equal(await swapLabel(), 'Anatomy')

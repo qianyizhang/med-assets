@@ -2,7 +2,7 @@
 
 [中文版](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open Guides on GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Open Guides in Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Release and recovery](release-v1.md)
 
-Use [Guides](../../sites/workbench/guides/README.md) to teach and [Scanner](../../sites/workbench/README.md) to inspect the same private regional study. Both use regional format v2. The product version, the file format and Gallery’s published version have independent lifecycles.
+Use [Guides](../../sites/workbench/guides/README.md) to teach and [Scanner](../../sites/workbench/README.md) to inspect the same private regional study. See [probe controls](../../sites/workbench/guides/README.md#control-the-scene) and [acquisition terms](../../GLOSSARY.md#ultrasound-acquisition). Both players use regional format v2. The product version, the file format and Gallery’s published version have independent lifecycles.
 
 The [selection](../../packages/ultrasound-runtime/regional/guided-studies.json) pins the cardiac study, renderer, filling companion, reference records and ordered guide catalog. It covers nine regions, 44 guides and 123 stops using 116 standard presets. Only Scanner exposes the four experimental controls. The prior combined study differed at 13 fetal images and the two outflow paths. It has no role in daily startup or regional recovery.
 
