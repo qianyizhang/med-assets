@@ -14,6 +14,8 @@ Use the [Protocol View benchmark](protocol-benchmark.md) for local scan comparis
 
 Consider [mirror publication](../../transport/README.md#public-distribution-mirror) only for a demonstrated routing benefit. Test the affected networks first and keep the static path available. Budget zero mandatory Blob bytes, 80 MB for the distribution and 12 MB for the opening scan, measured in decimal MB. Treat the size budgets as investigation thresholds while the selection evolves.
 
+[GitHub Pages](../../sites/workbench/delivery/README.md#github-pages-from-main) rebuilds the player from `main` and the pinned public study. Check the PR build before merging. Gallery release timing is independent.
+
 Use the [local packaging and rehearsal SDK](../../sites/workbench/delivery/README.md) to measure candidates. Use `--media selected` for the hosting-independent candidate. All other profiles contain private review metadata and stay on loopback. Record the full inventory digest before promotion.
 
 ## Public release scope

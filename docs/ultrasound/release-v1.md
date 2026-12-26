@@ -4,6 +4,10 @@
 
 The desktop lesson covers anatomy orientation, landmark identification and probe-to-plane practice. All 123 stops across nine regions remain available. **Prototype** links to the 18 [known visibility limitations](README.md#known-issues-and-the-v11-target). This release has engineering and teaching checks only. It carries no clinical sign-off.
 
+## Pages delivery
+
+[Actions builds Guides and Echo Atlas from main](../../sites/workbench/delivery/README.md#github-pages-from-main). Use the deployment run and inventory digest to identify the published build. The branch commits and revert instructions below describe the earlier publication workflow. The last branch build is retained as `pages-public-v1-3aec8ea5`.
+
 ## Simplified Chinese on Pages
 
 [Open 超声解剖](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open in English](https://qianyizhang.github.io/med-assets/?lang=en)

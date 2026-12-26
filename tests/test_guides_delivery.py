@@ -11,7 +11,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
-    from sites.workbench.delivery.__main__ import build, model_notices
+    from sites.workbench.delivery.__main__ import build
+    from sites.workbench.delivery.portable import model_notices
     from sites.workbench.delivery.packs import Member, PackWriter, canonical, digest
 
 VERIFY = ROOT / "sites/workbench/delivery/verify.mjs"

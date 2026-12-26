@@ -30,6 +30,8 @@ Why does the same blood vessel look like a circle in one scan and a long channel
 
 [Teaching scope and known limitations](docs/ultrasound/README.md) · The simulator supports anatomy and probe practice. It has no clinical validation for diagnosis or measurement.
 
+[Pages builds and recovery](sites/workbench/delivery/README.md#github-pages-from-main) · Pull requests preview the public build. Merging to `main` publishes it through GitHub Actions.
+
 ### Ultrasound entry points
 
 - [Echo Atlas](https://qianyizhang.github.io/med-assets/echo-atlas/) retains the original frame-based demonstration.

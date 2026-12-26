@@ -23,15 +23,16 @@ const mime = {'.js':'text/javascript', '.css':'text/css', '.html':'text/html',
   '.json':'application/json', '.png':'image/png', '.webp':'image/webp', '.jpeg':'image/jpeg', '.gif':'image/gif'}
 const server = createServer(async (req, res) => {
   try {
-    if (req.url === prefix.slice(0, -1)) {
-      res.writeHead(308, {Location: prefix})
+    const [pathOnly] = req.url.split('?', 1)
+    if (pathOnly === prefix.slice(0, -1)) {
+      res.writeHead(308, {Location: prefix + req.url.slice(pathOnly.length)})
       return res.end()
     }
-    const before = baseline && req.url.startsWith(prior)
+    const before = baseline && pathOnly.startsWith(prior)
     const mount = before ? prior : prefix
     if (req.headers.host !== '127.0.0.1:' + server.address().port || req.method !== 'GET' ||
-        !req.url.startsWith(mount)) throw Error('Unexpected request')
-    const name = req.url.slice(mount.length) || 'index.html'
+        !pathOnly.startsWith(mount)) throw Error('Unexpected request')
+    const name = pathOnly.slice(mount.length) || 'index.html'
     if (!/^[\w./-]+$/.test(name) || name.includes('..')) throw Error('Invalid path')
     const path = join(before ? baseline : root, name)
     if (await realpath(path) !== path) throw Error('No linked files')
