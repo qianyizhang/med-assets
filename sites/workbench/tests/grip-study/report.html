@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe grip comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f0;color:#182b32;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 26px}
+header,.row,.controls,.legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+header{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:650;color:#40575e}
+h1{font-size:clamp(24px,3vw,33px);line-height:1.15;letter-spacing:-.025em;margin:14px 0 6px}
+h2{font-size:20px;margin:0}
+p{margin:6px 0 14px;color:#41555b}small,label{font-size:13px;color:#425459}
+.controls{margin:20px 0 12px;align-items:end;gap:8px}
+label{display:grid;gap:4px;flex:1}
+select,button{border:1px solid #b8c5c4;background:white;color:#193c46;border-radius:6px;font:inherit;padding:9px 11px;cursor:pointer}
+.controls label:last-child{flex:1.4}
+button{background:#194953;color:#fff;font-size:13px}button:hover{background:#24616f}
+section{padding:18px 20px;border-radius:12px;background:white;margin:12px 0;border:1px solid #dde2dc}
+.compare{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center}
+.legend{justify-content:start;gap:16px;font-size:13px}
+svg{width:100%;display:block;max-height:285px;overflow:visible}
+text{font:12px system-ui;fill:#455a61}b,td,output{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{border-bottom:1px solid #e3e8e3;text-align:right;padding:8px}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:550;color:#40555b}tr:last-child td{border:none}
+td:nth-child(2){background:#f4f9f8}
+input{accent-color:#155768;min-width:90px;flex:1}
+a{color:#005f79}summary{cursor:pointer;font-weight:600}
+footer{margin-top:18px}
+.good{color:#096740}.bad{color:#a43d18}
+@media(max-width:900px){.compare{grid-template-columns:1fr;gap:10px}main{padding:18px 12px}section{padding:14px}.controls label{min-width:40%}.controls label:last-child{flex:1}td,th{padding:7px 5px;font-size:13px}}
+</style>
+<main>
+<header><span>Ultrasound Guides &nbsp; / &nbsp; Steering study</span><span id="size"></span></header>
+<h1 id="verdict"></h1>
+<p id="intro"></p>
+<div class="controls">
+<label>Region<select id="region"></select></label>
+<label>Orientation<select id="mode"><option value="skin">Follow skin</option><option value="world">Fixed in space</option></select></label>
+<label>Window<select id="width"><option value="1101">1101 × 746</option><option value="1440">1440 × 900</option></select></label>
+<label>Gesture<select id="gesture"></select></label>
+</div>
+<section>
+<div class="row"><h2>How far did the grip slip?</h2><div><button id="reset">Breast diagonal</button> <button id="neck">Carotid Internal</button></div></div>
+<p id="context"></p>
+<div class="compare">
+<div>
+<div class="legend" id="legend"></div>
+<svg id="graph" role="img" aria-label="Grip distance from cursor at each mouse sample" viewBox="0 0 490 248"></svg>
+<div class="row"><output id="step"></output><input type="range" aria-label="Inspect sample" id="sample" min="0"></div>
+</div>
+<div class="scroll"><table id="detail"></table></div>
+</div>
+<p id="support"></p>
+<small>Distances are CSS pixels. The endpoint is the turn before mouse-up. Peak includes blocked samples and the return. Release uses a separate outward stroke. The chart follows pointer samples, not elapsed time.</small>
+</section>
+<section>
+<div class="row"><h2>Tracking and cost</h2><select id="scope" aria-label="Summary scope"><option value="all">All cases</option><option value="mode">Selected orientation</option><option value="region">Selected region and orientation</option></select></div>
+<p id="denominator"></p>
+<div class="scroll"><table id="aggregate"></table></div>
+<small>Each case counts once for errors. Solver times pool forward steps from three cyclic orders and exclude rendering, measurement readback and validation.</small>
+</section>
+<section>
+<h2>Which safeguards mattered?</h2>
+<p>Targeted tests removed one behavior at a time. A failure means weaker tracking, continuity, return or support. Passing a subset does not qualify a removal.</p>
+<div class="scroll"><table id="effects"></table></div>
+</section>
+<footer><details><summary>Sources, definitions and limits</summary>
+<p>The fixed baseline and both experiments use the same registered anatomy, probe, pressure, seating and renderer. A fits a smooth surface with a 3 mm Gaussian radius. B weights the fit using the displayed lens width and elevation. Only the steering direction changes. The projected point stays attached to the original grip.</p>
+<p>Line support counts the 81 imaging elements. Sampled face support also checks elevation rows and interpolated lens edges. Neither measure establishes physical contact across an entire real probe. The measurements use simulated inputs and geometry.</p>
+<p id="source"></p><p><a href="cases.csv">Cases</a> · <a href="by-region.csv">Region and orientation</a> · <a href="ablations.csv">Removal tests</a> · <a href="summary.json">Decision summary</a></p>
+</details></footer>
+</main>
+<script>
+const data=/*RESULTS*/null
+const el=id=>document.getElementById(id)
+const names=['Current','A · Smooth','B · Footprint'],colors=['#006757','#8b4bb2','#ba4b10']
+const titles={early:'Early pregnancy',first:'First trimester',pregnancy:'20 weeks',late:'Late pregnancy',abdomen:'Abdomen',heart:'Heart',breast:'Breast & axilla',carotid:'Carotid',thyroid:'Thyroid'}
+const gestures={left:'Down left',right:'Down right',offset:'Down right · 15 px',home:'Down',oblique:'Oblique orbit',side:'Far side',silhouette:'Silhouette',high:'Elevated orbit',behind:'Rear orbit',partial:'Steep tilt · corner',edge:'Edge grip · corner',up:'Up',across:'Right',reverse:'Left',shallow:'Shallow right',mirror:'Shallow left',transverse:'Transverse',internal:'Internal · right','internal-up':'Internal · up'}
+const fmt=n=>n.toFixed(2),pct=n=>(n*100).toFixed(1)+'%'
+const key=(region,width,mode,id)=>[width,region,mode,id].join('/')
+const table=(id,head,rows)=>{el(id).innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+const options=(id,values,titles)=>{el(id).replaceChildren(...values.map(v=>new Option(titles[v],v)))}
+options('region',[...new Set(data.cases.map(c=>c.region))],titles)
+const ok=data.decisions.filter(o=>o.qualifies)
+el('verdict').textContent=data.preview?'Preliminary comparison':ok.length?'Candidate for review · '+ok.map(o=>o.model).join(', '):'Keep the current grip'
+el('size').textContent=data.cases.length+' paired cases'
+el('intro').textContent='Cases outside the paired thresholds · '+data.decisions.map(d=>d.model+' failed '+d.regression.length+' paired checks and '+d.anchors.length+' named checks').join('. ')+'. Lower slip and lower time are better.'
+el('legend').innerHTML=names.map((n,i)=>'<b style="color:'+colors[i]+'">'+['━','┅','•••'][i]+' '+n+'</b>').join('')
+function refresh(){
+ const optionsHere=data.cases.filter(c=>c.region===el('region').value&&c.mode===el('mode').value&&c.width===+el('width').value)
+ const old=el('gesture').value
+ options('gesture',optionsHere.map(t=>t.id),gestures)
+ if(optionsHere.some(t=>t.id===old))el('gesture').value=old
+ draw(true)
+}
+function showCase(region,width,gesture){
+ el('region').value=region;el('mode').value='skin';el('width').value=width
+ refresh();el('gesture').value=gesture;draw(true)
+}
+const reset=()=>showCase('breast','1101','left')
+function draw(changed=false){
+ const r=el('region').value,m=el('mode').value,v=el('scope').value
+ const t=data.cases.find(c=>c.key===key(r,el('width').value,m,el('gesture').value))
+ if(!t)return
+ const n=t.path.length,slider=el('sample')
+ slider.max=n*2
+ if(changed)slider.value=n
+ const j=+slider.value
+ const points=[[0,0],...t.path,...t.path.slice(0,-1).reverse(),[0,0]]
+ const errors=t.results.map(z=>[0,...z.trace.map(([x,y],i)=>Math.hypot(x-points[i+1][0],y-points[i+1][1]))])
+ el('context').textContent=t.id==='partial'||t.id==='edge'?'Probe edge · 12 px right, 12 px up and back.':'Move '+(t.path.at(-1)[0]?Math.abs(t.path.at(-1)[0])+' px '+(t.path.at(-1)[0]<0?'left':'right')+' ':'')+(t.path.at(-1)[1]?Math.abs(t.path.at(-1)[1])+' px '+(t.path.at(-1)[1]<0?'up':'down'):'')+' and back. Orbit input ('+t.orbit.join(', ')+') px.'
+ const cap=Math.max(1,Math.ceil(Math.max(...errors.flat())*1.05))
+ const X=i=>43+425*i/(2*n),Y=y=>210-y*178/cap
+ let svg='<text x="5" y="16">Gap · px</text>'
+ for(const y of [0,cap/2,cap])svg+='<path d="M43 '+Y(y)+'H468" stroke="#d4dddc"/><text x="33" y="'+(Y(y)+4)+'" text-anchor="end">'+y+'</text>'
+ for(const [i,s] of [[0,'Start'],[n,'Turn'],[2*n,'Back']])svg+='<text x="'+X(i)+'" y="234" text-anchor="middle">'+s+'</text>'
+ svg+='<path d="M'+X(n)+' 30V210" stroke="#91a6ac" stroke-dasharray="3 4"/><path d="M'+X(j)+' 26V210" stroke="#233b42"/>'
+ errors.forEach((a,i)=>{svg+='<polyline fill="none" stroke-width="3" stroke="'+colors[i]+'" stroke-dasharray="'+['none','8 4','3 4'][i]+'" points="'+a.map((y,k)=>X(k)+','+Y(y)).join(' ')+'"/><circle cx="'+X(j)+'" cy="'+Y(a[j])+'" r="4.5" fill="'+colors[i]+'" stroke="white"/>'})
+ el('graph').innerHTML=svg
+ el('step').textContent=(j===0?'Start':j===n?'Turn':j===2*n?'Back':(j<n?'Out ':'Return ')+j)+' · '+points[j].map(x=>+x.toFixed(1)).join(', ')+' px'
+ const measures=[['Selected',(_,i)=>fmt(errors[i][j])+((j&&t.results[i].trace[j-1][2])?' · limit':'')],['Endpoint',o=>fmt(o.held)],['Peak',o=>fmt(o.peak)],['On release',o=>fmt(o.release)],['Return',o=>fmt(o.back)],['Min. line',o=>pct(o.line)],['Min. face',o=>pct(o.face)],['Median ms',o=>fmt(o.ms)]]
+ table('detail',['Gap · px',...names],measures.map(([label,f])=>[label,...t.results.map(f)]))
+ el('support').textContent='Starting support · '+pct(t.initial.aperture)+' imaging line, '+pct(t.initial.startFace)+' sampled face. '+(t.results.some(o=>o.limited)?'Outward limit reached by '+names.filter((_,i)=>t.results[i].limited).join(', ')+'.':'')
+ const groups=data.groups.filter(s=>s.region===(v==='region'?r:'all')&&s.mode===(v==='all'?'both':m))
+ el('denominator').textContent=groups[0].n+' cases per model across both window sizes. p90 is the 90th percentile.'
+ table('aggregate',['Model','End p90','Peak p50','Peak p90','Within 4 px','Line losses','Repeat fails','ms p50','ms p95'],groups.map((g,i)=>[names[i],fmt(g.held90),fmt(g.peak50),fmt(g.peak90),g.within4,g.lineLoss,g.repeatFailures,fmt(g.ms50),fmt(g.ms95)]))
+}
+for(const id of ['region','mode','width'])el(id).onchange=refresh
+el('gesture').onchange=()=>draw(true)
+el('sample').oninput=el('scope').onchange=()=>draw()
+el('reset').onclick=reset
+el('neck').onclick=()=>showCase('carotid','1440','internal')
+table('effects',['Removed','Model','Cases','Failures','Bad returns','Peak worse >2 px','Peak better >2 px'],data.effects.map(o=>[{trail:'Retrace history',edge:'Edge turn',short:'Shorter trials'}[o.omit],o.model,o.n,o.failed,o.returnFailures,o.peakRegressions,o.peakGains]))
+el('source').textContent='Baseline '+data.meta.inputs.pin.slice(0,8)+' · Chrome '+data.meta.browser+' · '+data.primaryRuns+' primary replays · '+data.ablationRuns+' removal tests'
+reset()
+</script>
+</html>

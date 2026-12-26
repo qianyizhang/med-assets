@@ -212,6 +212,7 @@ def check_workbench(root, *, verbose=False):
     run(sys.executable, 'tools/generate_workbench_contracts.py', '--check')
     run('npm', '--offline', 'test', '--workspace', '@med-assets/contracts')
     run('node', '--test', 'sites/workbench/tests/guides.test.mjs',
+        'sites/workbench/tests/grip-study/study.test.mjs',
         'sites/workbench/tests/regional-scan.test.mjs')
     for script in ('workbench:check', 'workbench:build'):
         run('npm', '--offline', 'run', script)
