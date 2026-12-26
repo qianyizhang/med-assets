@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-assert.ok(process.argv[2], 'Pass the directory containing the assembled ultrasound study.');
+assert.ok(process.argv[2], 'Pass the directory containing the frozen Worked player.');
 const root = pathToFileURL(resolve(process.argv[2]) + sep);
 const catalogue = await readFile(new URL('abdomen-tours.js', root), 'utf8');
 const prefix = 'const abdomenTours = ';
@@ -17,7 +17,7 @@ const vector = (p) => new THREE.Vector3(...p);
 
 for (const owner of ['organs', 'vascular', 'pregnancy', 'echo']) {
   const family = 'cases/' + owner + '/';
-  const records = JSON.parse(await readFile(new URL('../' + family + 'cases.json', import.meta.url), 'utf8'));
+  const records = JSON.parse(await readFile(new URL(owner + '/cases.json', import.meta.url), 'utf8'));
   const { chapters } = await import(new URL(family + 'playable.js', root));
   const { createCaseModel } = await import(new URL(family + 'playable-scene.js', root));
   let samples = 0, externalContacts = 0, maxError = 0;

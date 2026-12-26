@@ -7,9 +7,9 @@ import tempfile
 import shutil
 import xml.etree.ElementTree as ET
 
+from assetkit.ultrasound.cases import finding_comparisons, load_cases
+
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent))
-from case_library import finding_comparisons, load_cases
 
 
 def verify_replay():

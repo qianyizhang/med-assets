@@ -12,6 +12,7 @@ from med_assets.ultrasound.sweep import validate_mesh
 
 from .issued_refs import ISSUED_OWNERS, ISSUED_PATHOLOGY_PARTS
 
+# Paths inside the frozen playback package used to qualify a saved review.
 RUNTIME = ("pathology/index.html", "pathology/companion.js", "pathology/companion.css", "scene.js")
 VIEWS = {"oblique", "coronal", "axial", "superior", "sagittal"}
 

@@ -123,6 +123,7 @@ def bind_consumer(destination, by_id, evidence, consumer):
             )
             if key in tour
         }
+        # Preserve the review inputs relative to the original assembled snapshot.
         inputs += ["scene.js", "study.js"]
         for item in sorted(slots - {part}):
             inputs.append(tour.get("meshPaths", {}).get(item, root + f"scenes/{item}.mesh"))

@@ -93,3 +93,35 @@ def evidence_index(root, groups, families, *, repo=None):
         check=True,
     )
     return json.loads(result.stdout)
+
+
+def finding_comparisons(root, grouped):
+    folder = root / "acquired"
+    records = json.loads((folder / "references.json").read_text())
+    cases = {case["id"]: case for family in grouped.values() for case in family}
+    for key, row in records.items():
+        if key not in cases or row["afterView"] not in {
+            Path(v["image"]).name for v in cases[key]["views"]
+        }:
+            raise ValueError(f"Acquired comparison has no matching case view: {key}")
+        for media, digest in [("path", "sha256"), ("poster", "posterSha256")]:
+            if media == "poster" and not row.get("poster"):
+                continue
+            filename = Path(row[media])
+            path = (folder / filename).resolve()
+            if (
+                filename.is_absolute()
+                or ".." in filename.parts
+                or not path.is_relative_to(folder.resolve())
+                or not path.is_file()
+                or sha256(path.read_bytes()).hexdigest() != row[digest]
+            ):
+                raise ValueError(f"Unexpected acquired case image identity: {key}/{media}")
+        for field in ("title", "credit", "license", "note"):
+            if not row[field].strip():
+                raise ValueError(f"Missing acquired comparison {field}: {key}")
+        if any(
+            urlsplit(row[field]).scheme not in {"http", "https"} for field in ("url", "licenseUrl")
+        ):
+            raise ValueError(f"Invalid acquired comparison source: {key}")
+    return records
