@@ -1,6 +1,6 @@
 # Dental teaching assets — research and component specification
 
-- **Status** · Component specification and source survey, 2026-10-26. [Subsequent pilot](pilot-ingestion.md) · [Set coverage](set-review.md) · [Deferred work](PLAN.md).
+- **Status** · Component specification and source survey, 2026-10-26. [Subsequent pilot](pilot-ingestion.md) · [Set coverage](set-review.md) · [Replay editorial placement](editorial-alignment.md) · [Deferred work](PLAN.md).
 
 ## Goal and deliverable
 

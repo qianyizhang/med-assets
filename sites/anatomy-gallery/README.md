@@ -23,7 +23,9 @@ and [imported Blender scenes](../../transport/README.md#editable-blender-sources
 
 Gallery 0.4.0 retains native meshes, provenance, review scores and on-demand figures in Asset Library. It retires the quiz, progress cards and packed playback. Open [Ultrasound Guides](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) from Use Cases. [Include the selected package](#include-ultrasound-guides) to reproduce this entry locally. Without it Gallery keeps the Library view only. The [launch scope](../../docs/ultrasound/README.md#public-release-scope) records the separate product version and the treatment of earlier learner links.
 
-The former teaching-target and refinement screens share an [offline deck](../../packages/review-deck/README.md). With hydrated evidence, run `node sites/anatomy-gallery/tools/teaching_deck.mjs` from the root and open `.artifacts/teaching-review/index.html`. Choose Teaching targets, Maintained targets, Reopened or Refinements. A retained view has no invented alternative. Notes stay in the browser.
+### Offline teaching deck
+
+With hydrated evidence, run `node sites/anatomy-gallery/tools/teaching_deck.mjs` from the root and open `.artifacts/teaching-review/index.html`. The [deck](../../packages/review-deck/README.md) replaces the retired [teaching comparison boards](../../docs/gallery/compare.md#teaching-refinements). A retained view repeats the starting image. Notes stay in the browser.
 
 ## Owners
 
@@ -111,7 +113,7 @@ to verify or repair the release. Set `RELEASE` to the verified directory and
 `RELEASE_SHA256` to its manifest pin. Run the preview in its own terminal.
 
 ```sh
-node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
+MODEL_SURVEY_MANIFEST_SHA256="$RELEASE_SHA256" node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
 ```
 
 For routine local review, [start Development on demand](../workbench/README.md#build-and-serve). It resolves the sweep, Worked and cardiac links together. Port 8859 below is only an example for inspecting a temporary standalone export. Stop that server with Ctrl-C after inspection.

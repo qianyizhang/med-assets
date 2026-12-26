@@ -4,7 +4,7 @@
 
 ## Preset and export
 
-Stage owns the shared Three.js scene presentation used by every interactive 3D showcase on the Site. Asset Library embeds a revision portrait scene, Use Cases embeds a lesson scene, and Compare can embed two scenes with matched controls. Opening an embed in Stage restores the same preset. A public preset resolves each exact export through [Site R2](../../transport/README.md#public-r2-downloads). A preset for a moving subject also pins its animation, phase or frame where that affects what is shown.
+Stage owns the shared Three.js presentation for Gallery model showcases. [Ultrasound Guides](../ultrasound/README.md) uses its own scan renderer and saved stops. Asset Library embeds a revision portrait scene, Use Cases embeds a lesson scene, and Compare can embed two scenes with matched controls. Opening an embed in Stage restores the same preset. A public preset resolves each exact export through [Site R2](../../transport/README.md#public-r2-downloads). A preset for a moving subject also pins its animation, phase or frame where that affects what is shown.
 
 Allow authors to open a local GLB, frame it and try appearance changes immediately. Saving a persistent preset requires a retrievable, versioned copy of every referenced model. If a model exists only on the author’s device, keep the composition open and identify which model needs a durable reference.
 

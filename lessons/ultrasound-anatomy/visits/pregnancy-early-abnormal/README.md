@@ -1,6 +1,6 @@
 # Early pregnancy · Right tubal ectopic pregnancy
 
-The offline replay below accepts the original Wave 5B inputs in the current checkout.
+Run the [historical builder](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/build.py) from checkout `5af68c19` with the original Wave 5B inputs. The current tree retains the visit declaration for review.
 
 The Wave 5D overlay uses the six original saved chapter links at frame 8. It keeps the modeled empty intrauterine cavity, right tubal pregnancy, and posterior fluid. The original saved sac width is 18 mm. The registered width rounds to 18.0 mm. CRL and embryonic rate remain unassigned.
 

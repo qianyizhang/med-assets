@@ -1,6 +1,6 @@
 # Early normal pregnancy · Wave 5D opt-in visit
 
-The offline replay below accepts the original Wave 5B inputs in the current checkout.
+Run the [historical builder](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/build.py) from checkout `5af68c19` with the original Wave 5B inputs. The current tree retains the visit declaration for review.
 
 Seven chapters reopen their ordinary saved planes. The modeled finding remains a single intrauterine pregnancy at 7 weeks with embryonic cardiac activity. The registered CRL is 9.987 mm and displays as 10.0 mm. The saved dating calculation uses `8.052 × √CRL + 23.73` and rounds to 49 days (7 wk 0 d). The M-line traverses the registered internal cardiac interface and the modeled trace yields 144 bpm over three cycles in 1.25 s. The report requires the registered localization, CRL and cardiac evidence. The two requested exceptions for the procedure and signal remain proposed for lead approval.
 

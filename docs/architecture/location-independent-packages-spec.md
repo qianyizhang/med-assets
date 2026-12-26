@@ -1,22 +1,6 @@
 # Location-independent packages and export resolution
 
-**V2-only cutover · 2026-12-03.** All 130 active package declarations use schema version 2. They retain the full set of 596 export identities. Nine former declarations share three family roots. The [migration record](#repository-wide-migration) gives the original and resulting counts, historical tool revisions and release checks.
-
-The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../lessons/ultrasound-anatomy/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
-
-```text
-Thyroid lesson build
-
-Package declaration ──provides──► thyroid / r04 / thyroid ◄──selects── Lesson
-                                           │
-                              AssetKit resolves the ref
-                                           ▼
-                                Declared file and pin
-                                           │
-                               Builder verifies bytes
-                                           ▼
-                                 Sealed player member
-```
+Moving a package changes where a builder finds its files. It must preserve the selected export, bytes, placement and delivery identity. Changing geometry requires a revision and an adoption decision by each consumer. See the [package format](../../src/assetkit/README.md#package-format) for new declarations and the [migration record](#repository-wide-migration) for historical counts and replay.
 
 ## Ownership
 
@@ -30,36 +14,15 @@ A **reference** names an export by asset, revision and export ID. A **pin** iden
 
 ## Core module and interface
 
-[`assetkit.registry`](../../src/assetkit/registry.py) provides a declaration-only entry point and a strict lookup alongside the existing tuple-based `resolve_export()` used by legacy callers.
+Discover declarations once per build. From the repository root, run this example with `uv run python` to resolve the [frozen thyroid visit](../../lessons/ultrasound-anatomy/visits/thyroid-nodule/visit.json) against its [owner](../../models/thyroid_s1127/asset.record.json). It checks the declaration without reading the mesh.
 
 ```python
-class AssetRegistry:
-    @classmethod
-    def discover(cls, repo: Path) -> Self: ...
-    def require_export(
-        self, ref: ExportRef, *, expected: BytePin | None = None
-    ) -> ResolvedExport: ...
+from pathlib import Path
 
-# Immutable values returned by the registry.
-class BytePin:
-    sha256: str
-    bytes: int
+from assetkit.entities import BytePin, ExportRef
+from assetkit.registry import AssetRegistry
 
-class ResolvedExport:
-    ref: ExportRef
-    pin: BytePin
-    local_path: Path | None
-    recovery: RecoveryLocator | None
-    frame: CoordinateFrame | None
-    voxel_grid: VoxelGrid | None
-    parts: tuple[Part, ...]
-    provenance: Provenance
-```
-
-A lesson builder opens the registry once per build. This example uses the real thyroid binding with its old record path removed.
-
-```python
-registry = AssetRegistry.discover(checkout)
+registry = AssetRegistry.discover(Path.cwd())
 thyroid = registry.require_export(
     ExportRef(asset="anatomy:s1127:thyroid", revision="r04", export="thyroid"),
     expected=BytePin(
@@ -67,43 +30,25 @@ thyroid = registry.require_export(
         bytes=106232,
     ),
 )
+print(thyroid.ref.key, thyroid.pin, thyroid.local_path)
 ```
 
-**Discovery.** Walk the supplied directory once using the filesystem. Read declarations in deterministic path order, including newly authored packages. Use the same walk for a checkout, an unpacked tree or a temporary fixture. The [discovery module](../../src/assetkit/discovery.py) owns explicit exclusions: prune `.git`, `.venv`, `.artifacts`, `.local`, `node_modules`, `__pycache__`, `src` (including the pilot fixtures), fixture subtrees and generated build directories. Apply exclusions below the supplied root and skip directory symlinks. Membership is independent of Git, ignore files and subprocesses. Rebuild the index after edits.
+| Operation | Contract |
+| --- | --- |
+| [Discover](../../src/assetkit/discovery.py) | Walk the filesystem in deterministic order, excluding fixtures, generated trees and symlinks. Discovery works without Git or Gallery. Rebuild the index after edits. |
+| [Resolve](../../src/assetkit/registry.py) | Register owners before binding inputs. Reject duplicates, unresolved dependencies, unsafe paths and invalid pins. `require_export` raises `AssetKitError` for an unknown declared export or conflicting pin. Lookups never build inputs. Recipe planners detect and report cycles. Reviews and uses create no build edges. |
+| [Place](../../src/assetkit/entities.py) | Check the effective frame (export override, otherwise revision), voxel grid, part selectors and provenance against the lesson. Preserve missing values. |
+| [Read](../../src/med_assets/artifacts.py) | A declared local path may be missing or hold an LFS pointer. Discovery never downloads. A matching pointer suffices for offline metadata. Verify actual bytes for playback and release. Use [explicit recovery](../../src/assetkit/README.md#historical-source-recovery) for archived inputs. |
 
-**Lookup.** Register every owned asset ID before following a cross-package ref. Reject duplicate owners (report both records), duplicate revision/export keys, malformed pins, unsafe paths and unresolved dependencies. Reference binding is an indexed lookup and does not recursively build dependencies. A recipe planner that traverses build inputs must detect a build cycle and report its chain. A use, review or reverse impact link creates no build edge. Unknown references and mismatched expected pins raise `AssetKitError` identifying the ref and the conflicting values. Legacy directory inference remains available to exploratory queries. Exact resolution requires a declaration.
-
-**Placement and provenance.** One lookup supplies the effective frame (export override, otherwise revision frame), the export’s voxel grid and parts, and the revision’s provenance. Reuse the registry’s existing types. Each `Part` carries its selectors and any part-specific provenance. Preserve absent frame or grid values. The lesson checks the returned metadata against its own placement requirements before opening the mesh.
-
-**Bytes and recovery.** `require_export` compares the consumer pin with the owner declaration. Its local path, when declared, is absolute and contained by the package root. It may name a missing file or an LFS pointer. A recovery locator, when declared, identifies a collection and member or an immutable Gallery route. At least one locator is required. A builder uses the existing [artifact checks](../../src/med_assets/artifacts.py) at the point of reading. Offline metadata validation can accept a matching pointer. Playback and release assembly require verified payload bytes. Transport checks recovery evidence and handles explicit restoration. A missing local file never triggers a download during discovery.
-
-**Dependency direction.** The registry reads declarations and basic artifact types. It can resolve the thyroid export with Gallery, lesson, review and transport catalogs absent. The [Workspace](../../src/assetkit/workspace.py) composes the registry with delivery and curation to answer “who uses this export?” Gallery’s repository-side input preparation resolves admission against the registry and passes JSON to the isolated compiler. Keep recovery-catalog validation and legacy Gallery adapters on this caller side. The [package initializer](../../src/assetkit/__init__.py) loads each public export on demand, and the registry tests check the import boundary in a fresh interpreter.
+[Workspace](../../src/assetkit/workspace.py) adds delivery and curation for impact queries. Keep catalog validation and Gallery adapters there or in the calling tools. The [package initializer](../../src/assetkit/__init__.py) loads public exports on demand so declaration lookup remains independent.
 
 ## What a package declares
 
-The approved package boundary is the directory that moves together. It contains one `asset.record.json`. Every v2 record requires a nonempty `assets` array, including a single-asset package. A top-level `assetId` is invalid in v2, even if `assets` is also present. Local paths resolve from that directory. The excerpt shows the identity and location fields of one export. Unshown fields retain the current contract for rights, provenance, frames, parts, recipes and qualifications.
+A movable directory owns one `asset.record.json` with integer `schemaVersion: 2` and a nonempty `assets` array. A top-level `assetId` is invalid. Each export needs a local path, a recovery locator or both. See [AssetKit’s record contract](../../src/assetkit/DESIGN.md#record-contract) for required metadata.
 
-```json
-{
-  "schemaVersion": 2,
-  "assets": [{
-    "assetId": "anatomy:s1127:thyroid",
-    "revisions": [{
-      "revisionId": "r04",
-      "exports": [{
-        "id": "thyroid",
-        "localPath": "exports/r04/thyroid_gland.mesh",
-        "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-        "bytes": 106232
-      }]
-    }]
-  }]
-}
-```
+Use exactly three fields for a governed export reference, for example `{"asset":"anatomy:s1127:thyroid","revision":"r04","export":"thyroid"}`. Reserve `anatomy:s1127:thyroid@r04:thyroid` for CLI input and display. Lessons retain their delivered filename, transform, compatibility requirements and expected pin.
 
-Every authored JSON export reference has exactly three fields. For example, a cross-package `sources[].ref` or `parts[].sourceRef` can hold `{"asset":"anatomy:s1127:thyroid","revision":"r04","export":"thyroid"}`. Lesson and Gallery refs use the same object. Drop the v1 reader’s `record` field at migration. Reserve `anatomy:s1127:thyroid@r04:thyroid` for CLI input and display. A lesson keeps its delivered filename, transform, compatibility requirements and expected pin.
-
-| Existing arrangement | Proposed representation |
+| Input | Representation |
 | --- | --- |
 | Several records own files in a shared dated directory | Put one declaration at their common maintained package root. For the [marrow comparison](../../assemblies/marrow-comparison/asset.record.json), keep distinct asset IDs for the femur exterior, container and trabecular reference. Reject overlapping file ownership across nested packages. |
 | A part, recipe or other package consumes a governed mesh | Bind to the exact export ref. Retain the input pin, part selectors and coordinate evidence wherever they constrain the use. |
@@ -127,35 +72,23 @@ Safe local paths forbid absolute paths, parent traversal, symlink escape and cro
 - **Lessons and assessments.** A lesson pins an exact export where playback requires exact bytes. An assessment also identifies its task and reviewed evidence. Preserve assessment identity across a move. Where a digest covers a path-bearing historical assessment, retain that signed-off record and bind it from the current selection. Recompute a changed assessment through the existing [promotion workflow](../guides/teaching-assessments.md).
 - **Diagrams and lesson-owned material.** Their owners supply stable item IDs and exact member pins to teaching and Gallery. Repository-side input preparation resolves each item through its owner. A diagram needs an AssetKit record only if its author chooses to publish it as a governed asset.
 - **Gallery admission.** Bind governed rows to export refs and pins. Give other rows a Gallery-owned stable entry ID with their reader routes, evidence, pin and disposition. Preserve each of `replay-only`, `historical`, `frozen`, `unavailable` and `delivery-only`. A matching hash establishes byte equality. Each reader still needs an admission decision. [Gallery validator](../../src/assetkit/gallery.py)
-- **Isolated Gallery build.** Resolve refs once in the AssetKit-enabled [input preparation](../../sites/anatomy-gallery/tools/gallery_runtime.py). Extend its generated `assetkit-exports.json` with the resolved bindings the [Node compiler](../../sites/anatomy-gallery/tools/compile_library.mjs) needs. The isolated build reads that projection alongside the other release inputs. Keep the registry’s typed Python implementation and the existing [RGC-008 import boundary](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md). The lightweight teaching reader and isolated build need only their existing dependencies.
-- **Public delivery.** Keep the public route `/assets/<sha256>/<name>` and its release pack key `assets/sha256/<pack-sha256>`. The compiler may generate the old path aliases needed by the [browser catalog](../../sites/anatomy-gallery/app/src/content/gallery/catalog.js) and pinned Worker from preserved release inputs. Scope those aliases to delivery compatibility. Compare the **finished** manifest, including the HTML pin, and every pack against the baseline. If a new frontend changes HTML, stop the parity slice and propose a separately versioned release. [Release packer](../../sites/anatomy-gallery/tools/pack_gallery.mjs)
-- **Imports and storage policy.** Keep the original checksum list and import manifest immutable. Bind each retained original by import identity and original member name to its current package member or recovery locator. Carry forward later overrides with both original and current identities. Move texture-extraction input pins to the relevant package. Exercise a changed member and two distinct members with identical bytes. Migrate path-based LFS and repository-hygiene exemptions for each moving package. Preserve Git-pinned fetch, including historical commits, and require the expected pointer for hydration. [Import contract](../WORKFLOW.md#import-and-source-integrity) · [Transport contract](../../transport/README.md)
+- **Isolated Gallery build.** [Input preparation](../../sites/anatomy-gallery/tools/gallery_runtime.py) resolves bindings for the [Node compiler](../../sites/anatomy-gallery/tools/compile_library.mjs). Keep AssetKit and Pydantic out of the isolated build. Test missing and inconsistent bindings in the [framework fixture](../../tests/test_model_survey_framework.py).
+- **Public delivery.** Preserve [asset routes](../gallery/routes-and-api.md#data-and-file-endpoints), pack keys and issued aliases. For parity, compare the [finished manifest](../../sites/anatomy-gallery/tools/pack_gallery.mjs), including HTML and every pack. Version frontend changes separately.
+- **Imports and storage.** Preserve [import identity and overrides](../WORKFLOW.md#import-and-source-integrity). Migrate texture input pins, LFS rules and hygiene exemptions with the package. Exercise changed bytes, two distinct members with identical bytes and [Git-pinned recovery](../../transport/README.md) from a matching pointer, including historical commits.
 
 ## Migration and acceptance
 
-Run each implementation slice after the compaction baseline lands on main. Pin the actual start commit and inventory declarations, dependencies and reader dispositions there. Compare both successes and expected failures through the existing [repository gates](../WORKFLOW.md#verification).
+Before moving a package, agree on the mapping and record the base revision, declarations and live readers. Keep [atlas roots stable](../WORKFLOW.md#ownership). Verify these properties through the [repository gates](../WORKFLOW.md#verification) and affected readers.
 
-| Slice | Evidence required before expanding |
-| --- | --- |
-| **1. Thyroid pilot** | Add the narrow registry interface, adapt v1 reads, convert the thyroid declaration and update the real lesson binding. Move the package so the old path is absent. Discover the same declarations in a checkout and a copy without Git metadata, with fixture and scratch declarations excluded. Resolve once without Gallery. Compare frame, voxel grid, placement, delivered name and member bytes. Reject invalid v2 shapes, string refs, duplicate owners, unknown refs, wrong pins, unsafe paths and pointer-only playback. |
-| **2. Representative packages and readers** | Convert a shared-directory assembly, a consumer bundle and a recovery-backed source. Exercise read, build, sync and validation with mixed v1/v2 records. Reconcile logical IDs, pins, ownership, provenance and reader sets on both sides. Have a deterministic migration preview report every unmapped field or ambiguous owner. Stop on either. Apply reviewed changes as a unit and verify a repeat preview is empty. Retire v1 once surviving records and supported readers pass. |
-| **3. Gallery and teaching** | Generate the bindings with AssetKit. Exercise the isolated assembly path in the [framework fixture](../../tests/test_model_survey_framework.py) using those inputs with AssetKit and Pydantic unavailable. Reject a missing or inconsistent binding. Compare every admission disposition, reader route, assessment/task binding, public name and availability. Exercise both a model and a portrait, archived recovery, an unavailable download and a restricted asset. Compare the finished release and Worked playback to their pins. |
-| **4. Optional physical move** | Select a package with a concrete maintenance benefit. Agree on its mapping, migrate remaining live consumers and policy exceptions, check original coordinates and restore into a fresh location. Update the [path-stability policy](../WORKFLOW.md#ownership) for the qualified scope. Atlas moves retain the acceptance criteria of [AG-ATL-001](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-ATL-001-rehome-imported-atlases.md). |
+1. With the old directory absent, discover the same declarations with and without Git metadata. Check ownership, dependencies, placement, provenance and pins. Reject duplicate owners, malformed refs, mismatches and pointer-only playback.
+2. Rebuild and restore into fresh locations. Compare every affected teaching task, public name, admission disposition, reader route and delivered member. Exercise restricted and unavailable downloads.
+3. Preserve signed evidence and issued release identities. Replay frozen consumers from their recorded revision. See the [original migration plan](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/architecture/location-independent-packages-spec.md#migration-and-acceptance) for mixed-version and converter tests.
 
-The [Slice 2 preview mapping](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/docs/architecture/location-independent-packages-slice-2.json)
-combines the marrow lineages at their existing assembly root, keeps the
-hypothalamus–pituitary bundle's source pins on its two exact exports, and binds
-the terminal-airspace comparison input to its issued teaching-archive member.
-Run `uv run assetkit migration-preview docs/architecture/location-independent-packages-slice-2.json`
-at Slice 2 commit `d443bfd9` to check the reviewed destinations. The terminal
-package's old directory and record digest belong to that checkout. The preview
-withholds writes on unmapped fields or ambiguous ownership. A repeat preview
-compares each entire destination record with its reviewed result digest. The
-live marrow and stalk README pins follow their restore and verification
-instructions. The mapping retains both original digests and the issued reviews
-retain their original evidence.
+The [Slice 2 mapping](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/docs/architecture/location-independent-packages-slice-2.json) covers the marrow assembly, hypothalamus–pituitary exports and original terminal-airspace archive member. Replay it at `d443bfd9` only. The historical converter rejects ambiguous owners and unmapped fields. A repeat preview compares entire destination digests.
 
 ## Repository-wide migration
+
+The 2026-12-03 cutover preserved 596 export identities across 130 v2 declarations. Nine earlier declarations shared three family roots. Use [AssetKit](../../src/assetkit/README.md#quickstart) for current counts.
 
 The [runtime handoff](../../records/campaigns/runtime-consolidation-handoff.md) began with 136 declarations. Four already used v2. The [first in-place conversion](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/docs/architecture/location-independent-packages-in-place.json) at `b72146ae` migrated 45 more. The final cutover was based on `754e9881`, which includes the accepted [universal-atlas policy](../adr/0003-universal-atlas-base-and-reuse.md).
 
@@ -163,8 +96,8 @@ The [runtime handoff](../../records/campaigns/runtime-consolidation-handoff.md) 
 | --- | --- | --- |
 | [In-place readers](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/docs/architecture/location-independent-packages-batch-1.json) | `06b4921e` | 41 declarations converted. An asset-scoped ancillary locator follows the provider when it moves. Gallery binds the issued source metadata to the current source row. |
 | [Structural moves](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/docs/architecture/location-independent-packages-batch-2.json) | `44373fd4` | 13 declarations became seven. The skeletal teaching, joints and peripheral nerve families own three multi-asset records. The [cardiac exterior](../../heart/exterior-presentation/) owns both revisions. Signed assessments keep their issued paths and resolved byte identities. |
-| [Digest-pinned readers](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/docs/architecture/location-independent-packages-batch-3.json) | `df59c5d2` | 33 declarations converted. The s1233 spleen owns its historical GLB, and the three pregnancy owners use a shared torso implementation. All 32 maintained Worked visits select three-field export refs. |
-| Reader retirement | Current checkout | Discovery, build, validation, sync and the recipe reader reject v1 and absent versions. The one-time converter and its CLI remain available at the batch revisions above. |
+| [Digest-pinned readers](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/docs/architecture/location-independent-packages-batch-3.json) | `df59c5d2` | 33 declarations converted. The s1233 spleen owns its historical GLB, and the three pregnancy owners use a shared torso implementation. All 32 Worked visits selected three-field export refs. |
+| Reader retirement | V2 cutover | Discovery, build, validation, sync and the recipe reader reject v1 and absent versions. The one-time converter and its CLI remain available at the batch revisions above. |
 
 The linked mappings are archived at `be45a4cb`. Each matches the copy in its original batch commit. To repeat a historical preview, check out its batch commit and run `uv run assetkit migration-preview` with the corresponding mapping path. New packages use the [v2 format](../../src/assetkit/README.md#package-format).
 
@@ -191,6 +124,6 @@ metrics. A historical Git pointer restored the exact payload from the issued
 Gallery pack at the new path. The candidate manifest, HTML and every pack
 matched the Slice 3 release.
 
-**Runtime consolidation is independent of package relocation.** Shared Python playback verification lives in [med_assets.ultrasound](../../src/med_assets/ultrasound/). The [AssetKit ultrasound package](../../src/assetkit/ultrasound/) owns repository inventory and scope checks. [The ultrasound runtime package](../../packages/ultrasound-runtime/) owns browser source and shared Node chapter readers. The [Ultrasound Anatomy lesson](../../lessons/ultrasound-anatomy/) owns the maintained visit data. Workbench and Gallery’s repository-side preparation use the registry and verify actual playback inputs, including dynamic loads. Historical Worked receipts preserve their producer revisions. Compare every issued route and member digest when resealing the current receipt after a move. The [Body Systems lesson](../../lessons/body-systems/) owns the teaching-media checksum list and its [transport locator](../../transport/collection-archives.json). Frozen recipes keep their original source coordinates and replay instructions.
+[Runtime ownership](../adr/0002-promote-runtime-code-into-deep-modules.md) is independent of package relocation. Preserve the producer revision for historical Worked playback. Current Gallery builds check the [Library selection](../../reviews/ultrasound/README.md) separately. Frozen recipes retain their original coordinates and replay instructions.
 
 [Package identity decision](../adr/0001-decouple-asset-identity-from-git-paths.md) · [Runtime ownership decision](../adr/0002-promote-runtime-code-into-deep-modules.md)
