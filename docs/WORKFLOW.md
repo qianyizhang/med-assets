@@ -158,6 +158,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | Boundary | Owner and completion |
 | --- | --- |
 | Offline PR CI | [Workflow](../.github/workflows/offline-verification.yml). Every PR runs the read-only offline gate. |
+| GitHub Pages | [Pages CI](../.github/workflows/pages.yml) verifies the portable Guides build on PRs. Changes merged to main publish to Pages using the [approved public inputs](../sites/workbench/delivery/README.md#github-pages-from-main). |
 | Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
 | Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check the slicer and B-mode renderer. The shared Workbench check compares both regional screens. Gallery verifies Library exports and review figures. Frozen playback has a separate [on-demand check](../sites/workbench/README.md#build-and-serve). |
 | Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |

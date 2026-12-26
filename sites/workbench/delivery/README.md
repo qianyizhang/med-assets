@@ -1,6 +1,31 @@
-# Package Ultrasound Guides locally
+# Package Ultrasound Guides
 
-Build a static candidate from the [verified Guides installation](../guides/README.md#build-and-serve) with Node 24, Python 3.12 and the locked workspace. The [Pages and Gallery targets](../../../docs/ultrasound/README.md#delivery-strategy) share one set of relative files. These commands only write local files. Publication needs a separate promotion decision.
+## GitHub Pages from main
+
+The [Pages workflow](../../../.github/workflows/pages.yml) builds on pull requests and publishes verified builds from `main` on push or manual dispatch. A merge to `main` releases the Pages UI. Review changes to teaching content before merging under the [promotion decision](../../../docs/adr/0008-promote-ultrasound-guides-by-pr.md). Gallery publication stays separate.
+
+The [builder](pages.py) compiles Guides and copies the [Echo Atlas sources](../../echo-atlas/) from the checked-out revision. It downloads the two Three.js modules and license in the [viewer lock](../../anatomy-gallery/viewer.lock.json) and verifies the bytes. Its only study inputs are the public inventory, `release.json`, packs and comparison media at the frozen release. The old HTML and JS never enter the build. The final inventory includes Echo Atlas. The deploy job uses only this verified site and the `github-pages` environment restricted to `main`.
+
+To reproduce the hosted build with the locked workspace and no private installation, run from the repository root in a full clone with tags. Use a fresh directory.
+
+```sh
+mkdir -p .artifacts
+out=$(mktemp -d "$PWD/.artifacts/pages.XXXXXXXX")
+mkdir "$out/public"
+git archive pages-public-v1-3aec8ea5 inventory.json release.json packs media | tar -xf - -C "$out/public"
+uv run --locked python -m sites.workbench.delivery.pages --public "$out/public" --out "$out/site"
+node sites/workbench/delivery/rehearse.mjs "$out/site" guides
+```
+
+Use the [browser environment](../README.md#check-both-launchers) for the last command. Compare the printed inventory digest with the workflow log and the deployed `inventory.json`. Check both languages, a deep link, scan playback and the return from `echo-atlas/`.
+
+**Changing the study** · Generate a reviewed `selected` package below. Retain its public data under an immutable release reference. Update the workflow's input commit, the inventory SHA-256 in [pages.py](pages.py) and the applicable selection locks together in the promotion PR. Never upload the private installation to CI.
+
+**Recovery** · Revert the affected source or data pin through a PR, then check the new deployment. Retry a failed deployment through the Pages workflow on the current main tip. The tag `pages-public-v1-3aec8ea5` preserves the complete previous standalone site for emergency recovery. If Actions itself is unavailable, restore a branch at that tag and select its root as the Pages publishing source with the matching environment permission.
+
+## Local packaging
+
+Build a static candidate from the [verified Guides installation](../guides/README.md#build-and-serve) with Node 24, Python 3.12 and the locked workspace. The [Pages and Gallery targets](../../../docs/ultrasound/README.md#delivery-strategy) share one set of relative files. The following commands only write local files. Use the reviewed selection for public builds.
 
 ## Build the release candidate
 

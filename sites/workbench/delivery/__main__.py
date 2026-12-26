@@ -3,38 +3,20 @@
 import argparse
 import io
 import json
-import os
 import subprocess
 import sys
 import tempfile
 from importlib import import_module
 from pathlib import Path
 
-from med_assets.artifacts import repo_file, verify_bytes
-from med_assets.viewer import VIEWER, viewer_lock
+from med_assets.artifacts import repo_file
+from med_assets.viewer import VIEWER
 
 from ..guides.__main__ import mount
-from ..regional_player import REPO, Player, viewer_files
+from ..regional_player import Player
 from .candidate import field_metadata, pinned_inputs, prepare
 from .packs import Member, PackWriter, canonical, digest
-
-# Retain the prior player's model credits at the portable viewer's existing notices URL.
-MODEL_NOTICES = (
-    "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
-    "body/anatomy-workshop-r1/docs/licenses/TotalSegmentator-v2.0.1-LICENSE.txt",
-    "body/anatomy-workshop-r1/docs/licenses/CC-BY-4.0.txt",
-    "models/skin/exports/bp3d-envelope-r01/ATTRIBUTION.md",
-    "models/breasts_hra/exports/source-candidate-02/ATTRIBUTION.md",
-    "models/lymph_node/ATTRIBUTION.md",
-    "models/placenta/ATTRIBUTION.md",
-    "experiments/ultrasound-sweep/cardiac/CC-BY-SA-3.0.txt",
-)
-
-
-def model_notices() -> bytes:
-    return b"\n\n".join(
-        name.encode() + b"\n\n" + repo_file(REPO, name).read_bytes() for name in MODEL_NOTICES
-    )
+from .portable import compile_player, player_files
 
 
 def scan_packs(writer: PackWriter, app: Player, candidate: bool) -> None:
@@ -131,18 +113,7 @@ def assemble(
     manifest = writer.manifest()
     if lock:
         manifest = canonical(dict(json.loads(manifest), candidate=lock))
-    files = {
-        name: data
-        for name, data in assets.items()
-        if name.startswith("assets/") and not name.endswith("-renderer.txt")
-    }
-    html = assets["index.html"].decode()
-    if html.count("</head>") != 1 or 'src="./assets/' not in html or "scanner/index.html" in assets:
-        raise ValueError("Expected the standalone, relative-path Guides build")
-    files["index.html"] = html.replace(
-        "</head>", f'<meta name="guides-release" content="{digest(manifest)}"></head>'
-    ).encode()
-    files["release.json"] = manifest
+    files = player_files(assets, manifest)
     for name, data in (files | media).items():
         target = repo_file(output, name, exists=False)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -183,35 +154,7 @@ def build(data: Path, output: Path, *, media: str = "none", previous: Path | Non
         # Bundle only verified modules. Never let the compiler resolve imports
         # in the input tree or include an unrelated installed Three.js version.
         viewer = data / "inputs" / VIEWER
-        modules = Path(tmp) / "viewer"
-        modules.mkdir()
-        for name, raw in viewer_files(viewer).items():
-            (modules / Path(name).name).write_bytes(raw)
-        license_item = next(
-            x for x in viewer_lock(REPO)["resources"] if x["path"] == "vendor/LICENSE"
-        )
-        license_text = verify_bytes(
-            repo_file(viewer, license_item["path"]).read_bytes(), license_item
-        )
-        build = Path(tmp) / "build"
-        subprocess.run(
-            [
-                str(REPO / "node_modules/.bin/vite"),
-                "build",
-                "--mode",
-                "portable",
-                "--outDir",
-                str(build),
-            ],
-            cwd=REPO / "sites/workbench/guides",
-            env={
-                **os.environ,
-                "GUIDES_CANDIDATE": lock["study"] if lock else "",
-                "GUIDES_VIEWER": str(modules / "three.module.js"),
-            },
-            check=True,
-            stdout=sys.stderr,
-        )
+        build, notices = compile_player(viewer, Path(tmp), lock)
         app = mount(
             build,
             data / "inputs",
@@ -223,11 +166,7 @@ def build(data: Path, output: Path, *, media: str = "none", previous: Path | Non
         )
         if lock:
             prepare(app, data, lock)
-        app.assets["assets/three-LICENSE.txt"] = (
-            license_text
-            + b"\n\nUltrasound Anatomy - model notices and licenses\n\n"
-            + model_notices()
-        )
+        app.assets["assets/three-LICENSE.txt"] = notices
         site = Path(tmp) / "site"
         site.mkdir(mode=0o700)
         report = assemble(
