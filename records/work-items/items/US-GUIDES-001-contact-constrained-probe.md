@@ -44,3 +44,4 @@ The breast case tests a wide face spanning a ridge. The carotid case tests motio
 | Date | Event | Evidence | Consequence | Follow-up | Review |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-27 | finding | [332 paired cases and targeted reruns](../../../sites/workbench/tests/grip-study/CONTACT.md) | Six regressions in Follow skin, including two jumps. Keep the current grip. | Review the comparison before considering any change to Guides. | pending |
+| 2026-12-27 | finding | [One-step tracking check](../../../sites/workbench/tests/grip-study/TRACKING.md) | Five of six regressions recovered. One slide still fails and p95 cost exceeds budget. Keep the current grip. | Review both elevated breast paths and runtime before extending the forecast. | pending |

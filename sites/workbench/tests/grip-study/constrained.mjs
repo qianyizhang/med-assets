@@ -20,7 +20,7 @@ export function faceFraction(profile, half) {
 // once more when the first linearization left visible error.
 export function constrainedChoice({
   options, skin, support, halfElevation, startFace, compression,
-  target, error, state, refine,
+  target, error, state, refine, guard,
 }) {
   let score = error.lengthSq()
   let best
@@ -45,6 +45,21 @@ export function constrainedChoice({
   }
   const gap = s => s.point.distanceToSquared(target)
   for (const s of options.filter(Boolean).sort((a,b) => gap(a) - gap(b))) consider(s)
-  if (best && gap(best) > .25) consider(refine(best))
+  if (best && gap(best) > .25) {
+    const original = best
+    consider(refine(original))
+    if (guard && best !== original && !guard(original, best)) return original
+  }
   return best
+}
+
+// Both forecasts start at their own candidate pose. A blocked reference
+// stays where it is. A blocked correction cannot establish continued motion.
+export function tracksNext({ original, corrected, forecast, direction, pixels, goal }) {
+  const predicted = forecast(corrected)
+  if (!predicted) return false
+  const motion = predicted.clone().sub(corrected.point)
+  if (motion.length() > 2 * pixels + 2 || motion.dot(direction) < -2) return false
+  const reference = forecast(original) ?? original.point
+  return predicted.distanceToSquared(goal) <= reference.distanceToSquared(goal)
 }

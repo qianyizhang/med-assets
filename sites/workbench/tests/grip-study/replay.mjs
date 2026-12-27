@@ -1,6 +1,6 @@
 import { probeGrip } from '../../guides/probe-grip.js'
 import { orient, scanOrigin } from '../../../../packages/ultrasound-runtime/volumetric/geometry.js'
-import { faceFraction, constrainedChoice } from './constrained.mjs'
+import { faceFraction, constrainedChoice, tracksNext } from './constrained.mjs'
 import { distance, degrees, samePose, sameScan, tolerance } from '../guide-motion-metrics.mjs'
 import { footprint, interactionSurface } from './surface.mjs'
 
@@ -53,7 +53,14 @@ export function prepare({T, twin: live, canvas, actions, pose, aperture, hit, cu
   function run({model, omit, path, mode, batch, render}) {
     const follow = mode === 'skin'
     twin.omit = omit
-    twin.choose = model === 'contact' ? params => constrainedChoice({
+    const checks = {tried:0, rejected:0}
+    twin.tracking = model === 'guarded' && follow ? input => {
+      const accept = tracksNext(input)
+      checks.tried++
+      if (!accept) checks.rejected++
+      return accept
+    } : null
+    twin.choose = model === 'contact' || model === 'guarded' ? params => constrainedChoice({
       ...params, halfElevation: lens.halfElevation, startFace, compression: initial.compression,
     }) : null
     const fit = model === 'base' || twin.choose ? null : interactionSurface(model, pose, vector, skin)
@@ -152,7 +159,7 @@ export function prepare({T, twin: live, canvas, actions, pose, aperture, hit, cu
     }
     const result = {
       trajectory: render && !batch ? held.trace.map(s=>[...s.point, +s.limit]) : undefined,
-      audit, times:held.times, held:out.at(-1).gap, release:distance(released.end.point, path.at(-1)),
+      audit, checks, times:held.times, held:out.at(-1).gap, release:distance(released.end.point, path.at(-1)),
       peak:Math.max(...held.trace.map(s=>s.gap)), outward:Math.max(...out.map(s=>s.gap)),
       back:Math.hypot(...held.end.point), returned:samePose(held.end, initial),
       limited:out.some(s=>s.limit), reversal, jump, scan,

@@ -66,7 +66,7 @@ footer{margin-top:18px}
 </section>
 <section id="checks" hidden>
 <h2>Which cases missed a threshold?</h2>
-<p>Open a gesture at its worst prototype sample. Paired checks compare with the baseline. Named paths have additional limits. Peak and endpoint changes are relative to the current grip. Positive values mean more slip.</p>
+<p id="checks-note">Open a gesture at its worst prototype sample. Paired checks compare with the baseline. Named paths have additional limits. Peak and endpoint changes are relative to the current grip. Positive values mean more slip.</p>
 <div class="scroll"><table id="misses"></table></div>
 </section>
 <section id="removals">
@@ -84,6 +84,7 @@ footer{margin-top:18px}
 const data=/*RESULTS*/null
 const el=id=>document.getElementById(id)
 const names=data.meta.contact?['Current','Constrained']:['Current','A · Smooth','B · Footprint']
+if(data.meta.tracking)names.push('Next-step check')
 const colors=['#006757','#8b4bb2','#ba4b10']
 const titles={early:'Early pregnancy',first:'First trimester',pregnancy:'20 weeks',late:'Late pregnancy',abdomen:'Abdomen',heart:'Heart',breast:'Breast & axilla',carotid:'Carotid',thyroid:'Thyroid'}
 const gestures={left:'Down left',right:'Down right',offset:'Down right · 15 px',home:'Down',oblique:'Oblique orbit',side:'Far side',silhouette:'Silhouette',high:'Elevated orbit',behind:'Rear orbit',partial:'Steep tilt · corner',edge:'Edge grip · corner',up:'Up',across:'Right',reverse:'Left',shallow:'Shallow right',mirror:'Shallow left',transverse:'Transverse',internal:'Internal · right','internal-up':'Internal · up'}
@@ -147,13 +148,18 @@ reset()
 if(data.meta.contact){
  el('removals').hidden=el('removal-link').hidden=true
  el('method').textContent='Both models slide the same rigid probe over the registered skin. The prototype rejects imaging-line losses, penalizes lost face support and excess travel, then tries one correction for projected grip error above half a pixel.'
- const d=data.decisions[0], [base,candidate]=data.groups
- const delta=t=>t.results[1].peak-t.results[0].peak
+ const tracking=data.meta.tracking, arm=names.length-1
+ const d=data.decisions.at(-1), base=data.groups[0], candidate=data.groups[arm]
+ const delta=t=>t.results[arm].peak-t.results[0].peak
+ if(tracking){
+   el('method').textContent='The constrained solver scores grip error, lost face support and travel. The next-step check forecasts one more increment in the same direction before keeping a correction in Follow skin. Fixed in space uses the original constrained solver. All three use the same contact surface, picked point and camera.'
+   el('checks-note').textContent='These cases failed with either prototype. Open a gesture at the highest slip with the next-step check. All three peaks are in CSS pixels. Each prototype is judged against the current grip.'
+ }
  const ranked=data.cases.slice().sort((a,b)=>delta(a)-delta(b))
  function inspect(t){
    showCase(t.region,t.width,t.id,t.mode)
    const path=[...t.path,...t.path.slice(0,-1).reverse(),[0,0]]
-   const errors=t.results[1].trace.map(([x,y],i)=>Math.hypot(x-path[i][0],y-path[i][1]))
+   const errors=t.results[arm].trace.map(([x,y],i)=>Math.hypot(x-path[i][0],y-path[i][1]))
    el('sample').value=errors.indexOf(Math.max(...errors))+1
    draw()
  }
@@ -162,26 +168,38 @@ if(data.meta.contact){
    el(id).hidden=false
    el(id).onclick=()=>inspect(t)
  }
- const missed=ranked.filter(t=>d.regression.includes(t.key)||d.anchors.includes(t.key)||!t.results[1].repeated).reverse()
- if(missed.length){
+ const failed=(t,i)=>data.decisions[i-1].regression.includes(t.key)||data.decisions[i-1].anchors.includes(t.key)||!t.results[i].repeated
+ const missed=ranked.filter(t=>failed(t,arm))
+ const review=ranked.filter(t=>failed(t,arm)||failed(t,1)).reverse()
+ const recovered=review.length-missed.length
+ if(review.length){
    el('checks').hidden=false
-   table('misses',['Region','Window','Orientation','Gesture','Δ peak · px','Δ end · px','Missed check'],missed.map(t=>{
+   const head=tracking?[...names,'Next-step outcome']:['Δ peak · px','Δ end · px','Missed check']
+   table('misses',['Region','Window','Orientation','Gesture',...head],review.map(t=>{
      const [b,c]=t.results
+     const labels=[titles[t.region],t.width,t.mode==='skin'?'Follow skin':'Fixed in space','<button>'+gestures[t.id]+'</button>']
+     if(tracking){
+       const status=!failed(t,arm)?'Recovered':failed(t,1)?'Still fails':'New failure'
+       return [...labels,...t.results.map(r=>fmt(r.peak)),status]
+     }
      const fails=[]
      if(d.regression.includes(t.key))fails.push('Paired')
      if(!c.repeated)fails.push('Repeat')
      if(d.anchors.includes(t.key))fails.push('Named path')
-     return [titles[t.region],t.width,t.mode==='skin'?'Follow skin':'Fixed in space','<button>'+gestures[t.id]+'</button>',fmt(delta(t)),fmt(c.held-b.held),fails.join(', ')]
+     return [...labels,fmt(delta(t)),fmt(c.held-b.held),fails.join(', ')]
    }))
    el('misses').querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
-     inspect(missed[i])
+     inspect(review[i])
      el('sample').focus()
      el('region').scrollIntoView({block:'start'})
    })
  }
- el('intro').textContent='Median peak slip changed from '+fmt(base.peak50)+' to '+fmt(candidate.peak50)+' px. '+
+ const prior=review.filter(t=>failed(t,1)).length
+ el('intro').textContent=(tracking?'The next-step check recovered '+recovered+' of '+prior+' previous failures. ':'')+
+   'Median peak slip changed from '+fmt(base.peak50)+' to '+fmt(candidate.peak50)+' px. '+
    (d.gains?'':'Neither the median nor the 90th percentile met the improvement target. ')+
-   (missed.length?missed.length+' cases missed a threshold, including '+candidate.newDiscontinuity+' with new jumps or reversals. ':'')+
+   (missed.length?missed.length+(missed.length===1?' case':' cases')+' missed a threshold. ':'')+
+   (candidate.newDiscontinuity?'New jumps or reversals occurred in '+candidate.newDiscontinuity+' cases. ':'')+
    (d.stable?'':'Overall tracking regressed. ')+(d.cost?'':'The solver exceeded the runtime budget. ')+
    (d.qualifies?'All adoption checks passed.':'')
  el('source').textContent+=' · Prototype '+data.meta.inputs.sources['constrained.mjs'].slice(0,8)

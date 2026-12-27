@@ -1,5 +1,7 @@
 # Direct slide comparison · US-GUIDES-001
 
+The first comparison ran locally at `eef77ab3`. Its benchmark sources are identical at `f28089af` on the review branch. See the [one-step tracking check](TRACKING.md) for the follow-up with both prototypes and the current grip.
+
 ## Decision · 2026-12-27
 
 **Keep the current grip. Six Follow skin cases exceeded the paired limits, including two new jumps.** The median improvement of 0.325 px (27.5%) fell short of the required 0.5 px. The 90th percentile rose by 0.40 px. Neither percentile cleared the improvement gate. No player or study change is proposed.
@@ -101,6 +103,6 @@ Peak slip includes blocked samples and returns, in CSS pixels. Step times are mi
 
 ## Run identity
 
-- Baseline checkout `70e37c04`, stage and grip digest `6d2849e7f0746387ef1c78dfda0aec887dc6cee805942efef5f68250e83c1b6a`. Prototype SHA-256 `bdc34e1918f3796e852a5717325dddb259b17f799bc2b96127e342d548007bf1`. Both ran in the same private build. The [builder](build.mjs) records the stage, grip, solver, replay and scoring sources in `inputs.json`.
+- Local baseline `70e37c04` (same stage and grip as `5ebb90fd`), stage and grip digest `6d2849e7f0746387ef1c78dfda0aec887dc6cee805942efef5f68250e83c1b6a`. Prototype SHA-256 `bdc34e1918f3796e852a5717325dddb259b17f799bc2b96127e342d548007bf1`. Both ran in the same private build. The [builder](build.mjs) records the stage, grip, solver, replay and scoring sources in `inputs.json`.
 - Node 24.21.0, Chrome for Testing 148.0.7778.96 with Metal. Study `e3269372dba428793c547c4c1f7358c51d0d65b0e516e0fc1eeaf204c374ed09`, renderer `219f8737033c242ec1c656cf69524be6b0c095675b04c8dc4fad7922d45892b8`.
 - 1,992 primary replays. Each arm ran first 498 times and supplied 10,836 forward timings. All 332 initial states, baseline peak and endpoint errors and limit flags matched the [previous study](RESULTS.md#run-identity). There were 72 off-center cases. The private primary log was 2,232,056 bytes, SHA-256 `9142c77aeae2ec80262fcccfe6b1fcdc0680cc04985ba7bfdc19be0fd0d0db2c`. Timing and log digests vary across runs.

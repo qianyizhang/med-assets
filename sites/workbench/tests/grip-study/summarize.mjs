@@ -10,7 +10,7 @@ const preview = process.argv.includes('--preview')
 const hash = data => createHash('sha256').update(data).digest('hex')
 const raw = readFileSync(join(folder,'runs.jsonl'))
 const [meta,...traces] = raw.toString().trim().split('\n').map(JSON.parse)
-const models = meta.contact ? ['base','contact'] : surfaceModels
+const models = meta.tracking ? ['base','contact','guarded'] : meta.contact ? ['base','contact'] : surfaceModels
 const cases = traces.map(t=>perCase(t, models))
 assert.equal(new Set(cases.map(t=>t.key)).size,cases.length)
 if (!preview) {
@@ -22,6 +22,16 @@ if (!preview) {
   }
   assert.equal(cases.length,332)
   assert.ok(cases.some(t=>t.initial.aperture<1))
+  if (meta.tracking) {
+    for (const c of cases) {
+      assert.equal(c.results.base.times.length,c.results.guarded.times.length,c.key)
+      if (c.mode==='world') {
+        const {times, model, ...control} = c.results.contact
+        const {times:cost, model:name, ...guarded} = c.results.guarded
+        assert.deepEqual(guarded,control,c.key)
+      }
+    }
+  }
   const diagonal = cases.find(t=>t.key==='1101/breast/skin/left').results.base
   // Independent pointer replay on the pinned app, with the turn held
   // and the same stroke ending in a pointer-up flush, respectively.

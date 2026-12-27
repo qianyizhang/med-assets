@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { constrainedChoice, faceFraction } from './constrained.mjs'
+import { constrainedChoice, faceFraction, tracksNext } from './constrained.mjs'
 import { COLS, ROWS } from '../../../../packages/ultrasound-runtime/volumetric/contact.js'
 import { slopes, footprint } from './surface.mjs'
 import { models, perCase, decision, removal } from './statistics.mjs'
@@ -66,9 +66,9 @@ function contactFixture() {
     seated: {seatingMm: 2, profile:{apertureFraction:1, data:data.slice()}},
     step: {point:point(mm), alignment:.9, longest:1},
   })
-  const solve = (options, refine=()=>undefined) => constrainedChoice({
+  const solve = (options, refine=()=>undefined, guard) => constrainedChoice({
     options, skin:{profile:p=>p.profile}, support:.8, compression:0, halfElevation:2.64,
-    startFace:1, error:{lengthSq:()=>9}, target:point(0), state:{point:point(0)}, refine,
+    startFace:1, error:{lengthSq:()=>9}, target:point(0), state:{point:point(0)}, refine, guard,
   })
   return {candidate, solve}
 }
@@ -107,6 +107,44 @@ test('at equal projected error prefer the shorter translation', () => {
   const {candidate, solve} = contactFixture()
   const near = candidate(.2)
   assert.equal(solve([candidate(.2,2), near]), near)
+})
+
+test('forecast only a winning feasible correction and keep the original on veto', () => {
+  const {candidate, solve} = contactFixture()
+  const first=candidate(1), better=candidate(.1)
+  let calls=0
+  const veto=(a,b)=>{
+    calls++
+    assert.equal(a,first)
+    assert.equal(b,better)
+    return false
+  }
+  assert.equal(solve([first],()=>better,veto),first)
+  assert.equal(solve([first],()=>candidate(2),veto),first)
+  const invalid=candidate(.2)
+  invalid.seated.profile.apertureFraction=.1
+  assert.equal(solve([first],()=>invalid,veto),first)
+  assert.equal(calls,1)
+  assert.equal(solve([first],()=>better,()=>true),better)
+})
+
+test('reject a blocked, worse, jumping or reversing forecast even after a local gain', () => {
+  // One-dimensional screen path. The next target lies at x=6.
+  const point=x=>({
+    x, clone:()=>point(x), sub:p=>point(x-p.x), length:()=>Math.abs(x),
+    dot:p=>x*p.x, distanceToSquared:p=>(x-p.x)**2,
+  })
+  const original={point:point(1)}, corrected={point:point(3)}
+  const check=(a,b)=>tracksNext({
+    original,corrected,direction:point(1),pixels:3,goal:point(6),
+    forecast:c=>c===original?a:b,
+  })
+  assert.ok(check(point(4),point(5)))
+  assert.ok(check(undefined,point(5)))
+  assert.ok(!check(point(5),undefined))
+  assert.ok(!check(point(6),point(5)))
+  assert.ok(!check(point(-2),point(12)))
+  assert.ok(!check(point(-2),point(0)))
 })
 
 test('paired contact decision requires both arms and all scan repeats', () => {

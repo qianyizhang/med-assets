@@ -1,6 +1,6 @@
 # Probe steering experiment
 
-Compare the [Guides grip](../../guides/probe-grip.js) with two alternative surface estimates or the [contact-constrained solver](CONTACT.md). This directory owns a private test build only. No variant switch ships with Guides. See the [original surface comparison](RESULTS.md#run-identity) for its baseline and replay limits.
+Compare the [Guides grip](../../guides/probe-grip.js) with two alternative surface estimates, the [contact-constrained solver](CONTACT.md) or its [one-step tracking check](TRACKING.md). This directory owns a private test build only. No variant switch ships with Guides. See the [original surface comparison](RESULTS.md#run-identity) for its baseline and replay limits.
 
 ## Decision rules set before running
 
@@ -25,6 +25,8 @@ node "$study/build.mjs" "$out"
 node "$study/run.mjs" "$out"
 node "$study/summarize.mjs" "$out"
 ```
+
+For the two constrained variants together with the current grip, add `--tracking` to the runner. Use `--contact` for just the first prototype and the current grip. Omitting both flags runs the original surface comparison.
 
 Open `report.html` in the output directory. Keep the JSONL and CSV files local. The runner uses a disposable browser on loopback and closes it and its server on exit. Use `--smoke` on the runner to check the laptop diagonal and a steep grip before a full run. Reuse of an existing run log is rejected.
 
