@@ -1,6 +1,6 @@
 # Early pregnancy of unknown location
 
-The offline replay below accepts the original Wave 5B inputs in the current checkout.
+Run the [historical builder](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/build.py) from checkout `5af68c19` with the original Wave 5B inputs. The current tree retains the visit declaration for review.
 
 Open the six ordinary frame-8 stops on the Wave 5D overlay. Locate the bladder and uterus transabdominally, then examine the empty endometrial cavity from the vaginal canal. Compare the unobscured left ovary with both right adnexal approaches. The oblique repeat reveals more ovary and retains a blind spot. The saved impression remains pregnancy of unknown location with limited right adnexal assessment. No dating or rate measurement is available.
 

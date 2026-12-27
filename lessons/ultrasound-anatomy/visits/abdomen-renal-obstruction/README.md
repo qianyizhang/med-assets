@@ -22,11 +22,11 @@ Independent native CT contour p95 was at most 1.12 mm. Both endpoints of the lef
 
 ## Replay
 
-Use the maintained declaration with the pinned s1233 freeze, its companion `s1233-material.raw` file and the pinned renal reference. The local RGC-007 replay review retains those inputs. The [sweep Python environment](../../../../experiments/ultrasound-sweep/README.md#replay) supplies the analysis dependencies. Set `S1233_CASE` to the verified TotalSegmentator s1233 case if it is stored outside the default local path. The recipe verifies the native NIfTI bytes and affine before selecting the neck, contours and endpoints. The renal cortex opens directly from the [canonical right kidney export](../../../../models/kidney_right_s1233/asset.record.json).
+Run the [reference check](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/worked_slicer/visits/abdomen-renal-obstruction/reference.py) from checkout `5af68c19`. Set `REVIEW_ROOT` to the checkout holding the local RGC-007 review with the pinned s1233 freeze, its companion `s1233-material.raw` and the renal reference. These inputs live outside Git. The [sweep Python environment](../../../../experiments/ultrasound-sweep/README.md#replay) supplies the analysis dependencies. Set `S1233_CASE` to the verified TotalSegmentator s1233 case if it is stored outside the default local path. The recipe verifies the native NIfTI bytes and affine before selecting the neck, contours and endpoints. The renal cortex opens directly from the [canonical right kidney export](../../../../models/kidney_right_s1233/asset.record.json).
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools"
-replay=.artifacts/rgc-007/replay-review
+replay="$REVIEW_ROOT/.artifacts/rgc-007/replay-review"
 recipe=experiments/ultrasound-sweep/worked_slicer/visits/abdomen-renal-obstruction/reference.py
 visit=lessons/ultrasound-anatomy/visits/abdomen-renal-obstruction/visit.json
 uv run --with numpy==2.2.6 --with Pillow==11.3.0 --with scipy==1.16.1 \
@@ -36,4 +36,4 @@ uv run --with numpy==2.2.6 --with Pillow==11.3.0 --with scipy==1.16.1 \
   --output "$FRESH_OUTPUT"
 ```
 
-The historical Wave 5B authoring replay remains available from revision `23465228` with its original Wave 5A player export and batch bundle. That replay reproduced the initial declaration and reference witness byte-for-byte, and the gate rejected an altered left endpoint. [Registration declaration](visit.json) · [Retained reference and native check](../../../../.artifacts/rgc-007/replay-review/gate-abdomen-renal-obstruction/)
+The historical Wave 5B authoring replay remains available from revision `23465228` with its original Wave 5A player export and batch bundle. That replay reproduced the initial declaration and reference witness byte-for-byte, and the gate rejected an altered left endpoint. [Registration declaration](visit.json)

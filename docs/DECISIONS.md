@@ -1,8 +1,16 @@
-# Decisions and outstanding work
+# Repository decisions
 
-See [ADR 0008](adr/0008-promote-ultrasound-guides-by-pr.md) for promotion and the [regional decision register](ultrasound/README.md) for the current candidate.
+| Decision | Contract |
+| --- | --- |
+| [0001 · Package identity](adr/0001-decouple-asset-identity-from-git-paths.md) | Resolve a revision and export independently of its directory. |
+| [0002 · Runtime ownership](adr/0002-promote-runtime-code-into-deep-modules.md) | Share runtime code and preserve recipe inputs at their issued coordinates. |
+| [0003 · Universal atlas](adr/0003-universal-atlas-base-and-reuse.md) | Prefer the base or a named part, then a pose, then distinct geometry. [Posture review](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) |
+| [0007 · AssetKit lifecycle](adr/0007-assetkit-lifecycle.md) | Select a maintained default and justify retained revisions. |
+| [0008 · Ultrasound Guides](adr/0008-promote-ultrasound-guides-by-pr.md) | Promote a reviewed selection by PR. [Pages](../sites/workbench/delivery/README.md#github-pages-from-main) publishes from `main`. Gallery publication stays separate. |
 
-- **Scope** · Cross-cutting decisions. [Asset reviews](../reviews/) own individual status. See [contribution and delivery](WORKFLOW.md#contribution-and-delivery) for work-item and GitHub ownership.
+See [asset reviews](../reviews/) for individual findings, the [regional decision register](ultrasound/README.md) for Ultrasound Anatomy and the [backlog](../records/work-items/backlog.md) for open work.
+
+## Earlier decisions and recovery records
 
 | Date | Scope | Decision or finding | Status | Reference |
 |---|---|---|---|---|
@@ -15,4 +23,3 @@ See [ADR 0008](adr/0008-promote-ultrasound-guides-by-pr.md) for promotion and th
 | 2026-11-06 | Backup tooling | Accept tested tooling without claiming a completed remote backup; full-tree sync/readback is unverified and future execution needs its own authorization. | Tooling-only acceptance | [PR #231](https://github.com/qianyizhang/med-assets/pull/231) |
 | 2026-11-06 | Repository ownership | Asset-owned recipes and second-pass entropy reduction are delivered. Published paths, independent quality gates and exact retained evidence remain intact. | Delivered | [#232](https://github.com/qianyizhang/med-assets/issues/232), [#234](https://github.com/qianyizhang/med-assets/issues/234) |
 | 2026-11-06 | R2 payload storage | Verified public copies of 694 Git-pinned payloads; on-demand retrieval preserves paths and edits. Git/LFS recovery remains, and full-tree backup/history retirement is separate. | Delivered | [Readback evidence and scope](../transport/README.md#public-r2-downloads), [PR #246](https://github.com/qianyizhang/med-assets/pull/246) |
-| 2026-12-03 | Universal atlas reuse | Adopt a native-first three-tier reuse hierarchy (unmodified canonical base, explicit parametric pose/state adaptation, bespoke pathology exception). Migrate active pins and retire baked duplicates instead of shipping byte-reconstruction diffs. | Accepted | [ADR 0003](adr/0003-universal-atlas-base-and-reuse.md), [RGC-007](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) |

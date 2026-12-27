@@ -56,7 +56,7 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 | Delivery index | The public write-admitted asset catalog (`delivery-index.json`) declaring `/assets/<sha256>/<name>` routes served from Gallery Site R2 as single-member packs. |
 | Delivery-only artifact | A retained public Gallery file with no remaining tracked source path in Git, recovered by exact digest from Gallery Site R2 or `.local/recovery/delivery/<sha256>`. |
 | Local-only media | Restricted or non-public media (such as Image 2.6 films) served only in local loopback preview from verified local files and excluded from Gallery Site R2, Object Library and portable exports. |
-| Portable player export | An on-demand static directory materialized from a verified Gallery release so standalone ultrasound sweeps and worked exams run on a plain HTTP server. |
+| Portable player export | An on-demand static directory materialized from a [historical Gallery release containing the player](sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) so standalone ultrasound sweeps and worked exams run on a plain HTTP server. |
 
 ## Anatomy and spatial alignment
 
@@ -104,9 +104,9 @@ arm abduction, or supine flattening.
 | Term | Meaning |
 | --- | --- |
 | Ultrasound Anatomy | The independently versioned teaching product. [Delivery strategy](docs/ultrasound/README.md#delivery-strategy) |
-| Ultrasound Guides | The learner-facing application, shortened to **Guides** in context. Gallery and Pages deliver the same approved experience. |
+| Ultrasound Guides | The learner-facing application, shortened to **Guides** in context. Gallery and Pages share a teaching selection. Their [player builds](docs/ultrasound/release-v1.md) can differ. |
 | Workbench Scanner | The local inspection and development interface, shortened to **Scanner**. |
-| Promotion | Approve the teaching selection by merging its [review PR](docs/adr/0008-promote-ultrasound-guides-by-pr.md). Publication requires a separate decision. |
+| Promotion | Approve the teaching selection by merging its [review PR](docs/adr/0008-promote-ultrasound-guides-by-pr.md). [Pages](sites/workbench/delivery/README.md#github-pages-from-main) publishes verified builds from `main`. Gallery publication requires a separate decision. |
 | Adverse control | A deliberate change used to test whether verification catches a problem. For example, replace an image while keeping its old receipt and check that verification rejects it. For a protected comparison, change the simulation and check that the protected pixels stay identical. |
 | Scan region | A scannable anatomical area or pregnancy stage in the player. A **regional volume** supplies its coordinate frame, contact surfaces, acoustic field and display meshes. Several guides can share the same volume. |
 | Patient orientation | A regional volume stores orthogonal unit vectors for headward (**up**) and anterior (**front**) in its native coordinates. Both viewers use these directions to orient the body. |

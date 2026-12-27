@@ -17,9 +17,9 @@ Use kind, authoring method and export format as separate filters in the Library.
 | Capabilities | What visitors or authors can do with the revision or export, such as isolate a structure, play motion, edit labels, pose a rig or generate scan views. State the applicable inputs and limits. |
 | Uses | Lessons, assemblies, Stage presets and saved reviews that use the revision. Link to the precise stop, view or finding where one exists. |
 
-The [Testis pathway](../../diagrams/testis_pathway/README.md) is a reusable diagram. Its English and Chinese SVGs belong to the same revision. The r01 PNGs are additional formats of the r01 diagram. The [breathing assembly](../../body/breathing/README.md) contains lung and diaphragm parts. Its Blender shape keys are controls for animating those parts. The [ultrasound sweep builder](../../experiments/ultrasound-sweep/README.md#replay) illustrates a generator that samples reference anatomy using prescribed probe tracks. Individual probe poses, simulated frames and overlays belong with their sweep and keyframe. Acquired comparisons carry their separate source and rights.
+The [Testis pathway](../../diagrams/testis_pathway/README.md) is a reusable diagram. Its English and Chinese SVGs belong to the same revision. The r01 PNGs are additional formats of the r01 diagram. The [breathing assembly](../../body/breathing/README.md) contains lung and diaphragm parts. Its Blender shape keys are controls for animating those parts. The historical [ultrasound sweep builder](../../experiments/ultrasound-sweep/README.md#replay) illustrates a generator that samples reference anatomy using prescribed probe tracks. Individual probe poses, simulated frames and overlays belong with their sweep and keyframe. Acquired comparisons carry their separate source and rights.
 
-**Current scope.** The implemented Library focuses on 3D lineages and exact model deliveries. Image-led lessons and simulation tours already have their own routes in the [route guide](routes-and-api.md#page-links). Indexing eligible diagrams, generators and rigs as reusable assets is a product requirement. Public listing and export availability depend on the asset's rights and release admission.
+**Current scope.** The implemented Library focuses on 3D lineages and exact model deliveries. Image-led lessons and Ultrasound Guides have separate [teaching routes](routes-and-api.md). Indexing eligible diagrams, generators and rigs as reusable assets is a product requirement. Public listing and export availability depend on the asset's rights and release admission.
 
 The asset maintainer explicitly selects which revision carries **Recommended** for a lineage. A review score is evidence the maintainer can use in that decision. The lineage opens on the recommended revision. If a newer candidate exists, show its version and status beside the selector. Until a recommendation exists, open the latest revision with its actual review status. A link to a specific revision always opens that revision.
 
@@ -29,7 +29,7 @@ The asset maintainer explicitly selects which revision carries **Recommended** f
 
 ## Making a release selection
 
-Use the [revision rules](../guides/collection-maintenance.md#revisions-and-editable-masters)
+Use the [revision rules](../WORKFLOW.md#collection-maintenance)
 and [release policy](../WORKFLOW.md#asset-releases). A sole maintained revision
 is the default recommendation. For multiple maintained revisions, record the
 [editorial choice](../../sites/anatomy-gallery/app/src/content/gallery/library-recommendations.json).
@@ -50,7 +50,7 @@ A separate **asset inventory** requires a separately verified census of independ
 
 Report fully rated, partially rated and unrated counts. Full coverage for one starting file requires all four axes for the declared task. A partial assessment identifies the missing axes. A missing assessment keeps the file visible in the denominator. The [teaching-asset rubric](../guides/asset-quality.md) owns the score meanings and evidence requirements.
 
-The two Cardiac Atlas selections share a local Library entry. Its static and animated bookmarks still open the original histories. The shared female pelvic atlas spans Urinary and Reproductive. Each exact study links to its sibling, and both collections count toward task coverage. The atlas has one register ID in the combined total. Other specimens in either package retain their original identities.
+The two Cardiac Atlas selections share a Library entry. Its static and animated bookmarks still open the original histories. The shared female pelvic atlas spans Urinary and Reproductive. Each exact study links to its sibling, and both collections count toward task coverage. The atlas has one register ID in the combined total. Other specimens in either package retain their original identities.
 
 ## Browsing
 

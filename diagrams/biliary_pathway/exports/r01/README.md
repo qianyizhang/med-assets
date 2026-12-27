@@ -13,4 +13,4 @@ No separate public license for the newly authored diagram or code is declared.
 
 Editable bilingual SVGs and the builder live in [the r01 recipe](../../recipes/r01/).
 
-The Gallery uses the lossless WebPs in [display](display/). Each preserves the original PNG dimensions and all decoded RGBA pixels. The original PNG and vector remain available.
+The [Gallery build](../../../../sites/anatomy-gallery/README.md#restore-and-build-locally) generates lossless WebPs from the [display bindings](../../../../sources/display-derivatives.json). Each preserves the original PNG dimensions and decoded RGBA pixels. The source PNG and vector remain available.

@@ -1,67 +1,24 @@
 # AssetKit
 
-**AssetKit** is the repository's canonical Python 3.12 library and CLI for developing, reviewing, and delivering reusable 3D medical teaching assets.
-
-It is designed around three goals:
-1. **Maintain fewer assets** by separating authoring lineages from runtime delivery payloads.
-2. **Support 3D work at different scales**, from whole-body assemblies to a single structure, with stable parts and explicit coordinate frames.
-3. **Maximize reuse without payload bloat** through measurable delivery economy (load count, part/byte utilization, and soft/hard size caps).
-
-See [DESIGN.md](DESIGN.md) for ownership, delivery rules, and architectural decisions. The [PRD](PRD.md#liver-sweep-pilot) specifies the liver sweep pilot and its acceptance checks. The quickstart below describes the current CLI, including support for existing consumer records.
+Find a reusable 3D export, check the exact file and trace its consumers before changing it. See [design and ownership](DESIGN.md) for package boundaries and [the metadata fixture](pilot/README.md) for a self-contained example.
 
 ## Quickstart
 
-Sync the `uv` environment (`uv sync`) and run from the repository root:
+From the [prepared checkout](../../README.md#local-checkout), trace one export to its readers.
 
 ```sh
-# Check index structure and declared relationships
-uv run assetkit validate
-
-# Discover and inspect assets, parts, assessments, and decisions
-uv run assetkit find cardiac-atlas
-uv run assetkit show anatomy:heart:cardiac-atlas
-
-# Compute reuse, load fan-out, part/byte utilization, and merge/split advice
-uv run assetkit economy
-
-# Inspect package footprints, exact-hash duplicates, and near-duplicate mesh clusters
-uv run assetkit inventory
-uv run assetkit inventory --dupes -f breast
-
-# Trace affected consumers, reviews, and selections for an asset, export, or path
-uv run assetkit impact anatomy:s1233:liver-window@r01:liver
-
-# Inspect indexed AssetKit uses alongside evidence, recovery, and other retention records
-uv run python tools/verify.py retained models/liver_s1233/exports/r01/liver.mesh
-
-# Resolve candidate assets/parts for a consumer's requirements
-uv run assetkit resolve ultrasound:sweep:abdomen-tracks:liver
-
-# Plan declared loads and inspect storage status, or list indexed anatomy gaps
-uv run assetkit bundle <consumer-id>
-uv run assetkit gaps --prefix ultrasound:
-
-# Plan or execute a Python revision entry point
-uv run assetkit build <asset-id> <revision-id> [--apply]
-
-# Preview missing identity fields and affected readers before changing the record
-uv run assetkit sync <package>/asset.record.json
-uv run assetkit sync <package>/asset.record.json --apply --expect-plan <planToken>
-
-# Compare a native export to an independent recipe, assignment, or release pin
-uv run assetkit check-port <asset-id>@<revision-id>:<export-id> \
-  --record <package>/asset.record.json --path <payload> --sha256 <digest> --bytes <count>
-
-# Inspect Gallery entries or R2 demand from selections and consumer pins
-uv run assetkit compile --target gallery
-uv run assetkit compile --target r2
+uv run assetkit find liver
+uv run assetkit show anatomy:s1233:liver-window@r02:liver
+uv run assetkit impact anatomy:s1233:liver-window@r02:liver
+uv run python tools/verify.py retained models/liver_s1233/exports/r02/liver.mesh
+uv run assetkit validate --strict
 ```
+
+`find` includes undeclared files. Only declared exports can satisfy a consumer pin. Check the [sweep](../../experiments/ultrasound-sweep/abdomen-tracks.json) for the selected revision and its [package](../../models/liver_s1233/asset.record.json) for identity and placement. Use `uv run assetkit --help` and `uv run assetkit COMMAND --help` for the [current commands](cli.py).
 
 A bundle preserves one item per use, including its transform. Totals count each pinned export once. Check each item’s storage status and digest before runtime use. R2 projections include demand from exact maintained selections. The transport owner controls upload admission.
 
 Gallery Library entries and recipe inputs appear in `impact`. A candidate Library route can list several downloads without loading any of them. The [Gallery release guide](../../docs/gallery/asset-library.md#making-a-release-selection) describes how to update those bindings.
-
-Search with `assetkit find liver` to see declared models, parts, consumers and matching `undeclared_files` in one response. File results show the path, role and availability. Only package declarations supply revision IDs and export pins. Use `assetkit validate --strict` before adopting a dependency.
 
 ## Local library
 
@@ -77,7 +34,6 @@ Use the export key to see the task, scores and evidence attached to the exact fi
 
 ```sh
 uv run assetkit show anatomy:hra:liver@r02:teaching-economy
-uv run assetkit show anatomy:s1233:liver-window@r02:liver
 uv run assetkit show ultrasound:sweep:liver:liver
 ```
 
@@ -98,7 +54,7 @@ Run `uv run assetkit review check` to validate the maintained teaching register 
 
 [Revision status](../../docs/adr/0007-assetkit-lifecycle.md) belongs on each revision. Choose one `defaultRevision` for a maintained lineage. Preserve the reason for retaining older revisions.
 
-Every active `asset.record.json` requires integer `schemaVersion: 2` and a nonempty `assets` array. Export `localPath` and recipe paths are relative to their package. A governed input uses the asset, revision and export IDs. For another governed package’s ancillary file, use `{"asset":"<assetId>","member":"<path-in-package>"}`. The [cutover record](../../docs/architecture/location-independent-packages-spec.md#repository-wide-migration) identifies the historical conversion tool and the verified batch revisions.
+Use a v2 `asset.record.json` with a nonempty `assets` array. See [declaration parsing](declarations.py), [package ownership](package_records.py) and [executable examples](tests/test_location_independent_packages.py). Keep recipe and export paths package-relative. Reference a governed export by asset, revision and export IDs. Use an asset-scoped member locator for another package’s ancillary file. Follow [package move checks](DESIGN.md#moving-a-package) before relocating files.
 
 ### Historical source recovery
 
@@ -117,19 +73,6 @@ pointer, or an absent source or export with verified recovery metadata. Use
 the [transport restore procedure](../../transport/README.md#restore-an-archived-collection) to recover payload bytes before replay. [On-demand Blender sources](../../transport/README.md#editable-blender-sources) keep their original package paths.
 
 Use the [package change safeguards](DESIGN.md#safeguards-for-package-changes) for evidence, qualification, and retirement. For hydration and archived recovery, use the [transport workflow](../../transport/README.md).
-
-## Submodules (Bounded Contexts)
-
-| Submodule | Context | Responsibility |
-| --- | --- | --- |
-| `assetkit.blobs` | Foundation | Safe repository path checks, Git LFS pointer vs. hydrated byte verification, and stdlib GLB v2 mesh stats. |
-| `assetkit.vocab` | Semantic | Polyhierarchical `ConceptGraph` DAG decoupled from asset granularity. |
-| `assetkit.registry` | Supply / Authoring | `AssetRegistry`, `Asset → Revision → Export → Part` aggregates, per-part `Provenance`/`Registration`. |
-| `assetkit.build` | Build and sync | Python recipe planning and execution, canonical sync planning, and atomic apply. |
-| `assetkit.records` | Package admission | Canonical identity, declared source and output pins, coordinate frames, and native port acceptance. |
-| `assetkit.delivery` | Demand & Packaging | `DeliveryGraph`, `Consumer` requirements & pins, `bundle_for()`, `resolve()`, `open_gaps()`, `economy()`, `impact()`. |
-| `assetkit.curation` | Evidence & Release | `CurationStore`, immutable `Review`s, editorial `Selection`s, `compile_gallery()`, `plan_r2_sync()`. |
-| `assetkit.cli` | Interface | Thin deterministic JSON CLI over `Workspace`. |
 
 ## Running Tests
 

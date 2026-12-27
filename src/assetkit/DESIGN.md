@@ -1,6 +1,6 @@
 # AssetKit design
 
-AssetKit is the canonical interface for developing and inspecting reusable 3D medical teaching assets. It helps an author rebuild a model from its source, retain its coordinate frame and evidence, and produce a small export that a viewer or lesson can pin. The [liver sweep pilot](PRD.md#liver-sweep-pilot) exercises the handoff from a case-derived 3D export to the existing ultrasound player.
+AssetKit lets authors rebuild, verify and reuse 3D exports. A lesson can change its sequence without changing the identity of its geometry.
 
 ## Asset development and delivery
 
@@ -40,9 +40,17 @@ Keep source identity, frame, units, laterality, derivation, and reuse rights wit
 - **Review before applying.** Show the owning record, intent, before and after pins, affected readers, and required checks. Preserve existing revision and evidence bindings when introducing a changed export. The [sync command](README.md#register-a-package) binds its plan to the exact record and observed package inputs, including the maintained portable recipe's source and output pins. Apply rechecks the inputs, writes the complete record atomically, and treats an exact already-applied result as a no-op.
 - **Trace retirement through the owners.** Use [the retention check](../../docs/WORKFLOW.md#retention) to identify indexed readers, then check external and dynamic references where applicable. Record a disposition for each known reader and verify any required recovery copy. Gallery controls public selections and routes. Transport controls transfer, admission, and recovery.
 
-## Decisions
+### Moving a package
 
-The records below capture the agreed design direction. The PRD tracks implementation and pilot acceptance. Each decision can move as a standalone ADR.
+Preserve [export identity](../../docs/adr/0001-decouple-asset-identity-from-git-paths.md), consumer pins, placement, signed reviews and issued aliases. A geometry change needs a new revision and an adoption decision. [Discovery](discovery.py) works without Git or delivery catalogs. [Resolution](registry.py) checks declarations. [Artifact checks](../med_assets/artifacts.py) verify payload bytes when a reader opens them.
+
+1. Record the starting revision, mapping and readers. Preserve [atlas roots and import identities](../../docs/WORKFLOW.md#ownership). Update storage rules, texture pins and recovery locators without renaming issued archive members.
+2. With the old directory absent, exercise [discovery and resolution](tests/test_location_independent_packages.py) with and without Git. Check ownership, frames, provenance and pins. Reject ambiguous owners, unresolved inputs, unsafe paths and mismatches.
+3. Restore and rebuild in fresh directories. Verify task bindings, restricted and unavailable downloads and [Gallery admission](tests/test_gallery_admission.py). Keep the [isolated compiler](../../tests/test_model_survey_framework.py) independent of AssetKit. For parity, compare the finished manifest, HTML and every pack. Replay frozen readers at their recorded revision.
+
+The [v2 cutover and terminal-airspace move](https://github.com/qianyizhang/med-assets/blob/5ebb90fdba692284f3dfde589eacae10d84030eb/docs/architecture/location-independent-packages-spec.md#repository-wide-migration) record the original mappings, converter revisions, evidence and byte comparisons. Use the issuing checkout for v1 records.
+
+## Decisions
 
 ### Keep AssetKit focused on reusable 3D work
 
@@ -56,7 +64,7 @@ Asset authors need to find who uses an export. A downstream consumer declares th
 
 An AssetKit reader can derive indexed uses from those declarations. Report unresolved inputs and coverage limits. A duplicate consumer manifest would make indexing uniform and add a second edit for every dependency change. A derived use records a dependency. Scoped qualification remains an independent decision. Existing consumer manifests can still be read during migration. The pilot adds its reference to the owning sweep config.
 
-The real pilot uses one package-owned `asset.record.json` for the revision and export. The metadata fixture keeps its versioned `assets.json`. Recognize the AssetKit schema at discovery so a lesson's similarly named inventory remains lesson-owned. For an export placed directly in a voxel scene, compare the export's case, grid shape, and affine into RAS millimetres with the builder's pinned input grid. Treat an absent or different grid as a failed handoff.
+For a voxel scene, require the expected subject, grid shape and voxel-to-RAS transform. A missing or incompatible grid blocks placement. The [liver track](../../experiments/ultrasound-sweep/abdomen-tracks.json) selects the surface for the [builder](../../experiments/ultrasound-sweep/build_abdomen.py). The sweep owns the scan, overlay and separately credited comparison. The [pilot results](../../records/campaigns/assetkit-migration.md#wave-0) and [original acceptance criteria](https://github.com/qianyizhang/med-assets/blob/5ebb90fdba692284f3dfde589eacae10d84030eb/src/assetkit/PRD.md#acceptance-checks-for-the-integration) describe the historical frame 12 check. The [metadata fixture](pilot/README.md) uses synthetic identities.
 
 ### Retain exact outputs for a named use
 

@@ -26,4 +26,4 @@ With Python3/Pillow and Inkscape1.4:
 
 Final outlined SVG→PNG decoded-pixel identity is tested. Text-to-outline conversion produced small measured antialias differences; no exact equivalence with editable-text render is claimed. Source review and final outlined image bindings are distinct. No browser visual/interaction pass is claimed.
 
-The Gallery uses the lossless WebPs in [display](display/). Each preserves the original PNG dimensions and all decoded RGBA pixels. The original PNG and vector remain available.
+The [Gallery build](../../../../sites/anatomy-gallery/README.md#restore-and-build-locally) generates lossless WebPs from the [display bindings](../../../../sources/display-derivatives.json). Each preserves the original PNG dimensions and decoded RGBA pixels. The source PNG and vector remain available.

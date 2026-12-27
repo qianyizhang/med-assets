@@ -1,6 +1,6 @@
 # Static opaque heart exterior r02
 
-The recommended static exterior in the local Anatomy Gallery is [`exports/static-opaque-exterior-repacked.glb`](exports/static-opaque-exterior-repacked.glb). The lossless repack retains the 124 selectable exterior objects of the Workshop derivative and saves 5,543,680 bytes (61.93%). The [review](../../../reviews/heart_exterior/2026-11-21-static-repack/README.md) records clean reimport, exact decoded geometry and materials, and identical pixels at both matched views.
+The recommended static exterior in Anatomy Gallery is [`exports/static-opaque-exterior-repacked.glb`](exports/static-opaque-exterior-repacked.glb). The lossless repack retains the 124 selectable exterior objects of the Workshop derivative and saves 5,543,680 bytes (61.93%). The [review](../../../reviews/heart_exterior/2026-11-21-static-repack/README.md) records clean reimport, exact decoded geometry and materials, and identical pixels at both matched views.
 
 | Export | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -15,4 +15,4 @@ Use `git lfs checkout heart/exterior-presentation/r02/exports/static-opaque-exte
 
 The model depicts the project-authored analytic Cardiac Atlas. The [r01 attribution and limits](../README.md#attribution-and-limits) still apply. Vessel joins, surface gaps and internal anatomy have the same presentation limits. Use the source recipe for the two retired r01 files. The separate fitted animation retains its own historical identity.
 
-The r02 route is local-only. Public delivery requires publication of the exact Git LFS object, authorized R2 upload and verification, and a Gallery release with public route and browser readback. [AG-GAL-020](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md)
+Gallery [0.3.0](../../../sites/anatomy-gallery/changelog.md) introduced the static exterior. The [public r02 download](https://med-assets-model-survey.landy123007.chatgpt.site/assets/221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5/static-opaque-exterior-repacked.glb) serves the repacked GLB above. See the [Library and Stage routes](../../../docs/gallery/routes-and-api.md#page-links) and the original adoption decision in [AG-GAL-020](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md)

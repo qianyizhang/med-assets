@@ -1,6 +1,6 @@
 # Ultrasound player runtime
 
-[Regional](regional/) owns study loading, station selection, pose, assets and drawing for [Guides and Scanner](../../sites/workbench/README.md). The [candidate selection](regional/guided-studies.json) pins the renderer in [volumetric](volumetric/). Preserve the distinction between renderer identity and the two viewer interfaces.
+[Regional](regional/) owns study loading, station selection, pose, assets and drawing for [Guides and Scanner](../../sites/workbench/README.md). The [study selection](regional/guided-studies.json) pins the renderer in [volumetric](volumetric/). Preserve the distinction between renderer identity and the two viewer interfaces.
 
 ## Historical packed runtime
 
