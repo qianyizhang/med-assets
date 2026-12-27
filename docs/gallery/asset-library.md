@@ -29,7 +29,7 @@ The asset maintainer explicitly selects which revision carries **Recommended** f
 
 ## Making a release selection
 
-Use the [revision rules](../guides/collection-maintenance.md#revisions-and-editable-masters)
+Use the [revision rules](../WORKFLOW.md#collection-maintenance)
 and [release policy](../WORKFLOW.md#asset-releases). A sole maintained revision
 is the default recommendation. For multiple maintained revisions, record the
 [editorial choice](../../sites/anatomy-gallery/app/src/content/gallery/library-recommendations.json).

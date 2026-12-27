@@ -6,8 +6,8 @@ Enter [Anatomy Gallery](../../sites/anatomy-gallery/README.md) through **Asset L
 | --- | --- | --- |
 | [Asset Library](asset-library.md) | Which asset and revision can I reuse? | Curated index and asset pages |
 | [Use Cases](use-cases/README.md) | What does this teach, and what needs work? | Collections, teaching sequences and their Development views |
-| [Compare](compare.md) · Tool | What changed, and does it matter? | Comparison session and saved review |
-| [3D Stage](3d-stage.md) · Tool | How do I compose, share or export this view? | Versioned preset and its exported image |
+| [Compare](#compare) · Tool | What changed, and does it matter? | Comparison session and saved review |
+| [3D Stage](#3d-stage) · Tool | How do I compose, share or export this view? | Versioned preset and its exported image |
 
 The [design guide](design.md) owns navigation and presentation. Packages own exports and credits. Reviews own evidence and decisions.
 
@@ -17,9 +17,25 @@ Use the [glossary](../../GLOSSARY.md#gallery-and-surfaces) for canonical names. 
 
 Give each Gallery experience an address on the existing Site. Preserve consumed bookmarks and evidence links. Model Survey names the dated catalogue. [Ultrasound Guides](../ultrasound/README.md#delivery-strategy) has its own player and release cycle on Gallery and Pages. Its Scanner and frozen Development views stay local.
 
-List independently reusable public assets in the [Library](asset-library.md), including those encountered in lessons or reviews. Use the shared [Stage](3d-stage.md) for interactive model showcases. Keep narrative and evidence in the lesson or review and pass the scene preset to Stage.
+List independently reusable public assets in the [Library](asset-library.md), including those encountered in lessons or reviews. Use the shared [Stage](#3d-stage) for interactive model showcases. Keep narrative and evidence in the lesson or review and pass the scene preset to Stage.
 
 Follow the [display image policy](design.md#display-images) and the [storage and delivery policy](../../transport/README.md) when adding or migrating a surface.
+
+## Compare
+
+[Compare](../../sites/anatomy-gallery/app/src/content/gallery/Compare.jsx) opens authored reviews, including the [blind adrenal pair](../../reviews/endocrine-locator/adrenal-study-r05/compare.html). Keep exploratory views disposable. Save a finding with the question, exact inputs and presets, matched witnesses, reviewer, date, limits and attribution. Link the appropriate rubric and task scores. A single revision can be compared with source evidence. Keep captions and source links available if optional images fail.
+
+General pair selection remains planned. Match framing, light and material where relevant. Label independent frames and scales. Require alignment and physical scale for overlays or displacement measurements. Adopting a new revision remains the lesson author’s decision.
+
+### Teaching refinements
+
+The [offline deck](../../sites/anatomy-gallery/README.md#offline-teaching-deck) replaces retired comparison boards. Use [target reviews](../../records/campaigns/teaching-asset-target.md), [reopened exemptions](../../records/campaigns/teaching-exemption-recheck.md) and [refinements](../../records/campaigns/teaching-asset-refinement.md) for decisions about the exact export and task.
+
+## 3D Stage
+
+Preserve the originating portrait, lesson or review when opening a [shared scene](../../sites/anatomy-gallery/app/src/content/gallery/Scene.jsx). Pin the export and reproducible state, including phase or frame for motion. Use a new preset version when the rendering recipe changes. Keep older links readable. Try local GLBs in Stage, but require a retrievable revision for a public preset.
+
+Reopen a [shared view](routes-and-api.md#sharing-and-authorship) in a fresh session. Check the part, angle, finish, framing and return path. If bytes are missing, identify the affected revision and offer the retained poster where available. Keep original review images and their provenance independently of share links.
 
 ## Release versioning
 
@@ -46,6 +62,6 @@ Build and serve the [ordinary Site locally](../../sites/anatomy-gallery/README.m
 
 The published Gallery includes both adrenal journeys. The [release readback](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) exercised the s1233 journey through all four surfaces. The s1233 lesson and revision comparison support shareable versioned views and WebP export. The BodyParts3D family opens its exact source review and keeps a return path to the selected family. The [routes and API](routes-and-api.md) describe the compatibility bookmarks. Existing Blender renders, sections and photographs keep their original evidence bindings.
 
-General two-model comparison and author adoption of a newer lesson revision are product requirements. Schedule them with the first collection that needs them. The [route contract](routes-and-api.md) identifies the authored journeys available today.
+Schedule general comparison and adoption controls with the first collection that needs them.
 
 **Library coverage.** Follow the [Asset Library coverage rules](asset-library.md#review-coverage) for exact-file selection and rating counts. The [teaching asset review campaign](../../records/campaigns/teaching-asset-review.md) owns collection order and progress.

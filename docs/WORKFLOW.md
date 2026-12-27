@@ -16,7 +16,7 @@ For [asset changes](#maintaining-an-asset), start with the package and its consu
 | [Docs](./) and [records](../records/) | Product requirements, practices and [decisions](DECISIONS.md) in docs. Campaigns, evidence and [open work](../records/work-items/backlog.md) in records. |
 
 Use [AssetKit](../src/assetkit/README.md) to find reusable assets and trace dependencies.
-Keep identity-bearing roots stable. Before a [package move](architecture/location-independent-packages-spec.md#repository-wide-migration),
+Keep identity-bearing roots stable. Before a [package move](../src/assetkit/DESIGN.md#moving-a-package),
 agree on the mapping and verify live readers, archive restore, storage policy and exact delivery.
 Preserve snapshot layouts where replay requires them.
 
@@ -53,8 +53,11 @@ Give new releases of a reusable asset a semantic version (`MAJOR.MINOR.PATCH`) w
 
 Choose the increment by what a consumer must change. A coordinate-frame change that forces a scene to reposition the asset is **major**. Adding an optional shape key while existing controls still work is **minor**. Correcting a surface defect while preserving placement, named parts and controls is a **patch**. Lessons and assessments pin the revision and export they used, even across compatible releases.
 
-Use [collection maintenance](guides/collection-maintenance.md#revisions-and-editable-masters)
-to select revisions, preserve editable inputs, attribution and replay, and retire idle experiments.
+### Collection maintenance
+
+[Body Systems](gallery/use-cases/body-systems.md) and [Ultrasound Anatomy](ultrasound/README.md) own their sequences, learner checks and evidence. Pin each lesson’s revision, export and parts. Repeat the affected [teaching check](guides/teaching-assessments.md) before adopting a replacement. A Library recommendation alone never changes a lesson.
+
+Keep one maintained revision per purpose. Follow [ADR 0007](adr/0007-assetkit-lifecycle.md) for the default. Record each alternative’s consumer, required inputs and retirement condition. Keep editable masters, attribution and replay instructions with the package. Verify a fresh restore before relying on archived bytes. Offer a master for [public download](../transport/README.md#public-r2-downloads) only where rights permit.
 
 ## Asset admission
 
@@ -179,7 +182,7 @@ alone does not establish a continuing need for a checkout copy.
 | Supporting comparisons | Start in [scratch](#scratch-workspaces). For authorized sharing, prefer a PR artifact on the originating PR at the tested revision. Follow the [shared delivery guide](#contribution-and-delivery). Keep restricted media private. |
 | Reproducible derivative | Keep the input and recipe. Verify a fresh build against the owner's byte, geometry, motion or pixel contract before dropping the tracked output. Check the package that consumes it. |
 | Editable master, replay input or issued download | Follow [storage policy](../transport/README.md#storage-policy). For a collection move, verify recovery and bind the exact member to its owner. Check metadata without local bytes, then restore and exercise the consuming recipe or download. |
-| Closed trial | Keep the dated result and limits. Link the original revision if useful. For historical LFS recovery, verify a fresh fetch against the recorded digests. Preserve unique private inputs and required rollback copies independently. |
+| Closed trial | Record the question, dated result, limits, reason for retirement and original revision with the owner. For a local archive, record its location, digest and byte count and verify a restore. For historical LFS recovery, verify a fresh fetch against the recorded digests. Preserve unique private inputs and required rollback copies independently. |
 
 Beta compatibility is a low priority. After checking readers below, retire the
 superseded asset together with its dedicated viewer, aliases, validation lists,

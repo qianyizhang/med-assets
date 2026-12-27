@@ -25,7 +25,7 @@ Gallery 0.4.0 retains native meshes, provenance, review scores and on-demand fig
 
 ### Offline teaching deck
 
-With hydrated evidence, run `node sites/anatomy-gallery/tools/teaching_deck.mjs` from the root and open `.artifacts/teaching-review/index.html`. The [deck](../../packages/review-deck/README.md) replaces the retired [teaching comparison boards](../../docs/gallery/compare.md#teaching-refinements). A retained view repeats the starting image. Notes stay in the browser.
+With hydrated evidence, run `node sites/anatomy-gallery/tools/teaching_deck.mjs` from the root and open `.artifacts/teaching-review/index.html`. The [deck](../../packages/review-deck/README.md) replaces the retired [teaching comparison boards](../../docs/gallery/README.md#teaching-refinements). A retained view repeats the starting image. Notes stay in the browser.
 
 ## Owners
 

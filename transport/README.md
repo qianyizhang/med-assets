@@ -7,7 +7,7 @@ See the [glossary](../GLOSSARY.md) for storage terms.
 
 | Material | Destination | Authority | Procedure |
 | --- | --- | --- | --- |
-| Package records, recipes, identifiers, evidence and provenance | Git | GitHub push | [Independent tree or ZIP verification](../docs/BACKUP_CHECK.md) |
+| Package records, recipes, identifiers, evidence and provenance | Git | GitHub push | [Independent tree or ZIP verification](#offline-backup-verification) |
 | Frequently edited sources & reviewed working exports (`< 15 MiB` or exempted) | **Git / Git LFS** | GitHub push | [Git LFS lifecycle governance](#git-lfs-lifecycle-governance) |
 | On-demand editable sources, cold bulk inputs & playback ZIPs (`collection-archives.json`) | **Object Library** | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Artifact backups](#artifact-backups) |
 | New or updated Gallery release packs (`assets/sha256/<pack-sha256>`) | **Gallery Site R2** | Authorized Gallery staging allowlist | [Gallery release recovery](#gallery-release-recovery) |
@@ -127,6 +127,19 @@ done
 [Workbench](../sites/workbench/README.md) uses the two separate review collections
 in its local review cache. The offline metadata gate checks pinned member
 manifests without fetching or installing these payloads.
+
+## Offline backup verification
+
+Use Git 2.45+ and the [read-only checker](tools/backup_check.py) from the repository root. Compare a full commit ID to a stable tree or ZIP with repository-relative paths. Keep reports private.
+
+```sh
+commit=$(git rev-parse HEAD)
+uv run python transport/tools/backup_check.py --commit "$commit" --inventory
+uv run python transport/tools/backup_check.py --commit "$commit" --backup-tree /path/to/tree
+uv run python transport/tools/backup_check.py --commit "$commit" --backup-zip /path/to/backup.zip
+```
+
+Inventory lists expected identities and sizes. For either backup check require exit 0 and `completeCurrentTree`. Exit 1 indicates gaps, including unresolved LFS pointers. Exit 2 indicates invalid input or a check error. See [failure cases](../tests/test_backup_check.py). Coverage excludes ignored files, other commits and remote availability. [Original import checksums](../docs/WORKFLOW.md#import-and-source-integrity) cover the earlier archives.
 
 ## Artifact backups
 

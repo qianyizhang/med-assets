@@ -5,7 +5,7 @@ Browse [Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.sit
 | I want to… | Start here |
 | --- | --- |
 | Find a model or its evidence | [AssetKit](src/assetkit/README.md) · [Maintained teaching files](docs/gallery/maintained-models.md) · [Source studies](sources/) |
-| Rebuild, review or retire an asset | [Workflow](docs/WORKFLOW.md#maintaining-an-asset) · [Teaching rubric](docs/guides/asset-quality.md) · [Collection maintenance](docs/guides/collection-maintenance.md) · [Retention](docs/WORKFLOW.md#retention) |
+| Rebuild, review or retire an asset | [Workflow](docs/WORKFLOW.md#maintaining-an-asset) · [Teaching rubric](docs/guides/asset-quality.md) · [Collection maintenance](docs/WORKFLOW.md#collection-maintenance) · [Retention](docs/WORKFLOW.md#retention) |
 | Contribute | [Instructions](AGENTS.md) · [Glossary](GLOSSARY.md) · [Decisions](docs/DECISIONS.md) · [Open work](records/work-items/backlog.md) |
 | Replay an experiment | [Dental films](experiments/dental-image26/) · [Collection archives](transport/README.md#restore-an-archived-collection) |
 
@@ -47,5 +47,5 @@ uv run pytest src/assetkit/tests
 
 - **Payloads** · [Public downloads and Git/LFS recovery](transport/README.md).
 - **Blender** · [Restore original editable scenes](transport/README.md#editable-blender-sources) before source replay. [Choose live iteration or headless replay and set up Blender MCP](docs/WORKFLOW.md#blender-workflow).
-- **Backup coverage** · [Exact-tree planning and local byte checks](docs/BACKUP_CHECK.md).
+- **Backup coverage** · [Exact-tree planning and local byte checks](transport/README.md#offline-backup-verification).
 - **Original import** · [Source identities and current exceptions](docs/WORKFLOW.md#import-and-source-integrity).
