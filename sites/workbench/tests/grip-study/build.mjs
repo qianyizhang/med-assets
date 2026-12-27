@@ -21,7 +21,7 @@ for (const [name, expected] of Object.entries(pins)) {
   sources['sites/workbench/guides/' + name] = actual
 }
 const pin = hash(JSON.stringify(sources))
-for (const file of ['surface.mjs', 'replay.mjs', 'run.mjs', 'build.mjs']) {
+for (const file of ['surface.mjs', 'constrained.mjs', 'statistics.mjs', 'summarize.mjs', '../guide-motion-metrics.mjs', 'replay.mjs', 'run.mjs', 'build.mjs']) {
   sources[file] = hash(readFileSync(join(import.meta.dirname, file)))
 }
 const replace = (s, a, b) => {
@@ -54,8 +54,8 @@ function instrument(stage) {
     alignment = Math.min(alignment, facet.dot(n))
     if (fit && longest > Math.sqrt(10) + 1e-6) return`)
   slide = replace(slide, 'turn: change, maxTurn, pose', 'turn: change, maxTurn, pose, longest, alignment')
-  slide = replace(slide, 'edgeAdjusted = false)', 'edgeAdjusted = false, probeFrame)')
-  slide = replace(slide, '(delta, edgeAdjusted) => trial(delta, pixels, edgeAdjusted)', '(delta, edgeAdjusted, q) => trial(delta, pixels, edgeAdjusted, q)')
+  slide = replace(slide, 'edgeAdjusted = false)', 'edgeAdjusted = false, probeFrame, state)')
+  slide = replace(slide, '(delta, edgeAdjusted) => trial(delta, pixels, edgeAdjusted)', '(delta, edgeAdjusted, q, from) => trial(delta, pixels, edgeAdjusted, q, from)')
   const hook = `
     window.prepareGripStudy = point => prepare({
       T, twin, canvas, actions, pose, aperture, hit: probeHit({clientX:point[0],clientY:point[1]}),
@@ -71,10 +71,40 @@ function instrument(stage) {
     replace(stage, '  return {\n    install,', hook + '  return {\n    install,')
 }
 function variants(source) {
-  let s = replace(source, 'trial(delta, edgeAdjusted)', 'trial(delta, edgeAdjusted, orientation)')
+  let s = replace(source, 'trial(delta, edgeAdjusted)', 'trial(delta, edgeAdjusted, orientation, state)')
   s = replace(s, 'if (!follow || pose.lensRadiusMm', "if (twin.omit === 'edge' || !follow || pose.lensRadiusMm")
   s = replace(s, 'if (previous && previous.target', "if (twin.omit !== 'trail' && previous && previous.target")
   s = replace(s, 'if (lifting) samples.push', "if (twin.omit !== 'short' && lifting) samples.push")
+  s = replace(s, 'const candidate = predict(step)', 'const candidate = predict(step); candidate.delta = delta')
+  s = replace(s, 'adjusted: true', 'adjusted: true, delta')
+  s = replace(s, 'const [x, y] = tangentStep(column(u), column(v), error)',
+    'const du = column(u), dv = column(v); const [x, y] = tangentStep(du, dv, error)')
+  s = replace(s, 'const best = options => options.filter', `
+    const best = options => twin.choose ? twin.choose({
+      options, skin, support, target, error, state,
+      refine(sample) {
+        const residual = target.clone().sub(sample.point)
+        const [a, b] = tangentStep(du, dv, residual)
+        const step = sample.delta.clone().addScaledVector(u, a * mmPerPixel)
+          .addScaledVector(v, b * mmPerPixel).clampLength(0, 3.5 * pixels * mmPerPixel)
+        if (step.distanceToSquared(sample.delta) > 1e-6) return evaluate(step)
+      }
+    }) : options.filter`)
+  // Forecast with a private candidate frame. No target, trail, warning or
+  // orientation from a speculative step may reach the next real event.
+  s = replace(s, '    const error = target.clone().sub(screen)', `
+    const error = target.clone().sub(screen)
+    const next = search(state, screen, orientation, edgeAdjusted, target, false)
+    function search(state, screen, orientation, edgeAdjusted, target, preview) {
+    const error = target.clone().sub(screen)`)
+  s = replace(s, '    if (next) {', '    return next\n    }\n    if (next) {')
+  s = replace(s, 'options, skin, support, target, error, state,', `
+      options, skin, support, target, error, state,
+      guard: !preview && twin.tracking ? (original, corrected) => {
+        const goal = target.clone().addScaledVector(direction, pixels)
+        const forecast = c => search(c.step, c.point, c.q, edgeAdjusted || c.adjusted, goal, true)?.point
+        return twin.tracking({original, corrected, forecast, direction, pixels, goal})
+      } : null,`)
   return s
 }
 const out = resolve(process.argv[2])

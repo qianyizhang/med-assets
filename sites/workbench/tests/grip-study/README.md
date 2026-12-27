@@ -1,6 +1,6 @@
 # Probe steering experiment
 
-Compare two local interaction surfaces with the [Guides grip](../../guides/probe-grip.js). This directory owns a private test build only. No variant switch ships with Guides. See the [decision and paired results](RESULTS.md#run-identity) for the original baseline and replay limits.
+Compare the [Guides grip](../../guides/probe-grip.js) with two alternative surface estimates, the [contact-constrained solver](CONTACT.md) or its [one-step tracking check](TRACKING.md). This directory owns a private test build only. No variant switch ships with Guides. See the [original surface comparison](RESULTS.md#run-identity) for its baseline and replay limits.
 
 ## Decision rules set before running
 
@@ -26,9 +26,11 @@ node "$study/run.mjs" "$out"
 node "$study/summarize.mjs" "$out"
 ```
 
+For the two constrained variants together with the current grip, add `--tracking` to the runner. Use `--contact` for just the first prototype and the current grip. Omitting both flags runs the original surface comparison.
+
 Open `report.html` in the output directory. Keep the JSONL and CSV files local. The runner uses a disposable browser on loopback and closes it and its server on exit. Use `--smoke` on the runner to check the laptop diagonal and a steep grip before a full run. Reuse of an existing run log is rejected.
 
-## What changes
+## What changes in the surface comparison
 
 - [A](surface.mjs) fits a spatially smoothed height surface with a circular Gaussian kernel, σ = 3 mm. Three rings sample the same patient-scale neighborhood for every lens.
 - [B](surface.mjs) fits a local height surface with an anisotropic Gaussian truncated at the lens perimeter. Its axes follow the projected width and elevation of the held probe. Half-width is half the linear field or half the chord of a curved lens. Elevation spans 5.28 or 12.2 mm from the [displayed lens](../../../../packages/ultrasound-runtime/volumetric/scene-3d.js). Both fits use a center sample and up to 24 nearby rays. Missing and poorly aligned hits do not contribute. A rank-deficient fit stops the trial.
@@ -41,6 +43,6 @@ The [runner](run.mjs) orbits and selects actual geometry through Guides. A priva
 
 The matrix covers nine openings, two sizes, both orientation modes, five orbits, direct and near-edge picks, two sets of manual angles, straight paths, corners and retraced returns. Extra breast paths include 12 px left or right and 36 px down, and the 15 px right offset. The carotid cases include Transverse and Internal. A steep pose can still be fully supported. Count partial starts from the actual aperture.
 
-Three cyclic orders balance first and last positions. Middle repeats coalesce outward events per straight segment for the separate release comparison. The renderer draws each release. Compare RGBA and both pose axes within a model, since different models can legitimately reach different poses. The [summary](statistics.mjs) uses the worst repetition per case for errors and pools all timed forward solves for cost. The central imaging line and the sampled face are different measurements. The latter uses in-lens elevation rows and interpolated lens edges of the registered contact map. It cannot guarantee continuous physical contact.
+Three cyclic orders balance first and last positions for the surface comparison. The [two-arm study](CONTACT.md#protocol-before-replay) alternates order. Middle repeats coalesce outward events per straight segment for the separate release comparison. The renderer draws each release. Compare RGBA and both pose axes within a model, since different models can legitimately reach different poses. The [summary](statistics.mjs) uses the worst repetition per case for errors and pools all timed forward solves for cost. The central imaging line and the sampled face are different measurements. The latter uses in-lens elevation rows and interpolated lens edges of the registered contact map. It cannot guarantee continuous physical contact.
 
 Targeted removals disable the history, the linear edge turn or the extra ¾ and ½ trial steps individually. These runs replay the trajectory once per case without scan readback. They can rule out removal but cannot certify it.
