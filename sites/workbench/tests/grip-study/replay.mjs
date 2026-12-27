@@ -1,23 +1,8 @@
 import { probeGrip } from '../../guides/probe-grip.js'
 import { orient, scanOrigin } from '../../../../packages/ultrasound-runtime/volumetric/geometry.js'
-import { entryAt, ROWS, HALF_ELEVATION, COLS } from '../../../../packages/ultrasound-runtime/volumetric/contact.js'
+import { faceFraction, constrainedChoice } from './constrained.mjs'
 import { distance, degrees, samePose, sameScan, tolerance } from '../guide-motion-metrics.mjs'
 import { footprint, interactionSurface } from './surface.mjs'
-
-// Include the two physical edges, interpolating the actual renderer map.
-// This is a sampled coupling indicator, not a rigid-body contact guarantee.
-function faceFraction(profile, half) {
-  const heights = [-half, half]
-  for (let i = 0; i < ROWS; i++) {
-    const y = HALF_ELEVATION * (2 * i / (ROWS - 1) - 1)
-    if (Math.abs(y) < half) heights.push(y)
-  }
-  let contacts = 0
-  for (const h of heights) for (let i = 0; i < COLS; i++) {
-    if (Number.isFinite(entryAt(profile, 2 * i / (COLS - 1) - 1, h))) contacts++
-  }
-  return contacts / (COLS * heights.length)
-}
 
 function pixels() {
   const src = document.getElementById('scan')
@@ -68,7 +53,10 @@ export function prepare({T, twin: live, canvas, actions, pose, aperture, hit, cu
   function run({model, omit, path, mode, batch, render}) {
     const follow = mode === 'skin'
     twin.omit = omit
-    const fit = model === 'base' ? null : interactionSurface(model, pose, vector, skin)
+    twin.choose = model === 'contact' ? params => constrainedChoice({
+      ...params, halfElevation: lens.halfElevation, startFace, compression: initial.compression,
+    }) : null
+    const fit = model === 'base' || twin.choose ? null : interactionSurface(model, pose, vector, skin)
     const audit = {line: aperture, face: startFace, longest: 0, alignment: 1, turnExcess: 0,
       maxTurn: 0, fixed: 0, maxSeat: 0, minSeat: Infinity, offSkin: 0, pressure: 0}
     const checked = new Map()

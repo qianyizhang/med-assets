@@ -45,7 +45,7 @@ footer{margin-top:18px}
 <label>Gesture<select id="gesture"></select></label>
 </div>
 <section>
-<div class="row"><h2>How far did the grip slip?</h2><div><button id="reset">Breast diagonal</button> <button id="neck">Carotid Internal</button></div></div>
+<div class="row"><h2>How far did the grip slip?</h2><div class="row"><button id="reset">Breast diagonal</button><button id="neck">Carotid Internal</button><button id="loss" hidden>Largest peak regression</button><button id="gain" hidden>Largest peak gain</button></div></div>
 <p id="context"></p>
 <div class="compare">
 <div>
@@ -62,23 +62,29 @@ footer{margin-top:18px}
 <div class="row"><h2>Tracking and cost</h2><select id="scope" aria-label="Summary scope"><option value="all">All cases</option><option value="mode">Selected orientation</option><option value="region">Selected region and orientation</option></select></div>
 <p id="denominator"></p>
 <div class="scroll"><table id="aggregate"></table></div>
-<small>Each case counts once for errors. Solver times pool forward steps from three cyclic orders and exclude rendering, measurement readback and validation.</small>
+<small>Each case counts once for errors. Solver times pool forward steps from three interleaved repeats and exclude rendering, measurement readback and validation.</small>
 </section>
-<section>
+<section id="checks" hidden>
+<h2>Which cases missed a threshold?</h2>
+<p>Open a gesture at its worst prototype sample. Paired checks compare with the baseline. Named paths have additional limits. Peak and endpoint changes are relative to the current grip. Positive values mean more slip.</p>
+<div class="scroll"><table id="misses"></table></div>
+</section>
+<section id="removals">
 <h2>Which safeguards mattered?</h2>
 <p>Targeted tests removed one behavior at a time. A failure means weaker tracking, continuity, return or support. Passing a subset does not qualify a removal.</p>
 <div class="scroll"><table id="effects"></table></div>
 </section>
 <footer><details><summary>Sources, definitions and limits</summary>
-<p>The fixed baseline and both experiments use the same registered anatomy, probe, pressure, seating and renderer. A fits a smooth surface with a 3 mm Gaussian radius. B weights the fit using the displayed lens width and elevation. Only the steering direction changes. The projected point stays attached to the original grip.</p>
+<p id="method">The fixed baseline and both experiments use the same registered anatomy, probe, pressure, seating and renderer. A fits a smooth surface with a 3 mm Gaussian radius. B weights the fit using the displayed lens width and elevation. Only the steering direction changes. The projected point stays attached to the original grip.</p>
 <p>Line support counts the 81 imaging elements. Sampled face support also checks elevation rows and interpolated lens edges. Neither measure establishes physical contact across an entire real probe. The measurements use simulated inputs and geometry.</p>
-<p id="source"></p><p><a href="cases.csv">Cases</a> · <a href="by-region.csv">Region and orientation</a> · <a href="ablations.csv">Removal tests</a> · <a href="summary.json">Decision summary</a></p>
+<p id="source"></p><p><a href="cases.csv">Cases</a> · <a href="by-region.csv">Region and orientation</a> · <span id="removal-link"><a href="ablations.csv">Removal tests</a> · </span><a href="summary.json">Decision summary</a></p>
 </details></footer>
 </main>
 <script>
 const data=/*RESULTS*/null
 const el=id=>document.getElementById(id)
-const names=['Current','A · Smooth','B · Footprint'],colors=['#006757','#8b4bb2','#ba4b10']
+const names=data.meta.contact?['Current','Constrained']:['Current','A · Smooth','B · Footprint']
+const colors=['#006757','#8b4bb2','#ba4b10']
 const titles={early:'Early pregnancy',first:'First trimester',pregnancy:'20 weeks',late:'Late pregnancy',abdomen:'Abdomen',heart:'Heart',breast:'Breast & axilla',carotid:'Carotid',thyroid:'Thyroid'}
 const gestures={left:'Down left',right:'Down right',offset:'Down right · 15 px',home:'Down',oblique:'Oblique orbit',side:'Far side',silhouette:'Silhouette',high:'Elevated orbit',behind:'Rear orbit',partial:'Steep tilt · corner',edge:'Edge grip · corner',up:'Up',across:'Right',reverse:'Left',shallow:'Shallow right',mirror:'Shallow left',transverse:'Transverse',internal:'Internal · right','internal-up':'Internal · up'}
 const fmt=n=>n.toFixed(2),pct=n=>(n*100).toFixed(1)+'%'
@@ -98,8 +104,8 @@ function refresh(){
  if(optionsHere.some(t=>t.id===old))el('gesture').value=old
  draw(true)
 }
-function showCase(region,width,gesture){
- el('region').value=region;el('mode').value='skin';el('width').value=width
+function showCase(region,width,gesture,mode='skin'){
+ el('region').value=region;el('mode').value=mode;el('width').value=width
  refresh();el('gesture').value=gesture;draw(true)
 }
 const reset=()=>showCase('breast','1101','left')
@@ -138,5 +144,48 @@ el('neck').onclick=()=>showCase('carotid','1440','internal')
 table('effects',['Removed','Model','Cases','Failures','Bad returns','Peak worse >2 px','Peak better >2 px'],data.effects.map(o=>[{trail:'Retrace history',edge:'Edge turn',short:'Shorter trials'}[o.omit],o.model,o.n,o.failed,o.returnFailures,o.peakRegressions,o.peakGains]))
 el('source').textContent='Baseline '+data.meta.inputs.pin.slice(0,8)+' · Chrome '+data.meta.browser+' · '+data.primaryRuns+' primary replays · '+data.ablationRuns+' removal tests'
 reset()
+if(data.meta.contact){
+ el('removals').hidden=el('removal-link').hidden=true
+ el('method').textContent='Both models slide the same rigid probe over the registered skin. The prototype rejects imaging-line losses, penalizes lost face support and excess travel, then tries one correction for projected grip error above half a pixel.'
+ const d=data.decisions[0], [base,candidate]=data.groups
+ const delta=t=>t.results[1].peak-t.results[0].peak
+ const ranked=data.cases.slice().sort((a,b)=>delta(a)-delta(b))
+ function inspect(t){
+   showCase(t.region,t.width,t.id,t.mode)
+   const path=[...t.path,...t.path.slice(0,-1).reverse(),[0,0]]
+   const errors=t.results[1].trace.map(([x,y],i)=>Math.hypot(x-path[i][0],y-path[i][1]))
+   el('sample').value=errors.indexOf(Math.max(...errors))+1
+   draw()
+ }
+ for(const [id,t,sign] of [['gain',ranked[0],-1],['loss',ranked.at(-1),1]]){
+   if(sign*delta(t)<=0)continue
+   el(id).hidden=false
+   el(id).onclick=()=>inspect(t)
+ }
+ const missed=ranked.filter(t=>d.regression.includes(t.key)||d.anchors.includes(t.key)||!t.results[1].repeated).reverse()
+ if(missed.length){
+   el('checks').hidden=false
+   table('misses',['Region','Window','Orientation','Gesture','Δ peak · px','Δ end · px','Missed check'],missed.map(t=>{
+     const [b,c]=t.results
+     const fails=[]
+     if(d.regression.includes(t.key))fails.push('Paired')
+     if(!c.repeated)fails.push('Repeat')
+     if(d.anchors.includes(t.key))fails.push('Named path')
+     return [titles[t.region],t.width,t.mode==='skin'?'Follow skin':'Fixed in space','<button>'+gestures[t.id]+'</button>',fmt(delta(t)),fmt(c.held-b.held),fails.join(', ')]
+   }))
+   el('misses').querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+     inspect(missed[i])
+     el('sample').focus()
+     el('region').scrollIntoView({block:'start'})
+   })
+ }
+ el('intro').textContent='Median peak slip changed from '+fmt(base.peak50)+' to '+fmt(candidate.peak50)+' px. '+
+   (d.gains?'':'Neither the median nor the 90th percentile met the improvement target. ')+
+   (missed.length?missed.length+' cases missed a threshold, including '+candidate.newDiscontinuity+' with new jumps or reversals. ':'')+
+   (d.stable?'':'Overall tracking regressed. ')+(d.cost?'':'The solver exceeded the runtime budget. ')+
+   (d.qualifies?'All adoption checks passed.':'')
+ el('source').textContent+=' · Prototype '+data.meta.inputs.sources['constrained.mjs'].slice(0,8)
+ if(delta(ranked.at(-1))>2)inspect(ranked.at(-1))
+}
 </script>
 </html>

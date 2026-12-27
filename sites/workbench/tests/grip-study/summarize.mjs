@@ -3,14 +3,15 @@ import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { join, resolve } from 'node:path'
 import { regions } from '../../guides/guides.js'
-import { models, quantile, perCase, decision, removal, summarize } from './statistics.mjs'
+import { models as surfaceModels, quantile, perCase, decision, removal, summarize } from './statistics.mjs'
 
 const folder = resolve(process.argv[2])
 const preview = process.argv.includes('--preview')
 const hash = data => createHash('sha256').update(data).digest('hex')
 const raw = readFileSync(join(folder,'runs.jsonl'))
 const [meta,...traces] = raw.toString().trim().split('\n').map(JSON.parse)
-const cases = traces.map(perCase)
+const models = meta.contact ? ['base','contact'] : surfaceModels
+const cases = traces.map(t=>perCase(t, models))
 assert.equal(new Set(cases.map(t=>t.key)).size,cases.length)
 if (!preview) {
   for (const region of Object.keys(regions)) for (const width of [1101,1440]) for (const mode of ['skin','world']) {
@@ -43,7 +44,7 @@ for (const region of ['all',...Object.keys(regions)]) {
     if(subset.length)for(const model of models)groups.push({region,mode,...summarize(subset, model)})
   }
 }
-const effects = ['trail','edge','short'].flatMap(omit=>models.map(model=>removal(cases,model,omit)))
+const effects = meta.contact ? [] : ['trail','edge','short'].flatMap(omit=>models.map(model=>removal(cases,model,omit)))
 const decisions = models.slice(1).map(model=>decision(cases,model))
 const rows = cases.flatMap(c=>models.map(model=>{
   const {times,trajectory,...r}=c.results[model]
@@ -52,7 +53,7 @@ const rows = cases.flatMap(c=>models.map(model=>{
 }))
 csv('by-region.csv',groups)
 csv('cases.csv',rows)
-csv('ablations.csv',effects)
+if (effects.length) csv('ablations.csv',effects)
 const summary={preview,meta,receipt:{bytes:raw.length,sha256:hash(raw)},groups,decisions,effects,
   primaryRuns:traces.reduce((n,t)=>n+t.rows.filter(r=>!r.omit).length,0),
   ablationRuns:effects.reduce((n,r)=>n+r.n,0)}
@@ -68,6 +69,6 @@ const data=JSON.stringify({...summary,cases:display},(k,v)=>typeof v==='number'?
 const template=readFileSync(join(import.meta.dirname,'report.html'),'utf8')
 writeFileSync(join(folder,'report.html'),template.replace('/*RESULTS*/null',()=>data.replaceAll('<','\\u003c')))
 console.log('Cases',cases.length,'primary',summary.primaryRuns,'ablations',summary.ablationRuns)
-for(const r of groups.slice(0,3))
+for(const r of groups.slice(0,models.length))
   console.log(r.model,'held90 / peak90 / median ms / p95 ms',...[r.held90,r.peak90,r.ms50,r.ms95].map(x=>x.toFixed(2)),
     'unsafe / repeat / return',r.unsafe,r.repeatFailures,r.returnFailures)

@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 
 const {chromium} = await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright')
 const out = resolve(process.argv[2]), smoke = process.argv.includes('--smoke')
+const contact = process.argv.includes('--contact')
 const file = join(out, smoke ? 'pilot.jsonl' : 'runs.jsonl')
 const ids = smoke ? ['breast'] : ['breast', 'carotid', ...Object.keys(regions).filter(id=>!['breast','carotid'].includes(id))]
 const line = (x,y) => Array.from({length:6}, (_,i)=>[x*(i+1)/6,y*(i+1)/6])
@@ -34,7 +35,7 @@ await serve('workbench',['guides','--port','0','--build',join(out,'build')],asyn
     const errors=[]
     page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
     page.setDefaultTimeout(18000)
-    appendFileSync(file,JSON.stringify({inputs,browser:browser.version(),study:session.volumetric,renderer:session.player})+'\n')
+    appendFileSync(file,JSON.stringify({inputs,contact,browser:browser.version(),study:session.volumetric,renderer:session.player})+'\n')
     const mouse=page.mouse, click=id=>page.locator('#'+id).click()
     const ready=()=>page.locator('#loading').waitFor({state:'hidden'})
     let index=0
@@ -74,30 +75,30 @@ await serve('workbench',['guides','--port','0','--build',join(out,'build')],asyn
           const path=edge?corner:line(dx,dy)
           for(const mode of ['skin','world']){
             const trace={region,width,height,id,mode,pick,inside,orbit:[ax,ay],path,initial}
-            const rows=await page.evaluate(({mode,path,index,edge,id})=>{
+            const rows=await page.evaluate(({mode,path,index,edge,id,contact})=>{
               const results=[]
-              const models=['base','A','B']
+              const models=contact?['base','contact']:['base','A','B']
               const run=options=>window.runGripStudy({mode,path,...options})
               if(id==='home' && mode==='skin')for(const model of models)run({model})
               for(let round=0;round<3;round++){
-                for(let i=0;i<3;i++){
-                  const model=models[(index+round+i)%3]
+                for(let i=0;i<models.length;i++){
+                  const model=models[(index+round+i+(contact?Math.floor(index/2):0))%models.length]
                   const batch=round===1?(edge?[path[1],path[3]]:[path.at(-1)]):undefined
                   results.push({model,round,...run({model,batch,render:true})})
                 }
               }
-              if (['home','left','right','offset','silhouette','partial','high','internal'].includes(id)){
+              if (!contact && ['home','left','right','offset','silhouette','partial','high','internal'].includes(id)){
                 for(const omit of ['trail','short','edge'])for(const model of models){
                   if(omit==='edge'&&(mode==='world'||id==='partial'))continue
                   results.push({model,omit,...run({model,omit})})
                 }
               }
               return results
-            },{mode,path,index,edge,id})
+            },{mode,path,index,edge,id,contact})
             assert.deepEqual(errors,[])
             appendFileSync(file,JSON.stringify({...trace,rows})+'\n')
             index++
-            console.log(index,width,region,id,mode,rows.slice(0,3).map(r=>[r.model,r.held.toFixed(2),r.safe,r.scan.ok].join('/')).join(' '))
+            console.log(index,width,region,id,mode,rows.slice(0,contact?2:3).map(r=>[r.model,r.held.toFixed(2),r.safe,r.scan.ok].join('/')).join(' '))
           }
           await click('watch')
         }

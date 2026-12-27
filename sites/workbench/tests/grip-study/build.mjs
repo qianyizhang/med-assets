@@ -21,7 +21,7 @@ for (const [name, expected] of Object.entries(pins)) {
   sources['sites/workbench/guides/' + name] = actual
 }
 const pin = hash(JSON.stringify(sources))
-for (const file of ['surface.mjs', 'replay.mjs', 'run.mjs', 'build.mjs']) {
+for (const file of ['surface.mjs', 'constrained.mjs', 'statistics.mjs', 'summarize.mjs', '../guide-motion-metrics.mjs', 'replay.mjs', 'run.mjs', 'build.mjs']) {
   sources[file] = hash(readFileSync(join(import.meta.dirname, file)))
 }
 const replace = (s, a, b) => {
@@ -75,6 +75,21 @@ function variants(source) {
   s = replace(s, 'if (!follow || pose.lensRadiusMm', "if (twin.omit === 'edge' || !follow || pose.lensRadiusMm")
   s = replace(s, 'if (previous && previous.target', "if (twin.omit !== 'trail' && previous && previous.target")
   s = replace(s, 'if (lifting) samples.push', "if (twin.omit !== 'short' && lifting) samples.push")
+  s = replace(s, 'const candidate = predict(step)', 'const candidate = predict(step); candidate.delta = delta')
+  s = replace(s, 'adjusted: true', 'adjusted: true, delta')
+  s = replace(s, 'const [x, y] = tangentStep(column(u), column(v), error)',
+    'const du = column(u), dv = column(v); const [x, y] = tangentStep(du, dv, error)')
+  s = replace(s, 'const best = options => options.filter', `
+    const best = options => twin.choose ? twin.choose({
+      options, skin, support, target, error, state,
+      refine(sample) {
+        const residual = target.clone().sub(sample.point)
+        const [a, b] = tangentStep(du, dv, residual)
+        const step = sample.delta.clone().addScaledVector(u, a * mmPerPixel)
+          .addScaledVector(v, b * mmPerPixel).clampLength(0, 3.5 * pixels * mmPerPixel)
+        if (step.distanceToSquared(sample.delta) > 1e-6) return evaluate(step)
+      }
+    }) : options.filter`)
   return s
 }
 const out = resolve(process.argv[2])

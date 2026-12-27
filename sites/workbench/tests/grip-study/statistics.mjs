@@ -28,11 +28,11 @@ function measurement(t, rows) {
   }
 }
 
-export function perCase(t) {
+export function perCase(t, arms = models) {
   const {rows,...input} = t
   const key = [t.width,t.region,t.mode,t.id].join('/')
   const results = {}
-  for(const model of models) {
+  for(const model of arms) {
     const runs = rows.filter(r=>r.model===model && !r.omit)
     assert.deepEqual(runs.map(r=>r.round),[0,1,2],key)
     assert.ok(runs.every(r=>r.times.length && r.scan && Number.isFinite(r.peak)),key)
