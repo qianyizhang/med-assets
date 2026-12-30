@@ -25,7 +25,6 @@ The [renderer](packages/ultrasound-runtime/volumetric/shaders.js) samples the sa
 
 ### Ultrasound entry points
 
-- [Echo Atlas](https://qianyizhang.github.io/med-assets/echo-atlas/) retains the original frame-based demonstration.
 - [Workbench Guides and Scanner](sites/workbench/README.md) share a private installation for authoring and review.
 - [Frozen Development](sites/workbench/README.md#development) replays older tours locally. [Asset Library](sites/anatomy-gallery/README.md#ultrasound-anatomy) retains their models.
 

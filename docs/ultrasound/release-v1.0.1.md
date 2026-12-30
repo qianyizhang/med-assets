@@ -29,7 +29,7 @@ A reusable lesson from this release is to compare ordered image and map hashes b
 
 ## Published copies
 
-The [Pages deployment](https://github.com/qianyizhang/med-assets/actions/runs/52688591376) and Gallery build 20 use the same 58 Guides files from `ed09ba49`. Pages also includes Echo Atlas. Gallery adds the standalone inventory. The hosting layer inserts a script into the HTML response. The other 58 Gallery responses match their stored hashes.
+The [Pages deployment](https://github.com/qianyizhang/med-assets/actions/runs/52688591376) and Gallery build 20 use the same 58 Guides files from `ed09ba49`. That Pages build also included Echo Atlas. Gallery adds the standalone inventory. The hosting layer inserts a script into the HTML response. The other 58 Gallery responses match their stored hashes.
 
 The [Gallery receipt](../../sites/anatomy-gallery/snapshot-reference.json) pins the deployed Worker and recovery inputs. The release keeps build 18’s Library, teaching evidence, presentation, snapshot and stored Gallery HTML. Only the Guides files and changelog changed. The 13 new objects (16,568,793 bytes) passed readback. The temporary upload route returned 404 with the staging credential after deployment.
 

@@ -43,12 +43,12 @@ separately. Mirror publication leaves Gallery Site R2, the delivery index
 and the backup catalog unchanged. Check all active readers before proposing
 any separate, exact-key cleanup.
 
-The [Echo Atlas trial](mirror-trials/echo-atlas-20261224.json) covers two
-simulated WebPs in a browser session with a temporary URL override. The later
-[Pages example](https://github.com/qianyizhang/med-assets/tree/733675fec442babbd86b814be8fd6b105afc9780)
-serves 48 saved images using two direct files and a range-addressed pack.
-Neither establishes mainland reachability or interactive volume performance.
-[Ultrasound Guides](../docs/ultrasound/README.md#delivery-strategy) uses a self-contained Pages target.
+The [December 2026 Echo Atlas trial](https://github.com/qianyizhang/med-assets/blob/27612d5e/transport/mirror-trials/echo-atlas-20261224.json)
+verified two simulated images with a temporary browser override. The later
+[48-image demonstration](https://github.com/qianyizhang/med-assets/tree/733675fec442babbd86b814be8fd6b105afc9780)
+tested range delivery. Neither established mainland reachability or interactive
+volume performance. The regional [Guides](../docs/ultrasound/README.md#delivery-strategy)
+replace the frame demo on Pages. Its original objects remain outside this retirement.
 
 ### Git LFS lifecycle governance
 

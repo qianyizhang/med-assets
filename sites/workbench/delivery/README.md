@@ -4,7 +4,7 @@
 
 The [Pages workflow](../../../.github/workflows/pages.yml) builds on pull requests and publishes verified builds from `main` on push or manual dispatch. A merge to `main` releases the Pages UI. Review changes to teaching content before merging under the [promotion decision](../../../docs/adr/0008-promote-ultrasound-guides-by-pr.md). Gallery publication stays separate.
 
-The [builder](pages.py) compiles Guides and copies the [Echo Atlas sources](../../echo-atlas/) from the checked-out revision. It downloads the two Three.js modules and license in the [viewer lock](../../anatomy-gallery/viewer.lock.json) and verifies the bytes. Its only study inputs are the public inventory, `release.json`, packs and comparison media at the pinned [v1.0.1 data revision](../../../docs/ultrasound/release-v1.0.1.md#replay-and-rollback). The old HTML and JS never enter the build. The final inventory includes Echo Atlas. The deploy job uses only this verified site and the `github-pages` environment restricted to `main`.
+The [builder](pages.py) compiles Guides from the checked-out revision. It downloads the two Three.js modules and license in the [viewer lock](../../anatomy-gallery/viewer.lock.json) and verifies the bytes. Its only study inputs are the public inventory, `release.json`, packs and comparison media at the pinned [v1.0.1 data revision](../../../docs/ultrasound/release-v1.0.1.md#replay-and-rollback). The old HTML and JS never enter the build. The deploy job uses only this verified site and the `github-pages` environment restricted to `main`.
 
 To reproduce the hosted build with the locked workspace and no private installation, run from the repository root in a full clone with tags. Use a fresh directory.
 
@@ -17,7 +17,7 @@ uv run --locked python -m sites.workbench.delivery.pages --public "$out/public" 
 node sites/workbench/delivery/rehearse.mjs "$out/site" guides
 ```
 
-Use the [browser environment](../README.md#check-both-launchers) for the last command. Compare the printed inventory digest with the workflow log and the deployed `inventory.json`. Check both languages, a deep link, scan playback and the return from `echo-atlas/`.
+Use the [browser environment](../README.md#check-both-launchers) for the last command. Compare the printed inventory digest with the workflow log and the deployed `inventory.json`. Check both languages, a deep link and scan playback. Verify that the deployed inventory contains only Guides.
 
 **Changing the study** · Generate a reviewed `selected` package below. Retain its public data under an immutable release reference. Update the workflow's input commit, the inventory SHA-256 in [pages.py](pages.py) and the applicable selection locks together in the promotion PR. Never upload the private installation to CI.
 
