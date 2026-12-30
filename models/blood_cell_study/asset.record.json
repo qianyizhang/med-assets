@@ -13,6 +13,7 @@
           "subject": "Authored display units",
           "sourceType": "retained source or source receipt",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "recovery": {"kind": "gallery", "route": "/assets/f3123f0c84444ada60a2c0abe81520b166da4a4be69ba447211c11ada2191ad1/blood-cell-authored-study-r05-public.blend"},
           "path": "source/blood-cell-authored-study-r05-public.blend",
           "sha256": "f3123f0c84444ada60a2c0abe81520b166da4a4be69ba447211c11ada2191ad1",
           "bytes": 8560432,
@@ -23,7 +24,7 @@
             },
             {
               "path": "README.md",
-              "sha256": "abe4672edd83047c86404360bb2a55a6dd86ebd5721e64bfa2f75ca7aacfeb27"
+              "sha256": "d59688c2048dc12c6696abd5d30f2f09c28be7c0499118260c2d38760af8146a"
             }
           ],
           "limitations": []
@@ -130,7 +131,7 @@
           ],
           "recipeEvidence": {
             "path": "README.md",
-            "sha256": "abe4672edd83047c86404360bb2a55a6dd86ebd5721e64bfa2f75ca7aacfeb27"
+            "sha256": "d59688c2048dc12c6696abd5d30f2f09c28be7c0499118260c2d38760af8146a"
           },
           "frame": {
             "convention": "unverified-frame",
@@ -145,6 +146,7 @@
               "bytes": 8560432,
               "format": "blend",
               "partIds": [],
+              "recovery": {"kind": "gallery", "route": "/assets/f3123f0c84444ada60a2c0abe81520b166da4a4be69ba447211c11ada2191ad1/blood-cell-authored-study-r05-public.blend"},
               "localPath": "source/blood-cell-authored-study-r05-public.blend"
             }
           ],
