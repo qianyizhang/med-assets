@@ -49,10 +49,6 @@
       "maxBytes": 250000,
       "maxLines": 4555
     },
-    "models/bladder/provenance/hra-female-context-r03/normal-only-derivation-audit.json": {
-      "maxBytes": 258701,
-      "maxLines": 10235
-    },
     "models/liver_s1233/recipes/right-renal-r01/frozen.json": {
       "maxBytes": 300577,
       "maxLines": 12035
@@ -77,41 +73,9 @@
       "maxBytes": 250000,
       "maxLines": 2577
     },
-    "reviews/spleen/2026-10-23-hra-female-v1.10-r03/historical-normal-derivation.json": {
-      "maxBytes": 250000,
-      "maxLines": 6961
-    },
     "reviews/swirendo_fdi31/2026-10-27-interface-locked/interface-independent-validation.json": {
       "maxBytes": 250000,
       "maxLines": 8684
-    },
-    "reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine/render-receipt.json": {
-      "maxBytes": 250000,
-      "maxLines": 6830
-    },
-    "reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/renders.json": {
-      "maxBytes": 250000,
-      "maxLines": 4035
-    },
-    "reviews/teaching-assessments/2026-11-22-lymphatic-musculoskeletal-nervous/render-evidence.json": {
-      "maxBytes": 332841,
-      "maxLines": 10012
-    },
-    "reviews/teaching-assessments/2026-11-22-respiratory/motion.json": {
-      "maxBytes": 250000,
-      "maxLines": 2828
-    },
-    "reviews/teaching-assessments/refinement-economy/measurements.json": {
-      "maxBytes": 250000,
-      "maxLines": 7054
-    },
-    "reviews/teaching-assessments/target-economy/followup-measurements.json": {
-      "maxBytes": 250000,
-      "maxLines": 2706
-    },
-    "reviews/teaching-assessments/target-risk/measurements.json": {
-      "maxBytes": 250000,
-      "maxLines": 2562
     },
     "reviews/teeth_gums/2026-10-26-set-contact-checkpoint/contacts.json": {
       "maxBytes": 250000,

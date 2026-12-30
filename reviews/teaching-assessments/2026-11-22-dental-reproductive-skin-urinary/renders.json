@@ -5,216 +5,16 @@
     "sha256": "82bfaeead46bb51b1fa5bdfdb06c918dfd01aa23b28acae733ab75ec2cd6897f",
     "bytes": 814328,
     "parts": [
-      {
-        "name": "FJ1252 Gingiva of upper jaw",
-        "triangles": 1846,
-        "materialSlots": {
-          "0": 1846
-        }
-      },
-      {
-        "name": "FJ1253 Gingiva of lower jaw",
-        "triangles": 1918,
-        "materialSlots": {
-          "0": 1918
-        }
-      },
-      {
-        "name": "FJ1254 Left lower first secondary molar tooth",
-        "triangles": 1762,
-        "materialSlots": {
-          "0": 1762
-        }
-      },
-      {
-        "name": "FJ1255 Left lower first secondary premolar tooth",
-        "triangles": 1176,
-        "materialSlots": {
-          "0": 1176
-        }
-      },
-      {
-        "name": "FJ1256 Left lower second secondary molar tooth",
-        "triangles": 1616,
-        "materialSlots": {
-          "0": 1616
-        }
-      },
-      {
-        "name": "FJ1257 Left lower second secondary premolar tooth",
-        "triangles": 1122,
-        "materialSlots": {
-          "0": 1122
-        }
-      },
-      {
-        "name": "FJ1258 Left lower central secondary incisor tooth",
-        "triangles": 918,
-        "materialSlots": {
-          "0": 918
-        }
-      },
-      {
-        "name": "FJ1259 Left lower lateral secondary incisor tooth",
-        "triangles": 960,
-        "materialSlots": {
-          "0": 960
-        }
-      },
-      {
-        "name": "FJ1260 Left lower secondary canine tooth",
-        "triangles": 1180,
-        "materialSlots": {
-          "0": 1180
-        }
-      },
-      {
-        "name": "FJ1261 Left upper first secondary molar tooth",
-        "triangles": 2156,
-        "materialSlots": {
-          "0": 2156
-        }
-      },
-      {
-        "name": "FJ1262 Left upper first secondary premolar tooth",
-        "triangles": 1610,
-        "materialSlots": {
-          "0": 1610
-        }
-      },
-      {
-        "name": "FJ1263 Left upper second secondary molar tooth",
-        "triangles": 1848,
-        "materialSlots": {
-          "0": 1848
-        }
-      },
-      {
-        "name": "FJ1264 Left upper second secondary premolar tooth",
-        "triangles": 1466,
-        "materialSlots": {
-          "0": 1466
-        }
-      },
-      {
-        "name": "FJ1265 Left upper central secondary incisor tooth",
-        "triangles": 1288,
-        "materialSlots": {
-          "0": 1288
-        }
-      },
-      {
-        "name": "FJ1266 Left upper lateral secondary incisor tooth",
-        "triangles": 1378,
-        "materialSlots": {
-          "0": 1378
-        }
-      },
-      {
-        "name": "FJ1267 Left upper secondary canine tooth",
-        "triangles": 1392,
-        "materialSlots": {
-          "0": 1392
-        }
-      },
-      {
-        "name": "FJ1268 Right lower first secondary molar tooth",
-        "triangles": 1762,
-        "materialSlots": {
-          "0": 1762
-        }
-      },
-      {
-        "name": "FJ1269 Right lower first secondary premolar tooth",
-        "triangles": 1180,
-        "materialSlots": {
-          "0": 1180
-        }
-      },
-      {
-        "name": "FJ1270 Right lower second secondary molar tooth",
-        "triangles": 1620,
-        "materialSlots": {
-          "0": 1620
-        }
-      },
-      {
-        "name": "FJ1271 Right lower second secondary premolar tooth",
-        "triangles": 1124,
-        "materialSlots": {
-          "0": 1124
-        }
-      },
-      {
-        "name": "FJ1272 Right lower central secondary incisor tooth",
-        "triangles": 920,
-        "materialSlots": {
-          "0": 920
-        }
-      },
-      {
-        "name": "FJ1273 Right lower lateral secondary incisor tooth",
-        "triangles": 958,
-        "materialSlots": {
-          "0": 958
-        }
-      },
-      {
-        "name": "FJ1274 Right lower secondary canine tooth",
-        "triangles": 1178,
-        "materialSlots": {
-          "0": 1178
-        }
-      },
-      {
-        "name": "FJ1275 Right upper second secondary molar tooth",
-        "triangles": 1844,
-        "materialSlots": {
-          "0": 1844
-        }
-      },
-      {
-        "name": "FJ1276 Right upper first secondary molar tooth",
-        "triangles": 2156,
-        "materialSlots": {
-          "0": 2156
-        }
-      },
-      {
-        "name": "FJ1277 Right upper first secondary premolar tooth",
-        "triangles": 1610,
-        "materialSlots": {
-          "0": 1610
-        }
-      },
-      {
-        "name": "FJ1278 Right upper second secondary premolar tooth",
-        "triangles": 1466,
-        "materialSlots": {
-          "0": 1466
-        }
-      },
-      {
-        "name": "FJ1279 Right upper central secondary incisor tooth",
-        "triangles": 1288,
-        "materialSlots": {
-          "0": 1288
-        }
-      },
-      {
-        "name": "FJ1280 Right upper lateral secondary incisor tooth",
-        "triangles": 1368,
-        "materialSlots": {
-          "0": 1368
-        }
-      },
-      {
-        "name": "FJ1281 Right upper secondary canine tooth",
-        "triangles": 1392,
-        "materialSlots": {
-          "0": 1392
-        }
-      }
+      {"name":"FJ1252 Gingiva of upper jaw","triangles":1846,"materialSlots":{"0":1846}}, {"name":"FJ1253 Gingiva of lower jaw","triangles":1918,"materialSlots":{"0":1918}}, {"name":"FJ1254 Left lower first secondary molar tooth","triangles":1762,"materialSlots":{"0":1762}},
+      {"name":"FJ1255 Left lower first secondary premolar tooth","triangles":1176,"materialSlots":{"0":1176}}, {"name":"FJ1256 Left lower second secondary molar tooth","triangles":1616,"materialSlots":{"0":1616}}, {"name":"FJ1257 Left lower second secondary premolar tooth","triangles":1122,"materialSlots":{"0":1122}},
+      {"name":"FJ1258 Left lower central secondary incisor tooth","triangles":918,"materialSlots":{"0":918}}, {"name":"FJ1259 Left lower lateral secondary incisor tooth","triangles":960,"materialSlots":{"0":960}}, {"name":"FJ1260 Left lower secondary canine tooth","triangles":1180,"materialSlots":{"0":1180}},
+      {"name":"FJ1261 Left upper first secondary molar tooth","triangles":2156,"materialSlots":{"0":2156}}, {"name":"FJ1262 Left upper first secondary premolar tooth","triangles":1610,"materialSlots":{"0":1610}}, {"name":"FJ1263 Left upper second secondary molar tooth","triangles":1848,"materialSlots":{"0":1848}},
+      {"name":"FJ1264 Left upper second secondary premolar tooth","triangles":1466,"materialSlots":{"0":1466}}, {"name":"FJ1265 Left upper central secondary incisor tooth","triangles":1288,"materialSlots":{"0":1288}}, {"name":"FJ1266 Left upper lateral secondary incisor tooth","triangles":1378,"materialSlots":{"0":1378}},
+      {"name":"FJ1267 Left upper secondary canine tooth","triangles":1392,"materialSlots":{"0":1392}}, {"name":"FJ1268 Right lower first secondary molar tooth","triangles":1762,"materialSlots":{"0":1762}}, {"name":"FJ1269 Right lower first secondary premolar tooth","triangles":1180,"materialSlots":{"0":1180}},
+      {"name":"FJ1270 Right lower second secondary molar tooth","triangles":1620,"materialSlots":{"0":1620}}, {"name":"FJ1271 Right lower second secondary premolar tooth","triangles":1124,"materialSlots":{"0":1124}}, {"name":"FJ1272 Right lower central secondary incisor tooth","triangles":920,"materialSlots":{"0":920}},
+      {"name":"FJ1273 Right lower lateral secondary incisor tooth","triangles":958,"materialSlots":{"0":958}}, {"name":"FJ1274 Right lower secondary canine tooth","triangles":1178,"materialSlots":{"0":1178}}, {"name":"FJ1275 Right upper second secondary molar tooth","triangles":1844,"materialSlots":{"0":1844}},
+      {"name":"FJ1276 Right upper first secondary molar tooth","triangles":2156,"materialSlots":{"0":2156}}, {"name":"FJ1277 Right upper first secondary premolar tooth","triangles":1610,"materialSlots":{"0":1610}}, {"name":"FJ1278 Right upper second secondary premolar tooth","triangles":1466,"materialSlots":{"0":1466}},
+      {"name":"FJ1279 Right upper central secondary incisor tooth","triangles":1288,"materialSlots":{"0":1288}}, {"name":"FJ1280 Right upper lateral secondary incisor tooth","triangles":1368,"materialSlots":{"0":1368}}, {"name":"FJ1281 Right upper secondary canine tooth","triangles":1392,"materialSlots":{"0":1392}}
     ],
     "views": [
       {
@@ -223,54 +23,16 @@
         "bytes": 416973,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.0006657484918832779,
-          -0.1522420048713684,
-          1.455834984779358
-        ],
+        "targetM": [-0.0006657484918832779,-0.1522420048713684,1.455834984779358],
         "orthoScaleM": 0.08888715416193008,
-        "cameraM": [
-          -0.0006657484918832779,
-          -0.44892293214797974,
-          1.5003371238708496
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
+        "cameraM": [-0.0006657484918832779,-0.44892293214797974,1.5003371238708496],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
         "visibleNodes": [
-          "FJ1252 Gingiva of upper jaw",
-          "FJ1253 Gingiva of lower jaw",
-          "FJ1254 Left lower first secondary molar tooth",
-          "FJ1255 Left lower first secondary premolar tooth",
-          "FJ1256 Left lower second secondary molar tooth",
-          "FJ1257 Left lower second secondary premolar tooth",
-          "FJ1258 Left lower central secondary incisor tooth",
-          "FJ1259 Left lower lateral secondary incisor tooth",
-          "FJ1260 Left lower secondary canine tooth",
-          "FJ1261 Left upper first secondary molar tooth",
-          "FJ1262 Left upper first secondary premolar tooth",
-          "FJ1263 Left upper second secondary molar tooth",
-          "FJ1264 Left upper second secondary premolar tooth",
-          "FJ1265 Left upper central secondary incisor tooth",
-          "FJ1266 Left upper lateral secondary incisor tooth",
-          "FJ1267 Left upper secondary canine tooth",
-          "FJ1268 Right lower first secondary molar tooth",
-          "FJ1269 Right lower first secondary premolar tooth",
-          "FJ1270 Right lower second secondary molar tooth",
-          "FJ1271 Right lower second secondary premolar tooth",
-          "FJ1272 Right lower central secondary incisor tooth",
-          "FJ1273 Right lower lateral secondary incisor tooth",
-          "FJ1274 Right lower secondary canine tooth",
-          "FJ1275 Right upper second secondary molar tooth",
-          "FJ1276 Right upper first secondary molar tooth",
-          "FJ1277 Right upper first secondary premolar tooth",
-          "FJ1278 Right upper second secondary premolar tooth",
-          "FJ1279 Right upper central secondary incisor tooth",
-          "FJ1280 Right upper lateral secondary incisor tooth",
-          "FJ1281 Right upper secondary canine tooth"
+          "FJ1252 Gingiva of upper jaw", "FJ1253 Gingiva of lower jaw", "FJ1254 Left lower first secondary molar tooth", "FJ1255 Left lower first secondary premolar tooth", "FJ1256 Left lower second secondary molar tooth", "FJ1257 Left lower second secondary premolar tooth", "FJ1258 Left lower central secondary incisor tooth",
+          "FJ1259 Left lower lateral secondary incisor tooth", "FJ1260 Left lower secondary canine tooth", "FJ1261 Left upper first secondary molar tooth", "FJ1262 Left upper first secondary premolar tooth", "FJ1263 Left upper second secondary molar tooth", "FJ1264 Left upper second secondary premolar tooth",
+          "FJ1265 Left upper central secondary incisor tooth", "FJ1266 Left upper lateral secondary incisor tooth", "FJ1267 Left upper secondary canine tooth", "FJ1268 Right lower first secondary molar tooth", "FJ1269 Right lower first secondary premolar tooth", "FJ1270 Right lower second secondary molar tooth",
+          "FJ1271 Right lower second secondary premolar tooth", "FJ1272 Right lower central secondary incisor tooth", "FJ1273 Right lower lateral secondary incisor tooth", "FJ1274 Right lower secondary canine tooth", "FJ1275 Right upper second secondary molar tooth", "FJ1276 Right upper first secondary molar tooth",
+          "FJ1277 Right upper first secondary premolar tooth", "FJ1278 Right upper second secondary premolar tooth", "FJ1279 Right upper central secondary incisor tooth", "FJ1280 Right upper lateral secondary incisor tooth", "FJ1281 Right upper secondary canine tooth"
         ]
       },
       {
@@ -279,54 +41,16 @@
         "bytes": 395264,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.0006657484918832779,
-          -0.1522420048713684,
-          1.455834984779358
-        ],
+        "targetM": [-0.0006657484918832779,-0.1522420048713684,1.455834984779358],
         "orthoScaleM": 0.08888715416193008,
-        "cameraM": [
-          0.17153328657150269,
-          -0.36749082803726196,
-          1.5742218494415283
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821104884147644,
-          0.2764078974723816
-        ],
+        "cameraM": [0.17153328657150269,-0.36749082803726196,1.5742218494415283],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821104884147644,0.2764078974723816],
         "visibleNodes": [
-          "FJ1252 Gingiva of upper jaw",
-          "FJ1253 Gingiva of lower jaw",
-          "FJ1254 Left lower first secondary molar tooth",
-          "FJ1255 Left lower first secondary premolar tooth",
-          "FJ1256 Left lower second secondary molar tooth",
-          "FJ1257 Left lower second secondary premolar tooth",
-          "FJ1258 Left lower central secondary incisor tooth",
-          "FJ1259 Left lower lateral secondary incisor tooth",
-          "FJ1260 Left lower secondary canine tooth",
-          "FJ1261 Left upper first secondary molar tooth",
-          "FJ1262 Left upper first secondary premolar tooth",
-          "FJ1263 Left upper second secondary molar tooth",
-          "FJ1264 Left upper second secondary premolar tooth",
-          "FJ1265 Left upper central secondary incisor tooth",
-          "FJ1266 Left upper lateral secondary incisor tooth",
-          "FJ1267 Left upper secondary canine tooth",
-          "FJ1268 Right lower first secondary molar tooth",
-          "FJ1269 Right lower first secondary premolar tooth",
-          "FJ1270 Right lower second secondary molar tooth",
-          "FJ1271 Right lower second secondary premolar tooth",
-          "FJ1272 Right lower central secondary incisor tooth",
-          "FJ1273 Right lower lateral secondary incisor tooth",
-          "FJ1274 Right lower secondary canine tooth",
-          "FJ1275 Right upper second secondary molar tooth",
-          "FJ1276 Right upper first secondary molar tooth",
-          "FJ1277 Right upper first secondary premolar tooth",
-          "FJ1278 Right upper second secondary premolar tooth",
-          "FJ1279 Right upper central secondary incisor tooth",
-          "FJ1280 Right upper lateral secondary incisor tooth",
-          "FJ1281 Right upper secondary canine tooth"
+          "FJ1252 Gingiva of upper jaw", "FJ1253 Gingiva of lower jaw", "FJ1254 Left lower first secondary molar tooth", "FJ1255 Left lower first secondary premolar tooth", "FJ1256 Left lower second secondary molar tooth", "FJ1257 Left lower second secondary premolar tooth", "FJ1258 Left lower central secondary incisor tooth",
+          "FJ1259 Left lower lateral secondary incisor tooth", "FJ1260 Left lower secondary canine tooth", "FJ1261 Left upper first secondary molar tooth", "FJ1262 Left upper first secondary premolar tooth", "FJ1263 Left upper second secondary molar tooth", "FJ1264 Left upper second secondary premolar tooth",
+          "FJ1265 Left upper central secondary incisor tooth", "FJ1266 Left upper lateral secondary incisor tooth", "FJ1267 Left upper secondary canine tooth", "FJ1268 Right lower first secondary molar tooth", "FJ1269 Right lower first secondary premolar tooth", "FJ1270 Right lower second secondary molar tooth",
+          "FJ1271 Right lower second secondary premolar tooth", "FJ1272 Right lower central secondary incisor tooth", "FJ1273 Right lower lateral secondary incisor tooth", "FJ1274 Right lower secondary canine tooth", "FJ1275 Right upper second secondary molar tooth", "FJ1276 Right upper first secondary molar tooth",
+          "FJ1277 Right upper first secondary premolar tooth", "FJ1278 Right upper second secondary premolar tooth", "FJ1279 Right upper central secondary incisor tooth", "FJ1280 Right upper lateral secondary incisor tooth", "FJ1281 Right upper secondary canine tooth"
         ]
       },
       {
@@ -335,54 +59,16 @@
         "bytes": 406059,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.0006657484918832779,
-          -0.1522420048713684,
-          1.455834984779358
-        ],
+        "targetM": [-0.0006657484918832779,-0.1522420048713684,1.455834984779358],
         "orthoScaleM": 0.08888715416193008,
-        "cameraM": [
-          -0.17286479473114014,
-          0.06300680339336395,
-          1.5742218494415283
-        ],
-        "cameraQuaternion": [
-          0.27640780806541443,
-          0.1821105182170868,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
+        "cameraM": [-0.17286479473114014,0.06300680339336395,1.5742218494415283],
+        "cameraQuaternion": [0.27640780806541443,0.1821105182170868,-0.5191574096679688,-0.78797847032547],
         "visibleNodes": [
-          "FJ1252 Gingiva of upper jaw",
-          "FJ1253 Gingiva of lower jaw",
-          "FJ1254 Left lower first secondary molar tooth",
-          "FJ1255 Left lower first secondary premolar tooth",
-          "FJ1256 Left lower second secondary molar tooth",
-          "FJ1257 Left lower second secondary premolar tooth",
-          "FJ1258 Left lower central secondary incisor tooth",
-          "FJ1259 Left lower lateral secondary incisor tooth",
-          "FJ1260 Left lower secondary canine tooth",
-          "FJ1261 Left upper first secondary molar tooth",
-          "FJ1262 Left upper first secondary premolar tooth",
-          "FJ1263 Left upper second secondary molar tooth",
-          "FJ1264 Left upper second secondary premolar tooth",
-          "FJ1265 Left upper central secondary incisor tooth",
-          "FJ1266 Left upper lateral secondary incisor tooth",
-          "FJ1267 Left upper secondary canine tooth",
-          "FJ1268 Right lower first secondary molar tooth",
-          "FJ1269 Right lower first secondary premolar tooth",
-          "FJ1270 Right lower second secondary molar tooth",
-          "FJ1271 Right lower second secondary premolar tooth",
-          "FJ1272 Right lower central secondary incisor tooth",
-          "FJ1273 Right lower lateral secondary incisor tooth",
-          "FJ1274 Right lower secondary canine tooth",
-          "FJ1275 Right upper second secondary molar tooth",
-          "FJ1276 Right upper first secondary molar tooth",
-          "FJ1277 Right upper first secondary premolar tooth",
-          "FJ1278 Right upper second secondary premolar tooth",
-          "FJ1279 Right upper central secondary incisor tooth",
-          "FJ1280 Right upper lateral secondary incisor tooth",
-          "FJ1281 Right upper secondary canine tooth"
+          "FJ1252 Gingiva of upper jaw", "FJ1253 Gingiva of lower jaw", "FJ1254 Left lower first secondary molar tooth", "FJ1255 Left lower first secondary premolar tooth", "FJ1256 Left lower second secondary molar tooth", "FJ1257 Left lower second secondary premolar tooth", "FJ1258 Left lower central secondary incisor tooth",
+          "FJ1259 Left lower lateral secondary incisor tooth", "FJ1260 Left lower secondary canine tooth", "FJ1261 Left upper first secondary molar tooth", "FJ1262 Left upper first secondary premolar tooth", "FJ1263 Left upper second secondary molar tooth", "FJ1264 Left upper second secondary premolar tooth",
+          "FJ1265 Left upper central secondary incisor tooth", "FJ1266 Left upper lateral secondary incisor tooth", "FJ1267 Left upper secondary canine tooth", "FJ1268 Right lower first secondary molar tooth", "FJ1269 Right lower first secondary premolar tooth", "FJ1270 Right lower second secondary molar tooth",
+          "FJ1271 Right lower second secondary premolar tooth", "FJ1272 Right lower central secondary incisor tooth", "FJ1273 Right lower lateral secondary incisor tooth", "FJ1274 Right lower secondary canine tooth", "FJ1275 Right upper second secondary molar tooth", "FJ1276 Right upper first secondary molar tooth",
+          "FJ1277 Right upper first secondary premolar tooth", "FJ1278 Right upper second secondary premolar tooth", "FJ1279 Right upper central secondary incisor tooth", "FJ1280 Right upper lateral secondary incisor tooth", "FJ1281 Right upper secondary canine tooth"
         ]
       }
     ]
@@ -392,127 +78,11 @@
     "path": "models/swirendo_fdi31/exports/balanced-20261028/FDI31-balanced.glb",
     "sha256": "90006e54c2b9f79f6c201397a50f92228d9ad6fa4450f20e0ad20c5fe70c19f7",
     "bytes": 2052220,
-    "parts": [
-      {
-        "name": "SWIRendo_31_T2/enamel",
-        "triangles": 14930,
-        "materialSlots": {
-          "0": 14930
-        }
-      },
-      {
-        "name": "SWIRendo_31_T2/dentin",
-        "triangles": 25120,
-        "materialSlots": {
-          "0": 25120
-        }
-      },
-      {
-        "name": "SWIRendo_31_T2/pulp",
-        "triangles": 5008,
-        "materialSlots": {
-          "0": 5008
-        }
-      },
-      {
-        "name": "SWIRendo_31_T2/bone",
-        "triangles": 60288,
-        "materialSlots": {
-          "0": 60288
-        }
-      }
-    ],
+    "parts": [{"name":"SWIRendo_31_T2/enamel","triangles":14930,"materialSlots":{"0":14930}},{"name":"SWIRendo_31_T2/dentin","triangles":25120,"materialSlots":{"0":25120}},{"name":"SWIRendo_31_T2/pulp","triangles":5008,"materialSlots":{"0":5008}},{"name":"SWIRendo_31_T2/bone","triangles":60288,"materialSlots":{"0":60288}}],
     "views": [
-      {
-        "file": "1-front-palette.png",
-        "sha256": "3a28d4514a513e3104f099cf0f893b250b51a08c4390421ca861e7849b0107a2",
-        "bytes": 340919,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          0.007698433939367533,
-          -0.015004536136984825,
-          0.008161213248968124
-        ],
-        "orthoScaleM": 0.02859249413013458,
-        "cameraM": [
-          0.007698433939367533,
-          -0.3116854727268219,
-          0.052663352340459824
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "SWIRendo_31_T2/bone",
-          "SWIRendo_31_T2/dentin",
-          "SWIRendo_31_T2/enamel",
-          "SWIRendo_31_T2/pulp"
-        ]
-      },
-      {
-        "file": "1-oblique-neutral.png",
-        "sha256": "0e803b1032d961e5672536e00881a4754c2733b25c11d0f707a9d8876d2e8095",
-        "bytes": 348390,
-        "angle": "oblique",
-        "material": "neutral",
-        "targetM": [
-          0.007698433939367533,
-          -0.015004536136984825,
-          0.008161213248968124
-        ],
-        "orthoScaleM": 0.02859249413013458,
-        "cameraM": [
-          0.1798974722623825,
-          -0.23025333881378174,
-          0.12654805183410645
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "SWIRendo_31_T2/bone",
-          "SWIRendo_31_T2/dentin",
-          "SWIRendo_31_T2/enamel",
-          "SWIRendo_31_T2/pulp"
-        ]
-      },
-      {
-        "file": "1-reverse-neutral.png",
-        "sha256": "4dbbaab6ccd9f148049f1d4a7a52f76eb8e49ae314b9c203e3e1d58fb1971d89",
-        "bytes": 333773,
-        "angle": "reverse",
-        "material": "neutral",
-        "targetM": [
-          0.007698433939367533,
-          -0.015004536136984825,
-          0.008161213248968124
-        ],
-        "orthoScaleM": 0.02859249413013458,
-        "cameraM": [
-          -0.16450060904026031,
-          0.20024427771568298,
-          0.12654805183410645
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211059272289276,
-          -0.5191574096679688,
-          -0.7879784107208252
-        ],
-        "visibleNodes": [
-          "SWIRendo_31_T2/bone",
-          "SWIRendo_31_T2/dentin",
-          "SWIRendo_31_T2/enamel",
-          "SWIRendo_31_T2/pulp"
-        ]
-      }
+      {"file":"1-front-palette.png","sha256":"3a28d4514a513e3104f099cf0f893b250b51a08c4390421ca861e7849b0107a2","bytes":340919,"angle":"front","material":"palette","targetM":[0.007698433939367533,-0.015004536136984825,0.008161213248968124],"orthoScaleM":0.02859249413013458,"cameraM":[0.007698433939367533,-0.3116854727268219,0.052663352340459824],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["SWIRendo_31_T2/bone","SWIRendo_31_T2/dentin","SWIRendo_31_T2/enamel","SWIRendo_31_T2/pulp"]},
+      {"file":"1-oblique-neutral.png","sha256":"0e803b1032d961e5672536e00881a4754c2733b25c11d0f707a9d8876d2e8095","bytes":348390,"angle":"oblique","material":"neutral","targetM":[0.007698433939367533,-0.015004536136984825,0.008161213248968124],"orthoScaleM":0.02859249413013458,"cameraM":[0.1798974722623825,-0.23025333881378174,0.12654805183410645],"cameraQuaternion":[0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],"visibleNodes":["SWIRendo_31_T2/bone","SWIRendo_31_T2/dentin","SWIRendo_31_T2/enamel","SWIRendo_31_T2/pulp"]},
+      {"file":"1-reverse-neutral.png","sha256":"4dbbaab6ccd9f148049f1d4a7a52f76eb8e49ae314b9c203e3e1d58fb1971d89","bytes":333773,"angle":"reverse","material":"neutral","targetM":[0.007698433939367533,-0.015004536136984825,0.008161213248968124],"orthoScaleM":0.02859249413013458,"cameraM":[-0.16450060904026031,0.20024427771568298,0.12654805183410645],"cameraQuaternion":[0.2764078974723816,0.18211059272289276,-0.5191574096679688,-0.7879784107208252],"visibleNodes":["SWIRendo_31_T2/bone","SWIRendo_31_T2/dentin","SWIRendo_31_T2/enamel","SWIRendo_31_T2/pulp"]}
     ]
   },
   {
@@ -521,62 +91,9 @@
     "sha256": "a53134ec91195f5c42b8be4cde3536343e62857a7ecf5ab5d11bf3eba6ead515",
     "bytes": 129736,
     "parts": [
-      {
-        "name": "Parotid gland.r source display",
-        "triangles": 1704,
-        "materialSlots": {
-          "0": 1704
-        }
-      },
-      {
-        "name": "Parotid gland.l source display",
-        "triangles": 1704,
-        "materialSlots": {
-          "0": 1704
-        }
-      },
-      {
-        "name": "Submandibular gland.r source display",
-        "triangles": 392,
-        "materialSlots": {
-          "0": 392
-        }
-      },
-      {
-        "name": "Submandibular gland.l source display",
-        "triangles": 392,
-        "materialSlots": {
-          "0": 392
-        }
-      },
-      {
-        "name": "Sublingual gland.r source display",
-        "triangles": 324,
-        "materialSlots": {
-          "0": 324
-        }
-      },
-      {
-        "name": "Sublingual gland.l source display",
-        "triangles": 324,
-        "materialSlots": {
-          "0": 324
-        }
-      },
-      {
-        "name": "Parotid duct.r source display",
-        "triangles": 1152,
-        "materialSlots": {
-          "0": 1152
-        }
-      },
-      {
-        "name": "Parotid duct.l source display",
-        "triangles": 1152,
-        "materialSlots": {
-          "0": 1152
-        }
-      }
+      {"name":"Parotid gland.r source display","triangles":1704,"materialSlots":{"0":1704}}, {"name":"Parotid gland.l source display","triangles":1704,"materialSlots":{"0":1704}}, {"name":"Submandibular gland.r source display","triangles":392,"materialSlots":{"0":392}},
+      {"name":"Submandibular gland.l source display","triangles":392,"materialSlots":{"0":392}}, {"name":"Sublingual gland.r source display","triangles":324,"materialSlots":{"0":324}}, {"name":"Sublingual gland.l source display","triangles":324,"materialSlots":{"0":324}},
+      {"name":"Parotid duct.r source display","triangles":1152,"materialSlots":{"0":1152}}, {"name":"Parotid duct.l source display","triangles":1152,"materialSlots":{"0":1152}}
     ],
     "views": [
       {
@@ -585,33 +102,11 @@
         "bytes": 331877,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          5.960464477539063e-08,
-          -0.03671983256936073,
-          1.5403008460998535
-        ],
+        "targetM": [5.960464477539063e-08,-0.03671983256936073,1.5403008460998535],
         "orthoScaleM": 0.15337163239717483,
-        "cameraM": [
-          5.960464477539063e-08,
-          -0.33340075612068176,
-          1.5848029851913452
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "Parotid duct.l source display",
-          "Parotid duct.r source display",
-          "Parotid gland.l source display",
-          "Parotid gland.r source display",
-          "Sublingual gland.l source display",
-          "Sublingual gland.r source display",
-          "Submandibular gland.l source display",
-          "Submandibular gland.r source display"
-        ]
+        "cameraM": [5.960464477539063e-08,-0.33340075612068176,1.5848029851913452],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["Parotid duct.l source display","Parotid duct.r source display","Parotid gland.l source display","Parotid gland.r source display","Sublingual gland.l source display","Sublingual gland.r source display","Submandibular gland.l source display","Submandibular gland.r source display"]
       },
       {
         "file": "2-oblique-neutral.png",
@@ -619,33 +114,11 @@
         "bytes": 329233,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          5.960464477539063e-08,
-          -0.03671983256936073,
-          1.5403008460998535
-        ],
+        "targetM": [5.960464477539063e-08,-0.03671983256936073,1.5403008460998535],
         "orthoScaleM": 0.15337163239717483,
-        "cameraM": [
-          0.1721991002559662,
-          -0.251968652009964,
-          1.658687710762024
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821104884147644,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "Parotid duct.l source display",
-          "Parotid duct.r source display",
-          "Parotid gland.l source display",
-          "Parotid gland.r source display",
-          "Sublingual gland.l source display",
-          "Sublingual gland.r source display",
-          "Submandibular gland.l source display",
-          "Submandibular gland.r source display"
-        ]
+        "cameraM": [0.1721991002559662,-0.251968652009964,1.658687710762024],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821104884147644,0.2764078974723816],
+        "visibleNodes": ["Parotid duct.l source display","Parotid duct.r source display","Parotid gland.l source display","Parotid gland.r source display","Sublingual gland.l source display","Sublingual gland.r source display","Submandibular gland.l source display","Submandibular gland.r source display"]
       },
       {
         "file": "2-reverse-neutral.png",
@@ -653,33 +126,11 @@
         "bytes": 324279,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          5.960464477539063e-08,
-          -0.03671983256936073,
-          1.5403008460998535
-        ],
+        "targetM": [5.960464477539063e-08,-0.03671983256936073,1.5403008460998535],
         "orthoScaleM": 0.15337163239717483,
-        "cameraM": [
-          -0.17219898104667664,
-          0.17852897942066193,
-          1.658687710762024
-        ],
-        "cameraQuaternion": [
-          0.27640780806541443,
-          0.1821105182170868,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "Parotid duct.l source display",
-          "Parotid duct.r source display",
-          "Parotid gland.l source display",
-          "Parotid gland.r source display",
-          "Sublingual gland.l source display",
-          "Sublingual gland.r source display",
-          "Submandibular gland.l source display",
-          "Submandibular gland.r source display"
-        ]
+        "cameraM": [-0.17219898104667664,0.17852897942066193,1.658687710762024],
+        "cameraQuaternion": [0.27640780806541443,0.1821105182170868,-0.5191574096679688,-0.78797847032547],
+        "visibleNodes": ["Parotid duct.l source display","Parotid duct.r source display","Parotid gland.l source display","Parotid gland.r source display","Sublingual gland.l source display","Sublingual gland.r source display","Submandibular gland.l source display","Submandibular gland.r source display"]
       }
     ]
   },
@@ -688,139 +139,11 @@
     "path": "models/dental-root-support/v3/molar-support-v3.glb",
     "sha256": "4989befb8409d951d2a0220948c97a9afaf4ac62193fdfa3b97450201e457a02",
     "bytes": 3078744,
-    "parts": [
-      {
-        "name": "D35",
-        "triangles": 3404,
-        "materialSlots": {
-          "0": 3404
-        }
-      },
-      {
-        "name": "D36",
-        "triangles": 7550,
-        "materialSlots": {
-          "0": 7550
-        }
-      },
-      {
-        "name": "D37",
-        "triangles": 6926,
-        "materialSlots": {
-          "0": 6926
-        }
-      },
-      {
-        "name": "Cortical bone lower jaw with boolean",
-        "triangles": 7506,
-        "materialSlots": {
-          "0": 6949,
-          "1": 557
-        }
-      },
-      {
-        "name": "Alveolar bone lower jaw with boolean",
-        "triangles": 9798,
-        "materialSlots": {
-          "0": 9102,
-          "1": 696
-        }
-      }
-    ],
+    "parts": [{"name":"D35","triangles":3404,"materialSlots":{"0":3404}},{"name":"D36","triangles":7550,"materialSlots":{"0":7550}},{"name":"D37","triangles":6926,"materialSlots":{"0":6926}},{"name":"Cortical bone lower jaw with boolean","triangles":7506,"materialSlots":{"0":6949,"1":557}},{"name":"Alveolar bone lower jaw with boolean","triangles":9798,"materialSlots":{"0":9102,"1":696}}],
     "views": [
-      {
-        "file": "3-front-palette.png",
-        "sha256": "084bae68cd93983e060280bf4cf0268fc32ce8c259f7b4bf911344b65e4092c4",
-        "bytes": 345946,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          -0.22586598992347717,
-          -0.250703364610672,
-          0.005972156301140785
-        ],
-        "orthoScaleM": 0.03941992908716201,
-        "cameraM": [
-          -0.22586598992347717,
-          -0.5473842620849609,
-          0.050474293529987335
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "Alveolar bone lower jaw with boolean",
-          "Cortical bone lower jaw with boolean",
-          "D35",
-          "D36",
-          "D37"
-        ]
-      },
-      {
-        "file": "3-oblique-neutral.png",
-        "sha256": "2ff25c267ae0134c40fe80279d9fb4fcf259de1302d001ca6d78d515d1a805f3",
-        "bytes": 377579,
-        "angle": "oblique",
-        "material": "neutral",
-        "targetM": [
-          -0.22586598992347717,
-          -0.250703364610672,
-          0.005972156301140785
-        ],
-        "orthoScaleM": 0.03941992908716201,
-        "cameraM": [
-          -0.05366694927215576,
-          -0.46595215797424316,
-          0.12435899674892426
-        ],
-        "cameraQuaternion": [
-          0.7879784107208252,
-          0.519157350063324,
-          0.18211057782173157,
-          0.27640795707702637
-        ],
-        "visibleNodes": [
-          "Alveolar bone lower jaw with boolean",
-          "Cortical bone lower jaw with boolean",
-          "D35",
-          "D36",
-          "D37"
-        ]
-      },
-      {
-        "file": "3-reverse-neutral.png",
-        "sha256": "3a0ee6907a0146018feeb1b47c429ec3ff2b0737e8292c2437d03db9264e3fa8",
-        "bytes": 378497,
-        "angle": "reverse",
-        "material": "neutral",
-        "targetM": [
-          -0.22586598992347717,
-          -0.250703364610672,
-          0.005972156301140785
-        ],
-        "orthoScaleM": 0.03941992908716201,
-        "cameraM": [
-          -0.3980650305747986,
-          -0.035454556345939636,
-          0.12435899674892426
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211059272289276,
-          -0.519157350063324,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "Alveolar bone lower jaw with boolean",
-          "Cortical bone lower jaw with boolean",
-          "D35",
-          "D36",
-          "D37"
-        ]
-      }
+      {"file":"3-front-palette.png","sha256":"084bae68cd93983e060280bf4cf0268fc32ce8c259f7b4bf911344b65e4092c4","bytes":345946,"angle":"front","material":"palette","targetM":[-0.22586598992347717,-0.250703364610672,0.005972156301140785],"orthoScaleM":0.03941992908716201,"cameraM":[-0.22586598992347717,-0.5473842620849609,0.050474293529987335],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["Alveolar bone lower jaw with boolean","Cortical bone lower jaw with boolean","D35","D36","D37"]},
+      {"file":"3-oblique-neutral.png","sha256":"2ff25c267ae0134c40fe80279d9fb4fcf259de1302d001ca6d78d515d1a805f3","bytes":377579,"angle":"oblique","material":"neutral","targetM":[-0.22586598992347717,-0.250703364610672,0.005972156301140785],"orthoScaleM":0.03941992908716201,"cameraM":[-0.05366694927215576,-0.46595215797424316,0.12435899674892426],"cameraQuaternion":[0.7879784107208252,0.519157350063324,0.18211057782173157,0.27640795707702637],"visibleNodes":["Alveolar bone lower jaw with boolean","Cortical bone lower jaw with boolean","D35","D36","D37"]},
+      {"file":"3-reverse-neutral.png","sha256":"3a0ee6907a0146018feeb1b47c429ec3ff2b0737e8292c2437d03db9264e3fa8","bytes":378497,"angle":"reverse","material":"neutral","targetM":[-0.22586598992347717,-0.250703364610672,0.005972156301140785],"orthoScaleM":0.03941992908716201,"cameraM":[-0.3980650305747986,-0.035454556345939636,0.12435899674892426],"cameraQuaternion":[0.2764078974723816,0.18211059272289276,-0.519157350063324,-0.78797847032547],"visibleNodes":["Alveolar bone lower jaw with boolean","Cortical bone lower jaw with boolean","D35","D36","D37"]}
     ]
   },
   {
@@ -828,107 +151,11 @@
     "path": "models/parotid_glands/exports/source-candidate-02/parotid_glands_source_frame.glb",
     "sha256": "fc21df4c24bad92c3fb11873adf601ebf5bad066365b60be6e4366aced731d34",
     "bytes": 63688,
-    "parts": [
-      {
-        "name": "Parotid_gland.l Parotid gland.l",
-        "triangles": 1704,
-        "materialSlots": {
-          "0": 1704
-        }
-      },
-      {
-        "name": "Parotid_gland.r Parotid gland.r",
-        "triangles": 1704,
-        "materialSlots": {
-          "0": 1704
-        }
-      }
-    ],
+    "parts": [{"name":"Parotid_gland.l Parotid gland.l","triangles":1704,"materialSlots":{"0":1704}},{"name":"Parotid_gland.r Parotid gland.r","triangles":1704,"materialSlots":{"0":1704}}],
     "views": [
-      {
-        "file": "4-front-palette.png",
-        "sha256": "b37039279d69dac01b5cdd6a20f393fe06d9ce1ca56bbc8266714dabde15981b",
-        "bytes": 312849,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          5.960464477539063e-08,
-          -0.019767962396144867,
-          1.5527088642120361
-        ],
-        "orthoScaleM": 0.15337163239717483,
-        "cameraM": [
-          5.960464477539063e-08,
-          -0.3164488971233368,
-          1.5972110033035278
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "Parotid_gland.l Parotid gland.l",
-          "Parotid_gland.r Parotid gland.r"
-        ]
-      },
-      {
-        "file": "4-oblique-neutral.png",
-        "sha256": "c3a7a2541deb4f6cfd691f6dc30bc68e2ef4ad184247a874b5005d0da124fa1d",
-        "bytes": 307107,
-        "angle": "oblique",
-        "material": "neutral",
-        "targetM": [
-          5.960464477539063e-08,
-          -0.019767962396144867,
-          1.5527088642120361
-        ],
-        "orthoScaleM": 0.15337163239717483,
-        "cameraM": [
-          0.1721991002559662,
-          -0.23501676321029663,
-          1.6710957288742065
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.18211060762405396,
-          0.276407927274704
-        ],
-        "visibleNodes": [
-          "Parotid_gland.l Parotid gland.l",
-          "Parotid_gland.r Parotid gland.r"
-        ]
-      },
-      {
-        "file": "4-reverse-neutral.png",
-        "sha256": "754f6778334e8e40cb5166d388b6896db89f17d909d02af8413f663539564564",
-        "bytes": 309224,
-        "angle": "reverse",
-        "material": "neutral",
-        "targetM": [
-          5.960464477539063e-08,
-          -0.019767962396144867,
-          1.5527088642120361
-        ],
-        "orthoScaleM": 0.15337163239717483,
-        "cameraM": [
-          -0.17219898104667664,
-          0.1954808533191681,
-          1.6710957288742065
-        ],
-        "cameraQuaternion": [
-          0.27640780806541443,
-          0.1821105033159256,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "Parotid_gland.l Parotid gland.l",
-          "Parotid_gland.r Parotid gland.r"
-        ]
-      }
+      {"file":"4-front-palette.png","sha256":"b37039279d69dac01b5cdd6a20f393fe06d9ce1ca56bbc8266714dabde15981b","bytes":312849,"angle":"front","material":"palette","targetM":[5.960464477539063e-08,-0.019767962396144867,1.5527088642120361],"orthoScaleM":0.15337163239717483,"cameraM":[5.960464477539063e-08,-0.3164488971233368,1.5972110033035278],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["Parotid_gland.l Parotid gland.l","Parotid_gland.r Parotid gland.r"]},
+      {"file":"4-oblique-neutral.png","sha256":"c3a7a2541deb4f6cfd691f6dc30bc68e2ef4ad184247a874b5005d0da124fa1d","bytes":307107,"angle":"oblique","material":"neutral","targetM":[5.960464477539063e-08,-0.019767962396144867,1.5527088642120361],"orthoScaleM":0.15337163239717483,"cameraM":[0.1721991002559662,-0.23501676321029663,1.6710957288742065],"cameraQuaternion":[0.78797847032547,0.519157350063324,0.18211060762405396,0.276407927274704],"visibleNodes":["Parotid_gland.l Parotid gland.l","Parotid_gland.r Parotid gland.r"]},
+      {"file":"4-reverse-neutral.png","sha256":"754f6778334e8e40cb5166d388b6896db89f17d909d02af8413f663539564564","bytes":309224,"angle":"reverse","material":"neutral","targetM":[5.960464477539063e-08,-0.019767962396144867,1.5527088642120361],"orthoScaleM":0.15337163239717483,"cameraM":[-0.17219898104667664,0.1954808533191681,1.6710957288742065],"cameraQuaternion":[0.27640780806541443,0.1821105033159256,-0.5191574096679688,-0.78797847032547],"visibleNodes":["Parotid_gland.l Parotid gland.l","Parotid_gland.r Parotid gland.r"]}
     ]
   },
   {
@@ -936,36 +163,7 @@
     "path": "models/tongue_authored_study/exports/authored-p11/tongue-authored-hra-hybrid-p11.glb",
     "sha256": "efabd58b235b72682f067113cf079e3f70fbaceac47062f2b937f09540c1ee1a",
     "bytes": 4983044,
-    "parts": [
-      {
-        "name": "HRA-derived external dorsal surface \u2014 original triangles",
-        "triangles": 68029,
-        "materialSlots": {
-          "0": 68029
-        }
-      },
-      {
-        "name": "HRA-derived papilla surface patches \u2014 original triangles",
-        "triangles": 2788,
-        "materialSlots": {
-          "0": 2788
-        }
-      },
-      {
-        "name": "AUTHORED seam transitions and small closure patches",
-        "triangles": 20354,
-        "materialSlots": {
-          "0": 20354
-        }
-      },
-      {
-        "name": "AUTHORED body and ventral surface",
-        "triangles": 113145,
-        "materialSlots": {
-          "0": 113145
-        }
-      }
-    ],
+    "parts": [{"name":"HRA-derived external dorsal surface — original triangles","triangles":68029,"materialSlots":{"0":68029}},{"name":"HRA-derived papilla surface patches — original triangles","triangles":2788,"materialSlots":{"0":2788}},{"name":"AUTHORED seam transitions and small closure patches","triangles":20354,"materialSlots":{"0":20354}},{"name":"AUTHORED body and ventral surface","triangles":113145,"materialSlots":{"0":113145}}],
     "views": [
       {
         "file": "5-front-palette.png",
@@ -973,29 +171,11 @@
         "bytes": 334223,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.005129337310791016,
-          0.0024570282548666,
-          0.700303852558136
-        ],
+        "targetM": [-0.005129337310791016,0.0024570282548666,0.700303852558136],
         "orthoScaleM": 0.08485374003648757,
-        "cameraM": [
-          -0.005129337310791016,
-          -0.2942239046096802,
-          0.7448059916496277
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "AUTHORED body and ventral surface",
-          "AUTHORED seam transitions and small closure patches",
-          "HRA-derived external dorsal surface \u2014 original triangles",
-          "HRA-derived papilla surface patches \u2014 original triangles"
-        ]
+        "cameraM": [-0.005129337310791016,-0.2942239046096802,0.7448059916496277],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["AUTHORED body and ventral surface","AUTHORED seam transitions and small closure patches","HRA-derived external dorsal surface — original triangles","HRA-derived papilla surface patches — original triangles"]
       },
       {
         "file": "5-oblique-neutral.png",
@@ -1003,29 +183,11 @@
         "bytes": 323878,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.005129337310791016,
-          0.0024570282548666,
-          0.700303852558136
-        ],
+        "targetM": [-0.005129337310791016,0.0024570282548666,0.700303852558136],
         "orthoScaleM": 0.08485374003648757,
-        "cameraM": [
-          0.1670697033405304,
-          -0.2127917855978012,
-          0.8186907172203064
-        ],
-        "cameraQuaternion": [
-          0.7879784107208252,
-          0.519157350063324,
-          0.18211056292057037,
-          0.27640795707702637
-        ],
-        "visibleNodes": [
-          "AUTHORED body and ventral surface",
-          "AUTHORED seam transitions and small closure patches",
-          "HRA-derived external dorsal surface \u2014 original triangles",
-          "HRA-derived papilla surface patches \u2014 original triangles"
-        ]
+        "cameraM": [0.1670697033405304,-0.2127917855978012,0.8186907172203064],
+        "cameraQuaternion": [0.7879784107208252,0.519157350063324,0.18211056292057037,0.27640795707702637],
+        "visibleNodes": ["AUTHORED body and ventral surface","AUTHORED seam transitions and small closure patches","HRA-derived external dorsal surface — original triangles","HRA-derived papilla surface patches — original triangles"]
       },
       {
         "file": "5-reverse-neutral.png",
@@ -1033,29 +195,11 @@
         "bytes": 332699,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.005129337310791016,
-          0.0024570282548666,
-          0.700303852558136
-        ],
+        "targetM": [-0.005129337310791016,0.0024570282548666,0.700303852558136],
         "orthoScaleM": 0.08485374003648757,
-        "cameraM": [
-          -0.17732837796211243,
-          0.2177058309316635,
-          0.8186907172203064
-        ],
-        "cameraQuaternion": [
-          0.27640780806541443,
-          0.1821105182170868,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "AUTHORED body and ventral surface",
-          "AUTHORED seam transitions and small closure patches",
-          "HRA-derived external dorsal surface \u2014 original triangles",
-          "HRA-derived papilla surface patches \u2014 original triangles"
-        ]
+        "cameraM": [-0.17732837796211243,0.2177058309316635,0.8186907172203064],
+        "cameraQuaternion": [0.27640780806541443,0.1821105182170868,-0.5191574096679688,-0.78797847032547],
+        "visibleNodes": ["AUTHORED body and ventral surface","AUTHORED seam transitions and small closure patches","HRA-derived external dorsal surface — original triangles","HRA-derived papilla surface patches — original triangles"]
       }
     ]
   },
@@ -1064,107 +208,11 @@
     "path": "models/dental_specimens/uff_tomo1b/exports/r01/uff-tomo1b-display.glb",
     "sha256": "46694985ff0162a4220d959528847446ffe48b3be41e481f5890429500e2d3b3",
     "bytes": 20434544,
-    "parts": [
-      {
-        "name": "uff_tomo1b_hard_tissue_boundary",
-        "triangles": 1013896,
-        "materialSlots": {
-          "0": 1013896
-        }
-      },
-      {
-        "name": "uff_tomo1b_slice_enclosed_space_proxy",
-        "triangles": 121290,
-        "materialSlots": {
-          "0": 121290
-        }
-      }
-    ],
+    "parts": [{"name":"uff_tomo1b_hard_tissue_boundary","triangles":1013896,"materialSlots":{"0":1013896}},{"name":"uff_tomo1b_slice_enclosed_space_proxy","triangles":121290,"materialSlots":{"0":121290}}],
     "views": [
-      {
-        "file": "6-front-palette.png",
-        "sha256": "71355087c8ce70f7b6ea51b533f9bd8ad916edfaec4d2da82abda796a3c64770",
-        "bytes": 299277,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          0.009701026603579521,
-          -0.010041061788797379,
-          0.01045110635459423
-        ],
-        "orthoScaleM": 0.022634795531630513,
-        "cameraM": [
-          0.009701026603579521,
-          -0.3067219853401184,
-          0.05495324730873108
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "uff_tomo1b_hard_tissue_boundary",
-          "uff_tomo1b_slice_enclosed_space_proxy"
-        ]
-      },
-      {
-        "file": "6-oblique-neutral.png",
-        "sha256": "c54fe97946cc7e3fc98342192c33ec7433afba573882abcc7161ab973b1c9b24",
-        "bytes": 324949,
-        "angle": "oblique",
-        "material": "neutral",
-        "targetM": [
-          0.009701026603579521,
-          -0.010041061788797379,
-          0.01045110635459423
-        ],
-        "orthoScaleM": 0.022634795531630513,
-        "cameraM": [
-          0.18190006911754608,
-          -0.22528986632823944,
-          0.1288379430770874
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "uff_tomo1b_hard_tissue_boundary",
-          "uff_tomo1b_slice_enclosed_space_proxy"
-        ]
-      },
-      {
-        "file": "6-reverse-neutral.png",
-        "sha256": "91f5c0d2224842dba2cf73666755705f4cb285d3596c43fdf3c27a2112cb1ff3",
-        "bytes": 328369,
-        "angle": "reverse",
-        "material": "neutral",
-        "targetM": [
-          0.009701026603579521,
-          -0.010041061788797379,
-          0.01045110635459423
-        ],
-        "orthoScaleM": 0.022634795531630513,
-        "cameraM": [
-          -0.16249801218509674,
-          0.20520775020122528,
-          0.1288379430770874
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211059272289276,
-          -0.5191574096679688,
-          -0.7879784107208252
-        ],
-        "visibleNodes": [
-          "uff_tomo1b_hard_tissue_boundary",
-          "uff_tomo1b_slice_enclosed_space_proxy"
-        ]
-      }
+      {"file":"6-front-palette.png","sha256":"71355087c8ce70f7b6ea51b533f9bd8ad916edfaec4d2da82abda796a3c64770","bytes":299277,"angle":"front","material":"palette","targetM":[0.009701026603579521,-0.010041061788797379,0.01045110635459423],"orthoScaleM":0.022634795531630513,"cameraM":[0.009701026603579521,-0.3067219853401184,0.05495324730873108],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["uff_tomo1b_hard_tissue_boundary","uff_tomo1b_slice_enclosed_space_proxy"]},
+      {"file":"6-oblique-neutral.png","sha256":"c54fe97946cc7e3fc98342192c33ec7433afba573882abcc7161ab973b1c9b24","bytes":324949,"angle":"oblique","material":"neutral","targetM":[0.009701026603579521,-0.010041061788797379,0.01045110635459423],"orthoScaleM":0.022634795531630513,"cameraM":[0.18190006911754608,-0.22528986632823944,0.1288379430770874],"cameraQuaternion":[0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],"visibleNodes":["uff_tomo1b_hard_tissue_boundary","uff_tomo1b_slice_enclosed_space_proxy"]},
+      {"file":"6-reverse-neutral.png","sha256":"91f5c0d2224842dba2cf73666755705f4cb285d3596c43fdf3c27a2112cb1ff3","bytes":328369,"angle":"reverse","material":"neutral","targetM":[0.009701026603579521,-0.010041061788797379,0.01045110635459423],"orthoScaleM":0.022634795531630513,"cameraM":[-0.16249801218509674,0.20520775020122528,0.1288379430770874],"cameraQuaternion":[0.2764078974723816,0.18211059272289276,-0.5191574096679688,-0.7879784107208252],"visibleNodes":["uff_tomo1b_hard_tissue_boundary","uff_tomo1b_slice_enclosed_space_proxy"]}
     ]
   },
   {
@@ -1173,118 +221,10 @@
     "sha256": "905865c4382fb109d14fca74c8ffe809e190f44e9d3086144c3d1d7c3be53964",
     "bytes": 37499672,
     "parts": [
-      {
-        "name": "VH_F_areola_L",
-        "triangles": 23785,
-        "materialSlots": {
-          "0": 23785
-        }
-      },
-      {
-        "name": "VH_F_areolar_tubercles_L",
-        "triangles": 4621,
-        "materialSlots": {
-          "0": 4621
-        }
-      },
-      {
-        "name": "VH_F_fat_L",
-        "triangles": 66366,
-        "materialSlots": {
-          "0": 66366
-        }
-      },
-      {
-        "name": "VH_F_main_lactiferous_ducts_L",
-        "triangles": 34755,
-        "materialSlots": {
-          "0": 34755
-        }
-      },
-      {
-        "name": "VH_F_main_lactiferous_sinuses_L",
-        "triangles": 11456,
-        "materialSlots": {
-          "0": 11456
-        }
-      },
-      {
-        "name": "VH_F_mammary_lobes_L",
-        "triangles": 75788,
-        "materialSlots": {
-          "0": 75788
-        }
-      },
-      {
-        "name": "VH_F_nipple_L",
-        "triangles": 9696,
-        "materialSlots": {
-          "0": 9696
-        }
-      },
-      {
-        "name": "VH_F_suspensory_ligaments_L",
-        "triangles": 44278,
-        "materialSlots": {
-          "0": 44278
-        }
-      },
-      {
-        "name": "VH_F_areola_R",
-        "triangles": 23785,
-        "materialSlots": {
-          "0": 23785
-        }
-      },
-      {
-        "name": "VH_F_areolar_tubercles_R",
-        "triangles": 4621,
-        "materialSlots": {
-          "0": 4621
-        }
-      },
-      {
-        "name": "VH_F_fat_R",
-        "triangles": 373646,
-        "materialSlots": {
-          "0": 373646
-        }
-      },
-      {
-        "name": "VH_F_main_lactiferous_ducts_R",
-        "triangles": 34660,
-        "materialSlots": {
-          "0": 34660
-        }
-      },
-      {
-        "name": "VH_F_main_lactiferous_sinuses_R",
-        "triangles": 11449,
-        "materialSlots": {
-          "0": 11449
-        }
-      },
-      {
-        "name": "VH_F_mammary_lobes_R",
-        "triangles": 75788,
-        "materialSlots": {
-          "0": 75788
-        }
-      },
-      {
-        "name": "VH_F_nipple_R",
-        "triangles": 9696,
-        "materialSlots": {
-          "0": 9696
-        }
-      },
-      {
-        "name": "VH_F_suspensory_ligaments_R",
-        "triangles": 51682,
-        "materialSlots": {
-          "0": 51682
-        }
-      }
+      {"name":"VH_F_areola_L","triangles":23785,"materialSlots":{"0":23785}}, {"name":"VH_F_areolar_tubercles_L","triangles":4621,"materialSlots":{"0":4621}}, {"name":"VH_F_fat_L","triangles":66366,"materialSlots":{"0":66366}}, {"name":"VH_F_main_lactiferous_ducts_L","triangles":34755,"materialSlots":{"0":34755}},
+      {"name":"VH_F_main_lactiferous_sinuses_L","triangles":11456,"materialSlots":{"0":11456}}, {"name":"VH_F_mammary_lobes_L","triangles":75788,"materialSlots":{"0":75788}}, {"name":"VH_F_nipple_L","triangles":9696,"materialSlots":{"0":9696}}, {"name":"VH_F_suspensory_ligaments_L","triangles":44278,"materialSlots":{"0":44278}},
+      {"name":"VH_F_areola_R","triangles":23785,"materialSlots":{"0":23785}}, {"name":"VH_F_areolar_tubercles_R","triangles":4621,"materialSlots":{"0":4621}}, {"name":"VH_F_fat_R","triangles":373646,"materialSlots":{"0":373646}}, {"name":"VH_F_main_lactiferous_ducts_R","triangles":34660,"materialSlots":{"0":34660}},
+      {"name":"VH_F_main_lactiferous_sinuses_R","triangles":11449,"materialSlots":{"0":11449}}, {"name":"VH_F_mammary_lobes_R","triangles":75788,"materialSlots":{"0":75788}}, {"name":"VH_F_nipple_R","triangles":9696,"materialSlots":{"0":9696}}, {"name":"VH_F_suspensory_ligaments_R","triangles":51682,"materialSlots":{"0":51682}}
     ],
     "views": [
       {
@@ -1293,41 +233,11 @@
         "bytes": 352405,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.005713336169719696,
-          -0.03262283653020859,
-          0.4372293949127197
-        ],
+        "targetM": [-0.005713336169719696,-0.03262283653020859,0.4372293949127197],
         "orthoScaleM": 0.3409187602996826,
-        "cameraM": [
-          -0.005713336169719696,
-          -0.7469172477722168,
-          0.5443735718727112
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "VH_F_areola_L",
-          "VH_F_areola_R",
-          "VH_F_areolar_tubercles_L",
-          "VH_F_areolar_tubercles_R",
-          "VH_F_fat_L",
-          "VH_F_fat_R",
-          "VH_F_main_lactiferous_ducts_L",
-          "VH_F_main_lactiferous_ducts_R",
-          "VH_F_main_lactiferous_sinuses_L",
-          "VH_F_main_lactiferous_sinuses_R",
-          "VH_F_mammary_lobes_L",
-          "VH_F_mammary_lobes_R",
-          "VH_F_nipple_L",
-          "VH_F_nipple_R",
-          "VH_F_suspensory_ligaments_L",
-          "VH_F_suspensory_ligaments_R"
-        ]
+        "cameraM": [-0.005713336169719696,-0.7469172477722168,0.5443735718727112],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["VH_F_areola_L","VH_F_areola_R","VH_F_areolar_tubercles_L","VH_F_areolar_tubercles_R","VH_F_fat_L","VH_F_fat_R","VH_F_main_lactiferous_ducts_L","VH_F_main_lactiferous_ducts_R","VH_F_main_lactiferous_sinuses_L","VH_F_main_lactiferous_sinuses_R","VH_F_mammary_lobes_L","VH_F_mammary_lobes_R","VH_F_nipple_L","VH_F_nipple_R","VH_F_suspensory_ligaments_L","VH_F_suspensory_ligaments_R"]
       },
       {
         "file": "7-oblique-neutral.png",
@@ -1335,41 +245,11 @@
         "bytes": 345341,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.005713336169719696,
-          -0.03262283653020859,
-          0.4372293949127197
-        ],
+        "targetM": [-0.005713336169719696,-0.03262283653020859,0.4372293949127197],
         "orthoScaleM": 0.3409187602996826,
-        "cameraM": [
-          0.4088762104511261,
-          -0.5508597493171692,
-          0.7222597599029541
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.18211056292057037,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "VH_F_areola_L",
-          "VH_F_areola_R",
-          "VH_F_areolar_tubercles_L",
-          "VH_F_areolar_tubercles_R",
-          "VH_F_fat_L",
-          "VH_F_fat_R",
-          "VH_F_main_lactiferous_ducts_L",
-          "VH_F_main_lactiferous_ducts_R",
-          "VH_F_main_lactiferous_sinuses_L",
-          "VH_F_main_lactiferous_sinuses_R",
-          "VH_F_mammary_lobes_L",
-          "VH_F_mammary_lobes_R",
-          "VH_F_nipple_L",
-          "VH_F_nipple_R",
-          "VH_F_suspensory_ligaments_L",
-          "VH_F_suspensory_ligaments_R"
-        ]
+        "cameraM": [0.4088762104511261,-0.5508597493171692,0.7222597599029541],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.18211056292057037,0.2764078974723816],
+        "visibleNodes": ["VH_F_areola_L","VH_F_areola_R","VH_F_areolar_tubercles_L","VH_F_areolar_tubercles_R","VH_F_fat_L","VH_F_fat_R","VH_F_main_lactiferous_ducts_L","VH_F_main_lactiferous_ducts_R","VH_F_main_lactiferous_sinuses_L","VH_F_main_lactiferous_sinuses_R","VH_F_mammary_lobes_L","VH_F_mammary_lobes_R","VH_F_nipple_L","VH_F_nipple_R","VH_F_suspensory_ligaments_L","VH_F_suspensory_ligaments_R"]
       },
       {
         "file": "7-reverse-neutral.png",
@@ -1377,41 +257,11 @@
         "bytes": 352822,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.005713336169719696,
-          -0.03262283653020859,
-          0.4372293949127197
-        ],
+        "targetM": [-0.005713336169719696,-0.03262283653020859,0.4372293949127197],
         "orthoScaleM": 0.3409187602996826,
-        "cameraM": [
-          -0.4203028976917267,
-          0.4856140911579132,
-          0.7222597599029541
-        ],
-        "cameraQuaternion": [
-          0.276407927274704,
-          0.18211054801940918,
-          -0.519157350063324,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "VH_F_areola_L",
-          "VH_F_areola_R",
-          "VH_F_areolar_tubercles_L",
-          "VH_F_areolar_tubercles_R",
-          "VH_F_fat_L",
-          "VH_F_fat_R",
-          "VH_F_main_lactiferous_ducts_L",
-          "VH_F_main_lactiferous_ducts_R",
-          "VH_F_main_lactiferous_sinuses_L",
-          "VH_F_main_lactiferous_sinuses_R",
-          "VH_F_mammary_lobes_L",
-          "VH_F_mammary_lobes_R",
-          "VH_F_nipple_L",
-          "VH_F_nipple_R",
-          "VH_F_suspensory_ligaments_L",
-          "VH_F_suspensory_ligaments_R"
-        ]
+        "cameraM": [-0.4203028976917267,0.4856140911579132,0.7222597599029541],
+        "cameraQuaternion": [0.276407927274704,0.18211054801940918,-0.519157350063324,-0.78797847032547],
+        "visibleNodes": ["VH_F_areola_L","VH_F_areola_R","VH_F_areolar_tubercles_L","VH_F_areolar_tubercles_R","VH_F_fat_L","VH_F_fat_R","VH_F_main_lactiferous_ducts_L","VH_F_main_lactiferous_ducts_R","VH_F_main_lactiferous_sinuses_L","VH_F_main_lactiferous_sinuses_R","VH_F_mammary_lobes_L","VH_F_mammary_lobes_R","VH_F_nipple_L","VH_F_nipple_R","VH_F_suspensory_ligaments_L","VH_F_suspensory_ligaments_R"]
       }
     ]
   },
@@ -1421,131 +271,22 @@
     "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
     "bytes": 4917576,
     "parts": [
-      {
-        "name": "VH_F_basal_plate",
-        "triangles": 17273,
-        "materialSlots": {
-          "0": 17273
-        }
-      },
-      {
-        "name": "VH_F_chorionic_plate",
-        "triangles": 17219,
-        "materialSlots": {
-          "0": 17219
-        }
-      },
-      {
-        "name": "VH_F_placenta_vessels",
-        "triangles": 75578,
-        "materialSlots": {
-          "0": 75578
-        }
-      },
-      {
-        "name": "VH_F_amnion",
-        "triangles": 14642,
-        "materialSlots": {
-          "0": 14642
-        }
-      },
-      {
-        "name": "VH_F_umbilical_cord",
-        "triangles": 30426,
-        "materialSlots": {
-          "0": 30426
-        }
-      },
-      {
-        "name": "VH_F_umbilical_artery_1",
-        "triangles": 10646,
-        "materialSlots": {
-          "0": 10646
-        }
-      },
-      {
-        "name": "VH_F_umbilical_artery_2",
-        "triangles": 12420,
-        "materialSlots": {
-          "0": 12420
-        }
-      },
-      {
-        "name": "VH_F_umbilical_vein",
-        "triangles": 10160,
-        "materialSlots": {
-          "0": 10160
-        }
-      }
+      {"name":"VH_F_basal_plate","triangles":17273,"materialSlots":{"0":17273}}, {"name":"VH_F_chorionic_plate","triangles":17219,"materialSlots":{"0":17219}}, {"name":"VH_F_placenta_vessels","triangles":75578,"materialSlots":{"0":75578}}, {"name":"VH_F_amnion","triangles":14642,"materialSlots":{"0":14642}},
+      {"name":"VH_F_umbilical_cord","triangles":30426,"materialSlots":{"0":30426}}, {"name":"VH_F_umbilical_artery_1","triangles":10646,"materialSlots":{"0":10646}}, {"name":"VH_F_umbilical_artery_2","triangles":12420,"materialSlots":{"0":12420}}, {"name":"VH_F_umbilical_vein","triangles":10160,"materialSlots":{"0":10160}}
     ],
     "views": [
-      {
-        "file": "8-front-palette.png",
-        "sha256": "6d2263b2612ee7536901aad72bfd1b9994b7741a6fee7a47179a9b8992749344",
-        "bytes": 399797,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          -0.01293327659368515,
-          -0.16577398777008057,
-          0.19488726556301117
-        ],
-        "orthoScaleM": 0.29605880022048947,
-        "cameraM": [
-          -0.01293327659368515,
-          -0.786077618598938,
-          0.287932813167572
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "VH_F_amnion",
-          "VH_F_basal_plate",
-          "VH_F_chorionic_plate",
-          "VH_F_placenta_vessels",
-          "VH_F_umbilical_artery_1",
-          "VH_F_umbilical_artery_2",
-          "VH_F_umbilical_cord",
-          "VH_F_umbilical_vein"
-        ]
-      },
+      {"file":"8-front-palette.png","sha256":"6d2263b2612ee7536901aad72bfd1b9994b7741a6fee7a47179a9b8992749344","bytes":399797,"angle":"front","material":"palette","targetM":[-0.01293327659368515,-0.16577398777008057,0.19488726556301117],"orthoScaleM":0.29605880022048947,"cameraM":[-0.01293327659368515,-0.786077618598938,0.287932813167572],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["VH_F_amnion","VH_F_basal_plate","VH_F_chorionic_plate","VH_F_placenta_vessels","VH_F_umbilical_artery_1","VH_F_umbilical_artery_2","VH_F_umbilical_cord","VH_F_umbilical_vein"]},
       {
         "file": "8-oblique-neutral.png",
         "sha256": "aa9004efeb5c344f3cb74a60d6c8948d96e9b99a7094a0023c7dad0ff35da51a",
         "bytes": 351381,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.01293327659368515,
-          -0.16577398777008057,
-          0.19488726556301117
-        ],
+        "targetM": [-0.01293327659368515,-0.16577398777008057,0.19488726556301117],
         "orthoScaleM": 0.29605880022048947,
-        "cameraM": [
-          0.3471023142337799,
-          -0.6158185005187988,
-          0.44241175055503845
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.276407927274704
-        ],
-        "visibleNodes": [
-          "VH_F_amnion",
-          "VH_F_basal_plate",
-          "VH_F_chorionic_plate",
-          "VH_F_placenta_vessels",
-          "VH_F_umbilical_artery_1",
-          "VH_F_umbilical_artery_2",
-          "VH_F_umbilical_cord",
-          "VH_F_umbilical_vein"
-        ]
+        "cameraM": [0.3471023142337799,-0.6158185005187988,0.44241175055503845],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821105182170868,0.276407927274704],
+        "visibleNodes": ["VH_F_amnion","VH_F_basal_plate","VH_F_chorionic_plate","VH_F_placenta_vessels","VH_F_umbilical_artery_1","VH_F_umbilical_artery_2","VH_F_umbilical_cord","VH_F_umbilical_vein"]
       },
       {
         "file": "8-reverse-neutral.png",
@@ -1553,33 +294,11 @@
         "bytes": 391739,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.01293327659368515,
-          -0.16577398777008057,
-          0.19488726556301117
-        ],
+        "targetM": [-0.01293327659368515,-0.16577398777008057,0.19488726556301117],
         "orthoScaleM": 0.29605880022048947,
-        "cameraM": [
-          -0.3729688823223114,
-          0.2842704951763153,
-          0.44241175055503845
-        ],
-        "cameraQuaternion": [
-          0.2764078676700592,
-          0.18211063742637634,
-          -0.5191574692726135,
-          -0.7879784107208252
-        ],
-        "visibleNodes": [
-          "VH_F_amnion",
-          "VH_F_basal_plate",
-          "VH_F_chorionic_plate",
-          "VH_F_placenta_vessels",
-          "VH_F_umbilical_artery_1",
-          "VH_F_umbilical_artery_2",
-          "VH_F_umbilical_cord",
-          "VH_F_umbilical_vein"
-        ]
+        "cameraM": [-0.3729688823223114,0.2842704951763153,0.44241175055503845],
+        "cameraQuaternion": [0.2764078676700592,0.18211063742637634,-0.5191574692726135,-0.7879784107208252],
+        "visibleNodes": ["VH_F_amnion","VH_F_basal_plate","VH_F_chorionic_plate","VH_F_placenta_vessels","VH_F_umbilical_artery_1","VH_F_umbilical_artery_2","VH_F_umbilical_cord","VH_F_umbilical_vein"]
       }
     ]
   },
@@ -1589,76 +308,9 @@
     "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
     "bytes": 681552,
     "parts": [
-      {
-        "name": "VH_F_left_ovary",
-        "triangles": 424,
-        "materialSlots": {
-          "0": 424
-        }
-      },
-      {
-        "name": "VH_F_right_ovary",
-        "triangles": 410,
-        "materialSlots": {
-          "0": 410
-        }
-      },
-      {
-        "name": "VH_F_uterine_tube_infundibulum_L",
-        "triangles": 2116,
-        "materialSlots": {
-          "0": 2116
-        }
-      },
-      {
-        "name": "VH_F_fibria_of_uterine_tube_L",
-        "triangles": 2871,
-        "materialSlots": {
-          "0": 2871
-        }
-      },
-      {
-        "name": "VH_F_isthmus_of_fallopian_tube_L",
-        "triangles": 1870,
-        "materialSlots": {
-          "0": 1870
-        }
-      },
-      {
-        "name": "VH_F_ampulla_of_uterine_tube_L",
-        "triangles": 11424,
-        "materialSlots": {
-          "0": 11424
-        }
-      },
-      {
-        "name": "VH_F_ampulla_of_uterine_tube_R",
-        "triangles": 10440,
-        "materialSlots": {
-          "0": 10440
-        }
-      },
-      {
-        "name": "VH_F_isthmus_of_fallopian_tube_R",
-        "triangles": 1600,
-        "materialSlots": {
-          "0": 1600
-        }
-      },
-      {
-        "name": "VH_F_fibria_of_uterine_tube_R",
-        "triangles": 3530,
-        "materialSlots": {
-          "0": 3530
-        }
-      },
-      {
-        "name": "VH_F_uterine_tube_infundibulum_R",
-        "triangles": 2200,
-        "materialSlots": {
-          "0": 2200
-        }
-      }
+      {"name":"VH_F_left_ovary","triangles":424,"materialSlots":{"0":424}}, {"name":"VH_F_right_ovary","triangles":410,"materialSlots":{"0":410}}, {"name":"VH_F_uterine_tube_infundibulum_L","triangles":2116,"materialSlots":{"0":2116}}, {"name":"VH_F_fibria_of_uterine_tube_L","triangles":2871,"materialSlots":{"0":2871}},
+      {"name":"VH_F_isthmus_of_fallopian_tube_L","triangles":1870,"materialSlots":{"0":1870}}, {"name":"VH_F_ampulla_of_uterine_tube_L","triangles":11424,"materialSlots":{"0":11424}}, {"name":"VH_F_ampulla_of_uterine_tube_R","triangles":10440,"materialSlots":{"0":10440}},
+      {"name":"VH_F_isthmus_of_fallopian_tube_R","triangles":1600,"materialSlots":{"0":1600}}, {"name":"VH_F_fibria_of_uterine_tube_R","triangles":3530,"materialSlots":{"0":3530}}, {"name":"VH_F_uterine_tube_infundibulum_R","triangles":2200,"materialSlots":{"0":2200}}
     ],
     "views": [
       {
@@ -1667,35 +319,11 @@
         "bytes": 310447,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.013014392927289009,
-          0.04573190584778786,
-          0.06262591481208801
-        ],
+        "targetM": [-0.013014392927289009,0.04573190584778786,0.06262591481208801],
         "orthoScaleM": 0.15033832520246504,
-        "cameraM": [
-          -0.013014392927289009,
-          -0.25094902515411377,
-          0.10712805390357971
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "VH_F_ampulla_of_uterine_tube_L",
-          "VH_F_ampulla_of_uterine_tube_R",
-          "VH_F_fibria_of_uterine_tube_L",
-          "VH_F_fibria_of_uterine_tube_R",
-          "VH_F_isthmus_of_fallopian_tube_L",
-          "VH_F_isthmus_of_fallopian_tube_R",
-          "VH_F_left_ovary",
-          "VH_F_right_ovary",
-          "VH_F_uterine_tube_infundibulum_L",
-          "VH_F_uterine_tube_infundibulum_R"
-        ]
+        "cameraM": [-0.013014392927289009,-0.25094902515411377,0.10712805390357971],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["VH_F_ampulla_of_uterine_tube_L","VH_F_ampulla_of_uterine_tube_R","VH_F_fibria_of_uterine_tube_L","VH_F_fibria_of_uterine_tube_R","VH_F_isthmus_of_fallopian_tube_L","VH_F_isthmus_of_fallopian_tube_R","VH_F_left_ovary","VH_F_right_ovary","VH_F_uterine_tube_infundibulum_L","VH_F_uterine_tube_infundibulum_R"]
       },
       {
         "file": "9-oblique-neutral.png",
@@ -1703,35 +331,11 @@
         "bytes": 304122,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.013014392927289009,
-          0.04573190584778786,
-          0.06262591481208801
-        ],
+        "targetM": [-0.013014392927289009,0.04573190584778786,0.06262591481208801],
         "orthoScaleM": 0.15033832520246504,
-        "cameraM": [
-          0.15918464958667755,
-          -0.1695169061422348,
-          0.18101274967193604
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "VH_F_ampulla_of_uterine_tube_L",
-          "VH_F_ampulla_of_uterine_tube_R",
-          "VH_F_fibria_of_uterine_tube_L",
-          "VH_F_fibria_of_uterine_tube_R",
-          "VH_F_isthmus_of_fallopian_tube_L",
-          "VH_F_isthmus_of_fallopian_tube_R",
-          "VH_F_left_ovary",
-          "VH_F_right_ovary",
-          "VH_F_uterine_tube_infundibulum_L",
-          "VH_F_uterine_tube_infundibulum_R"
-        ]
+        "cameraM": [0.15918464958667755,-0.1695169061422348,0.18101274967193604],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],
+        "visibleNodes": ["VH_F_ampulla_of_uterine_tube_L","VH_F_ampulla_of_uterine_tube_R","VH_F_fibria_of_uterine_tube_L","VH_F_fibria_of_uterine_tube_R","VH_F_isthmus_of_fallopian_tube_L","VH_F_isthmus_of_fallopian_tube_R","VH_F_left_ovary","VH_F_right_ovary","VH_F_uterine_tube_infundibulum_L","VH_F_uterine_tube_infundibulum_R"]
       },
       {
         "file": "9-reverse-neutral.png",
@@ -1739,35 +343,11 @@
         "bytes": 307828,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.013014392927289009,
-          0.04573190584778786,
-          0.06262591481208801
-        ],
+        "targetM": [-0.013014392927289009,0.04573190584778786,0.06262591481208801],
         "orthoScaleM": 0.15033832520246504,
-        "cameraM": [
-          -0.18521343171596527,
-          0.2609807252883911,
-          0.18101274967193604
-        ],
-        "cameraQuaternion": [
-          0.2764078378677368,
-          0.1821105033159256,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "VH_F_ampulla_of_uterine_tube_L",
-          "VH_F_ampulla_of_uterine_tube_R",
-          "VH_F_fibria_of_uterine_tube_L",
-          "VH_F_fibria_of_uterine_tube_R",
-          "VH_F_isthmus_of_fallopian_tube_L",
-          "VH_F_isthmus_of_fallopian_tube_R",
-          "VH_F_left_ovary",
-          "VH_F_right_ovary",
-          "VH_F_uterine_tube_infundibulum_L",
-          "VH_F_uterine_tube_infundibulum_R"
-        ]
+        "cameraM": [-0.18521343171596527,0.2609807252883911,0.18101274967193604],
+        "cameraQuaternion": [0.2764078378677368,0.1821105033159256,-0.5191574096679688,-0.78797847032547],
+        "visibleNodes": ["VH_F_ampulla_of_uterine_tube_L","VH_F_ampulla_of_uterine_tube_R","VH_F_fibria_of_uterine_tube_L","VH_F_fibria_of_uterine_tube_R","VH_F_isthmus_of_fallopian_tube_L","VH_F_isthmus_of_fallopian_tube_R","VH_F_left_ovary","VH_F_right_ovary","VH_F_uterine_tube_infundibulum_L","VH_F_uterine_tube_infundibulum_R"]
       }
     ]
   },
@@ -1776,117 +356,11 @@
     "path": "models/penis/exports/z-native-components-r04/penile_internal_components.glb",
     "sha256": "c44d35e13be11d2fb35141747d819d4609a45ca0a5527c89e1015618d17cab70",
     "bytes": 61664,
-    "parts": [
-      {
-        "name": "Glans penis source display",
-        "triangles": 1391,
-        "materialSlots": {
-          "0": 1391
-        }
-      },
-      {
-        "name": "Corpus spongiosum of penis source display",
-        "triangles": 560,
-        "materialSlots": {
-          "0": 560
-        }
-      },
-      {
-        "name": "Corpus cavernosum of penis source display",
-        "triangles": 1288,
-        "materialSlots": {
-          "0": 1288
-        }
-      }
-    ],
+    "parts": [{"name":"Glans penis source display","triangles":1391,"materialSlots":{"0":1391}},{"name":"Corpus spongiosum of penis source display","triangles":560,"materialSlots":{"0":560}},{"name":"Corpus cavernosum of penis source display","triangles":1288,"materialSlots":{"0":1288}}],
     "views": [
-      {
-        "file": "10-front-palette.png",
-        "sha256": "6c0b397615f9a6cef3a12214288b8f985e5a3656613f1fa33bdef115ef66f5f6",
-        "bytes": 307400,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          0.00011136382818222046,
-          -0.035974711179733276,
-          0.7863553762435913
-        ],
-        "orthoScaleM": 0.16628742665052412,
-        "cameraM": [
-          0.00011136382818222046,
-          -0.3326556384563446,
-          0.830857515335083
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "Corpus cavernosum of penis source display",
-          "Corpus spongiosum of penis source display",
-          "Glans penis source display"
-        ]
-      },
-      {
-        "file": "10-oblique-neutral.png",
-        "sha256": "5eec73d2de2475262d50b67bcf78f3e499fdd31427dec867892d8518d0edafc3",
-        "bytes": 316529,
-        "angle": "oblique",
-        "material": "neutral",
-        "targetM": [
-          0.00011136382818222046,
-          -0.035974711179733276,
-          0.7863553762435913
-        ],
-        "orthoScaleM": 0.16628742665052412,
-        "cameraM": [
-          0.17231041193008423,
-          -0.25122350454330444,
-          0.9047422409057617
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.18211060762405396,
-          0.276407927274704
-        ],
-        "visibleNodes": [
-          "Corpus cavernosum of penis source display",
-          "Corpus spongiosum of penis source display",
-          "Glans penis source display"
-        ]
-      },
-      {
-        "file": "10-reverse-neutral.png",
-        "sha256": "0e35f5c5bdfaac5fa3a7048415251d2a81b73f38261ee996cb5b6da6cabbfef1",
-        "bytes": 326854,
-        "angle": "reverse",
-        "material": "neutral",
-        "targetM": [
-          0.00011136382818222046,
-          -0.035974711179733276,
-          0.7863553762435913
-        ],
-        "orthoScaleM": 0.16628742665052412,
-        "cameraM": [
-          -0.1720876693725586,
-          0.17927409708499908,
-          0.9047422409057617
-        ],
-        "cameraQuaternion": [
-          0.27640780806541443,
-          0.1821105182170868,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "Corpus cavernosum of penis source display",
-          "Corpus spongiosum of penis source display",
-          "Glans penis source display"
-        ]
-      }
+      {"file":"10-front-palette.png","sha256":"6c0b397615f9a6cef3a12214288b8f985e5a3656613f1fa33bdef115ef66f5f6","bytes":307400,"angle":"front","material":"palette","targetM":[0.00011136382818222046,-0.035974711179733276,0.7863553762435913],"orthoScaleM":0.16628742665052412,"cameraM":[0.00011136382818222046,-0.3326556384563446,0.830857515335083],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["Corpus cavernosum of penis source display","Corpus spongiosum of penis source display","Glans penis source display"]},
+      {"file":"10-oblique-neutral.png","sha256":"5eec73d2de2475262d50b67bcf78f3e499fdd31427dec867892d8518d0edafc3","bytes":316529,"angle":"oblique","material":"neutral","targetM":[0.00011136382818222046,-0.035974711179733276,0.7863553762435913],"orthoScaleM":0.16628742665052412,"cameraM":[0.17231041193008423,-0.25122350454330444,0.9047422409057617],"cameraQuaternion":[0.78797847032547,0.519157350063324,0.18211060762405396,0.276407927274704],"visibleNodes":["Corpus cavernosum of penis source display","Corpus spongiosum of penis source display","Glans penis source display"]},
+      {"file":"10-reverse-neutral.png","sha256":"0e35f5c5bdfaac5fa3a7048415251d2a81b73f38261ee996cb5b6da6cabbfef1","bytes":326854,"angle":"reverse","material":"neutral","targetM":[0.00011136382818222046,-0.035974711179733276,0.7863553762435913],"orthoScaleM":0.16628742665052412,"cameraM":[-0.1720876693725586,0.17927409708499908,0.9047422409057617],"cameraQuaternion":[0.27640780806541443,0.1821105182170868,-0.5191574096679688,-0.78797847032547],"visibleNodes":["Corpus cavernosum of penis source display","Corpus spongiosum of penis source display","Glans penis source display"]}
     ]
   },
   {
@@ -1895,132 +369,11 @@
     "sha256": "ec1023e0a1b81f71865872bb720404abc7bb6378a54ac71fa9f24579b097f48a",
     "bytes": 4086328,
     "parts": [
-      {
-        "name": "VH_M_vas_deferens_L",
-        "triangles": 992,
-        "materialSlots": {
-          "0": 992
-        }
-      },
-      {
-        "name": "VH_M_vas_deferens_R",
-        "triangles": 870,
-        "materialSlots": {
-          "0": 870
-        }
-      },
-      {
-        "name": "VH_M_seminal_vesicle",
-        "triangles": 15895,
-        "materialSlots": {
-          "0": 15895
-        }
-      },
-      {
-        "name": "VH_M_ejaculatory_duct",
-        "triangles": 66688,
-        "materialSlots": {
-          "0": 66688
-        }
-      },
-      {
-        "name": "VH_M_prostatic_utricle",
-        "triangles": 60178,
-        "materialSlots": {
-          "0": 60178
-        }
-      },
-      {
-        "name": "VH_M_seminal_colliculus",
-        "triangles": 240,
-        "materialSlots": {
-          "0": 240
-        }
-      },
-      {
-        "name": "VH_M_prostate_duct_R",
-        "triangles": 32004,
-        "materialSlots": {
-          "0": 32004
-        }
-      },
-      {
-        "name": "VH_M_prostate_duct_L",
-        "triangles": 32004,
-        "materialSlots": {
-          "0": 32004
-        }
-      },
-      {
-        "name": "VH_M_apex_of_prostate",
-        "triangles": 500,
-        "materialSlots": {
-          "0": 500
-        }
-      },
-      {
-        "name": "VH_M_base_of_prostate",
-        "triangles": 2145,
-        "materialSlots": {
-          "0": 2145
-        }
-      },
-      {
-        "name": "VH_M_peripheral_zone_of_prostate_R",
-        "triangles": 3012,
-        "materialSlots": {
-          "0": 3012
-        }
-      },
-      {
-        "name": "VH_M_peripheral_zone_of_prostate_L",
-        "triangles": 2978,
-        "materialSlots": {
-          "0": 2978
-        }
-      },
-      {
-        "name": "VH_M_transition_zone__of_prostate_L",
-        "triangles": 738,
-        "materialSlots": {
-          "0": 738
-        }
-      },
-      {
-        "name": "VH_M_transition_zone_of_prostate_R",
-        "triangles": 834,
-        "materialSlots": {
-          "0": 834
-        }
-      },
-      {
-        "name": "VH_M_central_zone_of_prostate_R",
-        "triangles": 1590,
-        "materialSlots": {
-          "0": 1590
-        }
-      },
-      {
-        "name": "VH_M_central_zone_of_prostate_L",
-        "triangles": 1436,
-        "materialSlots": {
-          "0": 1436
-        }
-      },
-      {
-        "name": "VH_M_anterior_fibromuscular_stroma_L",
-        "triangles": 1294,
-        "materialSlots": {
-          "0": 1294
-        }
-      },
-      {
-        "name": "VH_M_anterior_fibromuscular_stroma_R",
-        "triangles": 1278,
-        "materialSlots": {
-          "0": 1278
-        }
-      }
+      {"name":"VH_M_vas_deferens_L","triangles":992,"materialSlots":{"0":992}}, {"name":"VH_M_vas_deferens_R","triangles":870,"materialSlots":{"0":870}}, {"name":"VH_M_seminal_vesicle","triangles":15895,"materialSlots":{"0":15895}}, {"name":"VH_M_ejaculatory_duct","triangles":66688,"materialSlots":{"0":66688}},
+      {"name":"VH_M_prostatic_utricle","triangles":60178,"materialSlots":{"0":60178}}, {"name":"VH_M_seminal_colliculus","triangles":240,"materialSlots":{"0":240}}, {"name":"VH_M_prostate_duct_R","triangles":32004,"materialSlots":{"0":32004}}, {"name":"VH_M_prostate_duct_L","triangles":32004,"materialSlots":{"0":32004}},
+      {"name":"VH_M_apex_of_prostate","triangles":500,"materialSlots":{"0":500}}, {"name":"VH_M_base_of_prostate","triangles":2145,"materialSlots":{"0":2145}}, {"name":"VH_M_peripheral_zone_of_prostate_R","triangles":3012,"materialSlots":{"0":3012}}, {"name":"VH_M_peripheral_zone_of_prostate_L","triangles":2978,"materialSlots":{"0":2978}},
+      {"name":"VH_M_transition_zone__of_prostate_L","triangles":738,"materialSlots":{"0":738}}, {"name":"VH_M_transition_zone_of_prostate_R","triangles":834,"materialSlots":{"0":834}}, {"name":"VH_M_central_zone_of_prostate_R","triangles":1590,"materialSlots":{"0":1590}},
+      {"name":"VH_M_central_zone_of_prostate_L","triangles":1436,"materialSlots":{"0":1436}}, {"name":"VH_M_anterior_fibromuscular_stroma_L","triangles":1294,"materialSlots":{"0":1294}}, {"name":"VH_M_anterior_fibromuscular_stroma_R","triangles":1278,"materialSlots":{"0":1278}}
     ],
     "views": [
       {
@@ -2029,43 +382,11 @@
         "bytes": 356292,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          0.004041697829961777,
-          0.02117951214313507,
-          0.027022413909435272
-        ],
+        "targetM": [0.004041697829961777,0.02117951214313507,0.027022413909435272],
         "orthoScaleM": 0.09790600761771201,
-        "cameraM": [
-          0.004041697829961777,
-          -0.27550143003463745,
-          0.07152455300092697
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "VH_M_anterior_fibromuscular_stroma_L",
-          "VH_M_anterior_fibromuscular_stroma_R",
-          "VH_M_apex_of_prostate",
-          "VH_M_base_of_prostate",
-          "VH_M_central_zone_of_prostate_L",
-          "VH_M_central_zone_of_prostate_R",
-          "VH_M_ejaculatory_duct",
-          "VH_M_peripheral_zone_of_prostate_L",
-          "VH_M_peripheral_zone_of_prostate_R",
-          "VH_M_prostate_duct_L",
-          "VH_M_prostate_duct_R",
-          "VH_M_prostatic_utricle",
-          "VH_M_seminal_colliculus",
-          "VH_M_seminal_vesicle",
-          "VH_M_transition_zone__of_prostate_L",
-          "VH_M_transition_zone_of_prostate_R",
-          "VH_M_vas_deferens_L",
-          "VH_M_vas_deferens_R"
-        ]
+        "cameraM": [0.004041697829961777,-0.27550143003463745,0.07152455300092697],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["VH_M_anterior_fibromuscular_stroma_L","VH_M_anterior_fibromuscular_stroma_R","VH_M_apex_of_prostate","VH_M_base_of_prostate","VH_M_central_zone_of_prostate_L","VH_M_central_zone_of_prostate_R","VH_M_ejaculatory_duct","VH_M_peripheral_zone_of_prostate_L","VH_M_peripheral_zone_of_prostate_R","VH_M_prostate_duct_L","VH_M_prostate_duct_R","VH_M_prostatic_utricle","VH_M_seminal_colliculus","VH_M_seminal_vesicle","VH_M_transition_zone__of_prostate_L","VH_M_transition_zone_of_prostate_R","VH_M_vas_deferens_L","VH_M_vas_deferens_R"]
       },
       {
         "file": "11-oblique-neutral.png",
@@ -2073,43 +394,11 @@
         "bytes": 355137,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          0.004041697829961777,
-          0.02117951214313507,
-          0.027022413909435272
-        ],
+        "targetM": [0.004041697829961777,0.02117951214313507,0.027022413909435272],
         "orthoScaleM": 0.09790600761771201,
-        "cameraM": [
-          0.1762407422065735,
-          -0.1940692961215973,
-          0.1454092562198639
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "VH_M_anterior_fibromuscular_stroma_L",
-          "VH_M_anterior_fibromuscular_stroma_R",
-          "VH_M_apex_of_prostate",
-          "VH_M_base_of_prostate",
-          "VH_M_central_zone_of_prostate_L",
-          "VH_M_central_zone_of_prostate_R",
-          "VH_M_ejaculatory_duct",
-          "VH_M_peripheral_zone_of_prostate_L",
-          "VH_M_peripheral_zone_of_prostate_R",
-          "VH_M_prostate_duct_L",
-          "VH_M_prostate_duct_R",
-          "VH_M_prostatic_utricle",
-          "VH_M_seminal_colliculus",
-          "VH_M_seminal_vesicle",
-          "VH_M_transition_zone__of_prostate_L",
-          "VH_M_transition_zone_of_prostate_R",
-          "VH_M_vas_deferens_L",
-          "VH_M_vas_deferens_R"
-        ]
+        "cameraM": [0.1762407422065735,-0.1940692961215973,0.1454092562198639],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],
+        "visibleNodes": ["VH_M_anterior_fibromuscular_stroma_L","VH_M_anterior_fibromuscular_stroma_R","VH_M_apex_of_prostate","VH_M_base_of_prostate","VH_M_central_zone_of_prostate_L","VH_M_central_zone_of_prostate_R","VH_M_ejaculatory_duct","VH_M_peripheral_zone_of_prostate_L","VH_M_peripheral_zone_of_prostate_R","VH_M_prostate_duct_L","VH_M_prostate_duct_R","VH_M_prostatic_utricle","VH_M_seminal_colliculus","VH_M_seminal_vesicle","VH_M_transition_zone__of_prostate_L","VH_M_transition_zone_of_prostate_R","VH_M_vas_deferens_L","VH_M_vas_deferens_R"]
       },
       {
         "file": "11-reverse-neutral.png",
@@ -2117,43 +406,11 @@
         "bytes": 340804,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          0.004041697829961777,
-          0.02117951214313507,
-          0.027022413909435272
-        ],
+        "targetM": [0.004041697829961777,0.02117951214313507,0.027022413909435272],
         "orthoScaleM": 0.09790600761771201,
-        "cameraM": [
-          -0.16815733909606934,
-          0.23642832040786743,
-          0.1454092562198639
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211059272289276,
-          -0.519157350063324,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "VH_M_anterior_fibromuscular_stroma_L",
-          "VH_M_anterior_fibromuscular_stroma_R",
-          "VH_M_apex_of_prostate",
-          "VH_M_base_of_prostate",
-          "VH_M_central_zone_of_prostate_L",
-          "VH_M_central_zone_of_prostate_R",
-          "VH_M_ejaculatory_duct",
-          "VH_M_peripheral_zone_of_prostate_L",
-          "VH_M_peripheral_zone_of_prostate_R",
-          "VH_M_prostate_duct_L",
-          "VH_M_prostate_duct_R",
-          "VH_M_prostatic_utricle",
-          "VH_M_seminal_colliculus",
-          "VH_M_seminal_vesicle",
-          "VH_M_transition_zone__of_prostate_L",
-          "VH_M_transition_zone_of_prostate_R",
-          "VH_M_vas_deferens_L",
-          "VH_M_vas_deferens_R"
-        ]
+        "cameraM": [-0.16815733909606934,0.23642832040786743,0.1454092562198639],
+        "cameraQuaternion": [0.2764078974723816,0.18211059272289276,-0.519157350063324,-0.78797847032547],
+        "visibleNodes": ["VH_M_anterior_fibromuscular_stroma_L","VH_M_anterior_fibromuscular_stroma_R","VH_M_apex_of_prostate","VH_M_base_of_prostate","VH_M_central_zone_of_prostate_L","VH_M_central_zone_of_prostate_R","VH_M_ejaculatory_duct","VH_M_peripheral_zone_of_prostate_L","VH_M_peripheral_zone_of_prostate_R","VH_M_prostate_duct_L","VH_M_prostate_duct_R","VH_M_prostatic_utricle","VH_M_seminal_colliculus","VH_M_seminal_vesicle","VH_M_transition_zone__of_prostate_L","VH_M_transition_zone_of_prostate_R","VH_M_vas_deferens_L","VH_M_vas_deferens_R"]
       }
     ]
   },
@@ -2162,127 +419,11 @@
     "path": "models/testes/exports/z-native-epididymis-r01/testicular-region.glb",
     "sha256": "e35457062c7bba79d938700beab7de851c75fa8dbbbbc76872d47290f2833d0d",
     "bytes": 220184,
-    "parts": [
-      {
-        "name": "Testis.r native study",
-        "triangles": 5424,
-        "materialSlots": {
-          "0": 5424
-        }
-      },
-      {
-        "name": "Testis.l native study",
-        "triangles": 5424,
-        "materialSlots": {
-          "0": 5424
-        }
-      },
-      {
-        "name": "Epididymis.r native study",
-        "triangles": 1728,
-        "materialSlots": {
-          "0": 1728
-        }
-      },
-      {
-        "name": "Epididymis.l native study",
-        "triangles": 1728,
-        "materialSlots": {
-          "0": 1728
-        }
-      }
-    ],
+    "parts": [{"name":"Testis.r native study","triangles":5424,"materialSlots":{"0":5424}},{"name":"Testis.l native study","triangles":5424,"materialSlots":{"0":5424}},{"name":"Epididymis.r native study","triangles":1728,"materialSlots":{"0":1728}},{"name":"Epididymis.l native study","triangles":1728,"materialSlots":{"0":1728}}],
     "views": [
-      {
-        "file": "12-front-palette.png",
-        "sha256": "f9a67cb9587e2c62e7b0d5d67a3d20bbfbf18db4904af8847b408e2469152cd2",
-        "bytes": 329200,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          6.51925802230835e-09,
-          -0.05584653466939926,
-          0.7444436550140381
-        ],
-        "orthoScaleM": 0.07371309250593185,
-        "cameraM": [
-          6.51925802230835e-09,
-          -0.3525274693965912,
-          0.7889457941055298
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "Epididymis.l native study",
-          "Epididymis.r native study",
-          "Testis.l native study",
-          "Testis.r native study"
-        ]
-      },
-      {
-        "file": "12-oblique-neutral.png",
-        "sha256": "6afa2ec3c2f5aaad7cb9811cfef370e2325ac4b4d763ae7eef4d9646efa62a31",
-        "bytes": 327929,
-        "angle": "oblique",
-        "material": "neutral",
-        "targetM": [
-          6.51925802230835e-09,
-          -0.05584653466939926,
-          0.7444436550140381
-        ],
-        "orthoScaleM": 0.07371309250593185,
-        "cameraM": [
-          0.1721990406513214,
-          -0.271095335483551,
-          0.8628305196762085
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.18211060762405396,
-          0.276407927274704
-        ],
-        "visibleNodes": [
-          "Epididymis.l native study",
-          "Epididymis.r native study",
-          "Testis.l native study",
-          "Testis.r native study"
-        ]
-      },
-      {
-        "file": "12-reverse-neutral.png",
-        "sha256": "9156042b0c8d1a36dd6252965c6556e0db72530a18e290ee94f508ca5977404b",
-        "bytes": 336553,
-        "angle": "reverse",
-        "material": "neutral",
-        "targetM": [
-          6.51925802230835e-09,
-          -0.05584653466939926,
-          0.7444436550140381
-        ],
-        "orthoScaleM": 0.07371309250593185,
-        "cameraM": [
-          -0.1721990406513214,
-          0.1594022810459137,
-          0.8628305196762085
-        ],
-        "cameraQuaternion": [
-          0.27640780806541443,
-          0.1821105033159256,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "Epididymis.l native study",
-          "Epididymis.r native study",
-          "Testis.l native study",
-          "Testis.r native study"
-        ]
-      }
+      {"file":"12-front-palette.png","sha256":"f9a67cb9587e2c62e7b0d5d67a3d20bbfbf18db4904af8847b408e2469152cd2","bytes":329200,"angle":"front","material":"palette","targetM":[6.51925802230835e-09,-0.05584653466939926,0.7444436550140381],"orthoScaleM":0.07371309250593185,"cameraM":[6.51925802230835e-09,-0.3525274693965912,0.7889457941055298],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["Epididymis.l native study","Epididymis.r native study","Testis.l native study","Testis.r native study"]},
+      {"file":"12-oblique-neutral.png","sha256":"6afa2ec3c2f5aaad7cb9811cfef370e2325ac4b4d763ae7eef4d9646efa62a31","bytes":327929,"angle":"oblique","material":"neutral","targetM":[6.51925802230835e-09,-0.05584653466939926,0.7444436550140381],"orthoScaleM":0.07371309250593185,"cameraM":[0.1721990406513214,-0.271095335483551,0.8628305196762085],"cameraQuaternion":[0.78797847032547,0.519157350063324,0.18211060762405396,0.276407927274704],"visibleNodes":["Epididymis.l native study","Epididymis.r native study","Testis.l native study","Testis.r native study"]},
+      {"file":"12-reverse-neutral.png","sha256":"9156042b0c8d1a36dd6252965c6556e0db72530a18e290ee94f508ca5977404b","bytes":336553,"angle":"reverse","material":"neutral","targetM":[6.51925802230835e-09,-0.05584653466939926,0.7444436550140381],"orthoScaleM":0.07371309250593185,"cameraM":[-0.1721990406513214,0.1594022810459137,0.8628305196762085],"cameraQuaternion":[0.27640780806541443,0.1821105033159256,-0.5191574096679688,-0.78797847032547],"visibleNodes":["Epididymis.l native study","Epididymis.r native study","Testis.l native study","Testis.r native study"]}
     ]
   },
   {
@@ -2291,62 +432,8 @@
     "sha256": "627f169a5e02f95102af994f7346cd0f85e454651231867c6829618ef1b0c356",
     "bytes": 291776,
     "parts": [
-      {
-        "name": "VH_F_abdominal_ostium_of_uterine_tube",
-        "triangles": 546,
-        "materialSlots": {
-          "0": 546
-        }
-      },
-      {
-        "name": "VH_F_body_of_uterus",
-        "triangles": 5344,
-        "materialSlots": {
-          "0": 5344
-        }
-      },
-      {
-        "name": "VH_F_cervix",
-        "triangles": 3508,
-        "materialSlots": {
-          "0": 3508
-        }
-      },
-      {
-        "name": "VH_F_external_cervical_os",
-        "triangles": 270,
-        "materialSlots": {
-          "0": 270
-        }
-      },
-      {
-        "name": "VH_F_internal_cervical_os",
-        "triangles": 216,
-        "materialSlots": {
-          "0": 216
-        }
-      },
-      {
-        "name": "VH_F_cornua",
-        "triangles": 660,
-        "materialSlots": {
-          "0": 660
-        }
-      },
-      {
-        "name": "VH_F_fundus_of_uterus",
-        "triangles": 3062,
-        "materialSlots": {
-          "0": 3062
-        }
-      },
-      {
-        "name": "VH_F_lower_uterine_segment",
-        "triangles": 1408,
-        "materialSlots": {
-          "0": 1408
-        }
-      }
+      {"name":"VH_F_abdominal_ostium_of_uterine_tube","triangles":546,"materialSlots":{"0":546}}, {"name":"VH_F_body_of_uterus","triangles":5344,"materialSlots":{"0":5344}}, {"name":"VH_F_cervix","triangles":3508,"materialSlots":{"0":3508}}, {"name":"VH_F_external_cervical_os","triangles":270,"materialSlots":{"0":270}},
+      {"name":"VH_F_internal_cervical_os","triangles":216,"materialSlots":{"0":216}}, {"name":"VH_F_cornua","triangles":660,"materialSlots":{"0":660}}, {"name":"VH_F_fundus_of_uterus","triangles":3062,"materialSlots":{"0":3062}}, {"name":"VH_F_lower_uterine_segment","triangles":1408,"materialSlots":{"0":1408}}
     ],
     "views": [
       {
@@ -2355,33 +442,11 @@
         "bytes": 343129,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.013501238077878952,
-          0.05684439465403557,
-          0.029715409502387047
-        ],
+        "targetM": [-0.013501238077878952,0.05684439465403557,0.029715409502387047],
         "orthoScaleM": 0.069260745793581,
-        "cameraM": [
-          -0.013501238077878952,
-          -0.23983652889728546,
-          0.0742175504565239
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_body_of_uterus",
-          "VH_F_cervix",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_uterus",
-          "VH_F_internal_cervical_os",
-          "VH_F_lower_uterine_segment"
-        ]
+        "cameraM": [-0.013501238077878952,-0.23983652889728546,0.0742175504565239],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["VH_F_abdominal_ostium_of_uterine_tube","VH_F_body_of_uterus","VH_F_cervix","VH_F_cornua","VH_F_external_cervical_os","VH_F_fundus_of_uterus","VH_F_internal_cervical_os","VH_F_lower_uterine_segment"]
       },
       {
         "file": "13-oblique-neutral.png",
@@ -2389,33 +454,11 @@
         "bytes": 325557,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.013501238077878952,
-          0.05684439465403557,
-          0.029715409502387047
-        ],
+        "targetM": [-0.013501238077878952,0.05684439465403557,0.029715409502387047],
         "orthoScaleM": 0.069260745793581,
-        "cameraM": [
-          0.15869779884815216,
-          -0.1584044098854065,
-          0.14810225367546082
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_body_of_uterus",
-          "VH_F_cervix",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_uterus",
-          "VH_F_internal_cervical_os",
-          "VH_F_lower_uterine_segment"
-        ]
+        "cameraM": [0.15869779884815216,-0.1584044098854065,0.14810225367546082],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],
+        "visibleNodes": ["VH_F_abdominal_ostium_of_uterine_tube","VH_F_body_of_uterus","VH_F_cervix","VH_F_cornua","VH_F_external_cervical_os","VH_F_fundus_of_uterus","VH_F_internal_cervical_os","VH_F_lower_uterine_segment"]
       },
       {
         "file": "13-reverse-neutral.png",
@@ -2423,33 +466,11 @@
         "bytes": 349438,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.013501238077878952,
-          0.05684439465403557,
-          0.029715409502387047
-        ],
+        "targetM": [-0.013501238077878952,0.05684439465403557,0.029715409502387047],
         "orthoScaleM": 0.069260745793581,
-        "cameraM": [
-          -0.18570028245449066,
-          0.2720932066440582,
-          0.14810225367546082
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211059272289276,
-          -0.519157350063324,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_body_of_uterus",
-          "VH_F_cervix",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_uterus",
-          "VH_F_internal_cervical_os",
-          "VH_F_lower_uterine_segment"
-        ]
+        "cameraM": [-0.18570028245449066,0.2720932066440582,0.14810225367546082],
+        "cameraQuaternion": [0.2764078974723816,0.18211059272289276,-0.519157350063324,-0.78797847032547],
+        "visibleNodes": ["VH_F_abdominal_ostium_of_uterine_tube","VH_F_body_of_uterus","VH_F_cervix","VH_F_cornua","VH_F_external_cervical_os","VH_F_fundus_of_uterus","VH_F_internal_cervical_os","VH_F_lower_uterine_segment"]
       }
     ]
   },
@@ -2459,167 +480,12 @@
     "sha256": "c649de4db766ba00020315029c922de1d018061c1a34bd95c850a05255ab3037",
     "bytes": 2718584,
     "parts": [
-      {
-        "name": "VH_F_vagina",
-        "triangles": 8780,
-        "materialSlots": {
-          "0": 8780
-        }
-      },
-      {
-        "name": "VH_F_cervicovaginal_junction",
-        "triangles": 3766,
-        "materialSlots": {
-          "0": 3766
-        }
-      },
-      {
-        "name": "VH_F_abdominal_ostium_of_uterine_tube",
-        "triangles": 546,
-        "materialSlots": {
-          "0": 546
-        }
-      },
-      {
-        "name": "VH_F_body_of_uterus",
-        "triangles": 5344,
-        "materialSlots": {
-          "0": 5344
-        }
-      },
-      {
-        "name": "VH_F_fundus_of_uterus",
-        "triangles": 3062,
-        "materialSlots": {
-          "0": 3062
-        }
-      },
-      {
-        "name": "VH_F_cornua",
-        "triangles": 660,
-        "materialSlots": {
-          "0": 660
-        }
-      },
-      {
-        "name": "VH_F_lower_uterine_segment",
-        "triangles": 1408,
-        "materialSlots": {
-          "0": 1408
-        }
-      },
-      {
-        "name": "VH_F_posterior_wall_of_uterus",
-        "triangles": 12022,
-        "materialSlots": {
-          "0": 12022
-        }
-      },
-      {
-        "name": "VH_F_anterior_wall_of_uterus",
-        "triangles": 10147,
-        "materialSlots": {
-          "0": 10147
-        }
-      },
-      {
-        "name": "VH_F_cervix",
-        "triangles": 3508,
-        "materialSlots": {
-          "0": 3508
-        }
-      },
-      {
-        "name": "VH_F_internal_cervical_os",
-        "triangles": 216,
-        "materialSlots": {
-          "0": 216
-        }
-      },
-      {
-        "name": "VH_F_external_cervical_os",
-        "triangles": 270,
-        "materialSlots": {
-          "0": 270
-        }
-      },
-      {
-        "name": "VH_F_rectum",
-        "triangles": 1880,
-        "materialSlots": {
-          "0": 1880
-        }
-      },
-      {
-        "name": "VH_F_fundus_of_urinary_bladder_dome",
-        "triangles": 11916,
-        "materialSlots": {
-          "0": 11916
-        }
-      },
-      {
-        "name": "VH_F_urinary_bladder_neck_smooth_muscle",
-        "triangles": 1790,
-        "materialSlots": {
-          "0": 1790
-        }
-      },
-      {
-        "name": "VH_F_fundus_of_urinary_bladder_base",
-        "triangles": 25526,
-        "materialSlots": {
-          "0": 25526
-        }
-      },
-      {
-        "name": "VH_F_trigone_of_urinary_bladder",
-        "triangles": 1684,
-        "materialSlots": {
-          "0": 1684
-        }
-      },
-      {
-        "name": "VH_F_ureteral_orifice_R",
-        "triangles": 180,
-        "materialSlots": {
-          "0": 180
-        }
-      },
-      {
-        "name": "VH_F_ureteral_orifice_L",
-        "triangles": 194,
-        "materialSlots": {
-          "0": 194
-        }
-      },
-      {
-        "name": "VH_F_sacrum",
-        "triangles": 19636,
-        "materialSlots": {
-          "0": 19636
-        }
-      },
-      {
-        "name": "VH_F_coccyx",
-        "triangles": 1390,
-        "materialSlots": {
-          "0": 1390
-        }
-      },
-      {
-        "name": "VH_F_ilium_compact_bone_R",
-        "triangles": 11810,
-        "materialSlots": {
-          "0": 11810
-        }
-      },
-      {
-        "name": "VH_F_ilium_compact_bone_L",
-        "triangles": 12684,
-        "materialSlots": {
-          "0": 12684
-        }
-      }
+      {"name":"VH_F_vagina","triangles":8780,"materialSlots":{"0":8780}}, {"name":"VH_F_cervicovaginal_junction","triangles":3766,"materialSlots":{"0":3766}}, {"name":"VH_F_abdominal_ostium_of_uterine_tube","triangles":546,"materialSlots":{"0":546}}, {"name":"VH_F_body_of_uterus","triangles":5344,"materialSlots":{"0":5344}},
+      {"name":"VH_F_fundus_of_uterus","triangles":3062,"materialSlots":{"0":3062}}, {"name":"VH_F_cornua","triangles":660,"materialSlots":{"0":660}}, {"name":"VH_F_lower_uterine_segment","triangles":1408,"materialSlots":{"0":1408}}, {"name":"VH_F_posterior_wall_of_uterus","triangles":12022,"materialSlots":{"0":12022}},
+      {"name":"VH_F_anterior_wall_of_uterus","triangles":10147,"materialSlots":{"0":10147}}, {"name":"VH_F_cervix","triangles":3508,"materialSlots":{"0":3508}}, {"name":"VH_F_internal_cervical_os","triangles":216,"materialSlots":{"0":216}}, {"name":"VH_F_external_cervical_os","triangles":270,"materialSlots":{"0":270}},
+      {"name":"VH_F_rectum","triangles":1880,"materialSlots":{"0":1880}}, {"name":"VH_F_fundus_of_urinary_bladder_dome","triangles":11916,"materialSlots":{"0":11916}}, {"name":"VH_F_urinary_bladder_neck_smooth_muscle","triangles":1790,"materialSlots":{"0":1790}},
+      {"name":"VH_F_fundus_of_urinary_bladder_base","triangles":25526,"materialSlots":{"0":25526}}, {"name":"VH_F_trigone_of_urinary_bladder","triangles":1684,"materialSlots":{"0":1684}}, {"name":"VH_F_ureteral_orifice_R","triangles":180,"materialSlots":{"0":180}}, {"name":"VH_F_ureteral_orifice_L","triangles":194,"materialSlots":{"0":194}},
+      {"name":"VH_F_sacrum","triangles":19636,"materialSlots":{"0":19636}}, {"name":"VH_F_coccyx","triangles":1390,"materialSlots":{"0":1390}}, {"name":"VH_F_ilium_compact_bone_R","triangles":11810,"materialSlots":{"0":11810}}, {"name":"VH_F_ilium_compact_bone_L","triangles":12684,"materialSlots":{"0":12684}}
     ],
     "views": [
       {
@@ -2628,47 +494,13 @@
         "bytes": 356785,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.008577220141887665,
-          0.09001973271369934,
-          0.05628569424152374
-        ],
+        "targetM": [-0.008577220141887665,0.09001973271369934,0.05628569424152374],
         "orthoScaleM": 0.37386873006820676,
-        "cameraM": [
-          -0.008577220141887665,
-          -0.6933115720748901,
-          0.17378538846969604
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
+        "cameraM": [-0.008577220141887665,-0.6933115720748901,0.17378538846969604],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
         "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_anterior_wall_of_uterus",
-          "VH_F_body_of_uterus",
-          "VH_F_cervicovaginal_junction",
-          "VH_F_cervix",
-          "VH_F_coccyx",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_urinary_bladder_base",
-          "VH_F_fundus_of_urinary_bladder_dome",
-          "VH_F_fundus_of_uterus",
-          "VH_F_ilium_compact_bone_L",
-          "VH_F_ilium_compact_bone_R",
-          "VH_F_internal_cervical_os",
-          "VH_F_lower_uterine_segment",
-          "VH_F_posterior_wall_of_uterus",
-          "VH_F_rectum",
-          "VH_F_sacrum",
-          "VH_F_trigone_of_urinary_bladder",
-          "VH_F_ureteral_orifice_L",
-          "VH_F_ureteral_orifice_R",
-          "VH_F_urinary_bladder_neck_smooth_muscle",
-          "VH_F_vagina"
+          "VH_F_abdominal_ostium_of_uterine_tube", "VH_F_anterior_wall_of_uterus", "VH_F_body_of_uterus", "VH_F_cervicovaginal_junction", "VH_F_cervix", "VH_F_coccyx", "VH_F_cornua", "VH_F_external_cervical_os", "VH_F_fundus_of_urinary_bladder_base", "VH_F_fundus_of_urinary_bladder_dome", "VH_F_fundus_of_uterus", "VH_F_ilium_compact_bone_L",
+          "VH_F_ilium_compact_bone_R", "VH_F_internal_cervical_os", "VH_F_lower_uterine_segment", "VH_F_posterior_wall_of_uterus", "VH_F_rectum", "VH_F_sacrum", "VH_F_trigone_of_urinary_bladder", "VH_F_ureteral_orifice_L", "VH_F_ureteral_orifice_R", "VH_F_urinary_bladder_neck_smooth_muscle", "VH_F_vagina"
         ]
       },
       {
@@ -2677,47 +509,13 @@
         "bytes": 358633,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.008577220141887665,
-          0.09001973271369934,
-          0.05628569424152374
-        ],
+        "targetM": [-0.008577220141887665,0.09001973271369934,0.05628569424152374],
         "orthoScaleM": 0.37386873006820676,
-        "cameraM": [
-          0.44608262181282043,
-          -0.47830507159233093,
-          0.36886435747146606
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.18211056292057037,
-          0.276407927274704
-        ],
+        "cameraM": [0.44608262181282043,-0.47830507159233093,0.36886435747146606],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.18211056292057037,0.276407927274704],
         "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_anterior_wall_of_uterus",
-          "VH_F_body_of_uterus",
-          "VH_F_cervicovaginal_junction",
-          "VH_F_cervix",
-          "VH_F_coccyx",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_urinary_bladder_base",
-          "VH_F_fundus_of_urinary_bladder_dome",
-          "VH_F_fundus_of_uterus",
-          "VH_F_ilium_compact_bone_L",
-          "VH_F_ilium_compact_bone_R",
-          "VH_F_internal_cervical_os",
-          "VH_F_lower_uterine_segment",
-          "VH_F_posterior_wall_of_uterus",
-          "VH_F_rectum",
-          "VH_F_sacrum",
-          "VH_F_trigone_of_urinary_bladder",
-          "VH_F_ureteral_orifice_L",
-          "VH_F_ureteral_orifice_R",
-          "VH_F_urinary_bladder_neck_smooth_muscle",
-          "VH_F_vagina"
+          "VH_F_abdominal_ostium_of_uterine_tube", "VH_F_anterior_wall_of_uterus", "VH_F_body_of_uterus", "VH_F_cervicovaginal_junction", "VH_F_cervix", "VH_F_coccyx", "VH_F_cornua", "VH_F_external_cervical_os", "VH_F_fundus_of_urinary_bladder_base", "VH_F_fundus_of_urinary_bladder_dome", "VH_F_fundus_of_uterus", "VH_F_ilium_compact_bone_L",
+          "VH_F_ilium_compact_bone_R", "VH_F_internal_cervical_os", "VH_F_lower_uterine_segment", "VH_F_posterior_wall_of_uterus", "VH_F_rectum", "VH_F_sacrum", "VH_F_trigone_of_urinary_bladder", "VH_F_ureteral_orifice_L", "VH_F_ureteral_orifice_R", "VH_F_urinary_bladder_neck_smooth_muscle", "VH_F_vagina"
         ]
       },
       {
@@ -2726,47 +524,13 @@
         "bytes": 363877,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.008577220141887665,
-          0.09001973271369934,
-          0.05628569424152374
-        ],
+        "targetM": [-0.008577220141887665,0.09001973271369934,0.05628569424152374],
         "orthoScaleM": 0.37386873006820676,
-        "cameraM": [
-          -0.46323707699775696,
-          0.6583445072174072,
-          0.36886435747146606
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211057782173157,
-          -0.519157350063324,
-          -0.78797847032547
-        ],
+        "cameraM": [-0.46323707699775696,0.6583445072174072,0.36886435747146606],
+        "cameraQuaternion": [0.2764078974723816,0.18211057782173157,-0.519157350063324,-0.78797847032547],
         "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_anterior_wall_of_uterus",
-          "VH_F_body_of_uterus",
-          "VH_F_cervicovaginal_junction",
-          "VH_F_cervix",
-          "VH_F_coccyx",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_urinary_bladder_base",
-          "VH_F_fundus_of_urinary_bladder_dome",
-          "VH_F_fundus_of_uterus",
-          "VH_F_ilium_compact_bone_L",
-          "VH_F_ilium_compact_bone_R",
-          "VH_F_internal_cervical_os",
-          "VH_F_lower_uterine_segment",
-          "VH_F_posterior_wall_of_uterus",
-          "VH_F_rectum",
-          "VH_F_sacrum",
-          "VH_F_trigone_of_urinary_bladder",
-          "VH_F_ureteral_orifice_L",
-          "VH_F_ureteral_orifice_R",
-          "VH_F_urinary_bladder_neck_smooth_muscle",
-          "VH_F_vagina"
+          "VH_F_abdominal_ostium_of_uterine_tube", "VH_F_anterior_wall_of_uterus", "VH_F_body_of_uterus", "VH_F_cervicovaginal_junction", "VH_F_cervix", "VH_F_coccyx", "VH_F_cornua", "VH_F_external_cervical_os", "VH_F_fundus_of_urinary_bladder_base", "VH_F_fundus_of_urinary_bladder_dome", "VH_F_fundus_of_uterus", "VH_F_ilium_compact_bone_L",
+          "VH_F_ilium_compact_bone_R", "VH_F_internal_cervical_os", "VH_F_lower_uterine_segment", "VH_F_posterior_wall_of_uterus", "VH_F_rectum", "VH_F_sacrum", "VH_F_trigone_of_urinary_bladder", "VH_F_ureteral_orifice_L", "VH_F_ureteral_orifice_R", "VH_F_urinary_bladder_neck_smooth_muscle", "VH_F_vagina"
         ]
       }
     ]
@@ -2776,138 +540,11 @@
     "path": "models/skin/nail-study-r02/nail.glb",
     "sha256": "677760b2459c6a94828a6d79fbd9b69620d58fc044c8d079bc23cc84ffa54761",
     "bytes": 94576,
-    "parts": [
-      {
-        "name": "Nail | Distal digit tissue",
-        "triangles": 1724,
-        "materialSlots": {
-          "0": 1724
-        }
-      },
-      {
-        "name": "Nail | Germinal matrix",
-        "triangles": 338,
-        "materialSlots": {
-          "0": 338
-        }
-      },
-      {
-        "name": "Nail | Nail bed",
-        "triangles": 428,
-        "materialSlots": {
-          "0": 428
-        }
-      },
-      {
-        "name": "Nail | Nail plate with free edge",
-        "triangles": 1130,
-        "materialSlots": {
-          "0": 718,
-          "1": 412
-        }
-      },
-      {
-        "name": "Nail | Proximal nail fold",
-        "triangles": 456,
-        "materialSlots": {
-          "0": 456
-        }
-      }
-    ],
+    "parts": [{"name":"Nail | Distal digit tissue","triangles":1724,"materialSlots":{"0":1724}},{"name":"Nail | Germinal matrix","triangles":338,"materialSlots":{"0":338}},{"name":"Nail | Nail bed","triangles":428,"materialSlots":{"0":428}},{"name":"Nail | Nail plate with free edge","triangles":1130,"materialSlots":{"0":718,"1":412}},{"name":"Nail | Proximal nail fold","triangles":456,"materialSlots":{"0":456}}],
     "views": [
-      {
-        "file": "15-front-palette.png",
-        "sha256": "8aa54fdb7f5cf3cfe0b19d0360c3f17c902ccd396ad66bef8eb62c9506cd94b5",
-        "bytes": 327731,
-        "angle": "front",
-        "material": "palette",
-        "targetM": [
-          0.00571999978274107,
-          0.0007068510167300701,
-          0.0012621995992958546
-        ],
-        "orthoScaleM": 0.003941199788823724,
-        "cameraM": [
-          0.00571999978274107,
-          -0.29597407579421997,
-          0.045764338225126266
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "Nail | Distal digit tissue",
-          "Nail | Germinal matrix",
-          "Nail | Nail bed",
-          "Nail | Nail plate with free edge",
-          "Nail | Proximal nail fold"
-        ]
-      },
-      {
-        "file": "15-oblique-neutral.png",
-        "sha256": "5dc00912b7015120c9325ecbbf99b1facf0520c6ff1f1daa3903738c54d81013",
-        "bytes": 330080,
-        "angle": "oblique",
-        "material": "neutral",
-        "targetM": [
-          0.00571999978274107,
-          0.0007068510167300701,
-          0.0012621995992958546
-        ],
-        "orthoScaleM": 0.003941199788823724,
-        "cameraM": [
-          0.17791904509067535,
-          -0.214541956782341,
-          0.11964904516935349
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "Nail | Distal digit tissue",
-          "Nail | Germinal matrix",
-          "Nail | Nail bed",
-          "Nail | Nail plate with free edge",
-          "Nail | Proximal nail fold"
-        ]
-      },
-      {
-        "file": "15-reverse-neutral.png",
-        "sha256": "74845b56d40000c20cc56c6bd19337e7748f9845ee8f6fd5b7dbfa438e471e34",
-        "bytes": 343466,
-        "angle": "reverse",
-        "material": "neutral",
-        "targetM": [
-          0.00571999978274107,
-          0.0007068510167300701,
-          0.0012621995992958546
-        ],
-        "orthoScaleM": 0.003941199788823724,
-        "cameraM": [
-          -0.16647903621196747,
-          0.21595565974712372,
-          0.11964904516935349
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211059272289276,
-          -0.519157350063324,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "Nail | Distal digit tissue",
-          "Nail | Germinal matrix",
-          "Nail | Nail bed",
-          "Nail | Nail plate with free edge",
-          "Nail | Proximal nail fold"
-        ]
-      }
+      {"file":"15-front-palette.png","sha256":"8aa54fdb7f5cf3cfe0b19d0360c3f17c902ccd396ad66bef8eb62c9506cd94b5","bytes":327731,"angle":"front","material":"palette","targetM":[0.00571999978274107,0.0007068510167300701,0.0012621995992958546],"orthoScaleM":0.003941199788823724,"cameraM":[0.00571999978274107,-0.29597407579421997,0.045764338225126266],"cameraQuaternion":[0.7577402591705322,0.652556300163269,0.0,0.0],"visibleNodes":["Nail | Distal digit tissue","Nail | Germinal matrix","Nail | Nail bed","Nail | Nail plate with free edge","Nail | Proximal nail fold"]},
+      {"file":"15-oblique-neutral.png","sha256":"5dc00912b7015120c9325ecbbf99b1facf0520c6ff1f1daa3903738c54d81013","bytes":330080,"angle":"oblique","material":"neutral","targetM":[0.00571999978274107,0.0007068510167300701,0.0012621995992958546],"orthoScaleM":0.003941199788823724,"cameraM":[0.17791904509067535,-0.214541956782341,0.11964904516935349],"cameraQuaternion":[0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],"visibleNodes":["Nail | Distal digit tissue","Nail | Germinal matrix","Nail | Nail bed","Nail | Nail plate with free edge","Nail | Proximal nail fold"]},
+      {"file":"15-reverse-neutral.png","sha256":"74845b56d40000c20cc56c6bd19337e7748f9845ee8f6fd5b7dbfa438e471e34","bytes":343466,"angle":"reverse","material":"neutral","targetM":[0.00571999978274107,0.0007068510167300701,0.0012621995992958546],"orthoScaleM":0.003941199788823724,"cameraM":[-0.16647903621196747,0.21595565974712372,0.11964904516935349],"cameraQuaternion":[0.2764078974723816,0.18211059272289276,-0.519157350063324,-0.78797847032547],"visibleNodes":["Nail | Distal digit tissue","Nail | Germinal matrix","Nail | Nail bed","Nail | Nail plate with free edge","Nail | Proximal nail fold"]}
     ]
   },
   {
@@ -2916,153 +553,12 @@
     "sha256": "91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9",
     "bytes": 2449600,
     "parts": [
-      {
-        "name": "VH_F_vagina",
-        "triangles": 8780,
-        "materialSlots": {
-          "0": 8780
-        }
-      },
-      {
-        "name": "VH_F_cervicovaginal_junction",
-        "triangles": 3766,
-        "materialSlots": {
-          "0": 3766
-        }
-      },
-      {
-        "name": "VH_F_abdominal_ostium_of_uterine_tube",
-        "triangles": 546,
-        "materialSlots": {
-          "0": 546
-        }
-      },
-      {
-        "name": "VH_F_body_of_uterus",
-        "triangles": 5344,
-        "materialSlots": {
-          "0": 5344
-        }
-      },
-      {
-        "name": "VH_F_fundus_of_uterus",
-        "triangles": 3062,
-        "materialSlots": {
-          "0": 3062
-        }
-      },
-      {
-        "name": "VH_F_cornua",
-        "triangles": 660,
-        "materialSlots": {
-          "0": 660
-        }
-      },
-      {
-        "name": "VH_F_lower_uterine_segment",
-        "triangles": 1408,
-        "materialSlots": {
-          "0": 1408
-        }
-      },
-      {
-        "name": "VH_F_posterior_wall_of_uterus",
-        "triangles": 12022,
-        "materialSlots": {
-          "0": 12022
-        }
-      },
-      {
-        "name": "VH_F_anterior_wall_of_uterus",
-        "triangles": 10147,
-        "materialSlots": {
-          "0": 10147
-        }
-      },
-      {
-        "name": "VH_F_cervix",
-        "triangles": 3508,
-        "materialSlots": {
-          "0": 3508
-        }
-      },
-      {
-        "name": "VH_F_internal_cervical_os",
-        "triangles": 216,
-        "materialSlots": {
-          "0": 216
-        }
-      },
-      {
-        "name": "VH_F_external_cervical_os",
-        "triangles": 270,
-        "materialSlots": {
-          "0": 270
-        }
-      },
-      {
-        "name": "VH_F_rectum",
-        "triangles": 1880,
-        "materialSlots": {
-          "0": 1880
-        }
-      },
-      {
-        "name": "VH_F_right_ureter",
-        "triangles": 12952,
-        "materialSlots": {
-          "0": 12952
-        }
-      },
-      {
-        "name": "VH_F_left_ureter",
-        "triangles": 14944,
-        "materialSlots": {
-          "0": 14944
-        }
-      },
-      {
-        "name": "VH_F_fundus_of_urinary_bladder_dome",
-        "triangles": 11916,
-        "materialSlots": {
-          "0": 11916
-        }
-      },
-      {
-        "name": "VH_F_urinary_bladder_neck_smooth_muscle",
-        "triangles": 1790,
-        "materialSlots": {
-          "0": 1790
-        }
-      },
-      {
-        "name": "VH_F_fundus_of_urinary_bladder_base",
-        "triangles": 25526,
-        "materialSlots": {
-          "0": 25526
-        }
-      },
-      {
-        "name": "VH_F_trigone_of_urinary_bladder",
-        "triangles": 1684,
-        "materialSlots": {
-          "0": 1684
-        }
-      },
-      {
-        "name": "VH_F_ureteral_orifice_R",
-        "triangles": 180,
-        "materialSlots": {
-          "0": 180
-        }
-      },
-      {
-        "name": "VH_F_ureteral_orifice_L",
-        "triangles": 194,
-        "materialSlots": {
-          "0": 194
-        }
-      }
+      {"name":"VH_F_vagina","triangles":8780,"materialSlots":{"0":8780}}, {"name":"VH_F_cervicovaginal_junction","triangles":3766,"materialSlots":{"0":3766}}, {"name":"VH_F_abdominal_ostium_of_uterine_tube","triangles":546,"materialSlots":{"0":546}}, {"name":"VH_F_body_of_uterus","triangles":5344,"materialSlots":{"0":5344}},
+      {"name":"VH_F_fundus_of_uterus","triangles":3062,"materialSlots":{"0":3062}}, {"name":"VH_F_cornua","triangles":660,"materialSlots":{"0":660}}, {"name":"VH_F_lower_uterine_segment","triangles":1408,"materialSlots":{"0":1408}}, {"name":"VH_F_posterior_wall_of_uterus","triangles":12022,"materialSlots":{"0":12022}},
+      {"name":"VH_F_anterior_wall_of_uterus","triangles":10147,"materialSlots":{"0":10147}}, {"name":"VH_F_cervix","triangles":3508,"materialSlots":{"0":3508}}, {"name":"VH_F_internal_cervical_os","triangles":216,"materialSlots":{"0":216}}, {"name":"VH_F_external_cervical_os","triangles":270,"materialSlots":{"0":270}},
+      {"name":"VH_F_rectum","triangles":1880,"materialSlots":{"0":1880}}, {"name":"VH_F_right_ureter","triangles":12952,"materialSlots":{"0":12952}}, {"name":"VH_F_left_ureter","triangles":14944,"materialSlots":{"0":14944}}, {"name":"VH_F_fundus_of_urinary_bladder_dome","triangles":11916,"materialSlots":{"0":11916}},
+      {"name":"VH_F_urinary_bladder_neck_smooth_muscle","triangles":1790,"materialSlots":{"0":1790}}, {"name":"VH_F_fundus_of_urinary_bladder_base","triangles":25526,"materialSlots":{"0":25526}}, {"name":"VH_F_trigone_of_urinary_bladder","triangles":1684,"materialSlots":{"0":1684}},
+      {"name":"VH_F_ureteral_orifice_R","triangles":180,"materialSlots":{"0":180}}, {"name":"VH_F_ureteral_orifice_L","triangles":194,"materialSlots":{"0":194}}
     ],
     "views": [
       {
@@ -3071,46 +567,11 @@
         "bytes": 333161,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.003319352865219116,
-          0.07204524427652359,
-          0.09171655029058456
-        ],
+        "targetM": [-0.003319352865219116,0.07204524427652359,0.09171655029058456],
         "orthoScaleM": 0.339376522898674,
-        "cameraM": [
-          -0.003319352865219116,
-          -0.6390178203582764,
-          0.19837602972984314
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_anterior_wall_of_uterus",
-          "VH_F_body_of_uterus",
-          "VH_F_cervicovaginal_junction",
-          "VH_F_cervix",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_urinary_bladder_base",
-          "VH_F_fundus_of_urinary_bladder_dome",
-          "VH_F_fundus_of_uterus",
-          "VH_F_internal_cervical_os",
-          "VH_F_left_ureter",
-          "VH_F_lower_uterine_segment",
-          "VH_F_posterior_wall_of_uterus",
-          "VH_F_rectum",
-          "VH_F_right_ureter",
-          "VH_F_trigone_of_urinary_bladder",
-          "VH_F_ureteral_orifice_L",
-          "VH_F_ureteral_orifice_R",
-          "VH_F_urinary_bladder_neck_smooth_muscle",
-          "VH_F_vagina"
-        ]
+        "cameraM": [-0.003319352865219116,-0.6390178203582764,0.19837602972984314],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["VH_F_abdominal_ostium_of_uterine_tube","VH_F_anterior_wall_of_uterus","VH_F_body_of_uterus","VH_F_cervicovaginal_junction","VH_F_cervix","VH_F_cornua","VH_F_external_cervical_os","VH_F_fundus_of_urinary_bladder_base","VH_F_fundus_of_urinary_bladder_dome","VH_F_fundus_of_uterus","VH_F_internal_cervical_os","VH_F_left_ureter","VH_F_lower_uterine_segment","VH_F_posterior_wall_of_uterus","VH_F_rectum","VH_F_right_ureter","VH_F_trigone_of_urinary_bladder","VH_F_ureteral_orifice_L","VH_F_ureteral_orifice_R","VH_F_urinary_bladder_neck_smooth_muscle","VH_F_vagina"]
       },
       {
         "file": "16-oblique-neutral.png",
@@ -3118,46 +579,11 @@
         "bytes": 329347,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.003319352865219116,
-          0.07204524427652359,
-          0.09171655029058456
-        ],
+        "targetM": [-0.003319352865219116,0.07204524427652359,0.09171655029058456],
         "orthoScaleM": 0.339376522898674,
-        "cameraM": [
-          0.40939468145370483,
-          -0.44384732842445374,
-          0.3754574656486511
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.18211056292057037,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_anterior_wall_of_uterus",
-          "VH_F_body_of_uterus",
-          "VH_F_cervicovaginal_junction",
-          "VH_F_cervix",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_urinary_bladder_base",
-          "VH_F_fundus_of_urinary_bladder_dome",
-          "VH_F_fundus_of_uterus",
-          "VH_F_internal_cervical_os",
-          "VH_F_left_ureter",
-          "VH_F_lower_uterine_segment",
-          "VH_F_posterior_wall_of_uterus",
-          "VH_F_rectum",
-          "VH_F_right_ureter",
-          "VH_F_trigone_of_urinary_bladder",
-          "VH_F_ureteral_orifice_L",
-          "VH_F_ureteral_orifice_R",
-          "VH_F_urinary_bladder_neck_smooth_muscle",
-          "VH_F_vagina"
-        ]
+        "cameraM": [0.40939468145370483,-0.44384732842445374,0.3754574656486511],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.18211056292057037,0.2764078974723816],
+        "visibleNodes": ["VH_F_abdominal_ostium_of_uterine_tube","VH_F_anterior_wall_of_uterus","VH_F_body_of_uterus","VH_F_cervicovaginal_junction","VH_F_cervix","VH_F_cornua","VH_F_external_cervical_os","VH_F_fundus_of_urinary_bladder_base","VH_F_fundus_of_urinary_bladder_dome","VH_F_fundus_of_uterus","VH_F_internal_cervical_os","VH_F_left_ureter","VH_F_lower_uterine_segment","VH_F_posterior_wall_of_uterus","VH_F_rectum","VH_F_right_ureter","VH_F_trigone_of_urinary_bladder","VH_F_ureteral_orifice_L","VH_F_ureteral_orifice_R","VH_F_urinary_bladder_neck_smooth_muscle","VH_F_vagina"]
       },
       {
         "file": "16-reverse-neutral.png",
@@ -3165,46 +591,11 @@
         "bytes": 331519,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.003319352865219116,
-          0.07204524427652359,
-          0.09171655029058456
-        ],
+        "targetM": [-0.003319352865219116,0.07204524427652359,0.09171655029058456],
         "orthoScaleM": 0.339376522898674,
-        "cameraM": [
-          -0.41603338718414307,
-          0.5879378318786621,
-          0.3754574656486511
-        ],
-        "cameraQuaternion": [
-          0.2764078974723816,
-          0.18211057782173157,
-          -0.519157350063324,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "VH_F_abdominal_ostium_of_uterine_tube",
-          "VH_F_anterior_wall_of_uterus",
-          "VH_F_body_of_uterus",
-          "VH_F_cervicovaginal_junction",
-          "VH_F_cervix",
-          "VH_F_cornua",
-          "VH_F_external_cervical_os",
-          "VH_F_fundus_of_urinary_bladder_base",
-          "VH_F_fundus_of_urinary_bladder_dome",
-          "VH_F_fundus_of_uterus",
-          "VH_F_internal_cervical_os",
-          "VH_F_left_ureter",
-          "VH_F_lower_uterine_segment",
-          "VH_F_posterior_wall_of_uterus",
-          "VH_F_rectum",
-          "VH_F_right_ureter",
-          "VH_F_trigone_of_urinary_bladder",
-          "VH_F_ureteral_orifice_L",
-          "VH_F_ureteral_orifice_R",
-          "VH_F_urinary_bladder_neck_smooth_muscle",
-          "VH_F_vagina"
-        ]
+        "cameraM": [-0.41603338718414307,0.5879378318786621,0.3754574656486511],
+        "cameraQuaternion": [0.2764078974723816,0.18211057782173157,-0.519157350063324,-0.78797847032547],
+        "visibleNodes": ["VH_F_abdominal_ostium_of_uterine_tube","VH_F_anterior_wall_of_uterus","VH_F_body_of_uterus","VH_F_cervicovaginal_junction","VH_F_cervix","VH_F_cornua","VH_F_external_cervical_os","VH_F_fundus_of_urinary_bladder_base","VH_F_fundus_of_urinary_bladder_dome","VH_F_fundus_of_uterus","VH_F_internal_cervical_os","VH_F_left_ureter","VH_F_lower_uterine_segment","VH_F_posterior_wall_of_uterus","VH_F_rectum","VH_F_right_ureter","VH_F_trigone_of_urinary_bladder","VH_F_ureteral_orifice_L","VH_F_ureteral_orifice_R","VH_F_urinary_bladder_neck_smooth_muscle","VH_F_vagina"]
       }
     ]
   },
@@ -3214,188 +605,13 @@
     "sha256": "8e55b5ae48821f067f41bd23ffdd668f68c7ff705cf49e9a40287042fee469fc",
     "bytes": 1378060,
     "parts": [
-      {
-        "name": "VH_F_kidney_capsule_L",
-        "triangles": 10850,
-        "materialSlots": {
-          "0": 10850
-        }
-      },
-      {
-        "name": "VH_F_hilum_of_kidney_L",
-        "triangles": 5927,
-        "materialSlots": {
-          "0": 5927
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_a",
-        "triangles": 70,
-        "materialSlots": {
-          "0": 70
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_b",
-        "triangles": 50,
-        "materialSlots": {
-          "0": 50
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_c",
-        "triangles": 42,
-        "materialSlots": {
-          "0": 42
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_d",
-        "triangles": 78,
-        "materialSlots": {
-          "0": 78
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_e",
-        "triangles": 66,
-        "materialSlots": {
-          "0": 66
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_f",
-        "triangles": 72,
-        "materialSlots": {
-          "0": 72
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_g",
-        "triangles": 50,
-        "materialSlots": {
-          "0": 50
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_h",
-        "triangles": 60,
-        "materialSlots": {
-          "0": 60
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_i",
-        "triangles": 62,
-        "materialSlots": {
-          "0": 62
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_j",
-        "triangles": 86,
-        "materialSlots": {
-          "0": 86
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_L_k",
-        "triangles": 102,
-        "materialSlots": {
-          "0": 102
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_a",
-        "triangles": 2782,
-        "materialSlots": {
-          "0": 2782
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_b",
-        "triangles": 1008,
-        "materialSlots": {
-          "0": 1008
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_c",
-        "triangles": 668,
-        "materialSlots": {
-          "0": 668
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_d",
-        "triangles": 1462,
-        "materialSlots": {
-          "0": 1462
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_e",
-        "triangles": 1334,
-        "materialSlots": {
-          "0": 1334
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_f",
-        "triangles": 1730,
-        "materialSlots": {
-          "0": 1730
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_g",
-        "triangles": 2724,
-        "materialSlots": {
-          "0": 2724
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_h",
-        "triangles": 718,
-        "materialSlots": {
-          "0": 718
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_i",
-        "triangles": 1266,
-        "materialSlots": {
-          "0": 1266
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_j",
-        "triangles": 1292,
-        "materialSlots": {
-          "0": 1292
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_L_k",
-        "triangles": 1128,
-        "materialSlots": {
-          "0": 1128
-        }
-      },
-      {
-        "name": "VH_F_renal_column_L",
-        "triangles": 26115,
-        "materialSlots": {
-          "0": 26115
-        }
-      },
-      {
-        "name": "VH_F_outer_cortex_of_kidney_L",
-        "triangles": 13782,
-        "materialSlots": {
-          "0": 13782
-        }
-      }
+      {"name":"VH_F_kidney_capsule_L","triangles":10850,"materialSlots":{"0":10850}}, {"name":"VH_F_hilum_of_kidney_L","triangles":5927,"materialSlots":{"0":5927}}, {"name":"VH_F_renal_papilla_L_a","triangles":70,"materialSlots":{"0":70}}, {"name":"VH_F_renal_papilla_L_b","triangles":50,"materialSlots":{"0":50}},
+      {"name":"VH_F_renal_papilla_L_c","triangles":42,"materialSlots":{"0":42}}, {"name":"VH_F_renal_papilla_L_d","triangles":78,"materialSlots":{"0":78}}, {"name":"VH_F_renal_papilla_L_e","triangles":66,"materialSlots":{"0":66}}, {"name":"VH_F_renal_papilla_L_f","triangles":72,"materialSlots":{"0":72}},
+      {"name":"VH_F_renal_papilla_L_g","triangles":50,"materialSlots":{"0":50}}, {"name":"VH_F_renal_papilla_L_h","triangles":60,"materialSlots":{"0":60}}, {"name":"VH_F_renal_papilla_L_i","triangles":62,"materialSlots":{"0":62}}, {"name":"VH_F_renal_papilla_L_j","triangles":86,"materialSlots":{"0":86}},
+      {"name":"VH_F_renal_papilla_L_k","triangles":102,"materialSlots":{"0":102}}, {"name":"VH_F_renal_pyramid_L_a","triangles":2782,"materialSlots":{"0":2782}}, {"name":"VH_F_renal_pyramid_L_b","triangles":1008,"materialSlots":{"0":1008}}, {"name":"VH_F_renal_pyramid_L_c","triangles":668,"materialSlots":{"0":668}},
+      {"name":"VH_F_renal_pyramid_L_d","triangles":1462,"materialSlots":{"0":1462}}, {"name":"VH_F_renal_pyramid_L_e","triangles":1334,"materialSlots":{"0":1334}}, {"name":"VH_F_renal_pyramid_L_f","triangles":1730,"materialSlots":{"0":1730}}, {"name":"VH_F_renal_pyramid_L_g","triangles":2724,"materialSlots":{"0":2724}},
+      {"name":"VH_F_renal_pyramid_L_h","triangles":718,"materialSlots":{"0":718}}, {"name":"VH_F_renal_pyramid_L_i","triangles":1266,"materialSlots":{"0":1266}}, {"name":"VH_F_renal_pyramid_L_j","triangles":1292,"materialSlots":{"0":1292}}, {"name":"VH_F_renal_pyramid_L_k","triangles":1128,"materialSlots":{"0":1128}},
+      {"name":"VH_F_renal_column_L","triangles":26115,"materialSlots":{"0":26115}}, {"name":"VH_F_outer_cortex_of_kidney_L","triangles":13782,"materialSlots":{"0":13782}}
     ],
     "views": [
       {
@@ -3404,50 +620,13 @@
         "bytes": 341302,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          0.07660692930221558,
-          0.10059661418199539,
-          0.23820433020591736
-        ],
+        "targetM": [0.07660692930221558,0.10059661418199539,0.23820433020591736],
         "orthoScaleM": 0.14733051389455795,
-        "cameraM": [
-          0.07660692930221558,
-          -0.19608432054519653,
-          0.28270646929740906
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
+        "cameraM": [0.07660692930221558,-0.19608432054519653,0.28270646929740906],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
         "visibleNodes": [
-          "VH_F_hilum_of_kidney_L",
-          "VH_F_kidney_capsule_L",
-          "VH_F_outer_cortex_of_kidney_L",
-          "VH_F_renal_column_L",
-          "VH_F_renal_papilla_L_a",
-          "VH_F_renal_papilla_L_b",
-          "VH_F_renal_papilla_L_c",
-          "VH_F_renal_papilla_L_d",
-          "VH_F_renal_papilla_L_e",
-          "VH_F_renal_papilla_L_f",
-          "VH_F_renal_papilla_L_g",
-          "VH_F_renal_papilla_L_h",
-          "VH_F_renal_papilla_L_i",
-          "VH_F_renal_papilla_L_j",
-          "VH_F_renal_papilla_L_k",
-          "VH_F_renal_pyramid_L_a",
-          "VH_F_renal_pyramid_L_b",
-          "VH_F_renal_pyramid_L_c",
-          "VH_F_renal_pyramid_L_d",
-          "VH_F_renal_pyramid_L_e",
-          "VH_F_renal_pyramid_L_f",
-          "VH_F_renal_pyramid_L_g",
-          "VH_F_renal_pyramid_L_h",
-          "VH_F_renal_pyramid_L_i",
-          "VH_F_renal_pyramid_L_j",
-          "VH_F_renal_pyramid_L_k"
+          "VH_F_hilum_of_kidney_L", "VH_F_kidney_capsule_L", "VH_F_outer_cortex_of_kidney_L", "VH_F_renal_column_L", "VH_F_renal_papilla_L_a", "VH_F_renal_papilla_L_b", "VH_F_renal_papilla_L_c", "VH_F_renal_papilla_L_d", "VH_F_renal_papilla_L_e", "VH_F_renal_papilla_L_f", "VH_F_renal_papilla_L_g", "VH_F_renal_papilla_L_h", "VH_F_renal_papilla_L_i",
+          "VH_F_renal_papilla_L_j", "VH_F_renal_papilla_L_k", "VH_F_renal_pyramid_L_a", "VH_F_renal_pyramid_L_b", "VH_F_renal_pyramid_L_c", "VH_F_renal_pyramid_L_d", "VH_F_renal_pyramid_L_e", "VH_F_renal_pyramid_L_f", "VH_F_renal_pyramid_L_g", "VH_F_renal_pyramid_L_h", "VH_F_renal_pyramid_L_i", "VH_F_renal_pyramid_L_j", "VH_F_renal_pyramid_L_k"
         ]
       },
       {
@@ -3456,50 +635,13 @@
         "bytes": 337086,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          0.07660692930221558,
-          0.10059661418199539,
-          0.23820433020591736
-        ],
+        "targetM": [0.07660692930221558,0.10059661418199539,0.23820433020591736],
         "orthoScaleM": 0.14733051389455795,
-        "cameraM": [
-          0.248805969953537,
-          -0.11465219408273697,
-          0.3565911650657654
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
+        "cameraM": [0.248805969953537,-0.11465219408273697,0.3565911650657654],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],
         "visibleNodes": [
-          "VH_F_hilum_of_kidney_L",
-          "VH_F_kidney_capsule_L",
-          "VH_F_outer_cortex_of_kidney_L",
-          "VH_F_renal_column_L",
-          "VH_F_renal_papilla_L_a",
-          "VH_F_renal_papilla_L_b",
-          "VH_F_renal_papilla_L_c",
-          "VH_F_renal_papilla_L_d",
-          "VH_F_renal_papilla_L_e",
-          "VH_F_renal_papilla_L_f",
-          "VH_F_renal_papilla_L_g",
-          "VH_F_renal_papilla_L_h",
-          "VH_F_renal_papilla_L_i",
-          "VH_F_renal_papilla_L_j",
-          "VH_F_renal_papilla_L_k",
-          "VH_F_renal_pyramid_L_a",
-          "VH_F_renal_pyramid_L_b",
-          "VH_F_renal_pyramid_L_c",
-          "VH_F_renal_pyramid_L_d",
-          "VH_F_renal_pyramid_L_e",
-          "VH_F_renal_pyramid_L_f",
-          "VH_F_renal_pyramid_L_g",
-          "VH_F_renal_pyramid_L_h",
-          "VH_F_renal_pyramid_L_i",
-          "VH_F_renal_pyramid_L_j",
-          "VH_F_renal_pyramid_L_k"
+          "VH_F_hilum_of_kidney_L", "VH_F_kidney_capsule_L", "VH_F_outer_cortex_of_kidney_L", "VH_F_renal_column_L", "VH_F_renal_papilla_L_a", "VH_F_renal_papilla_L_b", "VH_F_renal_papilla_L_c", "VH_F_renal_papilla_L_d", "VH_F_renal_papilla_L_e", "VH_F_renal_papilla_L_f", "VH_F_renal_papilla_L_g", "VH_F_renal_papilla_L_h", "VH_F_renal_papilla_L_i",
+          "VH_F_renal_papilla_L_j", "VH_F_renal_papilla_L_k", "VH_F_renal_pyramid_L_a", "VH_F_renal_pyramid_L_b", "VH_F_renal_pyramid_L_c", "VH_F_renal_pyramid_L_d", "VH_F_renal_pyramid_L_e", "VH_F_renal_pyramid_L_f", "VH_F_renal_pyramid_L_g", "VH_F_renal_pyramid_L_h", "VH_F_renal_pyramid_L_i", "VH_F_renal_pyramid_L_j", "VH_F_renal_pyramid_L_k"
         ]
       },
       {
@@ -3508,50 +650,13 @@
         "bytes": 332061,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          0.07660692930221558,
-          0.10059661418199539,
-          0.23820433020591736
-        ],
+        "targetM": [0.07660692930221558,0.10059661418199539,0.23820433020591736],
         "orthoScaleM": 0.14733051389455795,
-        "cameraM": [
-          -0.09559211134910583,
-          0.31584542989730835,
-          0.3565911650657654
-        ],
-        "cameraQuaternion": [
-          0.2764078378677368,
-          0.1821105033159256,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
+        "cameraM": [-0.09559211134910583,0.31584542989730835,0.3565911650657654],
+        "cameraQuaternion": [0.2764078378677368,0.1821105033159256,-0.5191574096679688,-0.78797847032547],
         "visibleNodes": [
-          "VH_F_hilum_of_kidney_L",
-          "VH_F_kidney_capsule_L",
-          "VH_F_outer_cortex_of_kidney_L",
-          "VH_F_renal_column_L",
-          "VH_F_renal_papilla_L_a",
-          "VH_F_renal_papilla_L_b",
-          "VH_F_renal_papilla_L_c",
-          "VH_F_renal_papilla_L_d",
-          "VH_F_renal_papilla_L_e",
-          "VH_F_renal_papilla_L_f",
-          "VH_F_renal_papilla_L_g",
-          "VH_F_renal_papilla_L_h",
-          "VH_F_renal_papilla_L_i",
-          "VH_F_renal_papilla_L_j",
-          "VH_F_renal_papilla_L_k",
-          "VH_F_renal_pyramid_L_a",
-          "VH_F_renal_pyramid_L_b",
-          "VH_F_renal_pyramid_L_c",
-          "VH_F_renal_pyramid_L_d",
-          "VH_F_renal_pyramid_L_e",
-          "VH_F_renal_pyramid_L_f",
-          "VH_F_renal_pyramid_L_g",
-          "VH_F_renal_pyramid_L_h",
-          "VH_F_renal_pyramid_L_i",
-          "VH_F_renal_pyramid_L_j",
-          "VH_F_renal_pyramid_L_k"
+          "VH_F_hilum_of_kidney_L", "VH_F_kidney_capsule_L", "VH_F_outer_cortex_of_kidney_L", "VH_F_renal_column_L", "VH_F_renal_papilla_L_a", "VH_F_renal_papilla_L_b", "VH_F_renal_papilla_L_c", "VH_F_renal_papilla_L_d", "VH_F_renal_papilla_L_e", "VH_F_renal_papilla_L_f", "VH_F_renal_papilla_L_g", "VH_F_renal_papilla_L_h", "VH_F_renal_papilla_L_i",
+          "VH_F_renal_papilla_L_j", "VH_F_renal_papilla_L_k", "VH_F_renal_pyramid_L_a", "VH_F_renal_pyramid_L_b", "VH_F_renal_pyramid_L_c", "VH_F_renal_pyramid_L_d", "VH_F_renal_pyramid_L_e", "VH_F_renal_pyramid_L_f", "VH_F_renal_pyramid_L_g", "VH_F_renal_pyramid_L_h", "VH_F_renal_pyramid_L_i", "VH_F_renal_pyramid_L_j", "VH_F_renal_pyramid_L_k"
         ]
       }
     ]
@@ -3561,50 +666,7 @@
     "path": "models/urethra_male/exports/z-native-context-r01/urethral-context.glb",
     "sha256": "d2d88c936287f4ea5978aba1f17e86975c587a102e498595dd7a58aa07c269e7",
     "bytes": 195932,
-    "parts": [
-      {
-        "name": "Urethra source display",
-        "triangles": 2880,
-        "materialSlots": {
-          "0": 2880
-        }
-      },
-      {
-        "name": "Urinary bladder source display",
-        "triangles": 3036,
-        "materialSlots": {
-          "0": 3036
-        }
-      },
-      {
-        "name": "Prostate source display",
-        "triangles": 468,
-        "materialSlots": {
-          "0": 468
-        }
-      },
-      {
-        "name": "Corpus spongiosum of penis source display",
-        "triangles": 560,
-        "materialSlots": {
-          "0": 560
-        }
-      },
-      {
-        "name": "Corpus cavernosum of penis source display",
-        "triangles": 1288,
-        "materialSlots": {
-          "0": 1288
-        }
-      },
-      {
-        "name": "Glans penis source display",
-        "triangles": 1391,
-        "materialSlots": {
-          "0": 1391
-        }
-      }
-    ],
+    "parts": [{"name":"Urethra source display","triangles":2880,"materialSlots":{"0":2880}},{"name":"Urinary bladder source display","triangles":3036,"materialSlots":{"0":3036}},{"name":"Prostate source display","triangles":468,"materialSlots":{"0":468}},{"name":"Corpus spongiosum of penis source display","triangles":560,"materialSlots":{"0":560}},{"name":"Corpus cavernosum of penis source display","triangles":1288,"materialSlots":{"0":1288}},{"name":"Glans penis source display","triangles":1391,"materialSlots":{"0":1391}}],
     "views": [
       {
         "file": "18-front-palette.png",
@@ -3612,31 +674,11 @@
         "bytes": 336416,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          0.00038863904774188995,
-          -0.03247184306383133,
-          0.8124972581863403
-        ],
+        "targetM": [0.00038863904774188995,-0.03247184306383133,0.8124972581863403],
         "orthoScaleM": 0.17455419540405273,
-        "cameraM": [
-          0.00038863904774188995,
-          -0.32915276288986206,
-          0.856999397277832
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
-        "visibleNodes": [
-          "Corpus cavernosum of penis source display",
-          "Corpus spongiosum of penis source display",
-          "Glans penis source display",
-          "Prostate source display",
-          "Urethra source display",
-          "Urinary bladder source display"
-        ]
+        "cameraM": [0.00038863904774188995,-0.32915276288986206,0.856999397277832],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
+        "visibleNodes": ["Corpus cavernosum of penis source display","Corpus spongiosum of penis source display","Glans penis source display","Prostate source display","Urethra source display","Urinary bladder source display"]
       },
       {
         "file": "18-oblique-neutral.png",
@@ -3644,31 +686,11 @@
         "bytes": 338985,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          0.00038863904774188995,
-          -0.03247184306383133,
-          0.8124972581863403
-        ],
+        "targetM": [0.00038863904774188995,-0.03247184306383133,0.8124972581863403],
         "orthoScaleM": 0.17455419540405273,
-        "cameraM": [
-          0.17258767783641815,
-          -0.2477206587791443,
-          0.9308841228485107
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821104884147644,
-          0.2764078974723816
-        ],
-        "visibleNodes": [
-          "Corpus cavernosum of penis source display",
-          "Corpus spongiosum of penis source display",
-          "Glans penis source display",
-          "Prostate source display",
-          "Urethra source display",
-          "Urinary bladder source display"
-        ]
+        "cameraM": [0.17258767783641815,-0.2477206587791443,0.9308841228485107],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821104884147644,0.2764078974723816],
+        "visibleNodes": ["Corpus cavernosum of penis source display","Corpus spongiosum of penis source display","Glans penis source display","Prostate source display","Urethra source display","Urinary bladder source display"]
       },
       {
         "file": "18-reverse-neutral.png",
@@ -3676,31 +698,11 @@
         "bytes": 348508,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          0.00038863904774188995,
-          -0.03247184306383133,
-          0.8124972581863403
-        ],
+        "targetM": [0.00038863904774188995,-0.03247184306383133,0.8124972581863403],
         "orthoScaleM": 0.17455419540405273,
-        "cameraM": [
-          -0.17181040346622467,
-          0.18277695775032043,
-          0.9308841228485107
-        ],
-        "cameraQuaternion": [
-          0.2764078378677368,
-          0.1821105033159256,
-          -0.5191574096679688,
-          -0.78797847032547
-        ],
-        "visibleNodes": [
-          "Corpus cavernosum of penis source display",
-          "Corpus spongiosum of penis source display",
-          "Glans penis source display",
-          "Prostate source display",
-          "Urethra source display",
-          "Urinary bladder source display"
-        ]
+        "cameraM": [-0.17181040346622467,0.18277695775032043,0.9308841228485107],
+        "cameraQuaternion": [0.2764078378677368,0.1821105033159256,-0.5191574096679688,-0.78797847032547],
+        "visibleNodes": ["Corpus cavernosum of penis source display","Corpus spongiosum of penis source display","Glans penis source display","Prostate source display","Urethra source display","Urinary bladder source display"]
       }
     ]
   },
@@ -3710,174 +712,12 @@
     "sha256": "977d0a283de7071a2e8aaeb8900c5a6dc8d0ba770eb458e996dc66cc249c0b56",
     "bytes": 1403576,
     "parts": [
-      {
-        "name": "VH_F_kidney_capsule_R",
-        "triangles": 10642,
-        "materialSlots": {
-          "0": 10642
-        }
-      },
-      {
-        "name": "VH_F_hilum_of_kidney_R",
-        "triangles": 4216,
-        "materialSlots": {
-          "0": 4216
-        }
-      },
-      {
-        "name": "VH_F_outer_cortex_of_kidney_R",
-        "triangles": 13824,
-        "materialSlots": {
-          "0": 13824
-        }
-      },
-      {
-        "name": "VH_F_renal_column_R",
-        "triangles": 23628,
-        "materialSlots": {
-          "0": 23628
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_a",
-        "triangles": 122,
-        "materialSlots": {
-          "0": 122
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_b",
-        "triangles": 58,
-        "materialSlots": {
-          "0": 58
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_c",
-        "triangles": 80,
-        "materialSlots": {
-          "0": 80
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_d",
-        "triangles": 72,
-        "materialSlots": {
-          "0": 72
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_e",
-        "triangles": 106,
-        "materialSlots": {
-          "0": 106
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_f",
-        "triangles": 83,
-        "materialSlots": {
-          "0": 83
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_g",
-        "triangles": 124,
-        "materialSlots": {
-          "0": 124
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_h",
-        "triangles": 26,
-        "materialSlots": {
-          "0": 26
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_i",
-        "triangles": 106,
-        "materialSlots": {
-          "0": 106
-        }
-      },
-      {
-        "name": "VH_F_renal_papilla_R_j",
-        "triangles": 78,
-        "materialSlots": {
-          "0": 78
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_a",
-        "triangles": 2696,
-        "materialSlots": {
-          "0": 2696
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_b",
-        "triangles": 956,
-        "materialSlots": {
-          "0": 956
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_c",
-        "triangles": 2254,
-        "materialSlots": {
-          "0": 2254
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_d",
-        "triangles": 2234,
-        "materialSlots": {
-          "0": 2234
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_e",
-        "triangles": 2328,
-        "materialSlots": {
-          "0": 2328
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_f",
-        "triangles": 2267,
-        "materialSlots": {
-          "0": 2267
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_g",
-        "triangles": 2454,
-        "materialSlots": {
-          "0": 2454
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_h",
-        "triangles": 2262,
-        "materialSlots": {
-          "0": 2262
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_i",
-        "triangles": 1660,
-        "materialSlots": {
-          "0": 1660
-        }
-      },
-      {
-        "name": "VH_F_renal_pyramid_R_j",
-        "triangles": 2862,
-        "materialSlots": {
-          "0": 2862
-        }
-      }
+      {"name":"VH_F_kidney_capsule_R","triangles":10642,"materialSlots":{"0":10642}}, {"name":"VH_F_hilum_of_kidney_R","triangles":4216,"materialSlots":{"0":4216}}, {"name":"VH_F_outer_cortex_of_kidney_R","triangles":13824,"materialSlots":{"0":13824}}, {"name":"VH_F_renal_column_R","triangles":23628,"materialSlots":{"0":23628}},
+      {"name":"VH_F_renal_papilla_R_a","triangles":122,"materialSlots":{"0":122}}, {"name":"VH_F_renal_papilla_R_b","triangles":58,"materialSlots":{"0":58}}, {"name":"VH_F_renal_papilla_R_c","triangles":80,"materialSlots":{"0":80}}, {"name":"VH_F_renal_papilla_R_d","triangles":72,"materialSlots":{"0":72}},
+      {"name":"VH_F_renal_papilla_R_e","triangles":106,"materialSlots":{"0":106}}, {"name":"VH_F_renal_papilla_R_f","triangles":83,"materialSlots":{"0":83}}, {"name":"VH_F_renal_papilla_R_g","triangles":124,"materialSlots":{"0":124}}, {"name":"VH_F_renal_papilla_R_h","triangles":26,"materialSlots":{"0":26}},
+      {"name":"VH_F_renal_papilla_R_i","triangles":106,"materialSlots":{"0":106}}, {"name":"VH_F_renal_papilla_R_j","triangles":78,"materialSlots":{"0":78}}, {"name":"VH_F_renal_pyramid_R_a","triangles":2696,"materialSlots":{"0":2696}}, {"name":"VH_F_renal_pyramid_R_b","triangles":956,"materialSlots":{"0":956}},
+      {"name":"VH_F_renal_pyramid_R_c","triangles":2254,"materialSlots":{"0":2254}}, {"name":"VH_F_renal_pyramid_R_d","triangles":2234,"materialSlots":{"0":2234}}, {"name":"VH_F_renal_pyramid_R_e","triangles":2328,"materialSlots":{"0":2328}}, {"name":"VH_F_renal_pyramid_R_f","triangles":2267,"materialSlots":{"0":2267}},
+      {"name":"VH_F_renal_pyramid_R_g","triangles":2454,"materialSlots":{"0":2454}}, {"name":"VH_F_renal_pyramid_R_h","triangles":2262,"materialSlots":{"0":2262}}, {"name":"VH_F_renal_pyramid_R_i","triangles":1660,"materialSlots":{"0":1660}}, {"name":"VH_F_renal_pyramid_R_j","triangles":2862,"materialSlots":{"0":2862}}
     ],
     "views": [
       {
@@ -3886,48 +726,13 @@
         "bytes": 352596,
         "angle": "front",
         "material": "palette",
-        "targetM": [
-          -0.07202617824077606,
-          0.0996679738163948,
-          0.24752311408519745
-        ],
+        "targetM": [-0.07202617824077606,0.0996679738163948,0.24752311408519745],
         "orthoScaleM": 0.11546855032443999,
-        "cameraM": [
-          -0.07202617824077606,
-          -0.19701296091079712,
-          0.29202526807785034
-        ],
-        "cameraQuaternion": [
-          0.7577402591705322,
-          0.652556300163269,
-          0.0,
-          0.0
-        ],
+        "cameraM": [-0.07202617824077606,-0.19701296091079712,0.29202526807785034],
+        "cameraQuaternion": [0.7577402591705322,0.652556300163269,0.0,0.0],
         "visibleNodes": [
-          "VH_F_hilum_of_kidney_R",
-          "VH_F_kidney_capsule_R",
-          "VH_F_outer_cortex_of_kidney_R",
-          "VH_F_renal_column_R",
-          "VH_F_renal_papilla_R_a",
-          "VH_F_renal_papilla_R_b",
-          "VH_F_renal_papilla_R_c",
-          "VH_F_renal_papilla_R_d",
-          "VH_F_renal_papilla_R_e",
-          "VH_F_renal_papilla_R_f",
-          "VH_F_renal_papilla_R_g",
-          "VH_F_renal_papilla_R_h",
-          "VH_F_renal_papilla_R_i",
-          "VH_F_renal_papilla_R_j",
-          "VH_F_renal_pyramid_R_a",
-          "VH_F_renal_pyramid_R_b",
-          "VH_F_renal_pyramid_R_c",
-          "VH_F_renal_pyramid_R_d",
-          "VH_F_renal_pyramid_R_e",
-          "VH_F_renal_pyramid_R_f",
-          "VH_F_renal_pyramid_R_g",
-          "VH_F_renal_pyramid_R_h",
-          "VH_F_renal_pyramid_R_i",
-          "VH_F_renal_pyramid_R_j"
+          "VH_F_hilum_of_kidney_R", "VH_F_kidney_capsule_R", "VH_F_outer_cortex_of_kidney_R", "VH_F_renal_column_R", "VH_F_renal_papilla_R_a", "VH_F_renal_papilla_R_b", "VH_F_renal_papilla_R_c", "VH_F_renal_papilla_R_d", "VH_F_renal_papilla_R_e", "VH_F_renal_papilla_R_f", "VH_F_renal_papilla_R_g", "VH_F_renal_papilla_R_h", "VH_F_renal_papilla_R_i",
+          "VH_F_renal_papilla_R_j", "VH_F_renal_pyramid_R_a", "VH_F_renal_pyramid_R_b", "VH_F_renal_pyramid_R_c", "VH_F_renal_pyramid_R_d", "VH_F_renal_pyramid_R_e", "VH_F_renal_pyramid_R_f", "VH_F_renal_pyramid_R_g", "VH_F_renal_pyramid_R_h", "VH_F_renal_pyramid_R_i", "VH_F_renal_pyramid_R_j"
         ]
       },
       {
@@ -3936,48 +741,13 @@
         "bytes": 353770,
         "angle": "oblique",
         "material": "neutral",
-        "targetM": [
-          -0.07202617824077606,
-          0.0996679738163948,
-          0.24752311408519745
-        ],
+        "targetM": [-0.07202617824077606,0.0996679738163948,0.24752311408519745],
         "orthoScaleM": 0.11546855032443999,
-        "cameraM": [
-          0.10017286241054535,
-          -0.11558083444833755,
-          0.36590996384620667
-        ],
-        "cameraQuaternion": [
-          0.78797847032547,
-          0.519157350063324,
-          0.1821105182170868,
-          0.2764078974723816
-        ],
+        "cameraM": [0.10017286241054535,-0.11558083444833755,0.36590996384620667],
+        "cameraQuaternion": [0.78797847032547,0.519157350063324,0.1821105182170868,0.2764078974723816],
         "visibleNodes": [
-          "VH_F_hilum_of_kidney_R",
-          "VH_F_kidney_capsule_R",
-          "VH_F_outer_cortex_of_kidney_R",
-          "VH_F_renal_column_R",
-          "VH_F_renal_papilla_R_a",
-          "VH_F_renal_papilla_R_b",
-          "VH_F_renal_papilla_R_c",
-          "VH_F_renal_papilla_R_d",
-          "VH_F_renal_papilla_R_e",
-          "VH_F_renal_papilla_R_f",
-          "VH_F_renal_papilla_R_g",
-          "VH_F_renal_papilla_R_h",
-          "VH_F_renal_papilla_R_i",
-          "VH_F_renal_papilla_R_j",
-          "VH_F_renal_pyramid_R_a",
-          "VH_F_renal_pyramid_R_b",
-          "VH_F_renal_pyramid_R_c",
-          "VH_F_renal_pyramid_R_d",
-          "VH_F_renal_pyramid_R_e",
-          "VH_F_renal_pyramid_R_f",
-          "VH_F_renal_pyramid_R_g",
-          "VH_F_renal_pyramid_R_h",
-          "VH_F_renal_pyramid_R_i",
-          "VH_F_renal_pyramid_R_j"
+          "VH_F_hilum_of_kidney_R", "VH_F_kidney_capsule_R", "VH_F_outer_cortex_of_kidney_R", "VH_F_renal_column_R", "VH_F_renal_papilla_R_a", "VH_F_renal_papilla_R_b", "VH_F_renal_papilla_R_c", "VH_F_renal_papilla_R_d", "VH_F_renal_papilla_R_e", "VH_F_renal_papilla_R_f", "VH_F_renal_papilla_R_g", "VH_F_renal_papilla_R_h", "VH_F_renal_papilla_R_i",
+          "VH_F_renal_papilla_R_j", "VH_F_renal_pyramid_R_a", "VH_F_renal_pyramid_R_b", "VH_F_renal_pyramid_R_c", "VH_F_renal_pyramid_R_d", "VH_F_renal_pyramid_R_e", "VH_F_renal_pyramid_R_f", "VH_F_renal_pyramid_R_g", "VH_F_renal_pyramid_R_h", "VH_F_renal_pyramid_R_i", "VH_F_renal_pyramid_R_j"
         ]
       },
       {
@@ -3986,48 +756,13 @@
         "bytes": 343588,
         "angle": "reverse",
         "material": "neutral",
-        "targetM": [
-          -0.07202617824077606,
-          0.0996679738163948,
-          0.24752311408519745
-        ],
+        "targetM": [-0.07202617824077606,0.0996679738163948,0.24752311408519745],
         "orthoScaleM": 0.11546855032443999,
-        "cameraM": [
-          -0.24422521889209747,
-          0.31491678953170776,
-          0.36590996384620667
-        ],
-        "cameraQuaternion": [
-          0.2764078378677368,
-          0.1821104884147644,
-          -0.5191574692726135,
-          -0.78797847032547
-        ],
+        "cameraM": [-0.24422521889209747,0.31491678953170776,0.36590996384620667],
+        "cameraQuaternion": [0.2764078378677368,0.1821104884147644,-0.5191574692726135,-0.78797847032547],
         "visibleNodes": [
-          "VH_F_hilum_of_kidney_R",
-          "VH_F_kidney_capsule_R",
-          "VH_F_outer_cortex_of_kidney_R",
-          "VH_F_renal_column_R",
-          "VH_F_renal_papilla_R_a",
-          "VH_F_renal_papilla_R_b",
-          "VH_F_renal_papilla_R_c",
-          "VH_F_renal_papilla_R_d",
-          "VH_F_renal_papilla_R_e",
-          "VH_F_renal_papilla_R_f",
-          "VH_F_renal_papilla_R_g",
-          "VH_F_renal_papilla_R_h",
-          "VH_F_renal_papilla_R_i",
-          "VH_F_renal_papilla_R_j",
-          "VH_F_renal_pyramid_R_a",
-          "VH_F_renal_pyramid_R_b",
-          "VH_F_renal_pyramid_R_c",
-          "VH_F_renal_pyramid_R_d",
-          "VH_F_renal_pyramid_R_e",
-          "VH_F_renal_pyramid_R_f",
-          "VH_F_renal_pyramid_R_g",
-          "VH_F_renal_pyramid_R_h",
-          "VH_F_renal_pyramid_R_i",
-          "VH_F_renal_pyramid_R_j"
+          "VH_F_hilum_of_kidney_R", "VH_F_kidney_capsule_R", "VH_F_outer_cortex_of_kidney_R", "VH_F_renal_column_R", "VH_F_renal_papilla_R_a", "VH_F_renal_papilla_R_b", "VH_F_renal_papilla_R_c", "VH_F_renal_papilla_R_d", "VH_F_renal_papilla_R_e", "VH_F_renal_papilla_R_f", "VH_F_renal_papilla_R_g", "VH_F_renal_papilla_R_h", "VH_F_renal_papilla_R_i",
+          "VH_F_renal_papilla_R_j", "VH_F_renal_pyramid_R_a", "VH_F_renal_pyramid_R_b", "VH_F_renal_pyramid_R_c", "VH_F_renal_pyramid_R_d", "VH_F_renal_pyramid_R_e", "VH_F_renal_pyramid_R_f", "VH_F_renal_pyramid_R_g", "VH_F_renal_pyramid_R_h", "VH_F_renal_pyramid_R_i", "VH_F_renal_pyramid_R_j"
         ]
       }
     ]
