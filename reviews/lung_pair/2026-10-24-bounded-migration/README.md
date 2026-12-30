@@ -13,7 +13,7 @@ One existing scoped study, not two lung assets. Exact unchanged [GLB](https://gi
 - [Scoped record and concise failure lesson](record.json)
 - [Combined provider geometry contact](display/8ee967465ea8ff3385988b11b55257dae93029e2ae961af2a2d17bf537ffb52c.webp)
 - [Supplied intrapulmonary branches contact](display/1b3b3978041a989e522772c69d8e4fd3cbdd98807f0b60a9d6453da4c2f4ea4b.webp)
-- [Original vs NORMAL-only comparison](display/f9dfe46b6a068bbaa867ab7ef4732c728ee6a3d630859af791dde33f96c1b8e4.webp)
+- [Original vs NORMAL-only comparison](https://github.com/qianyizhang/med-assets/blob/3ab8a616/reviews/lung_pair/2026-10-24-bounded-migration/display/f9dfe46b6a068bbaa867ab7ef4732c728ee6a3d630859af791dde33f96c1b8e4.webp)
 - [Historical technical scope](historical-technical-scope.json) · [local byte comparison](local-byte-identity-check.json) · [camera/visibility recipe](camera-visibility.json)
 - [Source/license map](../../../sources/datasets/hra/lung-female-v1.3/bounded-migration-2026-10-24/external-source-map.json) · [CC BY 4.0 attribution](../../../sources/datasets/hra/lung-female-v1.3/bounded-migration-2026-10-24/ATTRIBUTION.md) · [dependency boundary](../../../sources/datasets/hra/lung-female-v1.3/bounded-migration-2026-10-24/dependency-manifest.json)
 

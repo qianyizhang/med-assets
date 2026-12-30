@@ -10,7 +10,7 @@ The 13 exact starting files in [controls.json](controls.json) are the rows at `7
 | [Erectile components](plates/penis.webp) | Separate the spongiosum and glans from the proximal paired cavernosa. The enlarged distal rim and the [owner's exact-source findings](../../penis/2026-10-26-native-components-r04/README.md) warn against calling the visible irregularity a meatus. [NCI SEER anatomy](https://training.seer.cancer.gov/anatomy/reproductive/male/penis.html). |
 | [Pelvic context](plates/vagina_hra.webp) | At the same side view hide 16 atlas meshes to expose the vaginal exterior and cervix while retaining the anterior bladder and posterior rectum. The enlargement and [neutral alternate](plates/vagina-neutral.webp) show the exterior at task scale. [HRA source and attribution](../../../models/vagina_hra/provenance/context-r02/migration-2026-10-24/ATTRIBUTION.md) · [OpenStax reproductive anatomy](https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-female-reproductive-system). |
 | [Lymphatic route](plates/lymph-collecting-routes.webp) | Keep path caps. The route comparison distinguishes sharp schematic path points from verified endings, caliber and connections. The [commissioned source review](../../../models/lymph-collecting-routes/source-context-r01/README.md) provides geometry and rights. [OpenStax lymphatic anatomy](https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems). |
-| [Bronchial first fork](plates/bronchial_tree.webp) | Mark the authored junction collar and underside in the selected close-ups. A [matched local fairing trial](plates/bronchial-fairing.webp) reduces part of the lower corner but leaves the opposing collar and introduces small bright bumps. Retain r14. The more distal right-lobar pocket is outside the first-fork trial support. [Background and attribution](../../bronchial_tree/README.md) · [OpenStax airway anatomy](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system). |
+| [Bronchial first fork](plates/bronchial_tree.webp) | Mark the authored junction collar and underside in the selected close-ups. A [matched local fairing trial](https://github.com/qianyizhang/med-assets/blob/3ab8a616/reviews/teaching-assessments/refinement-form/plates/bronchial-fairing.webp) reduces part of the lower corner but leaves the opposing collar and introduces small bright bumps. Retain r14. The more distal right-lobar pocket is outside the first-fork trial support. [Background and attribution](../../bronchial_tree/README.md) · [OpenStax airway anatomy](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system). |
 | [Diaphragm](plates/diaphragm.webp) | Compare dome heights in the anterior camera. The [same-source rib and sternum frame](../../diaphragm/2026-10-24-z-static-study/axis-check.json) gives the sides. Nearby openings and descending tips remain unresolved in the retained [Z-Anatomy study](../../diaphragm/2026-10-24-z-static-study/LIMITS.md). Standard descriptions provide a way to verify the passages with contextual anatomy in the future. [Gray's Anatomy, diaphragm](https://elsevier-elibrary.com/contents/fullcontent/58750/epubcontent_v2/OEBPS/B9780443066849500664.htm). |
 | [Nasal airspace](plates/nose_sinuses.webp) | The lateral cast and central shape localize airspace. Point out the lower specimen cutoff. The creator reports a cyst indentation on the posterior right maxillary sinus, whose image position has unverified laterality. [NIH 3D source 3DPX-002305](https://3d.nih.gov/entries/2305) · [Source review](../../nose_sinuses/2026-10-26-nih3d-airspace-r01/README.md). |
 | [Workshop thorax](plates/anatomy-workshop-r1.webp) | The native scene's evaluated heart, five lung lobes and liver clarify relative placement when shown without incidental organ surfaces at the same scale. A rear oblique reveals each lower lung margin. The [Workshop owner](../../../body/anatomy-workshop-r1/README.md) documents repairs including the 1.2 mm remesh of the lower lobes, liver and heart. |
@@ -22,25 +22,12 @@ The 13 exact starting files in [controls.json](controls.json) are the rows at `7
 
 The plates incorporate existing source-derived evidence under its owning terms. The transcribed label relationships are authored for this review. The plates reproduce no third-party reference figure. Source-specific licenses and creator credit follow the linked owning records.
 
-## Replay the images and geometry
+## Historical review
 
-Run from the repository root with the exact hydrated inputs. The images were made with Blender 5.2.3 LTS Release Candidate `fab76e95306d` and Python 3.12 with NumPy 2.2.6, Pillow 11.3.0 and libwebp 1.5.0. The replay requires unused output directories. The selection renderer takes the output directory in both positional slots to satisfy the prior wave's camera module initializer. The selection workflow updates visibility, camera or illustrative colors in a disposable scene. The native Workshop is inspected through an evaluated mesh snapshot so inherited scene state cannot obscure the intended selection.
-
-```sh
-pack=reviews/teaching-assessments/refinement-form
-scratch=.artifacts/taq-011-replay
-python3.12 "$pack/surface-trials.py" "$scratch/models"
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/render-selections.py" -- "$scratch/selection"
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/render-trials.py" -- "$scratch/models" "$scratch/trials"
-python3.12 "$pack/compose-plates.py" "$scratch/selection" "$scratch/plates" --trials "$scratch/trials"
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python models/thyroid_ct_s0189/recipes/check_export.py -- --root . \
-  --candidate "$scratch/models/thyroid-trial.glb" \
-  --expected-sha256 6bc4f4da8bc91a058da8f9c78fca8618e3ace90580cac499adf48981bc18608e \
-  --out "$scratch/thyroid-integrity.json"
-```
+The [original replay](https://github.com/qianyizhang/med-assets/tree/3ab8a616/reviews/teaching-assessments/refinement-form)
+contains the trial builds, matched camera runner, plate layouts and composition
+commands. Use that checkout for the closed TAQ-011 comparison. The shared
+selection renderer and surface fairing routines remain available to later studies.
 
 [Selection receipt](selection-render.json) · [Surface edits and output identities](trial-build.json) · [Clean-import cameras and views](trial-render.json) · [Independent thyroid integrity check](thyroid-integrity.json)
 

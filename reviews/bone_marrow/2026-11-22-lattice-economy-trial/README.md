@@ -12,7 +12,7 @@ Strong saves 4,551,896 bytes (51.9%) and 189,662 lattice triangles (52.0% of the
 
 ## What changed
 
-[Matched overview](overview.jpg) · [Teaching close-up](detail.jpg) · [Diagnostic crop locator](locator.jpg) · [Enlarged worst control-to-candidate region](worst-forward.jpg) · [Enlarged worst candidate-to-control region](worst-reverse.jpg)
+[Matched overview](https://github.com/qianyizhang/med-assets/blob/3ab8a616/reviews/bone_marrow/2026-11-22-lattice-economy-trial/overview.jpg) · [Teaching close-up](detail.jpg) · [Diagnostic crop locator](https://github.com/qianyizhang/med-assets/blob/3ab8a616/reviews/bone_marrow/2026-11-22-lattice-economy-trial/locator.jpg) · [Enlarged worst control-to-candidate region](https://github.com/qianyizhang/med-assets/blob/3ab8a616/reviews/bone_marrow/2026-11-22-lattice-economy-trial/worst-forward.jpg) · [Enlarged worst candidate-to-control region](https://github.com/qianyizhang/med-assets/blob/3ab8a616/reviews/bone_marrow/2026-11-22-lattice-economy-trial/worst-reverse.jpg)
 
 The lower visible lattice boundary, windows in the femoral head and oblique struts against the cut cortical rim remain traceable in the reviewed captures. In the forward diagnostic crop, look between the brackets at the crossing over the backing. The strong mesh subtly straightens a contour along the junction and changes its highlight. The dark gap between adjacent struts remains open. In the reverse-direction diagnostic crop by the femoral head, the highlight narrows on a small crossing and the adjacent opening remains distinct. The whole reverse view shows the same closed outer side. The lead reviewer independently confirmed the same teaching landmarks in the matched overview and close-up.
 
