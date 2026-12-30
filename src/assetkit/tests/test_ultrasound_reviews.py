@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -131,11 +132,17 @@ def test_mesh_review_rejects_an_unmatched_digest_even_when_revision_matches(tmp_
     copy_file(tmp_path, KIDNEY_MESH)
     # Discover a new package by location alone. Its witnesses are local to that package.
     folder = tmp_path / f"{REVIEW_ROOT}/new-campaign"
-    shutil.copytree(REPO / KIDNEY_FOLDER, folder)
+    folder.mkdir(parents=True)
     path = folder / "reviews.json"
     package = json.loads(
-        path.read_text().replace("asset-reviews/kidney-wave-1b/", "asset-reviews/new-campaign/")
+        (REPO / KIDNEY_FOLDER / "reviews.json")
+        .read_text()
+        .replace("asset-reviews/kidney-wave-1b/", "asset-reviews/new-campaign/")
     )
+    for name in package["evidenceSha256"]:
+        raw = f"local witness for {name}".encode()
+        (folder / name).write_bytes(raw)
+        package["evidenceSha256"][name] = hashlib.sha256(raw).hexdigest()
     path.write_text(json.dumps(package))
     registry = AssetRegistry.load_records(tmp_path, (KIDNEY_RECORD,))
     (review,) = load_ultrasound_reviews(tmp_path, registry)
