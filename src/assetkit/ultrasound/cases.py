@@ -3,9 +3,10 @@
 import json
 import re
 import subprocess
-from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from med_assets.artifacts import declared_identity, source_path, unique_keys
 
 from .runtime import runtime_file
 
@@ -31,7 +32,7 @@ def load_cases(root):
     seen = set()
     for package in dict.fromkeys(owner for _, owner, _ in FAMILIES.values()):
         folder = root / package
-        for case in json.loads((folder / "cases.json").read_text()):
+        for case in json.loads((folder / "cases.json").read_text(), object_pairs_hook=unique_keys):
             key, family = case["id"], case["family"]
             if (
                 not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)
@@ -42,29 +43,27 @@ def load_cases(root):
             ):
                 raise ValueError(f"Invalid case identity: {key} ({family})")
             seen.add(key)
-            if case["kind"] not in KINDS or not case["views"] or not case["sources"]:
+            fields = ("title", "indication", "summary", "impression", "limitations")
+            if (
+                case["kind"] not in KINDS
+                or not case["views"]
+                or not case["sources"]
+                or any(not case.get(field, "").strip() for field in fields)
+            ):
                 raise ValueError(f"Missing worked case evidence: {key}")
+            views = set()
             for view in case["views"]:
-                path = (folder / view["image"]).resolve()
-                if (
-                    Path(view["image"]).is_absolute()
-                    or ".." in Path(view["image"]).parts
-                    or not path.is_relative_to(folder.resolve())
-                    or not path.is_file()
-                    or path.suffix not in {".svg", ".webp", ".png"}
-                ):
-                    raise ValueError(f"Missing or invalid case image: {key}/{view['image']}")
+                # Historical names join chapters to observations. Only illustrations are files.
+                name = source_path(view["image"])
+                if name in views or not view["title"].strip() or not view["caption"].strip():
+                    raise ValueError(f"Invalid case view: {key}/{name}")
+                views.add(name)
                 if "illustration" in view:
                     art = view["illustration"]
-                    file = Path(art["file"])
-                    asset = (folder / file).resolve()
+                    file = art["file"]
                     if (
-                        file.is_absolute()
-                        or ".." in file.parts
-                        or file.suffix not in {".webp", ".svg"}
-                        or not asset.is_relative_to(folder.resolve())
-                        or not asset.is_file()
-                        or sha256(asset.read_bytes()).hexdigest() != art["sha256"]
+                        Path(file).suffix not in {".webp", ".svg"}
+                        or declared_identity(folder, file)[0] != art["sha256"]
                     ):
                         raise ValueError(f"Invalid case illustration: {key}/{file}")
             for source in case["sources"]:
@@ -97,25 +96,17 @@ def evidence_index(root, groups, families, *, repo=None):
 
 def finding_comparisons(root, grouped):
     folder = root / "acquired"
-    records = json.loads((folder / "references.json").read_text())
+    records = json.loads((folder / "references.json").read_text(), object_pairs_hook=unique_keys)
     cases = {case["id"]: case for family in grouped.values() for case in family}
+    if set(records) != {key for key, case in cases.items() if case["kind"] == "abnormal"}:
+        raise ValueError("Expected one acquired comparison for each finding")
     for key, row in records.items():
-        if key not in cases or row["afterView"] not in {
-            Path(v["image"]).name for v in cases[key]["views"]
-        }:
+        if row["afterView"] not in {Path(v["image"]).name for v in cases[key]["views"]}:
             raise ValueError(f"Acquired comparison has no matching case view: {key}")
         for media, digest in [("path", "sha256"), ("poster", "posterSha256")]:
             if media == "poster" and not row.get("poster"):
                 continue
-            filename = Path(row[media])
-            path = (folder / filename).resolve()
-            if (
-                filename.is_absolute()
-                or ".." in filename.parts
-                or not path.is_relative_to(folder.resolve())
-                or not path.is_file()
-                or sha256(path.read_bytes()).hexdigest() != row[digest]
-            ):
+            if declared_identity(folder, row[media])[0] != row[digest]:
                 raise ValueError(f"Unexpected acquired case image identity: {key}/{media}")
         for field in ("title", "credit", "license", "note"):
             if not row[field].strip():

@@ -4,7 +4,8 @@ import {
   chapters, landmarkAnchors, locatorProject, paintRaster, planeAt, pose, projectedShell,
   render, sampleRaster, sampledTrace,
 } from './playable.js';
-import { cross, dot, landmarks, sampler, softNames, sub, volumeFor } from './playable-model.js';
+import { crlAgeDays } from './dating.js';
+import { calibratedShape, cross, dot, landmarks, sampler, softNames, sub, volumeFor } from './playable-model.js';
 
 const cases = JSON.parse(await readFile(new URL('cases.json', import.meta.url), 'utf8'));
 const names = stage => [null, ...volumeFor(stage).names, ...softNames];
@@ -20,6 +21,17 @@ const viewTissues = chapter => {
   return new Set([...raster.labels].filter(id=>id>0).map(id=>terms[id]));
 };
 const close = (a,b,tolerance=1e-7) => assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
+
+for (const [id, chapter, days] of [
+  ['early-normal', 'tv-crl', 49], ['first-normal', 'crl', 87],
+  ['first-abnormal', 'crl', 88], ['first-limited', 'crl', 87],
+]) {
+  const { stage, kind, measurement } = find(exam(id), chapter);
+  assert.equal(crlAgeDays(stage, calibratedShape(stage, kind).crl), days);
+  assert.ok(measurement.includes(`${days} days`));
+}
+assert.throws(() => crlAgeDays('mid', 60), RangeError);
+assert.throws(() => crlAgeDays('first', null), RangeError);
 
 let acquisitions=0;
 const all = [];

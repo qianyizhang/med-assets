@@ -2,13 +2,14 @@
 
 import json
 from hashlib import sha256
+import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from med_assets.ultrasound.catalog import frozen_geometry
-from assetkit.ultrasound.cases import FAMILIES, evidence_index
+from assetkit.ultrasound.cases import FAMILIES, evidence_index, finding_comparisons, load_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "experiments/ultrasound-sweep"
@@ -18,14 +19,12 @@ VISITS = ROOT / "lessons/ultrasound-anatomy/visits"
 
 class WorkedSimulationTests(unittest.TestCase):
     def test_case_chapters_bind_evidence_and_account_for_held_acquisitions(self):
-        # The offline gate can have LFS pointers. verify_cases.py checks the actual media.
-        groups = {family: [] for family in FAMILIES}
+        groups = load_cases(CASES)
+        self.assertEqual(sum(len(c["views"]) for group in groups.values() for c in group), 163)
+        self.assertEqual(len(finding_comparisons(CASES, groups)), 12)
         comparisons = []
         for owner in sorted({row[1] for row in FAMILIES.values()}):
             folder = CASES / owner
-            for record in json.loads((folder / "cases.json").read_bytes()):
-                self.assertEqual(owner, FAMILIES[record["family"]][1])
-                groups[record["family"]].append(record)
             comparisons.extend(json.loads((folder / "consumer.json").read_bytes())["consumers"])
 
         chapters = evidence_index(CASES, groups, FAMILIES)
@@ -58,8 +57,10 @@ class WorkedSimulationTests(unittest.TestCase):
                         [name for name in ids if name not in held],
                         [row["id"] for row in registered],
                     )
+                    self.assertEqual(
+                        {row["viewImage"] for row in rows}, {view["image"] for view in record["views"]}
+                    )
                     for row in rows:
-                        self.assertIn(row["viewImage"], {view["image"] for view in record["views"]})
                         self.assertTrue(0 <= row["evidenceFrame"] < row["frames"])
                         self.assertTrue(row["observation"].strip())
         self.assertEqual(held_count, 22)
@@ -69,6 +70,46 @@ class WorkedSimulationTests(unittest.TestCase):
                 chapter = by_id[link["chapter"]]
                 if "workedFrame" in link:
                     self.assertEqual(link["workedFrame"], chapter["evidenceFrame"])
+
+    def test_cases_reject_unbound_views_and_changed_media(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            for name in ("echo", "organs", "pregnancy", "vascular"):
+                (root / name).mkdir()
+                shutil.copy(CASES / name / "cases.json", root / name)
+            for asset in CASES.glob("*/*-cutaway.*"):
+                shutil.copy(asset, root / asset.relative_to(CASES))
+            shutil.copytree(CASES / "acquired", root / "acquired")
+            records = root / "echo/cases.json"
+            original = records.read_text()
+            for edit, error in (
+                (lambda cases: cases.append(cases[0]), "Invalid case identity"),
+                (lambda cases: cases.pop(), "Missing case pathway"),
+                (lambda cases: cases[0].update(sources=[]), "Missing worked case evidence"),
+                (lambda cases: cases[0]["views"].append(cases[0]["views"][0]), "Invalid case view"),
+            ):
+                cases = json.loads(original)
+                edit(cases)
+                records.write_text(json.dumps(cases))
+                with self.assertRaisesRegex(ValueError, error):
+                    load_cases(root)
+            records.write_text(original)
+            groups = load_cases(root)
+            art = root / "vascular/aaa-transverse-cutaway.webp"
+            art.write_bytes(b"truncated")
+            with self.assertRaisesRegex(ValueError, "Invalid case illustration"):
+                load_cases(root)
+            manifest = root / "acquired/references.json"
+            refs = json.loads(manifest.read_text())
+            finding_comparisons(root, groups)
+            ref = next(iter(refs.values()))
+            (manifest.parent / ref["path"]).write_bytes(b"truncated")
+            with self.assertRaisesRegex(ValueError, "image identity"):
+                finding_comparisons(root, groups)
+            ref["afterView"] = "unrelated"
+            manifest.write_text(json.dumps(refs))
+            with self.assertRaisesRegex(ValueError, "no matching case view"):
+                finding_comparisons(root, groups)
 
     def test_frozen_geometry_keeps_original_routes_and_rejects_edits(self):
         geometry = frozen_geometry(STUDY / "gallery-worked")

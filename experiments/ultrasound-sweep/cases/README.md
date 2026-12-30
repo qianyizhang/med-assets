@@ -37,20 +37,26 @@ has ten held chapters.
 
 ## Replay and review
 
-From the repository root with Node 24 and Python 3.12:
+The four `cases.json` files are the source of truth. Edit their indications,
+ordered observations, measurements and limits directly. The historical
+`image` strings are stable view IDs. Chapters use them as `viewImage` and
+acquired comparisons use their basenames as `afterView`. Preserve them when
+editing text. Only an explicit `illustration.file` points to a case cutaway.
+
+From the repository root with Node 24 and Python 3.12, run
 
 ```sh
 uv run python -m unittest discover -s tests -p test_worked_simulation.py
-uv run python experiments/ultrasound-sweep/cases/verify_cases.py
 ```
 
-The first command exercises the simulations without an installation. The
-second needs hydrated LFS inputs. It replays all families in a temporary
-directory, checks the four case files and [147 plate hashes](plates.sha256),
-parses the SVGs and tests invalid inputs. To inspect the output, append
-`--output .artifacts/exam-plates` with a fresh path. Open each view’s
-`image` relative to its family in that directory. The two retained cutaways
-are separate inputs. Acquired comparison files stay outside the output.
+This checks all 163 views against the visits, exercises the simulations and
+tissue overlays, and checks the two cutaways and 12 acquired comparisons
+against their recorded identities. Offline checkouts use LFS pointers.
+Run `uv run python tools/verify.py payload-integrity` for hydrated bytes.
+
+The [original drawings and generators](https://github.com/qianyizhang/med-assets/tree/e1a025ab/experiments/ultrasound-sweep/cases)
+are historical evidence. They are independent of the private
+[Protocol View targets](../../../docs/ultrasound/protocol-benchmark.md).
 
 The [frozen Workbench](../../../sites/workbench/README.md#historical-playback) owns playback. Its original asset review frames and registered playback frames can differ for the same chapter. Use the saved route and frame together. For a restored snapshot, set `WORKED` to its absolute `portable/ultrasound-player/worked` directory. These checks read the archived meshes, viewer dependencies and scan poses without running the old UI.
 
@@ -71,5 +77,3 @@ The family scene adapters provide case geometry in patient coordinates to the [s
 | Abdomen, thyroid and breast | [Abdominal anatomy](organs/playable-abdomen.js) · [neck and breast anatomy](organs/playable-neck-breast.js) · [physical planes and caliper intersections](organs/playable-geometry.js) · [B-mode and overlay](organs/playable-render.js) |
 | Pregnancy | [Stage volume recipe](pregnancy/build_playable.py) · [case-specific anatomy](pregnancy/playable-model.js) · [acquisition planes and measurements](pregnancy/playable-chapters.js) · [B-mode, labels and time traces](pregnancy/playable.js) |
 | Adult echo | [Beating heart geometry](../cardiac/heart-geometry.js) · [cardiac section intersections](../cardiac/heart-slice.js) · [B-mode renderer](../cardiac/heart-echo.js) · [case-specific valve, calipers, spectra and 3D view](echo/playable.js) |
-
-The companion SVGs can be reproduced from their family recipes.

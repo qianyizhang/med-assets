@@ -1,6 +1,6 @@
 # Worked organ ultrasound cases
 
-The [case data](cases.json) follows fictional abdomen, thyroid, breast and axillary referrals from the initial acquisition to the recorded impression. The visits include normal, abnormal and technically limited outcomes. For each visit, the plates show representative acquisition checkpoints, and the captions describe actions between them.
+The [case data](cases.json) follows fictional abdomen, thyroid, breast and axillary referrals from the initial acquisition to the recorded impression. The visits include normal, abnormal and technically limited outcomes. Each visit pairs observations with the simulated acquisition and its saved frame.
 
 | Family | Modeled visits |
 | --- | --- |
@@ -8,11 +8,9 @@ The [case data](cases.json) follows fictional abdomen, thyroid, breast and axill
 | Thyroid | Normal lobe and isthmus survey, right mid-lobe TR5 nodule with orthogonal measurement and cervical node assessment, and a hidden left inferior pole. |
 | Breast and axilla | Bilateral supplemental coverage, a targeted retroareolar cyst, an asymmetric axillary node, and an incomplete retroareolar assessment. |
 
-The [builder](build.py) owns the case records and section geometry. It projects caliper endpoints into the same coordinate system as each plate and converts their separation to millimetres. Tissue boundaries, acoustic appearances and Doppler traces are authored teaching illustrations. The flow examples convey qualitative patterns. Clinical comparisons are linked by study and figure or clip in the case records. They describe separate acquired exams and retain the original source attribution. The existing [sweep research record](../../research/README.md) owns the acquired orientation references supplied to the case library.
-
-Use the [shared replay](../README.md#replay-and-review) to verify 11 records
-and regenerate the 47 modeled sections. Their image paths are relative to
-the resulting `organs/` folder.
+The [section geometry](playable-geometry.js) supplies the physical planes and
+caliper intersections. The [shared checks](../README.md#replay-and-review)
+cover 11 visits, including repeat attempts and limited views.
 
 ## Playable acquisition
 

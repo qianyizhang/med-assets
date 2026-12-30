@@ -2,7 +2,7 @@
 
 Open either dedicated thyroid-nodule view. The superior survey opens on the gland above the lesion, and the right longitudinal survey shows the smooth nodule within the whole lobe. In transverse view the smooth right mid-lobe nodule is deeper than it is wide. The longitudinal view shows its long axis. Select **Comparison · irregular margin and punctate foci** to inspect the earlier variant at the same camera scale. The worked exercise supplies the ultrasound appearance, calipers and feature score.
 
-The [smooth-nodule recipe](worked_nodule.py) places an ellipsoid with the worked section dimensions (8 mm transverse, 11 mm AP and 14 mm longitudinal) inside the same governed right lobe. The teaching shape uses the two author-defined sections from the [case generator](../../experiments/ultrasound-sweep/cases/organs/build.py). It has one closed component and about 1.2 mm minimum sampled clearance inside the lobe. The smooth state uses the shared r04 thyroid exterior and `worked-r01/worked-nodule.mesh`.
+The [smooth-nodule recipe](worked_nodule.py) places an ellipsoid with the worked section dimensions (8 mm transverse, 11 mm AP and 14 mm longitudinal) inside the same governed right lobe. The teaching shape uses the two author-defined sections from the [thyroid-nodule case](../../experiments/ultrasound-sweep/cases/organs/cases.json). It has one closed component and about 1.2 mm minimum sampled clearance inside the lobe. The smooth state uses the shared r04 thyroid exterior and `worked-r01/worked-nodule.mesh`.
 
 | Surface | Teaching use | Triangles |
 | --- | --- | ---: |
