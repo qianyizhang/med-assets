@@ -13,17 +13,20 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.gallery_recovery import replay_input
 ARTIFACT = 'models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb'
 SHA256 = '457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
-if hashlib.sha256((ROOT / ARTIFACT).read_bytes()).hexdigest() != SHA256:
+source = replay_input(ROOT, {"path": ARTIFACT, "sha256": SHA256})
+if hashlib.sha256(source.read_bytes()).hexdigest() != SHA256:
     raise ValueError('Exact reviewed export required')
 args.output.mkdir(parents=True, exist_ok=False)
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
-bpy.ops.import_scene.gltf(filepath=str(ROOT / ARTIFACT))
+bpy.ops.import_scene.gltf(filepath=str(source))
 objects = {o.name: o for o in bpy.context.scene.objects if o.type == 'MESH'}
 if len(objects) != 7:
     raise ValueError('Expected seven imported mesh nodes')

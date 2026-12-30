@@ -21,7 +21,7 @@ or relabeled to imply anatomical validity.
 ## Exact derivation and preservation
 
 The [recipe](../../../models/eye_anterior_segment/recipes/teaching/build.py) accepts only the exact existing
-[diagnostic export](../../../models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb),
+[diagnostic export](https://med-assets-model-survey.landy123007.chatgpt.site/assets/457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750/anterior_segment.glb),
 SHA-256 `457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750`,
 10,054,784 bytes. Its seven nodes are independent scene roots with no nonidentity
 ancestor relationship to reconstruct. Copying the three selected nodes preserves
