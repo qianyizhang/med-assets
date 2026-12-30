@@ -4,7 +4,7 @@ Open [Similar assets](http://127.0.0.1:8891/#similar) for all maintained shortli
 
 ## Choose a maintenance strategy
 
-Use the [similarity glossary](../../GLOSSARY.md#asset-similarity). Record the measured relationship separately from the maintenance decision. Check common source identity, anatomy, side, coordinate frame, rights, motion and the learner’s task before reusing geometry.
+Use the [similarity glossary](../../src/assetkit/GLOSSARY.md#similarity). Record the measured relationship separately from the maintenance decision. Check common source identity, anatomy, side, coordinate frame, rights, motion and the learner’s task before reusing geometry.
 
 | Relationship | Default action | Keep separate when |
 | --- | --- | --- |
@@ -25,17 +25,32 @@ Use **Shared source** when a reproducible common input warrants joint maintenanc
 
 ## Audit and reopen
 
+The review writer orders pairs by export key and uses [one line per decision](../../src/med_assets/governance.py). Keep the decision, notes and evidence together when reviewing a diff. Use the review command or the dashboard to save a change.
+
 ```sh
 uv run assetkit similar --maintenance
 uv run assetkit similar --maintenance --verify
 uv run assetkit similar --verify
 ```
 
-The first command checks [source contracts](sources.json) against the [decision ledger](decisions.json). Every two keys within a group constitute one pair. Give separate groups to selections with different sources, checks or relationships. Input paths belong to the repository. Update the source group and rerun its owner check before reviewing a change. **Save decision** or `uv run assetkit curate submission.json` binds the two exports, reader and assessment metadata, source contract and input digests. Changed inputs reopen the decision. Missing inputs, changed lifecycle, unresolved decisions and failed measurements block a clean audit.
+The first command checks [source contracts](sources.json) against the [decision ledger](decisions.json). An explicit `pairs` list selects the demonstrated edges within a group. Without it the group covers every two keys. Give separate groups to selections with different sources, checks or relationships. Input paths belong to the repository. Update the source group and rerun its owner check before reviewing a change. **Save decision** or `uv run assetkit curate submission.json` binds the two exports, reader and assessment metadata, source contract and input digests. Changed inputs reopen the decision. Missing inputs, changed lifecycle, unresolved decisions and failed measurements block a clean audit.
 
-The second command requires hydrated exports and measures each planned pair. The third screens the whole library, including draft and retained revisions. Use `uv run assetkit similar <left-key> <right-key>` for a single comparison. The name groups in `inventory` are search leads. They do not measure surfaces or recoverable storage.
+The second command requires hydrated exports. It measures static surfaces where supported and checks source-specific constraints. The [breathing pair](../../body/breathing/exports/dome-motion-r01/README.md#rebuild) has no static comparison. Its plan check verifies the scene identities and motion inputs. Run the separate Blender replay to measure motion. The third screens the whole library, including draft and retained revisions. Use `uv run assetkit similar <left-key> <right-key>` for a single comparison. The name groups in `inventory` are search leads. They do not measure surfaces or recoverable storage.
 
 The [comparison](../../src/assetkit/comparison.py) fits one positive uniform scale and translation to the starting pose. It uses [source IDs](../../src/assetkit/components.py) before face counts. Exact coordinate sets can prove a face reordering by comparing oriented triangles and their multiplicities. Otherwise strict matches require unambiguous corresponding corners within one millionth of fitted span. Reversed winding and changed diagonals cannot authorize a preset. The 0.2% near-match flag is an exploratory threshold for equal-sized single surfaces in corresponding corner order. It can miss rotations, different tessellation or large pose changes.
+
+## Source and variant checks
+
+The December 2026 audit at `6aeeca34` identified 108 additions to the 36 existing commitments. The plan covers 144 pairs on 146 export keys in 61 lineages. One pair can share an export with several others. These counts describe maintenance scope, not independent editable files.
+
+| Group | What to check after a change |
+| --- | --- |
+| Two parotid selections and the early uterus | Recheck the [explicit gland aliases](../../src/assetkit/components.py) and [connected shells](packed-parts.json). Exact native matches require 3,408 and 5,448 oriented faces respectively, unit scale and zero translation. Keep the 1,552-face cavity separate. |
+| 84 calibrated comparisons | Trace each supported fit to its exact donor through a named reference or pinned recipe member. Check the original vertex count and ordered face indices. Rebuild the affected cases and check each saved view. The 19 donors and 51 fitted outputs include 40 direct comparisons and 44 comparisons between fits. |
+| 21 other dependencies | Verify the named parts, recipe and case-specific constraints. The Duplex contact and display surfaces share 4,324 faces with the same winding and 4,325 with opposite winding. The late head and tissue share 3,840 opposite faces. These are interfaces with different roles. |
+| Workshop breathing within those 21 | Check the liver and two lung GLBs against [the input manifest](../../body/breathing/animation-manifest.json). Five lobes and the liver share geometry. The diaphragm is authored separately. Check both the [clip and assembly replay](../../body/breathing/README.md#replay-and-verify) and all 121 frames of the dome edition. |
+
+The six additional historical parotid comparisons found by the alias check preserve their issued routes. Their decisions add no maintenance commitments. The remaining 383 weak leads stay in discovery. Revisit relationships when the named input, case, delivery or task changes.
 
 ## Historical and draft reviews
 

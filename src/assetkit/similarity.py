@@ -15,9 +15,9 @@ from typing import Annotated, Literal, get_args
 from pydantic import Field, model_validator
 
 from med_assets.artifacts import unique_keys
-from med_assets.governance import write_atomic
+from med_assets.governance import encode_ledger, write_atomic
 
-from .blobs import safe_path
+from .blobs import read_verified, safe_path
 from .comparison import (
     READERS,
     Row,
@@ -28,6 +28,7 @@ from .comparison import (
     sketch,
     surface,
 )
+from .components import boundary_counts
 from .errors import AssetKitError
 from .maintenance import STRATEGIES, Contract, contracts
 from .models import AssetModel
@@ -196,7 +197,11 @@ class Entry:
 
     @cached_property
     def tasks(self) -> frozenset[str]:
-        return words(" ".join(r["task"] for r in self.row["reviews"]))
+        # Historical acquisition prompts describe scenes, not necessarily the
+        # individual mesh. They are visible evidence, not a new discovery signal.
+        return words(
+            " ".join(r["task"] for r in self.row["reviews"] if r.get("kind") != "ultrasound")
+        )
 
     @cached_property
     def binding(self) -> str:
@@ -217,19 +222,35 @@ class Entry:
                 e["parts"],
                 e["listed"],
                 e["selected"],
-                sorted((u["id"], u["stage"]) for u in e["uses"]),
-                sorted(r["assessment"] for r in e["reviews"]),
+                sorted(
+                    (u["id"], u["stage"], u["contexts"], u["presets"])
+                    if u.get("contexts") or u.get("presets")
+                    else (u["id"], u["stage"])
+                    for u in e["uses"]
+                ),
+                sorted(r.get("evidenceId", r["assessment"]) for r in e["reviews"]),
             ]
         )
 
 
-def entries(repo: Path, library: Row, *, screen: bool) -> dict[str, Entry]:
+def entries(
+    repo: Path,
+    library: Row,
+    *,
+    screen: bool,
+    policies: dict[str, dict[str, Contract]] | None = None,
+) -> dict[str, Entry]:
     result = {}
-    policies = contracts(repo)
+    if policies is None:
+        policies = contracts(repo, library["items"])
+    path = safe_path(repo, "reviews/asset-similarity/packed-parts.json")
+    shells = json.loads(path.read_bytes(), object_pairs_hook=unique_keys) if path.is_file() else {}
     for a in library["items"]:
         if a["kind"] in {"lesson", "diagram"}:
             continue
         for e in a["exports"]:
+            if (spec := shells.get(e["key"])) and spec["sha256"] == e["sha256"]:
+                e = dict(e, shells=spec["shells"])
             shape = None
             unavailable = None
             if e["storage"] != "verified" or e["format"] not in READERS:
@@ -352,7 +373,123 @@ def file_relation(a: Entry, b: Entry) -> str:
 
 
 def geometry(repo: Path, a: Entry, b: Entry) -> Row:
-    return compare(surface(repo, a.row), surface(repo, b.row))
+    left, right = surface(repo, a.row), surface(repo, b.row)
+    result = compare(left, right)
+    contract = a.policies.get(b.row["key"])
+    if contract and contract.source_proof and contract.source_proof.boundary:
+        if set(left) != {"Surface"} or set(right) != {"Surface"}:
+            raise ValueError("Expected one packed boundary per export")
+        result["boundary"] = boundary_counts(left["Surface"], right["Surface"])
+    return result
+
+
+def _observed(
+    repo: Path, index: dict[str, Entry], a: Entry, b: Entry, contract: Contract, fit: Row
+) -> str | None:
+    """Return a reason to withhold a plan decision, keeping surface evidence separate."""
+    pin = contract.source_proof
+    if pin and pin.motion:
+        for key in [*pin.motion.organs.values(), a.row["key"], b.row["key"]]:
+            if key not in index or index[key].row["storage"] != "verified":
+                return "Missing verified motion input or scene"
+        return None
+    actual = fit.get("relationship", "Unavailable")
+    if file_relation(a, b) == "Duplicate file" and all(
+        e.row["storage"] == "verified" for e in (a, b)
+    ):
+        actual = "Duplicate file"
+    if actual != contract.expected_measurement:
+        return f"Observed {actual}"
+    if contract.exact_faces and not (
+        fit["faces"] == contract.exact_faces
+        and fit["maxError"] == 0
+        and fit["scale"] == 1
+        and fit["offset"] == [0, 0, 0]
+    ):
+        return "Expected exact oriented faces in the native frame"
+    if pin and pin.fitted and pin.donor:
+
+        def indices(key: str):
+            row = index[key].row
+            if row["format"] != "mesh" or row["storage"] != "verified":
+                raise ValueError("Unverified fitted mesh")
+            data = read_verified(
+                repo, row.get("checkoutPath", row["path"]), row["sha256"], row["bytes"]
+            )
+            v = int.from_bytes(data[:4], "little")
+            n = int.from_bytes(data[4:8], "little")
+            if not v or not n or len(data) != 8 + 12 * (v + n):
+                raise ValueError("Invalid fitted geometry")
+            return data[:8], data[8 + 12 * v :]
+
+        try:
+            donor = indices(pin.donor)
+            if any(indices(e.row["key"]) != donor for e in (a, b)):
+                return "Fitted topology differs from donor"
+        except (ValueError, OSError, KeyError) as exc:
+            return f"Cannot check fitted topology: {exc}"
+    if pin and pin.boundary and fit.get("boundary") != list(pin.boundary):
+        return "Shared boundary winding or face count changed"
+    return None
+
+
+def _problems(row: Row) -> list[str]:
+    """Use the same metadata checks on the local dashboard and in CLI verification."""
+    problems = []
+    if row["state"] in {"Open", "Reopened", "Investigate"}:
+        problems.append(row["state"])
+    if policy := row.get("maintenance"):
+        if policy["missing"]:
+            problems.append("Missing maintenance input")
+        if row["sourceProblem"]:
+            problems.append(row["sourceProblem"])
+        if policy.get("sourceProof") and row["state"] not in (*SOURCE_OPTIONS, "Open", "Reopened"):
+            problems.append("A shared source cannot authorize substitution")
+        if not row["maintained"]:
+            problems.append("Lifecycle changed")
+    return problems
+
+
+def _review_status(
+    planned: set[tuple[str, str]], index: dict[str, Entry], reviews: dict[tuple[str, str], Review]
+) -> Row:
+    """Project registered checks without warming or simulating a geometry survey."""
+    groups: dict[str, list[Row]] = {}
+    consolidations = []
+    issues = []
+    for left, right in sorted(reviews.keys() | planned):
+        previous = reviews.get((left, right))
+        if left not in index or right not in index:
+            issues.append(dict(left=left, right=right, problems=["Missing export"]))
+            continue
+        row = pair(index[left], index[right], {}, previous)
+        problems = _problems(row)
+        if problems:
+            issues.append(dict(left=left, right=right, problems=problems))
+        if previous and row["state"] == "Consolidate":
+            consolidations.append(
+                dict(left=left, right=right, preferred=previous.preferred, reason=previous.note)
+            )
+        if plan := row["maintenance"]:
+            groups.setdefault(plan["source"], []).append(
+                dict(
+                    left=left,
+                    right=right,
+                    choice=row["state"],
+                    problems=problems,
+                    verification=plan["verification"],
+                    relationship=plan["relationship"],
+                    donor=plan.get("sourceProof", {}).get("donor"),
+                    organs=plan.get("sourceProof", {}).get("motion", {}).get("organs"),
+                    fitted=bool(plan.get("sourceProof", {}).get("fitted")),
+                )
+            )
+    return dict(
+        sources=[dict(title=k, pairs=v) for k, v in sorted(groups.items())],
+        issues=issues,
+        registered=len(planned),
+        consolidations=consolidations,
+    )
 
 
 def queue(
@@ -414,6 +551,9 @@ def queue(
                 differences=fit.get("differences", []),
                 faces=fit.get("faces"),
                 maxError=fit.get("maxError"),
+                scale=fit.get("scale"),
+                offset=fit.get("offset"),
+                boundary=fit.get("boundary"),
             )
         if key in cache:
             candidate["check"] = cache[key]
@@ -421,25 +561,13 @@ def queue(
     if maintenance:
         for row in findings:
             policy = index[row["left"]].policies[row["right"]]
-            problems = []
-            if row["state"] in {"Open", "Reopened", "Investigate"}:
-                problems.append(row["state"])
-            if row["maintenance"]["missing"]:
-                problems.append("Missing maintenance input")
-            if row["sourceProblem"]:
-                problems.append(row["sourceProblem"])
-            if policy.source_proof and row["state"] not in (*SOURCE_OPTIONS, "Open", "Reopened"):
-                problems.append("A shared source cannot authorize substitution")
-            if not row["maintained"]:
-                problems.append("Lifecycle changed")
-            if verify:
-                actual = row["check"]["relationship"]
-                if row["fileRelation"] == "Duplicate file" and all(
-                    index[row[k]].row["storage"] == "verified" for k in ("left", "right")
-                ):
-                    actual = row["fileRelation"]
-                if actual != policy.expected_measurement:
-                    problems.append(f"Observed {actual}")
+            problems = _problems(row)
+            if verify and (
+                problem := _observed(
+                    repo, index, index[row["left"]], index[row["right"]], policy, row["check"]
+                )
+            ):
+                problems.append(problem)
             row["problems"] = problems
         unresolved = sum(bool(p["problems"]) for p in findings)
         return dict(
@@ -498,6 +626,11 @@ def detail(repo: Path, index: dict[str, Entry], left: str, right: str) -> Row:
         out["strategy"] = STRATEGIES.get(label)
     except (AssetKitError, ValueError, OSError) as exc:
         out["unavailable"] = str(exc)
+        if ((out["maintenance"] or {}).get("sourceProof") or {}).get("motion"):
+            out["strategy"] = STRATEGIES["Shared source"]
+            out["unavailable"] = (
+                "Blender motion is checked by its owner replay. No static surface match is claimed."
+            )
     return out
 
 
@@ -529,12 +662,15 @@ def save(repo: Path, index: dict[str, Entry], submission: Submission) -> Review:
                     submission.choice not in SOURCE_OPTIONS or submission.preferred
                 ):
                     raise ValueError("A shared source cannot authorize substitution")
-                actual = file_relation(a, b)
-                if actual != "Duplicate file":
-                    actual = geometry(repo, a, b)["relationship"]
-                if actual != contract.expected_measurement:
+                motion = contract.source_proof and contract.source_proof.motion
+                fit = (
+                    {}
+                    if motion or file_relation(a, b) == "Duplicate file"
+                    else geometry(repo, a, b)
+                )
+                if problem := _observed(repo, index, a, b, contract, fit):
                     raise ValueError(
-                        "Geometry relationship changed. Review the maintenance contract first."
+                        f"Geometry relationship changed. Review the maintenance contract first. {problem}"
                     )
         record = Review(
             **submission.model_dump(exclude={"token"}),
@@ -543,18 +679,22 @@ def save(repo: Path, index: dict[str, Entry], submission: Submission) -> Review:
         )
         records[key] = record
         ledger = Ledger(version=1, decisions=tuple(records[k] for k in sorted(records)))
-        write_atomic(target, ledger.to_json() + "\n")
+        write_atomic(target, encode_ledger(ledger.to_dict(), "decisions"))
         return record
     finally:
         os.close(fd)
 
 
-def apply_presentations(repo: Path, library: Row) -> None:
-    """Derive local visibility presets only for verified, current strict subsets."""
+def add_plan(repo: Path, library: Row, *, presentations: bool) -> None:
+    """Include every registered pair, even if both endpoints have disappeared."""
     reviews = read_reviews(repo)
-    if not reviews:
+    policies = contracts(repo, library["items"])
+    planned = {(a, b) for a, edges in policies.items() for b in edges if a < b}
+    index = entries(repo, library, screen=False, policies=policies)
+    library["plan"] = _review_status(planned, index, reviews)
+    if not presentations:
         return
-    index = entries(repo, library, screen=False)
+    # Only the local viewer needs geometry for strict subset presets.
     for (left, right), review in reviews.items():
         if review.choice != "Presentation" or left not in index or right not in index:
             continue

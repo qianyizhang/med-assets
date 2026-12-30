@@ -69,7 +69,7 @@ export function relationshipOf(pair) {
     pair.state !== 'Reopened' &&
     !pair.sourceProblem &&
     !pair.maintenance.missing.length &&
-    (!pair.check || pair.check.relationship === 'Unconfirmed')
+    (!pair.check || pair.check.relationship === 'Unconfirmed' || pair.maintenance.sourceProof.motion)
   )
     return 'sourceOnly'
   if (!pair.check) return null

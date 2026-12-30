@@ -33,6 +33,7 @@ class RetentionTest(unittest.TestCase):
         for text in ('models/liver_s1233/exports/r02/liver.mesh\n'
                      '  AssetKit 3D dependency · gallery:candidate:library/anatomy-s1233-liver-window/r02 '
                      '(sites/anatomy-gallery/library-admission.json)\n'
+                     '  AssetKit 3D dependency · guides:abdomen-s1233 (reviews/ultrasound/guide-bindings.json)\n'
                      '  AssetKit 3D dependency · ultrasound:case:abdomen-limited-pancreas:ivc-long '
                      '(experiments/ultrasound-sweep/cases/organs/consumer.json)\n'
                      '  AssetKit 3D dependency · ultrasound:case:abdomen-survey:abd-hepatic-vein-doppler '
@@ -48,7 +49,9 @@ class RetentionTest(unittest.TestCase):
                      '  AssetKit 3D dependency · ultrasound:sweep:abdomen-tracks:liver '
                      '(experiments/ultrasound-sweep/abdomen-tracks.json)\n'
                      '  AssetKit 3D dependency · ultrasound:sweep:abdomen-tracks:portal-vein '
-                     '(experiments/ultrasound-sweep/abdomen-tracks.json)',
+                     '(experiments/ultrasound-sweep/abdomen-tracks.json)\n'
+                     '  AssetKit 3D dependency · visit:abdomen-biliary-stone '
+                     '(lessons/ultrasound-anatomy/visits/abdomen-biliary-stone/visit.json)',
                      'AssetKit adoption (provisional) · teaching-assessment:heart/Cardiac_Atlas_Animated/'
                      'exports/shared-source-r01/cardiac-static-ed.glb:',
                      'Accepted teaching task bronchial-tree-first-fork',

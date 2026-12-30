@@ -446,20 +446,22 @@ def compile_target(
 @app.command()
 def library(ctx: typer.Context) -> None:
     """Export the complete dashboard inventory, usage and findings as JSON."""
-    from .library import inspect_library
+    from .library import dashboard
 
-    _run(lambda: inspect_library(_state(ctx).repo))
+    _run(lambda: dashboard(_state(ctx).repo))
 
 
 @app.command()
 def audit(ctx: typer.Context) -> None:
     """Identify unregistered material and maintenance issues without modifying it."""
-    from .library import inspect_library
+    from .library import dashboard
 
     def report():
-        result = inspect_library(_state(ctx).repo)
+        result = dashboard(_state(ctx).repo)
         return {
             "unregistered": result["unregistered"],
+            "promotion": result["promotion"],
+            "plan": result["plan"],
             "findings": {
                 item["id"]: item["findings"] for item in result["items"] if item["findings"]
             },

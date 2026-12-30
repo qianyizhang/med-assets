@@ -6,6 +6,7 @@
     <title>AssetKit · Local library</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/similar.css" />
+    <link rel="stylesheet" href="/dashboard.css" />
     <link rel="icon" href="data:," />
     <script type="importmap">
       { "imports": { "three": "/vendor/build/three.module.js" } }
@@ -29,17 +30,19 @@
         >AssetKit</a
       >
       <nav aria-label="Main">
-        <a href="#" data-page="library">Library</a
-        ><a href="#relationships" data-page="relationships">Relationships</a
-        ><a href="#similar" data-page="similar">Similar assets</a
-        ><a href="#maintenance" data-page="maintenance">Maintenance</a>
+        <a href="#" data-page="overview">Overview</a>
+        <a href="#assets" data-page="assets">Assets</a>
+        <a href="#products" data-page="products">Products</a>
+        <a href="#relationships" data-page="relationships">Relationships</a>
+        <a href="#maintenance" data-page="maintenance">Review queue</a>
       </nav>
       <div class="spacer"></div>
-      <span class="local">Local · Review</span
+      <span class="local">Local</span
       ><button id="refresh" title="Refresh repository data" aria-label="Refresh repository data">
         ↻
       </button>
     </header>
+    <nav id="related" aria-label="Relationships" hidden></nav>
     <div id="notice" role="status"></div>
     <main id="main"><p class="empty">Reading asset records…</p></main>
   </body>

@@ -20,6 +20,7 @@ class NamedSurfaces(dict):
     def __init__(self):
         super().__init__()
         self.identities: dict[str, str] = {}
+        self.face_indices: dict[str, list[int]] = {}
 
     def identify(self, name: str, extras: Any) -> None:
         if not isinstance(extras, dict):
@@ -31,9 +32,45 @@ class NamedSurfaces(dict):
                 return
 
 
+def packed_parts(points, faces, shells: dict[str, int]) -> NamedSurfaces:
+    """Name only declared, unambiguous whole shells. Never weld close vertices."""
+    if len(set(shells.values())) != len(shells) or sum(shells.values()) != len(faces):
+        raise ValueError("Ambiguous or incomplete packed shell counts")
+    roots = list(range(len(points)))
+
+    def root(i):
+        while roots[i] != i:
+            roots[i] = roots[roots[i]]
+            i = roots[i]
+        return i
+
+    indices = faces.tolist()
+    for a, b, c in indices:
+        anchor = root(a)
+        roots[root(b)] = anchor
+        roots[root(c)] = anchor
+    components = defaultdict(list)
+    for i, (a, _, _) in enumerate(indices):
+        components[root(a)].append(i)
+    if sorted(map(len, components.values())) != sorted(shells.values()):
+        raise ValueError("Packed connectivity differs from the named shells")
+    result = NamedSurfaces()
+    for name, count in shells.items():
+        group = next(g for g in components.values() if len(g) == count)
+        result[name] = points[faces[group]]
+        result.face_indices[name] = group
+    return result
+
+
+# The bilateral parotid source uses underscores in the standalone GLB.
+# Normalize only these two registered IDs. identifiers() rejects collisions.
+SOURCE_NAMES = {"Parotid_gland.l": "Parotid gland.l", "Parotid_gland.r": "Parotid gland.r"}
+
+
 def identity(parts: dict, name: str) -> str:
     if isinstance(parts, NamedSurfaces) and name in parts.identities:
-        return parts.identities[name]
+        source = parts.identities[name]
+        return SOURCE_NAMES.get(source, source)
     # Historical BP3D exports include the file ID before a translated label.
     if match := re.match(r"^(FJ[0-9]+)\s", name):
         return match[1]
@@ -73,6 +110,20 @@ def _oriented(indices):
     # Cyclic changes of the first vertex preserve winding. Sorting all three
     # indices would silently accept inverted faces. Keep repeated faces too.
     return Counter(min((a, b, c), (b, c, a), (c, a, b)) for a, b, c in indices.tolist())
+
+
+def boundary_counts(a, b) -> list[int]:
+    """Count cyclic matches and opposite winding at identical stored positions."""
+    left = _oriented_triangles(a)
+    right = _oriented_triangles(b)
+    reverse = _oriented_triangles(b[:, ::-1])
+    return [(left & right).total(), (left & reverse).total()]
+
+
+def _oriented_triangles(faces):
+    return Counter(
+        min((a, b, c), (b, c, a), (c, a, b)) for a, b, c in (map(tuple, t) for t in faces.tolist())
+    )
 
 
 def topology(a, b, tolerance: float) -> dict[str, Any]:

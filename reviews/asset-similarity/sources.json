@@ -545,5 +545,884 @@
         "Soleus muscle.r"
       ]
     }
+  },
+  {
+    "source": "Z-Anatomy salivary selection",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "models/salivary_glands/recipes/native-region/build.py",
+      "tools/z_anatomy.py"
+    ],
+    "verification": "Rebuild the two parotid envelopes and both regional selections. Check both sides in the original frame. Preserve the ducts and jaw context.",
+    "exports": [
+      "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:glands-and-ducts",
+      "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context",
+      "anatomy:z-anatomy:parotid-pair@source-shared-r01:pair"
+    ],
+    "pairs": [
+      [
+        "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:glands-and-ducts",
+        "anatomy:z-anatomy:parotid-pair@source-shared-r01:pair"
+      ],
+      [
+        "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context",
+        "anatomy:z-anatomy:parotid-pair@source-shared-r01:pair"
+      ]
+    ],
+    "exactFaces": 3408
+  },
+  {
+    "source": "Early pregnancy · uterine exterior",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "models/pregnancy_early_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_early_ultrasound/rebuild.py",
+      "reviews/asset-similarity/packed-parts.json"
+    ],
+    "verification": "Rebuild from the full uterus. Require the 5,448 oriented exterior faces in place. Preserve the separate 1,552-face inner cavity in the original.",
+    "exports": [
+      "anatomy:authored:pregnancy-early-abnormal@r01:uterus",
+      "anatomy:authored:pregnancy-early@r01:uterus"
+    ],
+    "exactFaces": 5448
+  },
+  {
+    "source": "7 weeks · embryo",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_early_normal_worked/rebuild.py",
+      "models/pregnancy_early_ultrasound/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check the dating landmarks and cardiac interface.",
+    "exports": [
+      "anatomy:authored:pregnancy-early-normal-worked@r01:embryo",
+      "anatomy:authored:pregnancy-early@r01:embryo"
+    ],
+    "sourceProof": {
+      "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+      "donor": "anatomy:authored:pregnancy-early@r01:embryo",
+      "fitted": true
+    }
+  },
+  {
+    "source": "7 weeks · cardiac region",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_early_normal_worked/rebuild.py",
+      "models/pregnancy_early_ultrasound_context/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check the dating landmarks and cardiac interface.",
+    "exports": [
+      "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
+      "anatomy:authored:pregnancy-early-normal-worked@r01:cardiac-region"
+    ],
+    "sourceProof": {
+      "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+      "donor": "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
+      "fitted": true
+    }
+  },
+  {
+    "source": "12 weeks · fetus",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py",
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_ultrasound/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check crown and rump landmarks, fitted length and the saved profile.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-abnormal@r01:fetus",
+      "anatomy:authored:pregnancy-first-limited@r01:fetus",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:fetus",
+      "anatomy:authored:pregnancy-first@r01:fetus"
+    ],
+    "sourceProof": {
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "donor": "anatomy:authored:pregnancy-first@r01:fetus",
+      "fitted": true
+    }
+  },
+  {
+    "source": "12 weeks · calvarium",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py",
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_ultrasound/recipes/calvarium-r01/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check crown and rump landmarks, fitted length and the saved profile.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-abnormal@r01:calvarium",
+      "anatomy:authored:pregnancy-first-limited@r01:calvarium",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:calvarium",
+      "anatomy:authored:pregnancy-first@calvarium-r01:calvarium"
+    ],
+    "sourceProof": {
+      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+      "donor": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+      "fitted": true
+    }
+  },
+  {
+    "source": "12 weeks · falx",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py",
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check crown and rump landmarks, fitted length and the saved profile.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-abnormal@r01:falx",
+      "anatomy:authored:pregnancy-first-limited@r01:falx",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:falx",
+      "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx"
+    ],
+    "sourceProof": {
+      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+      "donor": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+      "fitted": true
+    }
+  },
+  {
+    "source": "12 weeks · choroid plexus",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py",
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check crown and rump landmarks, fitted length and the saved profile.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-abnormal@r01:choroid-plexus",
+      "anatomy:authored:pregnancy-first-limited@r01:choroid-plexus",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:choroid-plexus",
+      "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus"
+    ],
+    "sourceProof": {
+      "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+      "donor": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+      "fitted": true
+    }
+  },
+  {
+    "source": "12 weeks · fetal bladder",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py",
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_ultrasound/recipes/fetal-landmarks-r01/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check crown and rump landmarks, fitted length and the saved profile.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-abnormal@r01:fetal-bladder",
+      "anatomy:authored:pregnancy-first-limited@r01:fetal-bladder",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:fetal-bladder",
+      "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder"
+    ],
+    "sourceProof": {
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "donor": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+      "fitted": true
+    }
+  },
+  {
+    "source": "12 weeks · nasal bone",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py",
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check crown and rump landmarks, fitted length and the saved profile.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-abnormal@r01:nasal-bone",
+      "anatomy:authored:pregnancy-first-limited@r01:nasal-bone",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:nasal-bone",
+      "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone"
+    ],
+    "sourceProof": {
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+      "donor": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+      "fitted": true
+    }
+  },
+  {
+    "source": "First-trimester fetal-detail-surfaces-r01",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py",
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check crown and rump landmarks, fitted length and the saved profile.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-abnormal@r01:spinal-echoes",
+      "anatomy:authored:pregnancy-first-limited@r01:spinal-echoes",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:spinal-echoes",
+      "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes"
+    ],
+    "pairs": [
+      [
+        "anatomy:authored:pregnancy-first-abnormal@r01:spinal-echoes",
+        "anatomy:authored:pregnancy-first-limited@r01:spinal-echoes"
+      ],
+      [
+        "anatomy:authored:pregnancy-first-abnormal@r01:spinal-echoes",
+        "anatomy:authored:pregnancy-first-normal-worked@r01:spinal-echoes"
+      ],
+      [
+        "anatomy:authored:pregnancy-first-abnormal@r01:spinal-echoes",
+        "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes"
+      ],
+      [
+        "anatomy:authored:pregnancy-first-limited@r01:spinal-echoes",
+        "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes"
+      ],
+      [
+        "anatomy:authored:pregnancy-first-normal-worked@r01:spinal-echoes",
+        "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes"
+      ]
+    ],
+    "sourceProof": {
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+      "donor": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+      "fitted": true
+    }
+  },
+  {
+    "source": "20 weeks · cavum",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_mid_biometry_worked/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check head and abdominal landmarks, preserving the open-wall case.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:abnormal-cavum",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-cavum",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-cavum"
+    ],
+    "sourceProof": {
+      "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+      "donor": "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
+      "fitted": true
+    }
+  },
+  {
+    "source": "20-week falx, neuro-face-r01",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_mid_biometry_worked/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check head and abdominal landmarks, preserving the open-wall case.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:abnormal-falx",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-falx",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-falx"
+    ],
+    "pairs": [
+      [
+        "anatomy:authored:pregnancy-mid-biometry-worked@r01:abnormal-falx",
+        "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-falx"
+      ],
+      [
+        "anatomy:authored:pregnancy-mid-biometry-worked@r01:abnormal-falx",
+        "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-falx"
+      ]
+    ],
+    "sourceProof": {
+      "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+      "donor": "anatomy:authored:pregnancy-mid@neuro-face-r01:falx",
+      "fitted": true
+    }
+  },
+  {
+    "source": "20 weeks · thalami",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_mid_biometry_worked/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check head and abdominal landmarks, preserving the open-wall case.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:abnormal-thalami",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-thalami",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-thalami"
+    ],
+    "sourceProof": {
+      "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+      "donor": "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+      "fitted": true
+    }
+  },
+  {
+    "source": "20 weeks · stomach",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_mid_biometry_worked/rebuild.py",
+      "models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check head and abdominal landmarks, preserving the open-wall case.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-stomach",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-stomach",
+      "anatomy:authored:pregnancy-mid@r04:stomach"
+    ],
+    "sourceProof": {
+      "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+      "donor": "anatomy:authored:pregnancy-mid@r04:stomach",
+      "fitted": true
+    }
+  },
+  {
+    "source": "20 weeks · umbilical vein",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_mid_biometry_worked/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check head and abdominal landmarks, preserving the open-wall case.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-umbilical-vein",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-umbilical-vein"
+    ],
+    "sourceProof": {
+      "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+      "donor": "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+      "fitted": true
+    }
+  },
+  {
+    "source": "32 weeks · cavum",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_late_abnormal_worked/rebuild.py",
+      "models/pregnancy_late_limited_biometry/rebuild.py",
+      "models/pregnancy_late_normal_worked/rebuild.py",
+      "models/pregnancy_late_ultrasound/recipes/late-context-r05/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check each fitted landmark against its case measurements and associated shell.",
+    "exports": [
+      "anatomy:authored:pregnancy-late-abnormal@r01:cavum",
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:cavum",
+      "anatomy:authored:pregnancy-late-normal-worked@r01:cavum",
+      "anatomy:authored:pregnancy-late@r05:cavum"
+    ],
+    "sourceProof": {
+      "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+      "donor": "anatomy:authored:pregnancy-late@r05:cavum",
+      "fitted": true
+    }
+  },
+  {
+    "source": "32 weeks · falx",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_late_abnormal_worked/rebuild.py",
+      "models/pregnancy_late_limited_biometry/rebuild.py",
+      "models/pregnancy_late_normal_worked/rebuild.py",
+      "models/pregnancy_late_ultrasound/recipes/fetal-tail-r01/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check each fitted landmark against its case measurements and associated shell.",
+    "exports": [
+      "anatomy:authored:pregnancy-late-abnormal@r01:falx",
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:falx",
+      "anatomy:authored:pregnancy-late-normal-worked@r01:falx",
+      "anatomy:authored:pregnancy-late@fetal-tail-r01:falx"
+    ],
+    "sourceProof": {
+      "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+      "donor": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+      "fitted": true
+    }
+  },
+  {
+    "source": "32 weeks · thalami",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_late_abnormal_worked/rebuild.py",
+      "models/pregnancy_late_limited_biometry/rebuild.py",
+      "models/pregnancy_late_normal_worked/rebuild.py",
+      "models/pregnancy_late_ultrasound/recipes/late-context-r05/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check each fitted landmark against its case measurements and associated shell.",
+    "exports": [
+      "anatomy:authored:pregnancy-late-abnormal@r01:thalami",
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:thalami",
+      "anatomy:authored:pregnancy-late-normal-worked@r01:thalami",
+      "anatomy:authored:pregnancy-late@r05:thalami"
+    ],
+    "sourceProof": {
+      "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+      "donor": "anatomy:authored:pregnancy-late@r05:thalami",
+      "fitted": true
+    }
+  },
+  {
+    "source": "32 weeks · stomach",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_late_abnormal_worked/rebuild.py",
+      "models/pregnancy_late_limited_biometry/rebuild.py",
+      "models/pregnancy_late_normal_worked/rebuild.py",
+      "models/pregnancy_late_ultrasound/recipes/late-context-r05/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check each fitted landmark against its case measurements and associated shell.",
+    "exports": [
+      "anatomy:authored:pregnancy-late-abnormal@r01:stomach",
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:stomach",
+      "anatomy:authored:pregnancy-late-normal-worked@r01:stomach",
+      "anatomy:authored:pregnancy-late@r05:stomach"
+    ],
+    "sourceProof": {
+      "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+      "donor": "anatomy:authored:pregnancy-late@r05:stomach",
+      "fitted": true
+    }
+  },
+  {
+    "source": "Late-pregnancy umbilical vein r05",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_late_abnormal_worked/rebuild.py",
+      "models/pregnancy_late_limited_biometry/rebuild.py",
+      "models/pregnancy_late_normal_worked/rebuild.py",
+      "models/pregnancy_late_ultrasound/recipes/late-context-r05/rebuild.py"
+    ],
+    "verification": "Replay the case fits from the named donor. Preserve ordered face indices. Check each fitted landmark against its case measurements and associated shell.",
+    "exports": [
+      "anatomy:authored:pregnancy-late-abnormal@r01:umbilical-vein",
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:umbilical-vein",
+      "anatomy:authored:pregnancy-late-normal-worked@r01:umbilical-vein",
+      "anatomy:authored:pregnancy-late@r05:umbilical-vein"
+    ],
+    "pairs": [
+      [
+        "anatomy:authored:pregnancy-late-abnormal@r01:umbilical-vein",
+        "anatomy:authored:pregnancy-late-limited-biometry@r01:umbilical-vein"
+      ],
+      [
+        "anatomy:authored:pregnancy-late-abnormal@r01:umbilical-vein",
+        "anatomy:authored:pregnancy-late-normal-worked@r01:umbilical-vein"
+      ],
+      [
+        "anatomy:authored:pregnancy-late-abnormal@r01:umbilical-vein",
+        "anatomy:authored:pregnancy-late@r05:umbilical-vein"
+      ],
+      [
+        "anatomy:authored:pregnancy-late-limited-biometry@r01:umbilical-vein",
+        "anatomy:authored:pregnancy-late@r05:umbilical-vein"
+      ],
+      [
+        "anatomy:authored:pregnancy-late-normal-worked@r01:umbilical-vein",
+        "anatomy:authored:pregnancy-late@r05:umbilical-vein"
+      ]
+    ],
+    "sourceProof": {
+      "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "donor": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+      "fitted": true
+    }
+  },
+  {
+    "source": "20 weeks · cord trajectory",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_mid_ultrasound/recipes/cord-r05/rebuild.py",
+      "models/pregnancy_mid_wall_worked/rebuild.py"
+    ],
+    "verification": "Use one trajectory with separate sampling. Recheck the insertion and the saved cord views.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-wall@r01:native-cord",
+      "anatomy:authored:pregnancy-mid@r05:cord"
+    ],
+    "sourceProof": {
+      "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+      "donor": "anatomy:authored:pregnancy-mid@r05:cord"
+    }
+  },
+  {
+    "source": "20 weeks · wall opening",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_mid_ultrasound/rebuild.py",
+      "models/pregnancy_mid_wall_worked/rebuild.py"
+    ],
+    "verification": "Review the intact and open wall together whenever the fetal field changes. Keep the opening and sac specific to the worked case.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-wall@r01:open-fetus",
+      "anatomy:authored:pregnancy-mid@r01:fetus"
+    ],
+    "sourceProof": {
+      "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "donor": "anatomy:authored:pregnancy-mid@r01:fetus"
+    }
+  },
+  {
+    "source": "BodyParts3D · skin envelope",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/cardiac_echo_chest/rebuild.py"
+    ],
+    "verification": "Track the exact skin donor for the cropped echo chest and whole-body exterior. Preserve the echo contact transform and the overview budget.",
+    "exports": [
+      "anatomy:bp3d:cardiac-echo-chest@r01:skin",
+      "anatomy:bp3d:skin@teaching-economy-r01:envelope"
+    ],
+    "sourceProof": {
+      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+      "donor": "anatomy:bp3d:skin@bp3d-envelope-r01:envelope"
+    }
+  },
+  {
+    "source": "BodyParts3D · skin envelope",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/skin/recipes/s1127-shared-r01/rebuild.py",
+      "models/skin/recipes/s1233-shared-r01/rebuild.py"
+    ],
+    "verification": "Keep one native envelope and separate case registrations. Check neck and abdominal contact windows independently.",
+    "exports": [
+      "anatomy:bp3d:skin@s1127-shared-r01:torso",
+      "anatomy:bp3d:skin@s1233-shared-r01:torso"
+    ],
+    "sourceProof": {
+      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+      "donor": "anatomy:bp3d:skin@bp3d-envelope-r01:envelope"
+    }
+  },
+  {
+    "source": "HRA · lactiferous ducts",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/breast_ultrasound/recipes/ducts-protected-r01/build_ducts.py"
+    ],
+    "verification": "Keep the native ducts and two route-specific fits. Protect the 44 shells and qualified views on each rebuild.",
+    "exports": [
+      "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts",
+      "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts"
+    ],
+    "sourceProof": {
+      "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+      "donor": "anatomy:hra:breasts@teaching-economy-r01:reference",
+      "parts": [
+        "Source left lactiferous ducts",
+        "Source right lactiferous ducts"
+      ]
+    }
+  },
+  {
+    "source": "HRA · nipple and skin",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/breast_ultrasound/rebuild_papilla.py"
+    ],
+    "verification": "Review the open survey and closed focused pairs together, preserving their poses, seams and contact checks.",
+    "exports": [
+      "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple",
+      "anatomy:authored:breast-ultrasound@r02:nipple"
+    ],
+    "sourceProof": {
+      "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+      "donor": "anatomy:hra:breasts@teaching-economy-r01:reference",
+      "parts": [
+        "Source left nipple",
+        "Source right nipple"
+      ]
+    }
+  },
+  {
+    "source": "Left external carotid artery",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/carotid_duplex_z_anatomy/rebuild.py",
+      "models/carotid_fork_z_anatomy/rebuild.py"
+    ],
+    "verification": "Keep the native branch as donor. Rebuild the corrected fork on its own side and check branch spacing, caps and saved sections.",
+    "exports": [
+      "anatomy:authored:z-anatomy-carotid-fork@r01:left-eca",
+      "anatomy:z-anatomy:duplex-arteries@r01:left-eca"
+    ],
+    "sourceProof": {
+      "sha256": "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
+      "donor": "anatomy:z-anatomy:duplex-arteries@r01:left-eca"
+    }
+  },
+  {
+    "source": "Right external carotid artery",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/carotid_duplex_z_anatomy/rebuild.py",
+      "models/carotid_fork_z_anatomy/rebuild.py"
+    ],
+    "verification": "Keep the native branch as donor. Rebuild the corrected fork on its own side and check branch spacing, caps and saved sections.",
+    "exports": [
+      "anatomy:authored:z-anatomy-carotid-fork@r01:right-eca",
+      "anatomy:z-anatomy:duplex-arteries@r01:right-eca"
+    ],
+    "sourceProof": {
+      "sha256": "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad",
+      "donor": "anatomy:z-anatomy:duplex-arteries@r01:right-eca"
+    }
+  },
+  {
+    "source": "Left internal carotid artery",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/carotid_duplex_z_anatomy/rebuild.py",
+      "models/carotid_fork_z_anatomy/rebuild.py"
+    ],
+    "verification": "Keep the native branch as donor. Rebuild the corrected fork on its own side and check branch spacing, caps and saved sections.",
+    "exports": [
+      "anatomy:authored:z-anatomy-carotid-fork@r01:left-ica",
+      "anatomy:z-anatomy:duplex-arteries@r01:left-ica"
+    ],
+    "sourceProof": {
+      "sha256": "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
+      "donor": "anatomy:z-anatomy:duplex-arteries@r01:left-ica"
+    }
+  },
+  {
+    "source": "Right internal carotid artery",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/carotid_duplex_z_anatomy/rebuild.py",
+      "models/carotid_fork_z_anatomy/rebuild.py"
+    ],
+    "verification": "Keep the native branch as donor. Rebuild the corrected fork on its own side and check branch spacing, caps and saved sections.",
+    "exports": [
+      "anatomy:authored:z-anatomy-carotid-fork@r01:right-ica",
+      "anatomy:z-anatomy:duplex-arteries@r01:right-ica"
+    ],
+    "sourceProof": {
+      "sha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63",
+      "donor": "anatomy:z-anatomy:duplex-arteries@r01:right-ica"
+    }
+  },
+  {
+    "source": "Right internal carotid artery",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/carotid_fork_z_anatomy/rebuild.py",
+      "models/carotid_plaque_z_anatomy/rebuild.py"
+    ],
+    "verification": "Rebuild the residual lumen after any corrected right ICA change. Check the apex and unaffected section before accepting a new binding.",
+    "exports": [
+      "anatomy:authored:z-anatomy-carotid-fork@r01:right-ica",
+      "anatomy:authored:z-anatomy-carotid-plaque@r01:residual-lumen"
+    ],
+    "sourceProof": {
+      "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f",
+      "donor": "anatomy:authored:z-anatomy-carotid-fork@r01:right-ica"
+    }
+  },
+  {
+    "source": "Duplex neck · contact and display skin",
+    "relationship": "Shared source",
+    "inputs": [
+      "experiments/ultrasound-sweep/carotid-survey/skin-display-faces.json",
+      "models/duplex_neck_z_anatomy/rebuild.py"
+    ],
+    "verification": "Keep the sealed mesh for probe intersections and generate an open display surface with its winding correction. Test both.",
+    "exports": [
+      "anatomy:z-anatomy:duplex-neck@r01:skin-contact",
+      "anatomy:z-anatomy:duplex-neck@r01:skin-display"
+    ],
+    "sourceProof": {
+      "sha256": "35655072a4b942ce175b9a5900ae10402276c670373e9322f9989470ecc58e2e",
+      "member": "experiments/ultrasound-sweep/carotid-survey/skin-display-faces.json",
+      "boundary": [
+        4324,
+        4325
+      ]
+    }
+  },
+  {
+    "source": "HRA · right ovary and uterine tube",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/ectopic_pregnancy_ultrasound/rebuild.py",
+      "models/ovaries/recipes/teaching-ovoid-r02/build.py"
+    ],
+    "verification": "Watch the right ovary and tube on the pinned HRA donor. Rebuild both teaching outputs and check the shape, placement and sac clearance independently.",
+    "exports": [
+      "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-ovary",
+      "anatomy:hra:ovaries@teaching-ovoid-r02:teaching"
+    ],
+    "sourceProof": {
+      "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+      "donor": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+      "parts": [
+        "Source right ovary"
+      ]
+    }
+  },
+  {
+    "source": "HRA · right ovary and uterine tube",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/ectopic_pregnancy_ultrasound/rebuild.py",
+      "models/ovaries/recipes/teaching-ovoid-r02/build.py"
+    ],
+    "verification": "Watch the right ovary and tube on the pinned HRA donor. Rebuild both teaching outputs and check the shape, placement and sac clearance independently.",
+    "exports": [
+      "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-uterine-tube",
+      "anatomy:hra:ovaries@teaching-ovoid-r02:teaching"
+    ],
+    "sourceProof": {
+      "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+      "donor": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+      "parts": [
+        "Source right tubal ampulla",
+        "Source right tubal infundibulum",
+        "Source right fimbriae",
+        "Source right tubal isthmus"
+      ]
+    }
+  },
+  {
+    "source": "Hypothalamus · stalk attachment",
+    "relationship": "Shared source",
+    "inputs": [
+      "assemblies/hypothalamus-pituitary/teaching-stalk-r01/build.py"
+    ],
+    "verification": "Rebuild the connected stalk from the two source organs. Retain the original envelopes and review the join in the same frame.",
+    "exports": [
+      "anatomy:bp3d:hypothalamus@source-candidate-01:teaching",
+      "assembly:bp3d:hypothalamus-pituitary@teaching-stalk-r01:stalk"
+    ],
+    "sourceProof": {
+      "sha256": "b6d73d6b5a33006391a743c650ccc06b65b9b9afaaaebbcf1d05102d4399274c",
+      "donor": "anatomy:bp3d:hypothalamus@source-candidate-01:teaching"
+    }
+  },
+  {
+    "source": "32 weeks · inner cranial surface",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/pregnancy_late_limited_biometry/rebuild.py"
+    ],
+    "verification": "Generate the inner wall and tissue together. Require matching positions with opposite orientation and retain the two material roles.",
+    "exports": [
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:head",
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:intracranial-tissue"
+    ],
+    "sourceProof": {
+      "sha256": "2d8535b1237334ea52a09757d87eec4f178bf42999cda75bf994f0dd4adc31fa",
+      "member": "models/pregnancy_late_limited_biometry/rebuild.py",
+      "boundary": [
+        0,
+        3840
+      ]
+    }
+  },
+  {
+    "source": "HRA · placental plates",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/placenta/recipes/teaching-economy-r01.json",
+      "models/pregnancy_late_ultrasound/placenta-fit.json",
+      "models/pregnancy_late_ultrasound/rebuild_placenta.py"
+    ],
+    "verification": "Edit the HRA basal and chorionic plates once. Rebuild the full-term orientation and fitted obstetric editions with different detail budgets.",
+    "exports": [
+      "anatomy:authored:pregnancy-late@r04:placenta",
+      "anatomy:hra:placenta@teaching-economy-r01:teaching"
+    ],
+    "sourceProof": {
+      "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
+      "donor": "anatomy:hra:placenta@hra-v1-1-r02:reference",
+      "parts": [
+        "Basal plate",
+        "Chorionic plate"
+      ]
+    }
+  },
+  {
+    "source": "20 weeks · pulmonary outflow field",
+    "relationship": "Shared source",
+    "inputs": [
+      "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "models/pregnancy_mid_thorax_outflow/rebuild.py",
+      "models/pregnancy_mid_ultrasound/recipes/cardiac-landmarks-r01/rebuild.py"
+    ],
+    "verification": "Keep two sampling budgets and test the thin cut at frame 6 on every field edit.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-thorax-outflow@r01:pulmonary-outflow",
+      "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:pulmonary-outflow"
+    ],
+    "sourceProof": {
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "member": "experiments/ultrasound-sweep/gestational_anatomy.py"
+    }
+  },
+  {
+    "source": "Workshop · lungs and liver in motion",
+    "relationship": "Shared source",
+    "inputs": [
+      "body/anatomy-workshop-r1/recipes/compact.json",
+      "body/breathing/animation-manifest.json",
+      "body/breathing/build_motion.py",
+      "body/breathing/recipes/dome-motion-r01/build.py",
+      "body/breathing/recipes/dome-motion-r01/selection.json"
+    ],
+    "verification": "Track the Workshop organ GLBs as motion inputs. Keep the static Workshop and animated selection separately editable and replay frames 1–121.",
+    "exports": [
+      "anatomy:workshop:s1233-body@compact-r1:editable",
+      "assembly:workshop:breathing@dome-motion-r01:editable"
+    ],
+    "sourceProof": {
+      "sha256": "79e105f7b003ff3d9e8c727c620f907aace641f394833d82419285af09ca768f",
+      "motion": {
+        "manifest": "body/breathing/animation-manifest.json",
+        "selection": "body/breathing/recipes/dome-motion-r01/selection.json",
+        "compact": "body/anatomy-workshop-r1/recipes/compact.json",
+        "organs": {
+          "lung_left": "anatomy:workshop:s1233-body@r1:lung-left",
+          "lung_right": "anatomy:workshop:s1233-body@r1:lung-right",
+          "liver": "anatomy:workshop:s1233-body@r1:liver"
+        }
+      }
+    }
+  },
+  {
+    "source": "s1127 · carotid wall and lumen",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/carotid_bifurcation_s1127/rebuild.py"
+    ],
+    "verification": "Regenerate the outer vessel, lumen and plaque from one field. Preserve separate roles and check containment and saved sections.",
+    "exports": [
+      "anatomy:authored:s1127-carotid-plaque@r01:carotid-bifurcation",
+      "anatomy:authored:s1127-carotid-plaque@r01:vessel-lumen"
+    ],
+    "sourceProof": {
+      "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+      "donor": "anatomy:s1127:carotid-right@r01:neck",
+      "parts": [
+        "Right common carotid exterior"
+      ]
+    }
+  },
+  {
+    "source": "s1233 · liver mask",
+    "relationship": "Shared source",
+    "inputs": [
+      "models/liver_s1233/recipes/right-renal-r01/fit.py"
+    ],
+    "verification": "Keep one liver mask with an independent renal fit. Verify the renal window at frames 12 and 48 and the general liver appearance separately.",
+    "exports": [
+      "anatomy:s1233:liver-window@r02:liver",
+      "anatomy:s1233:liver-window@right-renal-r01:liver"
+    ],
+    "sourceProof": {
+      "sha256": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980"
+    }
   }
 ]

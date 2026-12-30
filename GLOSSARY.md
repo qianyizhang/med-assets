@@ -1,6 +1,8 @@
 # med-assets glossary
 
-Shared terms for the public gallery, storage and recovery, and the anatomical relationships it presents.
+Shared terms for teaching assets, the public Gallery, storage and anatomical alignment.
+
+Use the [AssetKit glossary](src/assetkit/GLOSSARY.md) for [revision status and defaults](src/assetkit/GLOSSARY.md#lifecycle), [export keys and byte pins](src/assetkit/GLOSSARY.md#identity), [consumer dependencies](src/assetkit/GLOSSARY.md#dependencies) and [review decisions](src/assetkit/GLOSSARY.md#review-and-selection).
 
 For offline comparisons and private triage, use the [review deck glossary](.agents/skills/build-review-deck/GLOSSARY.md). Deck notes and marks stay separate from Workbench qualification decisions.
 
@@ -29,10 +31,11 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 | Byte hash | A digest that identifies the exact contents of a file. |
 | Loadable package | A file or group of files requested together by the viewer. |
 | Teaching use | A binding of an exact asset revision or named part to a use case or lesson stop. The binding records provenance and the scope of any assessment. |
-| Asset revision | An identified iteration within an asset lineage. Use **asset revision** where an older label says **edition** for the same iteration. **Recommended** identifies the revision selected by its maintainer. |
+| Asset revision | An identified iteration within an asset lineage. Use **asset revision** where an older label says **edition** for the same iteration. |
+| Recommended | The revision route Gallery selects for a family. It can differ from the [package default](src/assetkit/GLOSSARY.md#lifecycle) and the [collection’s teaching selection](src/assetkit/GLOSSARY.md#review-and-selection). See [Gallery selection rules](docs/gallery/asset-library.md#making-a-release-selection). |
 | Export | A specific representation of an asset revision. |
 | Asset release | A revision issued for consumers of the asset. Its semantic version describes compatibility with earlier releases of that asset. |
-| Teaching assessment | Four scores for a named learner task on an exact export. An exemption keeps the observed score and records its permitted use and reopening condition. |
+| Teaching assessment | Four [rubric scores](docs/guides/asset-quality.md#reading-a-library-rating) for a named learner task on an exact export. See [acceptance, exemptions and qualification](src/assetkit/GLOSSARY.md#review-and-selection). |
 | Collection teaching check | An action reviewed in its delivered lesson view or scene. The collection reports which required actions pass and which remain blocked. |
 | 3D scene | One or more asset revisions composed for interactive display, including their placement, visible parts and appearance. |
 | Scene preset | A saved, versioned configuration that reopens a scene in its intended view and state. Its persistent link identifies that preset revision. |
@@ -40,17 +43,7 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 
 ### Asset similarity
 
-Compare two **export keys** at a time. A shared file has one path and multiple uses. File identity and geometry are independent. [Maintenance strategy](reviews/asset-similarity/README.md) governs the next action.
-
-| Relationship | Meaning |
-| --- | --- |
-| Duplicate file | Identical payload bytes at different paths. Multiple references to one path already share storage. |
-| Equivalent geometry | Every starting surface in each export matches the other under one alignment. Materials, placement and motion can differ. |
-| Geometric subset | All surfaces of one export match part of the other, which has additional surfaces. |
-| Partial overlap | At least one component matches. Both exports have additional or differing components. |
-| Near-duplicate geometry | Two single surfaces are close under the exploratory comparison threshold but fail strict correspondence. A near match requires review. |
-
-**Shared source** records a maintenance dependency when both exports use a verified input but their surfaces fail the geometry tests. AssetKit keeps the geometry result **Unconfirmed**. A shared source can justify coordinated edits or separate fits. It cannot justify replacing one export with the other.
+Use [AssetKit’s similarity definitions](src/assetkit/GLOSSARY.md#similarity) to distinguish file identity, geometry and shared source. The [similarity review guide](reviews/asset-similarity/README.md#choose-a-maintenance-strategy) covers the maintenance decision.
 
 ## Storage, delivery and recovery
 

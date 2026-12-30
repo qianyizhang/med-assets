@@ -64,6 +64,20 @@ def mount_illustrations(app: Player, refs: dict, media: Path, selection: dict[st
         refs[view]["illustration"] = "/" + path
 
 
+def filling_assets(filling: Path) -> dict[str, bytes]:
+    raw = repo_file(filling, "filling.json").read_bytes()
+    if sha256(raw).hexdigest() != SELECTION["filling"]:
+        raise ValueError("Different valve study")
+    assets = {"api/filling": raw}
+    companion = read(raw)
+    for item in [companion["chest"], *companion["valves"]]:
+        data = repo_file(filling, item["path"]).read_bytes()
+        if sha256(data).hexdigest() != item["fileSha256"]:
+            raise ValueError("Changed filling surface or field")
+        assets["filling/" + item["path"]] = data
+    return assets
+
+
 def mount(
     build: Path,
     inputs: Path,
@@ -77,16 +91,7 @@ def mount(
     volume = selected_study(study)
     guided = SELECTION
     app = Player(player_assets(build, inputs / VIEWER, volume, guides_only=guides_only), volume)
-    raw = repo_file(filling, "filling.json").read_bytes()
-    if sha256(raw).hexdigest() != guided["filling"]:
-        raise ValueError("Different valve study")
-    app.assets["api/filling"] = raw
-    companion = read(raw)
-    for item in [companion["chest"], *companion["valves"]]:
-        data = repo_file(filling, item["path"]).read_bytes()
-        if sha256(data).hexdigest() != item["fileSha256"]:
-            raise ValueError("Changed filling surface or field")
-        app.assets["filling/" + item["path"]] = data
+    app.assets.update(filling_assets(filling))
 
     if not references:
         app.assets["api/references"] = b"{}"

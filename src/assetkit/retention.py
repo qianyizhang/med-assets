@@ -79,6 +79,12 @@ def explain(root, paths, *, archive_catalog=None):
         impact = workspace.impact(path)
         if path not in impact.matched_export_paths:
             continue
+        if impact.archive_matches:
+            add(
+                path,
+                "Frozen playback byte match",
+                "experiments/ultrasound-sweep/gallery-worked/receipt.json",
+            )
         for rev in impact.derived_revisions:
             add(path, f"Source for {rev.asset_id}@{rev.revision_id}", rev.record)
         for reader in impact.consumers:

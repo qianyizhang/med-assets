@@ -414,6 +414,15 @@ def _stage_compiler_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> P
         content / "assets/delivery-index.json",
         content / "gallery/teaching-inputs",
     )
+    # The package uses a native ref to the exact replay baseline. The issued
+    # source still exposes the original path to Gallery clients.
+    issued = _read(content / "gallery/teaching-inputs/ultrasound-library.json")
+    corrected = issued["assets"]["anatomy:authored:pregnancy-late@r03:fetus"]
+    baseline = next(
+        s for s in corrected["sources"] if s["sourceId"] == "source:gestation:late-fetus-r01"
+    )
+    assert baseline["path"] == "models/pregnancy_late_ultrasound/exports/r01/fetus.mesh"
+    assert "ref" not in baseline
     stale = _read(REPO / gate.ADMISSION)
     stale["paths"][ADIPOSE]["sha256"] = "0" * 64
     read_document = gate._document

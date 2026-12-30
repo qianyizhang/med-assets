@@ -15,8 +15,8 @@ from med_assets.viewer import VIEWER, viewer_lock
 
 from .blobs import DigestCache, indexing, read_verified
 from .errors import AssetKitError
-from .library import Media, Row, inspect_library
-from .similarity import Entry, Submission, apply_presentations, detail, entries, queue, save
+from .library import Media, Row, dashboard, inspect_library
+from .similarity import Entry, Submission, detail, entries, queue, save
 
 STATIC = (
     "inspection.js",
@@ -25,6 +25,12 @@ STATIC = (
     "similar.css",
     "index.html",
     "app.js",
+    "catalog.js",
+    "widgets.js",
+    "inventory.js",
+    "maintenance.js",
+    "dashboard.js",
+    "dashboard.css",
     "viewer.js",
     "style.css",
 )
@@ -41,22 +47,23 @@ MIME = {
 
 class Library:
     def __init__(self, repo: Path):
-        self.repo = repo
+        # The CLI accepts "." by default. Pin the same absolute checkout for
+        # snapshot, refresh, source ownership and decision requests.
+        self.repo = repo.resolve()
         self.digests: DigestCache = {}
         self.lock = threading.RLock()
         self.index: dict[str, Entry] | None = None
         self.checks: dict[tuple[str, str], Row] = {}
         self.media: dict[str, Media] = {}
         self.payload = b""
-        self.vendor = {"/" + r["path"]: r for r in viewer_lock(repo)["resources"]}
+        self.vendor = {"/" + r["path"]: r for r in viewer_lock(self.repo)["resources"]}
 
     def snapshot(self, refresh: bool = False) -> bytes:
         with self.lock:
             if self.payload and not refresh:
                 return self.payload
             with indexing(self.digests):
-                result = inspect_library(self.repo)
-            apply_presentations(self.repo, result)
+                result = dashboard(self.repo, presentations=True)
             media = {}
 
             def bind(row: Row) -> None:
@@ -118,7 +125,12 @@ class Library:
         with self.lock:
             # Re-check current bytes, owner data and readers, even on a warm dashboard.
             current = entries(self.repo, inspect_library(self.repo), screen=False)
-            return save(self.repo, current, request).to_json().encode()
+            result = save(self.repo, current, request)
+            # Regenerate summary badges and verified presets on the next page load.
+            self.payload = b""
+            self.index = None
+            self.checks.clear()
+            return result.to_json().encode()
 
     def resource(self, path: str) -> tuple[str, bytes]:
         if path in {"/library.json", "/refresh.json"}:

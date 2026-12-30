@@ -15,7 +15,7 @@ Coordinate changes through the [pinned Z-Anatomy member](../../sources/datasets/
 | [`calf-muscles`](../joints/recipes/z-right-leg/README.md) | 4 | 22,519 | Four bones and the conditional heel seam. Keep the first winding of two opposed duplicate faces. |
 | [`eye-muscles`](../eye_exterior/README.md) | 14 | 17,924 | Two unilateral scenes, globe surfaces, optic segments and the mirrored left transforms. Each side has six muscles and one trochlea. |
 
-The first three pairs pass the general partial overlap test. The eye pair qualifies for [shared source](../../GLOSSARY.md#asset-similarity) maintenance. The default right scene stores local positions and transforms. The atlas bakes those positions into world coordinates. Their fitted separation reaches 1.89 millionths of span, above the strict limit of one millionth. The native check compares each part with the Blender source in its original frame. It covers both eye scenes.
+The first three pairs pass the general partial overlap test. The eye pair qualifies for [shared source](../../src/assetkit/GLOSSARY.md#similarity) maintenance. The default right scene stores local positions and transforms. The atlas bakes those positions into world coordinates. Their fitted separation reaches 1.89 millionths of span, above the strict limit of one millionth. The native check compares each part with the Blender source in its original frame. It covers both eye scenes.
 
 With Blender 4.3.2 and the [recovered full atlas](exports/teaching-economy-r02/README.md#rebuild), run from the repository root.
 

@@ -13,7 +13,7 @@ from typer.testing import CliRunner
 from assetkit.blobs import read_verified
 from assetkit.cli import app
 from assetkit.comparison import compare, near_candidate, sketch, surface
-from assetkit.components import NamedSurfaces, identifiers
+from assetkit.components import NamedSurfaces, boundary_counts, identifiers, packed_parts
 from assetkit.library import inspect_library
 from assetkit.maintenance import SOURCES, contracts, source_groups
 from assetkit.server import Library
@@ -117,11 +117,22 @@ def test_maintenance_cli_reopens_recipe_drift_and_rejects_stale_save(tmp_path):
     assert initial.exit_code == 1, initial.output
     row = json.loads(initial.stdout)["pairs"][0]
     assert row["fileRelation"] == "Duplicate file" and row["problems"] == ["Open"]
+    plan = json.loads(lib.snapshot())["plan"]
+    assert plan["registered"] == 1 and plan["issues"][0]["problems"] == ["Open"]
+    assert plan["sources"][0]["title"] == "fixture"
+    for action in ("audit", "library"):
+        projected = invoke.invoke(app, ["--repo", str(tmp_path), action])
+        assert projected.exit_code == 0, projected.output
+        assert json.loads(projected.stdout)["plan"] == plan
     msg = dict(left=a, right=b, token=row["token"], choice="Derivative", note="Keep both")
     with pytest.raises(ValueError, match="Identify"):
         lib.decide(json.dumps(msg).encode())
     msg["preferred"] = a
     lib.decide(json.dumps(msg).encode())
+    # A successful save invalidates the warm dashboard, without a manual refresh.
+    fresh = json.loads(lib.snapshot())["plan"]
+    assert not fresh["issues"]
+    assert fresh["sources"][0]["pairs"][0]["choice"] == "Derivative"
     result = invoke.invoke(app, command)
     assert result.exit_code == 0, result.output
     current = json.loads(result.stdout)["pairs"][0]
@@ -133,11 +144,21 @@ def test_maintenance_cli_reopens_recipe_drift_and_rejects_stale_save(tmp_path):
     assert (tmp_path / LEDGER).read_bytes() == before
     changed = invoke.invoke(app, command)
     assert changed.exit_code == 1 and json.loads(changed.stdout)["pairs"][0]["state"] == "Reopened"
+    assert json.loads(lib.snapshot(True))["plan"]["issues"][0]["problems"] == ["Reopened"]
     recipe.unlink()
     missing = json.loads(invoke.invoke(app, command).stdout)["pairs"][0]
     assert "Missing maintenance input" in missing["problems"]
+    assert (
+        "Missing maintenance input"
+        in json.loads(lib.snapshot(True))["plan"]["issues"][0]["problems"]
+    )
     with pytest.raises(ValueError, match="Missing maintenance"):
         lib.decide(json.dumps({**msg, "token": missing["token"]}).encode())
+    absent = dict(group, exports=[k.replace("fixture:", "former:") for k in (a, b)])
+    path.write_text(json.dumps([group, absent]))
+    now = json.loads(lib.snapshot(True))["plan"]
+    assert now["registered"] == 2
+    assert any(p["problems"] == ["Missing export"] for p in now["issues"])
     path.write_text(json.dumps([group, group]))
     with pytest.raises(ValueError, match="Repeated maintenance pair"):
         contracts(tmp_path)
@@ -212,8 +233,9 @@ def test_source_only_checks_both_owner_records_and_blocks_substitution(tmp_path)
     assert "no longer declare" in json.loads(unlisted.stdout)["pairs"][0]["sourceProblem"]
 
 
-def test_maintenance_ledger_and_measured_components():
-    index = entries(ROOT, inspect_library(ROOT), screen=False)
+def test_maintenance_ledger_and_measured_components(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    index = entries(Path("."), inspect_library(ROOT), screen=False)
     plan = queue(ROOT, index, maintenance=True)
     assert not plan["unresolved"], [
         (p["left"], p["right"], p["problems"]) for p in plan["pairs"] if p["problems"]
@@ -221,12 +243,21 @@ def test_maintenance_ledger_and_measured_components():
     counts = Counter(p["maintenance"]["relationship"] for p in plan["pairs"])
     assert counts == {
         "Equivalent geometry": 2,
-        "Geometric subset": 9,
+        "Geometric subset": 12,
         "Partial overlap": 19,
         "Near-duplicate geometry": 4,
-        "Shared source": 2,
+        "Shared source": 107,
     }
-    assert plan["sourceOnly"] == 2
+    assert plan["sourceOnly"] == 107
+    assert len(plan["pairs"]) == 144
+    fits = [p for p in plan["pairs"] if p["maintenance"].get("sourceProof", {}).get("fitted")]
+    assert len(fits) == 84
+    donors = {p["maintenance"]["sourceProof"]["donor"] for p in fits}
+    assert len(donors) == 19
+    assert len({p[k] for p in fits for k in ("left", "right")} - donors) == 51
+    assert (
+        sum(p["maintenance"]["sourceProof"]["donor"] in {p["left"], p["right"]} for p in fits) == 40
+    )
     if not all(
         index[k].row["storage"] == "verified"
         for p in plan["pairs"]
@@ -236,6 +267,17 @@ def test_maintenance_ledger_and_measured_components():
     checked = queue(ROOT, index, maintenance=True, verify=True)
     assert checked["unresolved"] == 0
     rows = checked["pairs"]
+    assert sorted(p["check"]["faces"] for p in rows if p["maintenance"].get("exactFaces")) == [
+        3408,
+        3408,
+        5448,
+    ]
+    assert sorted(p["check"]["boundary"] for p in rows if p["check"].get("boundary")) == [
+        [0, 3840],
+        [4324, 4325],
+    ]
+    (motion,) = [p for p in rows if p["maintenance"].get("sourceProof", {}).get("motion")]
+    assert motion["check"]["relationship"] == "Unavailable" and not motion["problems"]
     teeth = next(p for p in rows if "teeth-gums@" in p["right"])["check"]
     assert teeth["shared"] == 26
     assert [d["kind"] for d in teeth["differences"]] == ["Reversed winding", "Different topology"]
@@ -259,7 +301,11 @@ def test_maintenance_ledger_and_measured_components():
         assert item["check"]["shared"] == count and item["check"]["faces"] == faces
         assert item["state"] == "Share components"
     eye = regional["eye-muscles"]
-    falx = next(p for p in rows if p["left"].endswith(":limited-falx"))
+    falx = next(
+        p
+        for p in rows
+        if p["left"].endswith(":limited-falx") and p["right"].endswith(":normal-falx")
+    )
     assert len(eye["maintenance"]["projection"]["parts"]) == 14
     assert eye["state"] == "Share components" and falx["state"] == "Variant"
     for case in (eye, falx):
@@ -282,6 +328,12 @@ def test_maintenance_ledger_and_measured_components():
     }
     measured = entries(ROOT, library, screen=True)
     for p in rows:
+        proof = p["maintenance"].get("sourceProof", {})
+        # Explicit source contracts can cover weak leads without changing
+        # geometry thresholds or turning a recipe into a shape signal.
+        if proof and "records" not in proof and not p["maintenance"].get("projection"):
+            assert not p["sourceProblem"] and proof["sha256"]
+            continue
         observed = signals(measured[p["left"]], measured[p["right"]])
         assert set(observed) & {"components", "close", "bytes", "shape"}, p["left"]
 
@@ -384,3 +436,82 @@ def test_dentition_retains_native_placement_and_the_failed_contact_control():
         hit = start + w["segment_fraction"] * (end - start)
         np.testing.assert_allclose(hit, w["triangle_barycentric"] @ face, atol=1e-9, rtol=0)
         np.testing.assert_allclose(hit, w["point_glb_xyz_mm"], atol=1e-9, rtol=0)
+
+
+def test_parotid_alias_and_component_winding_are_strict():
+    parts = NamedSurfaces()
+    parts["left"] = SQUARE
+    parts.identify("left", {"source_file_id": "Parotid_gland.l"})
+    assert identifiers(parts) == {"Parotid gland.l": "left"}
+    parts["collision"] = SQUARE.copy()
+    parts.identify("collision", {"source_object_name": "Parotid gland.l"})
+    assert not identifiers(parts)
+    parts["not an alias"] = SQUARE + 1
+    parts.identify("not an alias", {"source_file_id": "Any_gland.l"})
+    assert identifiers(parts) == {"Any_gland.l": "not an alias"}
+    points = np.vstack([POINTS, POINTS + 3])
+    faces = np.array([[0, 1, 2], [4, 5, 6], [0, 2, 3]])
+    surfaces = packed_parts(points, faces, {"outer": 2, "inner": 1})
+    assert surfaces.face_indices == {"outer": [0, 2], "inner": [1]}
+    assert boundary_counts(surfaces["outer"], SQUARE[:, ::-1]) == [0, 2]
+    with pytest.raises(ValueError, match="Ambiguous"):
+        packed_parts(points, faces[:2], {"outer": 1, "inner": 1})
+    faces[1, 0] = 0
+    with pytest.raises(ValueError, match="connectivity"):
+        packed_parts(points, faces, {"outer": 2, "inner": 1})
+
+
+def test_only_explicit_fits_in_a_group_are_covered(tmp_path):
+    path = tmp_path / SOURCES
+    path.parent.mkdir(parents=True)
+    (tmp_path / "recipe").write_text("fixed")
+    group = dict(
+        exports=["a", "b", "c"],
+        pairs=[["a", "b"], ["a", "c"]],
+        relationship="Shared source",
+        source="One donor",
+        verification="Check",
+        inputs=["recipe"],
+        sourceProof=dict(sha256="9" * 64, donor="a", fitted=True),
+    )
+    path.write_text(json.dumps([group]))
+    plan = contracts(tmp_path)
+    assert set(plan["a"]) == {"b", "c"} and "b" not in plan["c"]
+    group["pairs"] = [["a", "b"], ["a", "c"], ["b", "a"]]
+    path.write_text(json.dumps([group]))
+    with pytest.raises(ValueError, match="Repeated maintenance pair"):
+        contracts(tmp_path)
+    group["pairs"] = [["a", "c"], ["a", "unlisted"]]
+    path.write_text(json.dumps([group]))
+    with pytest.raises(ValueError, match="Invalid pair endpoints"):
+        contracts(tmp_path)
+
+
+def test_verified_source_cannot_be_replaced_by_matching_container(tmp_path):
+    fixture(tmp_path)
+    library = inspect_library(tmp_path)
+    a, b = sorted(entries(tmp_path, library, screen=False))
+    path = tmp_path / SOURCES
+    path.parent.mkdir(parents=True)
+    pin = library["items"][0]["exports"][0]["sha256"]
+    (tmp_path / "recipe").write_text("fixed")
+    # Two exports with the same bytes are insufficient evidence of a recipe link.
+    group = dict(
+        exports=[a, b],
+        relationship="Shared source",
+        source="Donor",
+        verification="Check",
+        inputs=["recipe"],
+        sourceProof=dict(sha256=pin, donor=a),
+    )
+    path.write_text(json.dumps([group]))
+    command = ["--repo", str(tmp_path), "similar", "--maintenance"]
+    result = CliRunner().invoke(app, command)
+    assert (
+        result.exit_code == 1
+        and "Missing exact donor" in json.loads(result.stdout)["pairs"][0]["sourceProblem"]
+    )
+    group["sourceProof"] = dict(sha256="1" * 64, donor=a)
+    path.write_text(json.dumps([group]))
+    changed = CliRunner().invoke(app, command)
+    assert changed.exit_code == 1 and "Donor identity changed" in changed.stdout

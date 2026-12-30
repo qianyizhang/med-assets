@@ -10,8 +10,9 @@ from typing import Any
 from .delivery import Consumer, DeliveryGraph, Pin, Requirement
 from .discovery import manifests
 from .errors import AssetKitError
+from .guides import guide_consumers
 from .portable import portable_consumers
-from .registry import AssetRegistry, BytePin, ExportRef, RecordExportRef
+from .registry import AssetRegistry, BytePin, ExportRef, RecordExportRef, ref_byte_pin
 from .ultrasound import (
     EXTERIOR_ATLAS_CONFIG,
     GALLERY_REFERENCE_CONFIG,
@@ -159,7 +160,10 @@ def _gallery_consumers(repo: Path, registry: AssetRegistry | None) -> Iterable[C
             record=asset.source_manifest,
         )
         for route in sorted({reader.route for reader in row.readers}):
-            pins_by_route.setdefault(route, []).append(pin)
+            # A route can use the same file as both family media and a
+            # recommended revision. Keep both roles on one catalog dependency.
+            roles = tuple(sorted({r.role for r in row.readers if r.route == route}))
+            pins_by_route.setdefault(route, []).append(pin.model_copy(update={"contexts": roles}))
     for route, pins in sorted(pins_by_route.items()):
         yield Consumer(
             id=f"gallery:candidate:{route}",
@@ -352,6 +356,44 @@ def _load_ultrasound_sweep_consumers(
     return consumers
 
 
+def _worked_consumers(repo: Path, registry: AssetRegistry | None) -> Iterable[Consumer]:
+    """Preserved visit inputs for replay and Exams development, not shipped packs."""
+
+    def refs(x: Any, owner: dict | None = None) -> Iterable[tuple[ExportRef, BytePin | None]]:
+        if isinstance(x, dict):
+            if {"asset", "revision", "export"} <= x.keys():
+                ref = ExportRef(asset=x["asset"], revision=x["revision"], export=x["export"])
+                yield ref, ref_byte_pin(owner or {}, ref.key)
+            for child in x.values():
+                yield from refs(child, x)
+        elif isinstance(x, list):
+            for child in x:
+                yield from refs(child)
+
+    for path in sorted((repo / "lessons/ultrasound-anatomy/visits").glob("*/visit.json")):
+        registry = registry or AssetRegistry.load(repo)
+        visit = _read_json(path)
+        pins = []
+        resolved = {ref: registry.require_export(ref, expected=pin) for ref, pin in refs(visit)}
+        for ref, export in sorted(resolved.items(), key=lambda item: item[0].key):
+            pins.append(
+                Pin(
+                    asset_id=ref.asset,
+                    revision_id=ref.revision,
+                    export_id=ref.export,
+                    stage="replay",
+                    sha256=export.pin.sha256,
+                )
+            )
+        yield Consumer(
+            id="visit:" + path.parent.name,
+            title=visit["record"]["title"],
+            owner_path=path.relative_to(repo).as_posix(),
+            kind="ultrasound-case",
+            pins=tuple(pins),
+        )
+
+
 ConsumerReader = Callable[[Path, AssetRegistry | None], Iterable[Consumer]]
 READERS: tuple[ConsumerReader, ...] = (
     _study_consumers,
@@ -359,6 +401,8 @@ READERS: tuple[ConsumerReader, ...] = (
     _respiratory_motion,
     portable_consumers,
     _gallery_consumers,
+    _worked_consumers,
+    guide_consumers,
 )
 
 

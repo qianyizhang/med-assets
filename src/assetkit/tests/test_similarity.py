@@ -18,6 +18,7 @@ from assetkit.similarity import (
     read_reviews,
     signals,
 )
+from med_assets.governance import encode_ledger
 
 ROOT = Path(__file__).resolve().parents[3]
 A = "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed"
@@ -65,9 +66,13 @@ def fixture(repo: Path):
     return paths
 
 
-def test_decision_is_explicit_and_stale_writes_cannot_overwrite(tmp_path):
+def test_decision_is_explicit_and_stale_writes_cannot_overwrite(tmp_path, monkeypatch):
     paths = fixture(tmp_path)
-    lib = Library(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    lib = Library(Path("."))
+    # Like the real CLI, initialize with a relative root. All future requests
+    # must use that checkout even if the caller's working directory changes.
+    monkeypatch.chdir(tmp_path.parent)
     report = json.loads(lib.similar({}))
     (pair,) = report["pairs"]
     assert pair["signals"]["bytes"] and pair["state"] == "Open"
@@ -81,6 +86,7 @@ def test_decision_is_explicit_and_stale_writes_cannot_overwrite(tmp_path):
     assert json.loads(lib.decide(req))["choice"] == "Consolidate"
     assert paths[0].read_bytes() == paths[1].read_bytes()
     original = (tmp_path / LEDGER).read_bytes()
+    assert original == encode_ledger(json.loads(original), "decisions").encode()
     with pytest.raises(ValueError, match="Stale"):
         lib.decide(req)
     (reviewed,) = json.loads(Library(tmp_path).similar({}))["pairs"]

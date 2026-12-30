@@ -79,6 +79,23 @@ function originalName(mesh) {
 }
 function comparisonModel(model, options, side) {
   const { fit, mode } = options
+  // Preserve the original index order. The verifier names complete connected
+  // components by triangle membership, including interleaved cavity faces.
+  const faces = fit.faceGroups?.[side]
+  if (faces && Object.keys(faces).length) {
+    const parts = new T.Group()
+    const original = model.geometry
+    const indices = original.index.array
+    for (const [name, group] of Object.entries(faces)) {
+      const geometry = original.clone()
+      geometry.setIndex(group.flatMap(i => [indices[3*i], indices[3*i+1], indices[3*i+2]]))
+      const part = new T.Mesh(geometry, model.material)
+      part.userData.assetKitNode = name
+      parts.add(part)
+    }
+    original.dispose()
+    model = parts
+  }
   const matched = new Set(fit.shared.map((pair) => pair[side]))
   const wrapper = new T.Group()
   wrapper.add(model)

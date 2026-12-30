@@ -10,7 +10,7 @@ from typing import Any
 from med_assets.glb import decode_single_buffer
 
 from .blobs import read_verified
-from .components import NamedSurfaces, candidates, identifiers, topology
+from .components import NamedSurfaces, candidates, identifiers, packed_parts, topology
 
 # Review screen only. A near match cannot enable a visibility preset.
 NEAR_LIMIT = 0.002
@@ -115,7 +115,10 @@ def _packed(data: bytes, row: Row) -> Surface:
         p = p @ m[:3, :3].T + m[:3, 3]
     if row.get("affine") or (row.get("frame") or {}).get("convention") == "authored-sweep":
         p = p[:, [0, 2, 1]] * [1, 1, -1]
-    return {"Surface": p[np.frombuffer(data, "<u4", 3 * n, 8 + 12 * v)].reshape(-1, 3, 3)}
+    faces = np.frombuffer(data, "<u4", 3 * n, 8 + 12 * v).reshape(-1, 3)
+    if row.get("shells"):
+        return packed_parts(p, faces, row["shells"])
+    return {"Surface": p[faces]}
 
 
 READERS: dict[str, Callable[[bytes, Row], Surface]] = {"glb": _glb, "mesh": _packed}
@@ -287,6 +290,7 @@ def compare(a: Surface, b: Surface) -> Row:
         nearError=near_error,
         differences=differences,
         shared=matched,
+        faceGroups=[getattr(parts, "face_indices", {}) for parts in (a, b)],
         onlyA=only_a,
         onlyB=only_b,
         faces=common,

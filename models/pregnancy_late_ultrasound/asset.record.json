@@ -58,7 +58,7 @@
           "sourceType": "project-authored packed replay baseline",
           "subject": "authored-pregnancy-32-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-          "path": "exports/r01/fetus.mesh",
+          "ref": {"asset": "anatomy:authored:pregnancy-late", "revision": "r01", "export": "fetus"},
           "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
           "bytes": 144032
         },

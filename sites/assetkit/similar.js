@@ -120,8 +120,13 @@ function maintenanceEvidence(pair, { esc, details }) {
       esc(plan.projection.name) +
       '</code>'
     : ''
-  const pin = plan.sourceProof
-    ? '<p>Shared input SHA-256</p><code>' + esc(plan.sourceProof.sha256) + '</code>'
+  const proof = plan.sourceProof
+  const pin = proof
+    ? (proof.donor ? '<p>Donor export</p><code>' + esc(proof.donor) + '</code>' : '') +
+      (proof.parts ? '<p>' + proof.parts.map(esc).join(' · ') + '</p>' : '') +
+      (proof.motion ? '<p>Check frames 1–121 with the motion recipe</p>' : '') +
+      (proof.fitted ? '<p>Index order must match the donor. Check placement in the saved case.</p>' : '') +
+      '<p>Shared input SHA-256</p><code>' + esc(proof.sha256) + '</code>'
     : ''
   return (
     '<section class="plan"><h3>Source &amp; maintenance</h3><strong>' +
@@ -209,6 +214,7 @@ function evidence(pair, xs, ui) {
           ((100 * g.faces) / g.totalB).toFixed(1) +
           '% of B.</p>'
         : '') +
+      (g.boundary ? '<p>Native boundary · ' + fmt(g.boundary[0]) + ' same winding · ' + fmt(g.boundary[1]) + ' opposite winding</p>' : '') +
       differenceDetails(
         g,
         esc,
@@ -590,6 +596,7 @@ export async function render(ui) {
   }
   function saved(pair) {
     if (signal.aborted) return
+    ui.saved()
     if (!pairs.includes(selected)) pairs.unshift(selected)
     Object.assign(selected, pair, { shortlist: true })
     // Keep the just-saved decision visible even when its review status changes.

@@ -21,7 +21,7 @@ The [Testis pathway](../../diagrams/testis_pathway/README.md) is a reusable diag
 
 **Current scope.** The implemented Library focuses on 3D lineages and exact model deliveries. Image-led lessons and Ultrasound Guides have separate [teaching routes](routes-and-api.md). Indexing eligible diagrams, generators and rigs as reusable assets is a product requirement. Public listing and export availability depend on the asset's rights and release admission.
 
-The asset maintainer explicitly selects which revision carries **Recommended** for a lineage. A review score is evidence the maintainer can use in that decision. The lineage opens on the recommended revision. If a newer candidate exists, show its version and status beside the selector. Until a recommendation exists, open the latest revision with its actual review status. A link to a specific revision always opens that revision.
+**Recommended** marks the [selected Library route](#making-a-release-selection) for a family. A review score can inform an editorial choice. The lineage opens on the recommended revision. If a newer candidate exists, show its version and status beside the selector. Until a recommendation exists, open the latest revision with its actual review status. A link to a specific revision always opens that revision.
 
 - A representative preview bound to the selected revision, with source, version, attributes, rights, available exports and principal limitation. Distinguish the date the asset changed, the date its preview was rendered and the date someone last reviewed it.
 - For an export in the maintained 3D teaching assessment scope, show its exact-task quality profile and a **Rating rubric** link beside it, including in the empty state. The dedicated product URL is `/rubric`; its content owner is the [canonical rubric](../guides/asset-quality.md). A saved assessment identifies the rubric revision used.
@@ -30,9 +30,13 @@ The asset maintainer explicitly selects which revision carries **Recommended** f
 ## Making a release selection
 
 Use the [revision rules](../WORKFLOW.md#collection-maintenance)
-and [release policy](../WORKFLOW.md#asset-releases). A sole maintained revision
-is the default recommendation. For multiple maintained revisions, record the
-[editorial choice](../../sites/anatomy-gallery/app/src/content/gallery/library-recommendations.json).
+and [release policy](../WORKFLOW.md#asset-releases). For a family with exactly
+one revision carrying a [maintained teaching selection](../../src/assetkit/GLOSSARY.md#review-and-selection),
+the [Library compiler](../../sites/anatomy-gallery/app/src/content/gallery/library-compiler.js)
+recommends that route. Otherwise it uses the
+[editorial choice](../../sites/anatomy-gallery/app/src/content/gallery/library-recommendations.json)
+when present. Record that choice for multiple selected revisions. The
+[package default](../../src/assetkit/GLOSSARY.md#lifecycle) is a separate decision.
 Keep [issued revision links](../../sites/anatomy-gallery/app/src/content/gallery/library-editions.json)
 working when selecting a new export. Refresh [Library admission](../../sites/anatomy-gallery/README.md#candidate-library-admission)
 after package, recommendation or route changes.
