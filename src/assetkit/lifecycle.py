@@ -11,7 +11,7 @@ from typing import Any, Literal
 from pydantic import Field
 
 from med_assets.artifacts import unique_keys
-from med_assets.ultrasound.catalog import load_catalog
+from med_assets.ultrasound.catalog import frozen_geometry
 
 from .blobs import safe_path, verify
 from .models import AssetModel
@@ -44,15 +44,12 @@ class Decisions(AssetModel):
 
 def replay_index(repo: Path) -> dict[tuple[str, int], tuple[str, ...]]:
     """Match bytes in the sealed player without claiming the player loads a specific key."""
-    if not (repo / ARCHIVE / "receipt.json").exists():
+    if not (repo / ARCHIVE).exists():
         return {}
-    catalog = load_catalog(repo / ARCHIVE)
-    matches: dict[tuple[str, int], set[str]] = defaultdict(set)
-    for digest, row in catalog["objects"].items():
-        matches[digest, row["bytes"]].update(f"worked/{path}" for path in row["paths"])
-    for route, row in catalog["standaloneRoutes"].items():
-        matches[row["sha256"], row["bytes"]].add(route)
-    return {key: tuple(sorted(paths)) for key, paths in matches.items()}
+    return {
+        (digest, row["bytes"]): tuple(row["paths"])
+        for digest, row in frozen_geometry(repo / ARCHIVE).items()
+    }
 
 
 def scope_digest(exports: list[Row]) -> str:

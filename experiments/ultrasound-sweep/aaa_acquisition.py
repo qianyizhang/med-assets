@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 import numpy as np
 from med_assets.artifacts import repo_file, verify_bytes, verify_payload
+from med_assets.ultrasound.catalog import frozen_geometry
 from PIL import Image
 from scipy import ndimage as nd
 
@@ -59,14 +60,12 @@ def native_tour(study):
 def shared_meshes(study, tour):
     """Resolve the frozen AAA inputs even when the standalone sweep has a newer display mesh."""
     package = HERE / 'gallery-worked'
-    receipt = json.loads(repo_file(package, 'receipt.json').read_bytes())
-    claims = json.loads(verify_bytes(repo_file(package, 'catalog.json').read_bytes(),
-                                    dict(path='catalog.json', **receipt['catalog'])))['objects']
+    claims = frozen_geometry(package)
     meshes = {}
     for name in ('torso', 'vertebrae'):
-        alias = f'sweeps/aortic-screening/scenes/{name}.mesh'
+        alias = f'worked/sweeps/aortic-screening/scenes/{name}.mesh'
         [(digest, claim)] = [(d, item) for d, item in claims.items() if alias in item['paths']]
-        stored = claim['standalone']
+        stored = f'geometry/{digest}.mesh'
         path = tour.get('meshPaths', {}).get(name, f"{tour['assetRoot']}scenes/{name}.mesh")
         selected = repo_file(study, path).read_bytes()
         selected_sha = sha256(selected)
@@ -89,7 +88,7 @@ def shared_meshes(study, tour):
             if selected_sha != screening['meshSha256'][name]:
                 raise ValueError(f'AAA normal screening geometry differs from its declaration: {name}')
             owner = catalog.get('retainedGeometry', {}).get(digest)
-            if owner != 'aortic-screening' or stored != f'geometry/{digest}.mesh':
+            if owner != 'aortic-screening':
                 raise ValueError(f'Missing retained AAA screening geometry: {name}')
             pack = verify_payload(repo_file(discovery, f'{owner}.zip'),
                                   dict(path=f'{owner}.zip', **receipt['packs'][owner]))
