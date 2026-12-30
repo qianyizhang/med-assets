@@ -11,12 +11,16 @@ import bpy
 root = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(root / 'src'))
 from med_assets.glb import decode, buffer_view_bytes
+from med_assets.gallery_recovery import replay_input
 
 source = root / 'models/trachea/exports/open-airway-r06/build.py'
-baseline = root / 'models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb'
 spec = importlib.util.spec_from_file_location('airway_shell', source)
 recipe = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(recipe)
+baseline = replay_input(root, {
+    'path': 'models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb',
+    'sha256': recipe.BASELINE_SHA256,
+})
 out = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
 out.mkdir(exist_ok=False)
 bpy.ops.wm.read_factory_settings(use_empty=True)

@@ -19,19 +19,17 @@ One Breath context is staged separately so the cutaway loads once.
 
 ## Reproduce
 
-Requires Blender **4.3.2** (including its NumPy), Python 3.11+ for the optional
-identity helper, and the existing **hydrated** r05 GLB. No packages are downloaded
-by these scripts. An LFS pointer is insufficient. The input is already published
-in the repository, but this task used existing local bytes; it did **not** test a
-fresh checkout or remote hydration. Code and declared dependencies alone cannot
-rebuild the model without that input.
+Fetch the r05 baseline from Gallery once. Use Blender **4.3.2** (including
+its NumPy) and Python 3.11+ for the optional identity helper.
+The Blender scripts run offline.
 
 Run from the repository root with a new output directory:
 
 ```sh
+baseline=$(uv run python transport/tools/fetch_asset.py --recovery models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb)
 blender --background --factory-startup --python-exit-code 1 \
   --python models/trachea/exports/open-airway-r06/build.py -- \
-  --baseline models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb \
+  --baseline "$baseline" \
   --out /tmp/trachea-r06-new
 ```
 
