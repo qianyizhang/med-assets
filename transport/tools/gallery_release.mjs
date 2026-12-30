@@ -1,4 +1,4 @@
-// Verify, restore, inventory or export an immutable Gallery release.
+// Verify, restore or inventory an immutable Gallery release.
 import { createWriteStream } from 'node:fs';
 import { copyFile, link, lstat, mkdir, mkdtemp, open, realpath, rename, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -6,8 +6,8 @@ import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 import { HASH } from '../../sites/anatomy-gallery/app/src/content/shared/asset-index.mjs';
-import { memberSlice, packKey } from '../../sites/anatomy-gallery/app/src/content/shared/packed-release.mjs';
-import { checkManifest, clonePack, openRegular, packFile, routeParts, sha256, verifyPack } from './gallery_release_files.mjs';
+import { packKey } from '../../sites/anatomy-gallery/app/src/content/shared/packed-release.mjs';
+import { checkManifest, clonePack, openRegular, packFile, sha256, verifyPack } from './gallery_release_files.mjs';
 
 const ENDPOINT = 'https://r2-object-library.landy123007.chatgpt.site/download';
 const PREFIX = 'library/med-assets/gallery';
@@ -18,8 +18,7 @@ const usage = `Usage:
   node transport/tools/gallery_release.mjs verify RELEASE --manifest-sha256 SHA256
   node transport/tools/gallery_release.mjs inventory RELEASE --manifest-sha256 SHA256
   node transport/tools/gallery_release.mjs stage-plan RELEASE --manifest-sha256 SHA256
-  node transport/tools/gallery_release.mjs restore RELEASE --manifest-sha256 SHA256 [--from VERIFIED_RELEASE]
-  node transport/tools/gallery_release.mjs export RELEASE --manifest-sha256 SHA256 --output FRESH_DIRECTORY`;
+  node transport/tools/gallery_release.mjs restore RELEASE --manifest-sha256 SHA256 [--from VERIFIED_RELEASE]`;
 
 async function ensureDirectory(directory) {
   await mkdir(directory, { recursive: true });
@@ -132,38 +131,6 @@ async function restore(directory, digest, source) {
   }
 }
 
-async function exportPlayer(directory, release, output) {
-  if (await exists(output)) throw Error('Choose a fresh portable-player directory.');
-  await ensureDirectory(dirname(output));
-  const scratch = await mkdtemp(join(dirname(output), '.gallery-player-'));
-  try {
-    let files = 0;
-    for (const [url, asset] of Object.entries(release.routes)) {
-      if (!url.startsWith('/ultrasound-player/') || url.endsWith('/') || asset.localOnly) continue;
-      const slice = memberSlice(release, asset);
-      const out = join(scratch, ...routeParts(url));
-      await mkdir(dirname(out), { recursive: true });
-      const pack = packFile(directory, slice.sha256);
-      if (slice.offset === 0 && asset.bytes === release.packs[slice.sha256].bytes) {
-        await copyWholePack(pack, out, asset.bytes);
-      } else {
-        const handle = await openRegular(pack);
-        try {
-          await pipeline(handle.createReadStream({ start: slice.offset,
-            end: slice.offset + asset.bytes - 1, autoClose: false }), createWriteStream(out, { flags: 'wx' }));
-        } finally { await handle.close(); }
-      }
-      await verifyPack(out, asset.sha256, asset);
-      files += 1;
-    }
-    if (!files) throw Error('No public Gallery player files to export.');
-    if (await exists(output)) throw Error('Portable-player directory appeared during export.');
-    await rename(scratch, output);
-  } finally {
-    await rm(scratch, { recursive: true, force: true });
-  }
-}
-
 function inventory(release, digest, slices) {
   const backup = Object.entries(release.packs).map(([sha256, pack]) => ({
     key: archivePackKey(sha256), source: 'packs/' + packKey(sha256), sha256, ...pack,
@@ -186,12 +153,11 @@ function inventory(release, digest, slices) {
 async function main() {
   const { positionals: [command, target, ...extra], values } = parseArgs({
     allowPositionals: true,
-    options: { 'manifest-sha256': { type: 'string' }, from: { type: 'string' }, output: { type: 'string' } },
+    options: { 'manifest-sha256': { type: 'string' }, from: { type: 'string' } },
   });
   const digest = values['manifest-sha256'];
-  if (!['verify', 'inventory', 'stage-plan', 'restore', 'export'].includes(command) || !target || extra.length
-    || !HASH.test(digest ?? '') || (values.from && command !== 'restore')
-    || Boolean(values.output) !== (command === 'export')) throw Error(usage);
+  if (!['verify', 'inventory', 'stage-plan', 'restore'].includes(command) || !target || extra.length
+    || !HASH.test(digest ?? '') || (values.from && command !== 'restore')) throw Error(usage);
   const directory = resolve(target);
   if (command === 'restore') {
     await restore(directory, digest, values.from && await realpath(values.from));
@@ -201,7 +167,6 @@ async function main() {
     for (const [hash, pack] of Object.entries(release.packs)) {
       await verifyPack(packFile(directory, hash), hash, pack, slices.get(hash));
     }
-    if (command === 'export') await exportPlayer(directory, release, resolve(values.output));
     const plan = inventory(release, digest, slices);
     if (command === 'inventory') {
       plan.backup[0].bytes = (await lstat(manifest)).size;

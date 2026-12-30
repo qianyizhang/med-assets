@@ -144,7 +144,7 @@
     "sourceType": "project-authored replay recipe",
     "subject": "authored-pregnancy-12-weeks",
     "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-    "path": "experiments/ultrasound-sweep/worked_slicer/first_trimester_placement.py",
+    "path": "experiments/ultrasound-sweep/first_trimester_placement.py",
     "bytes": 2367,
     "sha256": "cbad751f0c551853ac254443a22309920fdf4aade90176145fbe596781066e53"
   }

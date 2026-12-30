@@ -221,7 +221,7 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": {
             "owner": "experiments/ultrasound-sweep",
-            "member": "worked_slicer/first_trimester_placement.py"
+            "member": "first_trimester_placement.py"
           },
           "bytes": 2367,
           "sha256": "cbad751f0c551853ac254443a22309920fdf4aade90176145fbe596781066e53"
@@ -301,8 +301,8 @@
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
-            "sha256": "f5e4e25f88cd20c0181fbf4ffc673641a73aa0f0e6e5da08850ad7b7a293d55f",
-            "bytes": 8490
+            "sha256": "ed6365ba64f090440239325e2a0b4c4dc9f816f63a669d3f1c70090a7fb13343",
+            "bytes": 8476
           },
           "sourceIds": [
             "anatomy:authored:pregnancy-first@r01:fetus",
