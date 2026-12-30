@@ -4,6 +4,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -15,14 +16,21 @@ SOURCE = HERE / "source"
 RECIPES = HERE / "recipes"
 
 
-def verify_inputs() -> dict[str, str]:
+def verify_inputs(source: Path = SOURCE) -> dict[str, str]:
     assets = json.loads((HERE / "asset.record.json").read_bytes(), object_pairs_hook=unique_keys)[
         "assets"
     ]
     outputs = {}
     for asset in assets:
         revision = next(r for r in asset["revisions"] if r["revisionId"] == "r01")
-        for row in [*asset["sources"], revision["recipeEvidence"], *asset.get("artifacts", ())]:
+        for row in asset["sources"]:
+            if "path" not in row:
+                continue
+            # Bio OS reads this deposit directly, even during an off-tree replay.
+            name = Path(row["path"]).relative_to("source").as_posix()
+            folder = SOURCE if name == "2DN1.pdb" else source
+            read_verified(folder, name, row["sha256"], row["bytes"])
+        for row in [revision["recipeEvidence"], *asset.get("artifacts", ())]:
             if "path" in row:
                 read_verified(HERE, row["path"], row["sha256"], row["bytes"])
         for export in revision["exports"]:
@@ -64,19 +72,19 @@ def check_groups(code: str, mapping: dict, ids: list[int]) -> None:
         raise ValueError(f"Review inhibitor in {code}")
 
 
-def rebuild(output: Path, offline: bool) -> None:
+def rebuild(output: Path, offline: bool, source: Path = SOURCE) -> None:
     if not __debug__:
         raise ValueError("Run with Python assertions enabled")
-    expected = verify_inputs()
+    expected = verify_inputs(source)
     output.mkdir()
-    subprocess.run(["node", RECIPES / "traces.mjs", SOURCE, output], check=True)
+    subprocess.run(["node", RECIPES / "traces.mjs", source, output], check=True)
     for program, deposit, target in (
         ("core", "2CV5.pdb.gz", "nucleosome.json"),
         ("crystal", "1BNA.cif.gz", "1bna.json"),
         ("clock", "1TF7.pdb", "1tf7.json"),
     ):
         subprocess.run(
-            ["node", RECIPES / f"{program}.mjs", SOURCE / deposit, output / target], check=True
+            ["node", RECIPES / f"{program}.mjs", source / deposit, output / target], check=True
         )
     # Keep the numerical environments that produced the two series distinct.
     for program in ("expression", "surfaces", "motor", "fork", "oxygenated", "metabolism"):
@@ -96,6 +104,7 @@ def rebuild(output: Path, offline: bool) -> None:
                 RECIPES / f"{program}.py",
             ],
             cwd=output,
+            env={**os.environ, "MED_ASSETS_REPLAY_DEPOSITS": str(source)},
             check=True,
         )
     # The grouping and illustrative origin are authored data, not PDB output.
@@ -126,5 +135,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "--offline", action="store_true", help="Only use cached Python dependencies"
     )
+    parser.add_argument(
+        "--deposits", type=Path, default=SOURCE,
+        help="Verified local source directory for the 34 replay deposits. 2DN1 stays in the checkout.",
+    )
     args = parser.parse_args()
-    rebuild(args.output.absolute(), args.offline)
+    rebuild(args.output.absolute(), args.offline, args.deposits.absolute())

@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 
 import numpy as np
-from inputs import SOURCE
+from inputs import LOCAL_SOURCE
 
 
 def oxygenated():
     # 2DN1 biological assembly 1, REMARK 350. Match the existing deoxy chains by least squares.
-    deposit = (SOURCE / "2DN1.pdb").read_bytes()
+    deposit = (LOCAL_SOURCE / "2DN1.pdb").read_bytes()
     if (
         hashlib.sha256(deposit).hexdigest()
         != "4251fa525fb3378c87094495d39e449fb2368aad40d94c3ee8f2e61c130e44e1"

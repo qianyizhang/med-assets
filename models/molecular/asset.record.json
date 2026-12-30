@@ -637,7 +637,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -704,7 +704,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -771,7 +771,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -838,7 +838,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -905,7 +905,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -972,7 +972,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1039,7 +1039,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1106,7 +1106,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1173,7 +1173,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1249,7 +1249,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1316,7 +1316,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1383,7 +1383,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1513,7 +1513,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
         {
@@ -1570,7 +1570,7 @@
               "partIds": []
             }
           ],
-          "recipeEvidence": {"path": "recipes/oxygenated.py", "sha256": "1ead09a1b3a97f3260af3b418fcdedb76644d2e2a3055856212a4375f4c17684", "bytes": 2368},
+          "recipeEvidence": {"path": "recipes/oxygenated.py", "sha256": "0e2b3c33eca166e226af56abb812383d9d8b805e3e4699a0f365b98c230e6661", "bytes": 2380},
           "releaseVersion": "1.0.0"
         }
       ],
@@ -1587,7 +1587,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {
           "role": "inspection",
@@ -1660,7 +1660,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
         {
@@ -1726,7 +1726,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
         {
@@ -1792,7 +1792,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -1886,7 +1886,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
@@ -2007,7 +2007,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
         {
@@ -2082,7 +2082,7 @@
         }
       ],
       "artifacts": [
-        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/inputs.py", "sha256": "017203af111027a678634978004bc6248ad1ee21988c549ec72256aef81d080a", "bytes": 239},
         {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
         {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
         {

@@ -20,8 +20,21 @@ uv run python tests/biological/test_payloads.py
 ```
 
 The [cell](recipes/cell.txt) and [metabolism](recipes/metabolism.txt)
-environments reproduce their original numerical pipelines. Preserve the
-35 deposit files under [source](source/). The 29 structural outputs and
+environments reproduce their original numerical pipelines. The 35 pinned deposits remain under
+[source](source/) until external recovery is approved and verified.
+Bio OS reads `source/2DN1.pdb` directly. Keep that file with the checkout.
+
+To test the other 34 inputs from a fresh local restore, point `--deposits`
+at the restored directory containing the deposit files. Both Node and
+Python read that directory. A missing, modified or unhydrated input stops
+the rebuild before it creates the output directory.
+
+```sh
+uv run python models/molecular/rebuild.py --offline \
+  --deposits "$RESTORED/models/molecular/source" --output .artifacts/molecular-restored
+```
+
+The 29 structural outputs and
 [one authored map](exports/r01/synthase.json) have distinct entry IDs.
 Five large JSON payloads here use gzip. Replay compares decoded bytes.
 The [selection](../../lessons/bio-os/selection.json) pins both the stored
