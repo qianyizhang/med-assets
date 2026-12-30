@@ -90,7 +90,7 @@ Gallery continues to serve the same hash-addressed downloads.
 
 The 17 Workshop diagrams and one static Cardiac Atlas diagram are optional
 drawings of existing polygon UVs. Editing and rendering use the UVs in the
-meshes directly. The cardiac texture plate and model ZIP need the cardiac PNG.
+meshes directly. The historical cardiac texture plate and ZIP used the cardiac PNG at `3ab8a616`.
 
 Use Blender 5.2.3 with its Python 3.13 ABI. Install Pillow in scratch once.
 Run the command for the desired package from the repository root. The Workshop

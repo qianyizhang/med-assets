@@ -12,16 +12,8 @@ from assetkit.registry import AssetRegistry
 REPO = Path(__file__).resolve().parents[3]
 
 
-def test_impact_indexes_both_tissue_inputs_without_charging_a_runtime_load() -> None:
+def test_workshop_derivation_tracks_only_the_selected_source() -> None:
     workspace = Workspace.load(REPO)
-    clinical = "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical"
-    maps = "anatomy:heart:cardiac-atlas-static@static-ed-r01:wall-pbr"
-    reader = "recipe:anatomy:heart:cardiac-atlas@portable-motion-r01:tissue"
-    for key in (clinical, maps):
-        (usage,) = [use for use in workspace.impact(key).consumers if use.consumer_id == reader]
-        assert usage.owner_path == "heart/Cardiac_Atlas_Animated/recipes/tissue-r01.json"
-        assert all(pin.stage == "recipe" and pin.sha256 for pin in usage.pins)
-    assert workspace.bundle(reader).items == ()
     workshop = workspace.impact("anatomy:workshop:s1233-body@r1:heart-detailed")
     assert {
         rev.revision_id

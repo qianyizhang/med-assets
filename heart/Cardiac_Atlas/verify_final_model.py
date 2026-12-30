@@ -6,7 +6,7 @@ assert all('Baked tissue atlas' in v for v in q['wall_uv_layers'].values())
 assert all(im['packed'] for im in q['image_textures'])
 s.frame_set(7);q['frame7_ventricular_systole']=float(c['ventricular_systole']);assert 0<q['frame7_ventricular_systole']<1
 s.frame_set(1);q['reference_frame']=1
-for fn in ['build_heart.py','heart_geometry.py','fix_continuous_controls.py','bake_tissue_atlas.py','post_bake_finalize.py','finalize_and_render.py','render_animation.py','export_details.py','export_meshes.py']:
+for fn in ['build_heart.py','heart_geometry.py','fix_continuous_controls.py','bake_tissue_atlas.py','post_bake_finalize.py','finalize_and_render.py','export_details.py','export_meshes.py']:
  tx=bpy.data.texts.get(fn) or bpy.data.texts.new(fn);tx.clear();tx.write(open(R+'/'+fn).read())
 json.dump(q,open(R+'/exports/final_native_QA.json','w'),indent=2)
 bpy.ops.wm.save_as_mainfile(filepath=R+'/Cardiac_Atlas.blend')

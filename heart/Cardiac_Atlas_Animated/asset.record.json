@@ -365,7 +365,11 @@
                 "mitral-annulus",
                 "tricuspid-annulus"
               ],
-              "localPath": "Heart_Tissue_Animated.glb"
+              "localPath": "Heart_Tissue_Animated.glb",
+              "recovery": {
+                "kind": "gallery",
+                "route": "/assets/b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1/Heart_Tissue_Animated.glb"
+              }
             }
           ],
           "partIds": [
