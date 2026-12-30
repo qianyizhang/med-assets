@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from .blobs import verify
-from .comparison import READERS, Row, compare, projection_match, sketch, surface
+from .comparison import READERS, Row, compare, near_candidate, projection_match, sketch, surface
 from .errors import AssetKitError
 from .similarity import entries
 
@@ -35,7 +35,14 @@ def check_reuse(repo: Path, library: Row, path: str, *, base: str | None = None)
         other = entry.shape
         exact = blob.sha256 == export["sha256"] and blob.bytes == export["bytes"]
         overlap = projection_match(shape, other) if other else None
-        named = bool(other and shape.names & other.names)
+        named = bool(
+            other
+            and (
+                shape.names & other.names
+                or shape.components & other.components
+                or near_candidate(shape, other)
+            )
+        )
         if not (
             exact
             or key == base
@@ -48,7 +55,7 @@ def check_reuse(repo: Path, library: Row, path: str, *, base: str | None = None)
         if not (
             exact
             or key == base
-            or (fit and fit["faces"])
+            or (fit and (fit["faces"] or fit["nearError"] is not None))
             or (overlap is not None and overlap >= 0.9)
         ):
             continue
@@ -61,6 +68,8 @@ def check_reuse(repo: Path, library: Row, path: str, *, base: str | None = None)
                 sameBytes=exact,
                 geometry=fit["result"] if fit else "unavailable",
                 viewOverlap=round(overlap, 3) if overlap is not None else None,
+                relationship=fit["relationship"] if fit else "Unavailable",
+                differences=fit["differences"] if fit else [],
                 matchedTriangles=fit["faces"] if fit else None,
                 baseTriangles=other.faces if other else None,
                 candidateContained=bool(fit and not fit["onlyB"]),

@@ -249,13 +249,13 @@ def inventory(
     ] = None,
     dupes: Annotated[
         bool,
-        typer.Option("--dupes", help="Show only exact hash duplicates and near-duplicate clusters"),
+        typer.Option("--dupes", help="Show only exact hash duplicates and name-based candidates"),
     ] = False,
     cross_asset: Annotated[
         bool,
         typer.Option(
             "--cross-asset",
-            help="Restrict near-duplicate clusters to structures spanning multiple assets",
+            help="Restrict name-based candidates to structures spanning multiple assets",
         ),
     ] = False,
     limit: Annotated[
@@ -264,22 +264,18 @@ def inventory(
     ] = 15,
     min_bytes: Annotated[
         int,
-        typer.Option(
-            "--min-bytes", help="Minimum declared bytes for a near-duplicate cluster to appear"
-        ),
+        typer.Option("--min-bytes", help="Minimum declared bytes for a candidate group to appear"),
     ] = 0,
     verbose: Annotated[
         bool,
-        typer.Option(
-            "--verbose", "-v", help="List individual exports inside each near-duplicate cluster"
-        ),
+        typer.Option("--verbose", "-v", help="List individual exports inside each candidate group"),
     ] = False,
     as_json: Annotated[
         bool,
         typer.Option("--json", help="Emit the full InventoryReport as structured JSON"),
     ] = False,
 ) -> None:
-    """Display inventory footprints, exact hash duplicates, and near-duplicate mesh clusters."""
+    """Display inventory footprints, exact hash duplicates, and name-based mesh candidates."""
 
     try:
         report = (
@@ -505,6 +501,13 @@ def similar(
     ctx: typer.Context,
     left: Annotated[str | None, typer.Argument()] = None,
     right: Annotated[str | None, typer.Argument()] = None,
+    maintenance: Annotated[
+        bool,
+        typer.Option(
+            "--maintenance",
+            help="Audit registered maintenance pairs and fail on unresolved commitments.",
+        ),
+    ] = False,
     verify: Annotated[
         bool,
         typer.Option("--verify", help="Check triangle correspondence for all shortlisted pairs."),
@@ -518,7 +521,15 @@ def similar(
         repo = _state(ctx).repo.resolve()
         if bool(left) != bool(right):
             raise ValueError("Provide both export keys or neither")
-        index = entries(repo, inspect_library(repo), screen=True)
+        if maintenance and (left or right):
+            raise ValueError("Use --maintenance without export keys")
+        index = entries(repo, inspect_library(repo), screen=not maintenance)
+        if maintenance:
+            result = queue(repo, index, maintenance=True, verify=verify)
+            if not result["pairs"] or result["unresolved"]:
+                _emit(result)
+                raise typer.Exit(code=1)
+            return result
         return (
             detail(repo, index, left, right)
             if left and right

@@ -15,10 +15,15 @@ const readers = {
     })
     const gltf = await new GLTFLoader(manager).parseAsync(bytes, '')
     // Keep original node names across Three.js name sanitization and multi-primitive groups.
-    const nodes = gltf.parser.json.nodes
+    const { nodes, scenes, scene = 0 } = gltf.parser.json
+    // The loader prunes associations separately for each scene. Recover the
+    // default scene's roots by their declared order without mixing eye sides.
+    const roots = new Map()
+    if (scenes.length > 1 && scenes[scene].nodes?.length === gltf.scene.children.length)
+      gltf.scene.children.forEach((obj, i) => roots.set(obj, scenes[scene].nodes[i]))
     const seen = new Set()
     gltf.scene.traverse((obj) => {
-      const idx = gltf.parser.associations.get(obj)?.nodes
+      const idx = gltf.parser.associations.get(obj)?.nodes ?? roots.get(obj)
       if (idx == null || nodes[idx]?.mesh == null) return
       let name = nodes[idx].name || 'Node ' + idx
       if (seen.has(name)) name += ' #' + idx

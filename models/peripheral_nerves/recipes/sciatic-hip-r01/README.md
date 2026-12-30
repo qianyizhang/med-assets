@@ -1,5 +1,7 @@
 # Reproduce this bounded study
 
+Use the [shared leg recipe](../../../joints/recipes/z-right-leg/README.md) to change the femur across the knee and hip. The standalone replay uses the same selection.
+
 Use Linux, Blender **4.3.2**, Python **3.12**, Pillow, and the DejaVu/Noto CJK
 fonts named in `compose.py`. The pinned `Startup.blend` source is retained
 separately; [provenance](../../../../sources/datasets/z-anatomy/sciatic-hip/provenance.json)

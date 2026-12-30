@@ -747,7 +747,7 @@ function tileWithExport(a, e) {
 function maintenance() {
   const rows = items.flatMap((a) => a.findings.map((f) => ({ a, f })))
   main.innerHTML =
-    '<section class="scroll"><h1>Maintenance</h1><p>Checks need investigation. A missing reader alone cannot establish safe retirement. <a href="#similar">Review similar assets →</a></p><div class="filters"><select aria-label="Filter findings" id="kind">' +
+    '<section class="scroll"><h1>Maintenance</h1><p>Checks need investigation. A missing reader alone cannot establish safe retirement. <a href="#similar">Review similar assets →</a> · <a href="#similar/maintenance">Maintenance plan →</a></p><div class="filters"><select aria-label="Filter findings" id="kind">' +
     option('', 'All findings') +
     [...new Set(rows.map((r) => r.f.kind))].map((k) => option(k, k)).join('') +
     '</select></div><div id="issues"></div>' +

@@ -1,6 +1,6 @@
 # s1233 liver surface
 
-The [AssetKit record](asset.record.json) owns two exterior revisions in the same s1233 265 × 265 × 401 voxel-index grid. The grid has 1.5 mm spacing with RAS axes. Each export pins the case and affine against the [case input record](../../assemblies/workshop-s1233/inputs.json). The [sweep recipe](../../experiments/ultrasound-sweep/abdomen-tracks.json) selects the active surface and samples the source CT and masks separately for its images.
+The [AssetKit record](asset.record.json) covers two maintained liver surfaces (`r02` and `right-renal-r01`) and one retained revision (`r01`). All three use the same s1233 265 × 265 × 401 voxel-index grid with 1.5 mm spacing and RAS axes. Each export pins the case and affine against the [case input record](../../assemblies/workshop-s1233/inputs.json). The [sweep recipe](../../experiments/ultrasound-sweep/abdomen-tracks.json) selects the active surface and samples the source CT and masks separately for its images.
 
 | Revision | Use and design |
 | --- | --- |

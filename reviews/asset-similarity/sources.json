@@ -1,0 +1,549 @@
+[
+  {
+    "source": "HRA breast fat, worked-fat-r02",
+    "relationship": "Near-duplicate geometry",
+    "inputs": [
+      "models/breast_worked_fat/recipes/worked-fat-r02/rebuild.py"
+    ],
+    "verification": "Keep the two left-side poses. Check the packed boundaries, surface intersections and ten scan stations before a replacement.",
+    "exports": [
+      "anatomy:authored:breast-worked-fat@worked-fat-r02:left-focused-fat",
+      "anatomy:authored:breast-worked-fat@worked-fat-r02:left-survey-fat"
+    ]
+  },
+  {
+    "source": "First-trimester fetal-detail-surfaces-r01",
+    "relationship": "Near-duplicate geometry",
+    "inputs": [
+      "models/pregnancy_first_normal_worked/rebuild.py",
+      "models/pregnancy_first_limited_ultrasound/rebuild.py"
+    ],
+    "verification": "Both spinal fits reproduced exactly from the same donor with separate case calibrations.",
+    "exports": [
+      "anatomy:authored:pregnancy-first-limited@r01:spinal-echoes",
+      "anatomy:authored:pregnancy-first-normal-worked@r01:spinal-echoes"
+    ]
+  },
+  {
+    "source": "First-trimester torso r03",
+    "relationship": "Equivalent geometry",
+    "inputs": [
+      "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/rebuild.py"
+    ],
+    "verification": "One checked path serves two consumers. Preserve both revision bindings.",
+    "exports": [
+      "anatomy:authored:pregnancy-first@early-torso-r02:torso",
+      "anatomy:authored:pregnancy-first@r03:torso"
+    ]
+  },
+  {
+    "source": "Late-pregnancy umbilical vein r05",
+    "relationship": "Near-duplicate geometry",
+    "inputs": [
+      "models/pregnancy_late_limited_biometry/rebuild.py",
+      "models/pregnancy_late_normal_worked/rebuild.py"
+    ],
+    "verification": "Replaying the independent abdominal fits gave exact bytes for both cases.",
+    "exports": [
+      "anatomy:authored:pregnancy-late-limited-biometry@r01:umbilical-vein",
+      "anatomy:authored:pregnancy-late-normal-worked@r01:umbilical-vein"
+    ]
+  },
+  {
+    "source": "Late-pregnancy fetal exterior r01",
+    "relationship": "Near-duplicate geometry",
+    "inputs": [
+      "models/pregnancy_late_ultrasound/rebuild_fetus.py",
+      "models/pregnancy_late_ultrasound/fetus-corrections.json"
+    ],
+    "verification": "The hand correction replays exactly from the pinned baseline. Retain the negative input check.",
+    "exports": [
+      "anatomy:authored:pregnancy-late@r01:fetus",
+      "anatomy:authored:pregnancy-late@r03:fetus"
+    ]
+  },
+  {
+    "source": "BodyParts3D 4.0 full skeleton and 28 dental IDs",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "models/skeleton/recipes/teaching-economy-r01.json",
+      "sources/datasets/bp3d-4.0-head-studies/external-source-map.json",
+      "sources/datasets/bp3d-4.0-body-studies/external-source-map.json",
+      "reviews/teeth_gums/2026-10-26-set-contact-checkpoint/contacts.json",
+      "reviews/teeth_gums/2026-10-26-set-contact-checkpoint/intersection-witnesses.json",
+      "reviews/teeth_gums/2026-10-26-set-contact-checkpoint/gap-corroboration.json",
+      "reviews/teeth_gums/2026-10-26-set-contact-checkpoint/identity-frame-check.json",
+      "tools/rebuild_shared_parts.py",
+      "tools/verify_bp3d_parts.py"
+    ],
+    "verification": "Exterior overview only. Surfaces cross in 22 of 26 neighboring tooth pairs. The other four have gaps. Preserve both molar exceptions, gingiva and seam splits. Recheck native placement and contacts after any position edit.",
+    "exports": [
+      "anatomy:bp3d:skeleton@teaching-economy-r01:skeleton",
+      "anatomy:bp3d:teeth-gums@r02:dentition"
+    ],
+    "projection": {
+      "name": "dentition",
+      "master": "models/skeleton/recipes/teaching-economy-r01.json",
+      "parts": [
+        "FJ1254",
+        "FJ1255",
+        "FJ1256",
+        "FJ1257",
+        "FJ1258",
+        "FJ1259",
+        "FJ1260",
+        "FJ1261",
+        "FJ1262",
+        "FJ1263",
+        "FJ1264",
+        "FJ1265",
+        "FJ1266",
+        "FJ1267",
+        "FJ1268",
+        "FJ1269",
+        "FJ1270",
+        "FJ1271",
+        "FJ1272",
+        "FJ1273",
+        "FJ1274",
+        "FJ1275",
+        "FJ1276",
+        "FJ1277",
+        "FJ1278",
+        "FJ1279",
+        "FJ1280",
+        "FJ1281"
+      ]
+    }
+  },
+  {
+    "source": "BodyParts3D 4.0 full skeleton, lumbar spine",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "models/skeleton/recipes/teaching-economy-r01.json",
+      "assemblies/skeletal-teaching/source/dependencies.json",
+      "tools/rebuild_shared_parts.py",
+      "tools/verify_bp3d_parts.py"
+    ],
+    "verification": "All three components match the full and compact skeleton.",
+    "exports": [
+      "anatomy:bp3d:skeleton@teaching-economy-r01:skeleton",
+      "assembly:bp3d:l3-l4-disc@l3-l4-disc-2026-10-23:context"
+    ],
+    "projection": {
+      "name": "lumbar",
+      "master": "models/skeleton/recipes/teaching-economy-r01.json",
+      "parts": [
+        "FJ3162",
+        "FJ3165",
+        "FJ3215"
+      ]
+    }
+  },
+  {
+    "source": "BodyParts3D 4.0 full skeleton, second costal study",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "models/skeleton/recipes/teaching-economy-r01.json",
+      "assemblies/skeletal-teaching/source/dependencies.json",
+      "tools/rebuild_shared_parts.py",
+      "tools/verify_bp3d_parts.py"
+    ],
+    "verification": "All nine match the full skeleton. Seven also match the compact model. Preserve both rib detail levels.",
+    "exports": [
+      "anatomy:bp3d:skeleton@teaching-economy-r01:skeleton",
+      "assembly:bp3d:second-costal@second-costal-2026-10-23:context"
+    ],
+    "projection": {
+      "name": "costal",
+      "master": "models/skeleton/recipes/teaching-economy-r01.json",
+      "parts": [
+        "FJ3153",
+        "FJ3158",
+        "FJ3160",
+        "FJ3178",
+        "FJ3229",
+        "FJ3242",
+        "FJ3290",
+        "FJ3335",
+        "FJ3336"
+      ]
+    }
+  },
+  {
+    "source": "Cardiac Atlas and placed Workshop exterior",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "heart/Cardiac_Atlas_Animated/recipes/shared-source-r01/build.py",
+      "heart/exterior-presentation/visibility-spec.json",
+      "heart/exterior-presentation/build.py",
+      "heart/exterior-presentation/repack_static.py"
+    ],
+    "verification": "Compare at end diastole. Preserve the 25-sample wall motion, Workshop placement and 124 visible exterior objects.",
+    "exports": [
+      "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "anatomy:heart:cardiac-atlas@shared-source-r01:ventricular-wall-motion",
+      "anatomy:heart:opaque-exterior@static-r02:exterior"
+    ]
+  },
+  {
+    "source": "United Female v1.10 pelvic group",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "assemblies/hra-female-pelvis/build.py",
+      "assemblies/hra-female-pelvis/bladder-selection.json",
+      "assemblies/hra-female-pelvis/check.py"
+    ],
+    "verification": "Two exact replays, a shared dome vertex edit and rejection of a malformed layout.",
+    "exports": [
+      "anatomy:hra:bladder@pelvic-base-r01:reference",
+      "anatomy:hra:vagina@teaching-context-r03:teaching"
+    ]
+  },
+  {
+    "source": "United Female v1.10 spleen exterior",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "assemblies/liver-spleen/recipes/recipes/build_pair.py",
+      "sources/datasets/hra/united-female-v1.10/external-source.json",
+      "tools/rebuild_shared_parts.py"
+    ],
+    "verification": "Verify all five regional position streams. Keep the hilum normals and the pancreas locator’s own materials.",
+    "exports": [
+      "anatomy:hra:pancreas@gross-locator-r05:teaching",
+      "anatomy:hra:spleen@hra-female-v1-10-r03:exterior"
+    ],
+    "projection": {
+      "name": "spleen",
+      "master": "anatomy:hra:spleen@hra-female-v1-10-r03:exterior",
+      "parts": [
+        "VH_F_colic_surface_of_spleen",
+        "VH_F_diaphragmatic_surface_of_spleen",
+        "VH_F_gastric_surface_of_spleen",
+        "VH_F_hilum_of_spleen",
+        "VH_F_renal_surface_of_spleen"
+      ]
+    }
+  },
+  {
+    "source": "HRA uterus v1.1 and United Female v1.10",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "models/uterus/recipes/replay.py",
+      "sources/datasets/hra/uterus-v1.1/source.json",
+      "assemblies/hra-female-pelvis/build.py",
+      "models/uterus/ATTRIBUTION.md",
+      "sources/datasets/hra/uterus-v1.1/metadata.md"
+    ],
+    "verification": "Independent releases. Require exact cervical surface agreement. Do not cross-edit the two releases or infer donor identity from a match.",
+    "exports": [
+      "anatomy:hra:uterus@hra-v1-1-r02:exterior",
+      "anatomy:hra:vagina@teaching-context-r03:teaching"
+    ]
+  },
+  {
+    "source": "Trachea open-airway-r06",
+    "relationship": "Equivalent geometry",
+    "inputs": [
+      "models/trachea/recipes/teaching-economy-r02.json",
+      "models/trachea/exports/open-airway-r06/build.py"
+    ],
+    "verification": "Compare all 19 surfaces and replay the packed normals before adopting a change.",
+    "exports": [
+      "anatomy:s1233:trachea@open-airway-r06:open",
+      "anatomy:s1233:trachea@teaching-economy-r02:open"
+    ]
+  },
+  {
+    "source": "Z-Anatomy native diaphragm",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "models/diaphragm/recipes/normal-pack-r02.json",
+      "models/muscle/recipes/teaching-economy-r02.json",
+      "sources/datasets/z-anatomy/diaphragm-static-study/external-source-map.json",
+      "sources/datasets/muscle-bounded/external-source-map.json",
+      "tools/rebuild_shared_parts.py"
+    ],
+    "verification": "Compare the shared positions in both normal encodings and retain the independent dome inspection.",
+    "exports": [
+      "anatomy:z-anatomy:diaphragm@normal-pack-r02:reference",
+      "anatomy:z-anatomy:muscle@teaching-economy-r02:muscle"
+    ],
+    "projection": {
+      "name": "diaphragm",
+      "master": "models/diaphragm/recipes/normal-pack-r02.json",
+      "parts": [
+        "Diaphragm"
+      ]
+    }
+  },
+  {
+    "source": "Z-Anatomy salivary selection",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "models/salivary_glands/recipes/native-region/build.py",
+      "tools/z_anatomy.py"
+    ],
+    "verification": "Compare all eight shared objects and keep the excluded duct crossing outside the exercise.",
+    "exports": [
+      "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:glands-and-ducts",
+      "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context"
+    ]
+  },
+  {
+    "source": "Z-Anatomy native component selection",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "models/penis/recipes/native-components-r04/build.py",
+      "models/urethra_male/recipes/native-context-r01/build.py",
+      "tools/rebuild_shared_parts.py"
+    ],
+    "verification": "Transfer the three component positions. Preserve native placement and distinct contextual finishes.",
+    "exports": [
+      "anatomy:z-anatomy:male-urethral-context@z-native-context-r01:context",
+      "anatomy:z-anatomy:penile-components@z-native-components-r04:components"
+    ],
+    "projection": {
+      "name": "urethral",
+      "master": "anatomy:z-anatomy:penile-components@z-native-components-r04:components",
+      "parts": [
+        "Corpus cavernosum of penis",
+        "Corpus spongiosum of penis",
+        "Glans penis"
+      ]
+    }
+  },
+  {
+    "source": "Z-Anatomy parathyroid selection",
+    "relationship": "Geometric subset",
+    "inputs": [
+      "models/parathyroids/recipes/rebuild.py"
+    ],
+    "verification": "Compare the four named glands in isolation and with the posterior thyroid context.",
+    "exports": [
+      "anatomy:z-anatomy:parathyroids@z-localization-r01:glands",
+      "anatomy:z-anatomy:parathyroids@z-localization-r01:thyroid-context"
+    ]
+  },
+  {
+    "source": "Z-Anatomy right arm",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "tools/z_anatomy.py",
+      "tools/z_nerve.py",
+      "tools/z_limb.py",
+      "tools/verify_z_limb.py",
+      "models/joints/recipes/z-right-arm/build.py",
+      "models/joints/recipes/z-right-arm/verify.py",
+      "sources/datasets/z-anatomy/ulnar-elbow/provenance.json"
+    ],
+    "verification": "One 0.1 mm humeral edit reaches all five studies. Preserve the two ulna diagonals across different coordinate encodings.",
+    "exports": [
+      "anatomy:z-anatomy:median-wrist@median-wrist-r01:regional",
+      "anatomy:z-anatomy:right-elbow@z-elbow-r02:teaching",
+      "anatomy:z-anatomy:right-rotator-cuff@z-rotator-cuff-r01:teaching",
+      "anatomy:z-anatomy:right-shoulder@z-shoulder-r02:teaching",
+      "anatomy:z-anatomy:ulnar-elbow@ulnar-elbow-r02:regional"
+    ]
+  },
+  {
+    "source": "Z-Anatomy right leg",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "tools/z_anatomy.py",
+      "tools/z_nerve.py",
+      "tools/z_limb.py",
+      "tools/verify_z_limb.py",
+      "models/joints/recipes/z-right-leg/build.py",
+      "models/joints/recipes/z-right-leg/verify.py",
+      "sources/datasets/z-anatomy/ulnar-elbow/provenance.json"
+    ],
+    "verification": "A femur edit reaches knee and hip. Keep the two landmark selections.",
+    "exports": [
+      "anatomy:z-anatomy:right-knee@z-knee-r01:teaching",
+      "anatomy:z-anatomy:sciatic-hip@sciatic-hip-r01:regional"
+    ]
+  },
+  {
+    "source": "Z-Anatomy right leg",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "tools/z_anatomy.py",
+      "tools/z_nerve.py",
+      "tools/z_limb.py",
+      "tools/verify_z_limb.py",
+      "models/joints/recipes/z-right-leg/build.py",
+      "models/joints/recipes/z-right-leg/verify.py",
+      "sources/datasets/z-anatomy/ulnar-elbow/provenance.json"
+    ],
+    "verification": "Tibia and fibula edits reach the knee and calf. Preserve the native tibial diagonal in each export.",
+    "exports": [
+      "anatomy:z-anatomy:right-knee@z-knee-r01:teaching",
+      "assembly:z-anatomy:achilles-context@context-20261023:context"
+    ]
+  },
+  {
+    "source": "20-week falx, neuro-face-r01",
+    "relationship": "Shared source",
+    "sourceProof": {
+      "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140"
+    },
+    "inputs": [
+      "models/pregnancy_mid_biometry_worked/rebuild.py",
+      "models/pregnancy_mid_biometry_worked/recipes/check_falx.py",
+      "experiments/ultrasound-sweep/geometry.py",
+      "experiments/ultrasound-sweep/delivery.py",
+      "experiments/ultrasound-sweep/prepare_scenes.py"
+    ],
+    "verification": "The same donor feeds separate head fits. Replay all three cases and move one donor vertex. Preserve the normal and limited measurements. Their 0.214% separation exceeds the 0.2% screen.",
+    "exports": [
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-falx",
+      "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-falx"
+    ]
+  },
+  {
+    "source": "Z-Anatomy extraocular courses and muscle atlas",
+    "relationship": "Shared source",
+    "sourceProof": {
+      "sha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+      "records": [
+        {
+          "path": "sources/datasets/z-anatomy/eye-exterior-courses/source-inventory.json",
+          "field": "source.sha256"
+        },
+        {
+          "path": "sources/datasets/muscle-bounded/external-source-map.json",
+          "field": "sourceBlend.sha256"
+        }
+      ]
+    },
+    "inputs": [
+      "models/muscle/recipes/teaching-economy-r02.json",
+      "sources/datasets/muscle-bounded/external-source-map.json",
+      "models/muscle/recipes/check_shared.py",
+      "tools/z_anatomy.py",
+      "tools/rebuild_shared_parts.py",
+      "sources/datasets/z-anatomy/eye-exterior-courses/source-inventory.json",
+      "models/eye_exterior/recipes/build_blender.py",
+      "models/eye_exterior/recipes/glb.py",
+      "reviews/eye_exterior/2026-10-30-z-native-courses-r01/bindings.json"
+    ],
+    "verification": "Seven parts per side match their native Blender source. The default scene misses the strict surface cutoff. Preserve the left scene and its mirrored transforms. Keep corneas and sclerae separate. On Apple Silicon their four source hashes differ. The Intel replay recovers all positions with small normal differences.",
+    "exports": [
+      "anatomy:z-anatomy:eye-exterior-courses@z-native-courses-r01:teaching",
+      "anatomy:z-anatomy:muscle@teaching-economy-r02:muscle"
+    ],
+    "projection": {
+      "name": "eye-muscles",
+      "master": "models/muscle/recipes/teaching-economy-r02.json",
+      "space": "native-world",
+      "parts": [
+        "Inferior oblique muscle.r",
+        "Inferior rectus muscle.r",
+        "Lateral rectus muscle.r",
+        "Medial rectus muscle.r",
+        "Superior oblique muscle.r",
+        "Superior rectus muscle.r",
+        "Trochlea of superior oblique muscle.r",
+        "Inferior oblique muscle.l",
+        "Inferior rectus muscle.l",
+        "Lateral rectus muscle.l",
+        "Medial rectus muscle.l",
+        "Superior oblique muscle.l",
+        "Superior rectus muscle.l",
+        "Trochlea of superior oblique muscle.l"
+      ]
+    }
+  },
+  {
+    "source": "Z-Anatomy oral floor, jaw and muscle atlas",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "models/muscle/recipes/teaching-economy-r02.json",
+      "sources/datasets/muscle-bounded/external-source-map.json",
+      "models/muscle/recipes/check_shared.py",
+      "tools/z_anatomy.py",
+      "tools/rebuild_shared_parts.py",
+      "models/salivary_glands/recipes/native-region/build.py",
+      "models/salivary_glands/recipes/native-region/verify_crossing.py"
+    ],
+    "verification": "Check the three pairs of jaw and oral floor muscles at native placement. Preserve the gland and duct selections. Repeat the excluded duct crossing check after changes to mylohyoid.",
+    "exports": [
+      "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context",
+      "anatomy:z-anatomy:muscle@teaching-economy-r02:muscle"
+    ],
+    "projection": {
+      "name": "jaw-muscles",
+      "master": "models/muscle/recipes/teaching-economy-r02.json",
+      "space": "native-world",
+      "parts": [
+        "Genioglossus muscle.l",
+        "Genioglossus muscle.r",
+        "Mylohyoid muscle.l",
+        "Mylohyoid muscle.r",
+        "Superficial part of masseter.l",
+        "Superficial part of masseter.r"
+      ]
+    }
+  },
+  {
+    "source": "Z-Anatomy right cuff and muscle atlas",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "models/muscle/recipes/teaching-economy-r02.json",
+      "sources/datasets/muscle-bounded/external-source-map.json",
+      "models/muscle/recipes/check_shared.py",
+      "tools/z_anatomy.py",
+      "tools/rebuild_shared_parts.py",
+      "models/joints/recipes/z-right-arm/build.py",
+      "tools/z_limb.py",
+      "models/joints/exports/z-rotator-cuff-r01/inventory.json"
+    ],
+    "verification": "Check the four right cuff muscles in the shared arm build. Keep the scapula, humerus and teaching colors with the regional selection.",
+    "exports": [
+      "anatomy:z-anatomy:muscle@teaching-economy-r02:muscle",
+      "anatomy:z-anatomy:right-rotator-cuff@z-rotator-cuff-r01:teaching"
+    ],
+    "projection": {
+      "name": "cuff-muscles",
+      "master": "models/muscle/recipes/teaching-economy-r02.json",
+      "space": "native-world",
+      "parts": [
+        "Infraspinatus muscle.r",
+        "Subscapularis muscle.r",
+        "Supraspinatus muscle.r",
+        "Teres minor muscle.r"
+      ]
+    }
+  },
+  {
+    "source": "Z-Anatomy right calf, Achilles and muscle atlas",
+    "relationship": "Partial overlap",
+    "inputs": [
+      "models/muscle/recipes/teaching-economy-r02.json",
+      "sources/datasets/muscle-bounded/external-source-map.json",
+      "models/muscle/recipes/check_shared.py",
+      "tools/z_anatomy.py",
+      "tools/rebuild_shared_parts.py",
+      "models/joints/recipes/z-right-leg/build.py",
+      "tools/z_limb.py",
+      "assemblies/musculoskeletal-teaching/2026-10-23/README.md"
+    ],
+    "verification": "Check soleus, both gastrocnemius heads and the calcaneal tendon. Preserve first winding on two duplicate faces and the documented heel seam. Leave the four bones to the leg recipe.",
+    "exports": [
+      "anatomy:z-anatomy:muscle@teaching-economy-r02:muscle",
+      "assembly:z-anatomy:achilles-context@context-20261023:context"
+    ],
+    "projection": {
+      "name": "calf-muscles",
+      "master": "models/muscle/recipes/teaching-economy-r02.json",
+      "space": "native-world",
+      "parts": [
+        "Calcaneal tendon.r",
+        "Lateral head of gastrocnemius.r",
+        "Medial head of gastrocnemius.r",
+        "Soleus muscle.r"
+      ]
+    }
+  }
+]

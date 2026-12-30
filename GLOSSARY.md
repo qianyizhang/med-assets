@@ -38,6 +38,20 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 | Scene preset | A saved, versioned configuration that reopens a scene in its intended view and state. Its persistent link identifies that preset revision. |
 | Poster | A still image representing a view. A Stage-exported poster identifies the scene preset that produced it. |
 
+### Asset similarity
+
+Compare two **export keys** at a time. A shared file has one path and multiple uses. File identity and geometry are independent. [Maintenance strategy](reviews/asset-similarity/README.md) governs the next action.
+
+| Relationship | Meaning |
+| --- | --- |
+| Duplicate file | Identical payload bytes at different paths. Multiple references to one path already share storage. |
+| Equivalent geometry | Every starting surface in each export matches the other under one alignment. Materials, placement and motion can differ. |
+| Geometric subset | All surfaces of one export match part of the other, which has additional surfaces. |
+| Partial overlap | At least one component matches. Both exports have additional or differing components. |
+| Near-duplicate geometry | Two single surfaces are close under the exploratory comparison threshold but fail strict correspondence. A near match requires review. |
+
+**Shared source** records a maintenance dependency when both exports use a verified input but their surfaces fail the geometry tests. AssetKit keeps the geometry result **Unconfirmed**. A shared source can justify coordinated edits or separate fits. It cannot justify replacing one export with the other.
+
 ## Storage, delivery and recovery
 
 | Canonical term | Meaning |

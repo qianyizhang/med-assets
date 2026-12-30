@@ -24,9 +24,21 @@ GLB and packed meshes render locally. Packed meshes use neutral material. Voxel 
 
 ## Similar assets
 
-**New or changed** opens first when any shortlisted pair is new or its evidence has changed. Otherwise **Needs your decision** shows open investigations, with the reason and **Record decision**. Search IDs, names or the saved reason. **Reviewed** keeps settled pairs accessible by link. Open a verified presentation preset from its review or expand **Edit decision** to revise it. A saved decision alone leaves both exports registered. Visibility presets require exact containment. The [Tissue heartbeat](../../heart/Cardiac_Atlas_Animated/README.md#reproduce) uses an offline material recipe.
+[Similar assets](http://127.0.0.1:8891/#similar) opens the **Maintained** shortlist. Use **Reset filters** to return there. Search names, export IDs or decision reasons. Counts reflect the search and the other active filters.
 
-**Find similar assets** in the inspector filters by the selected export. **Review pair** in Compare opens any two supported model exports. Use **Check shortlist** to filter by matching or contained surfaces. Compare with linked cameras and a shared fitted scale. The [decision guide](../../reviews/asset-similarity/README.md) describes the evidence, storage estimates and limitations.
+| Filter | What it selects |
+| --- | --- |
+| Scope | **Maintained** requires two maintained revisions. **Historical** includes a retained or retired revision, even when the other is maintained. **Draft** covers the remaining development pairs. **All** includes the entire shortlist. |
+| Review status | **Unreviewed** has no decision. **Reopened** means recorded evidence changed. **Needs decision** means a reviewer chose Investigate. **Reviewed** includes settled decisions. |
+| Relationship | Choose a file, geometry or source relationship. The first geometry selection measures the shortlist. Use **Retry check** if it fails. A verified duplicate file or shared-source decision gets its own filter. The detail panel still reports the geometry separately. |
+
+**Maintenance plan only** narrows results to [registered maintenance pairs](http://127.0.0.1:8891/#similar/maintenance). **Discovery filters** exposes weaker leads and individual screening signals. Weak leads are excluded from the default review counts. Geometry checks cover shortlisted pairs. Choose **All** and **Include weaker leads** to browse every candidate.
+
+Choose **Shared source only** for dependencies established by source evidence without a measured surface match. The [muscle comparisons](../../models/muscle/README.md#shared-regional-parts) open on the relevant parts. **Source parts** frames the seven named eye parts in the default right scene. The replay also checks the left scene. **Shared only** requires a measured match. **Side by side** restores the full default scenes.
+
+Open a pair for its measured relationship, component differences, source, recipe and review. Expand **Component differences** and choose **Inspect part** to frame two components. **Record decision** resolves an investigation. **Edit decision** revisits a settled pair. Visibility presets require exact containment. The [Tissue heartbeat](../../heart/Cardiac_Atlas_Animated/README.md#reproduce) uses an offline material recipe.
+
+**Find similar assets** in the inspector searches all candidates for the selected export. **Review pair** in Compare opens any two supported model exports. Direct links can open drafts or historical comparisons. The [decision guide](../../reviews/asset-similarity/README.md) describes the evidence and maintenance limits.
 
 Asset files are read-only. Only an explicit **Save decision** updates the local version-controlled review file. Browser drafts last until reload. The first similarity request screens local geometry. Without NumPy, search uses only metadata and file identities. Refresh clears in-memory results and rechecks the library.
 

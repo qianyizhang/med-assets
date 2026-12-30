@@ -24,6 +24,8 @@ Gallery Library entries and recipe inputs appear in `impact`. A candidate Librar
 
 Run `uv run assetkit serve` for the [local viewer](../../sites/assetkit/README.md). Use `uv run assetkit library` for JSON, `uv run assetkit audit` for unregistered files and findings, and `uv run assetkit inventory --lifecycle retained` for stored revisions. Declared bytes count export keys. Checkout bytes count each local path once.
 
+Run `uv run assetkit similar --maintenance` to check source bindings and decisions. Add `--verify` with hydrated models to test the recorded geometric relationships. The `sourceOnly` count includes the pairs whose shared donor or source member is verified while their measured geometry remains `Unconfirmed`. Run the [owner checks](../../reviews/asset-similarity/README.md#shared-source-without-a-surface-match) separately for source rebuilds and edit propagation. Inventory’s legacy JSON field `nearDuplicates` groups similar names. Use `similar --verify` to measure surfaces.
+
 ## Check reuse before registration
 
 Use `uv run assetkit reuse <repository-relative-file>` with a GLB or packed mesh. Add `--base <asset>@<revision>:<export>` to include a known donor. Inspect [similarity evidence](../../reviews/asset-similarity/README.md) before deciding whether to reuse a named part or create a variant.

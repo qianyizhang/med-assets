@@ -1,10 +1,6 @@
 # Shared Z-Anatomy right arm
 
-Build the elbow and shoulder ligament studies, right rotator-cuff localization, and
-ulnar-nerve elbow study from one selection of the pinned Z-Anatomy source. The recipe
-evaluates each of the 22 named members once. All four use the same right humerus.
-The elbow and ulnar study also reuse the radius and ulna. The shoulder and cuff
-reuse the scapula. The four GLBs keep only the surfaces used by each task.
+Build the elbow, shoulder, rotator cuff, ulnar elbow and median wrist studies from one selection of 52 named members. All five share the right humerus. Three use the radius and ulna. Two use the scapula. Each GLB contains only its task’s surfaces.
 
 Use Blender **4.3.2** for replay of the retained files. Obtain and hash the archive
 and extract only `Z-Anatomy/Startup.blend` according to the
@@ -20,7 +16,7 @@ blender --background --factory-startup --disable-autoexec --threads 4 --python-e
 ```
 
 Use a fresh output path. The build checks the member hash before appending the
-selected objects. The output directory appears after all four exports finish.
+selected objects. The output directory appears after all five exports finish.
 The verification command checks retained bytes, imports both normal and
 disposably edited exports, and exercises wrong-source, existing-output and
 partial-export failure paths.
@@ -38,6 +34,9 @@ the source right side and illustrative materials for the surfaces and capsule.
 | Glenohumeral capsule, labrum, five ligaments and three bones | [Shoulder r02](../../exports/z-shoulder-r02/README.md) |
 | Four cuff muscles and two bones | [Rotator cuff r01](../../exports/z-rotator-cuff-r01/README.md) |
 | Ulnar nerve and three elbow bones | [Ulnar elbow r02](../../../peripheral_nerves/exports/ulnar-elbow-r02/README.md) |
+| Median nerve groups, arm, wrist and hand | [Median wrist r01](../../../peripheral_nerves/exports/median-wrist-r01/README.md) |
+
+The [shared verification](../../../../tools/verify_z_limb.py) requires exact bytes for the original four deliveries. The wrist’s 33 objects retain oriented corners, materials and placement. Its cross-platform position tolerance is 0.0001 mm and the maximum permitted normal vector difference is 0.0003. The disposable 0.1 mm humeral edit must reach all five without changing any unrelated surface. Keep the two different ulna diagonals between the baked joint and native nerve encodings.
 
 The source-aware replay preserves the selected model topology, surface detail
 and scopes as assessed in the [matched review](../../../../reviews/teaching-assessments/2026-11-23-z-right-arm-replay/README.md).

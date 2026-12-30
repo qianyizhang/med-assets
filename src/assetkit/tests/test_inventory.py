@@ -318,7 +318,7 @@ def test_format_inventory_report_modes() -> None:
     full = format_inventory_report(report, limit=5)
     assert "AssetKit Inventory" in full
     assert "Exact Hash Duplicates" in full
-    assert "Near-Duplicate Mesh Clusters" in full
+    assert "Name-Based Mesh Candidates" in full
     assert "Heaviest Assets" in full
     assert "Multi-Revision Assets" in full
     assert "2/3" in full

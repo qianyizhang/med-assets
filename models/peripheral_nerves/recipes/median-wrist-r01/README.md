@@ -1,5 +1,7 @@
 # Median wrist/hand replay and checks
 
+The [right-arm recipe](../../../joints/recipes/z-right-arm/README.md) evaluates the shared bones once. This single-study entry point uses the same selection and still produces its source receipt.
+
 Python 3.11+, Pillow, Blender 4.3.2 with glTF I/O, DejaVu Sans and Noto Sans CJK
 at the paths in `compose.py` are required. The exact source is external; use the
 [pinned provenance](../../../../sources/datasets/z-anatomy/median-wrist/provenance.json).
@@ -14,15 +16,16 @@ blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
   --python models/peripheral_nerves/recipes/median-wrist-r01/check_source.py -- \
   --source /path/to/verified/Startup.blend \
   --glb /tmp/median-wrist-new/median-wrist-v1.glb \
-  --sha256 6094265d2263f3b501f4e487ff7f859b83205bde99bca9312d48c26f29680c50 \
+  --sha256 "$(shasum -a 256 /tmp/median-wrist-new/median-wrist-v1.glb | cut -d' ' -f1)" \
   --out /tmp/median-source-check-new.json
 
 python3 models/peripheral_nerves/recipes/median-wrist-r01/test_package.py
 python3 tools/verify.py offline
 ```
 
-Expected GLB: **834,404 bytes**, SHA-256
+Retained assessed GLB: **834,404 bytes**, SHA-256
 `6094265d2263f3b501f4e487ff7f859b83205bde99bca9312d48c26f29680c50`.
+The individual source check binds the actual replay output. Its hash alone cannot qualify a new delivery. Use the shared verifier to compare the retained assessment against cross-platform float differences.
 V2 is a teaching-composition change; final GLB bytes are identical to V1.
 The six scoped tests are **separate from ordinary offline CI**. They check
 the actual GLB, six visible targets, teaching image and source/output guards.

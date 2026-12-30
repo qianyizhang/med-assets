@@ -20,6 +20,7 @@ from .similarity import Entry, Submission, apply_presentations, detail, entries,
 
 STATIC = (
     "inspection.js",
+    "pair-filters.js",
     "similar.js",
     "similar.css",
     "index.html",

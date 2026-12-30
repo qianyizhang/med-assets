@@ -1,4 +1,4 @@
-"""Inventory footprint, exact-hash duplicate, and near-duplicate cluster reporting."""
+"""Inventory footprint, exact-hash duplicates and name-based mesh candidates."""
 
 from __future__ import annotations
 
@@ -194,7 +194,7 @@ def _normalize_token(raw: str) -> str:
 
 
 def _cluster_key(asset: Asset, export: Export) -> str | None:
-    """Derive a high-signal structural key for near-duplicate mesh clustering."""
+    """Derive a name-based search key without measuring the surfaces."""
     if export.format.lower() not in MESH_FORMATS:
         return None
     exp_key = _normalize_token(export.id)
@@ -245,7 +245,7 @@ def build_inventory(
     cross_asset_only: bool = False,
     repo: Path | None = None,
 ) -> InventoryReport:
-    """Analyze registry exports for footprint, exact duplicates, and near-duplicate clusters."""
+    """Analyze registry exports for footprint, exact duplicates and name-based candidates."""
     from collections import Counter
 
     if lifecycle is not None and lifecycle not in REVISION_STATUSES:
@@ -501,7 +501,7 @@ def format_inventory_report(
         (
             f"Exact hash duplicates: {s.exact_duplicate_groups} groups "
             f"({_fmt_bytes(s.exact_duplicate_redundant_bytes)} redundant)  |  "
-            f"Near-duplicate clusters: {s.near_duplicate_clusters} "
+            f"Name-based candidates: {s.near_duplicate_clusters} "
             f"({_fmt_bytes(s.near_duplicate_total_bytes)})  |  "
             f"Multi-revision assets: {s.multi_revision_assets}"
         ),
@@ -562,7 +562,7 @@ def format_inventory_report(
             out.append(f"  ... {len(report.exact_duplicates) - limit} more groups (use --limit 0)")
 
     out.append("")
-    out.append("Near-Duplicate Mesh Clusters (same part/structure key, distinct hashes)")
+    out.append("Name-Based Mesh Candidates (shared labels only, geometry unchecked)")
     if not report.near_duplicates:
         out.append("  None.")
     else:

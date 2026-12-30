@@ -10,6 +10,10 @@ from typing import Any
 from med_assets.glb import decode_single_buffer
 
 from .blobs import read_verified
+from .components import NamedSurfaces, candidates, identifiers, topology
+
+# Review screen only. A near match cannot enable a visibility preset.
+NEAR_LIMIT = 0.002
 
 try:
     import numpy as np
@@ -61,7 +65,7 @@ def _glb(data: bytes, _row: Row) -> Surface:
             raise ValueError("Invalid attribute bounds")
         return np.ndarray((a["count"], width), dtype, raw, offset, (stride, dtype.itemsize))
 
-    result = {}
+    result = NamedSurfaces()
     visited = set()
 
     def visit(i: int, parent: np.ndarray) -> None:
@@ -77,6 +81,7 @@ def _glb(data: bytes, _row: Row) -> Surface:
             name = n.get("name") or f"Node {i}"
             if name in result:
                 name = f"{name} #{i}"
+            result.identify(name, n.get("extras"))
             triangles = []
             for p in mesh["primitives"]:
                 if p.get("mode", 4) != 4:
@@ -137,6 +142,8 @@ class Sketch:
     names: frozenset[str]
     signature: tuple[int, ...]
     projections: int
+    components: frozenset[str]
+    sample: np.ndarray | None
 
 
 def sketch(parts: Surface) -> Sketch:
@@ -161,6 +168,24 @@ def sketch(parts: Surface) -> Sketch:
         frozenset(parts) - {"Surface"},
         sig,
         int.from_bytes(np.packbits(pixels).tobytes()),
+        frozenset(identifiers(parts)),
+        _sample(next(iter(parts.values()))) if len(parts) == 1 else None,
+    )
+
+
+def _sample(faces):
+    points = faces.reshape(-1, 3)
+    low, high = points.min(axis=0), points.max(axis=0)
+    steps = np.linspace(0, len(points) - 1, 32, dtype=int)
+    return (points[steps] - (high + low) / 2) / np.max(high - low)
+
+
+def near_candidate(a: Sketch, b: Sketch) -> bool:
+    return (
+        a.faces == b.faces
+        and a.sample is not None
+        and b.sample is not None
+        and bool(np.max(np.abs(a.sample - b.sample)) <= NEAR_LIMIT)
     )
 
 
@@ -182,22 +207,10 @@ def bounds(parts: Surface, names: list[str]) -> tuple[np.ndarray, float]:
 
 def compare(a: Surface, b: Surface) -> Row:
     """Map B onto A by positive uniform scale and translation only."""
-    candidates = [(k, k) for k in sorted(a.keys() & b.keys()) if len(a[k]) == len(b[k])]
-    if len(a) == len(b) == 1:
-        candidates = [(next(iter(a)), next(iter(b)))]
-    if not candidates:
-        # Unambiguous renamed components can be matched by unique face counts.
-        left: dict[int, list[str]] = {}
-        right: dict[int, list[str]] = {}
-        for k, v in a.items():
-            left.setdefault(len(v), []).append(k)
-        for k, v in b.items():
-            right.setdefault(len(v), []).append(k)
-        candidates = [
-            (v[0], right[n][0]) for n, v in left.items() if len(v) == len(right.get(n, [])) == 1
-        ]
-    ca, sa = bounds(a, [x for x, _ in candidates] or list(a))
-    cb, sb = bounds(b, [y for _, y in candidates] or list(b))
+    pairs = candidates(a, b)
+    anchors = [(x, y) for x, y in pairs if len(a[x]) == len(b[y])]
+    ca, sa = bounds(a, [x for x, _ in anchors] or list(a))
+    cb, sb = bounds(b, [y for _, y in anchors] or list(b))
     if min(sa, sb) <= 0:
         raise ValueError("Degenerate surface")
     scale = sa / sb
@@ -205,14 +218,38 @@ def compare(a: Surface, b: Surface) -> Row:
     tolerance = sa * 0.000001
     matched = []
     maximum = 0.0
-    for x, y in candidates:
-        if len(a[x]) != len(b[y]):
+    differences: list[Row] = []
+    near_error = None
+    for x, y in pairs:
+        left, right = a[x], b[y] * scale + offset
+        if len(left) != len(right):
+            differences.append(
+                dict(a=x, b=y, kind="Different topology", triangles=[len(left), len(right)])
+            )
             continue
-        delta = a[x] - (b[y] * scale + offset)
+        delta = left - right
         error = float(np.sqrt(np.max(np.einsum("ijk,ijk->ij", delta, delta))))
-        if error <= tolerance:
-            matched.append((x, y))
-            maximum = max(maximum, error)
+        if error > tolerance:
+            if len(a) == len(b) == 1 and error / sa < NEAR_LIMIT:
+                near_error = error / sa
+            change = topology(left, right, tolerance)
+            differences.append(dict(a=x, b=y, **change))
+            if change["kind"] != "Reordered faces":
+                continue
+            error = change["maxError"]
+        matched.append((x, y))
+        maximum = max(maximum, error)
+    # Give the reviewer a common tight frame for a disputed named component.
+    # Whole-body framing can reduce a molar to a few pixels.
+    if len(a) > 1 or len(b) > 1:
+        for item in differences:
+            left = a[item["a"]].reshape(-1, 3)
+            right = b[item["b"]].reshape(-1, 3) * scale + offset
+            low = np.minimum(left.min(0), right.min(0))
+            high = np.maximum(left.max(0), right.max(0))
+            if (span := float(np.max(high - low))) > 0:
+                item["viewCenter"] = ((low + high) / 2).tolist()
+                item["viewSpan"] = span
     only_a = sorted(a.keys() - {x for x, _ in matched})
     only_b = sorted(b.keys() - {y for _, y in matched})
     common = sum(len(a[x]) for x, _ in matched)
@@ -237,6 +274,18 @@ def compare(a: Surface, b: Surface) -> Row:
         viewCenter=((least + greatest) / 2).tolist(),
         viewSpan=float(np.max(greatest - least)),
         result=result,
+        relationship=(
+            "Near-duplicate geometry"
+            if not matched and near_error is not None
+            else {
+                "same": "Equivalent geometry",
+                "subset": "Geometric subset",
+                "partial": "Partial overlap",
+                "different": "Unconfirmed",
+            }[result]
+        ),
+        nearError=near_error,
+        differences=differences,
         shared=matched,
         onlyA=only_a,
         onlyB=only_b,
