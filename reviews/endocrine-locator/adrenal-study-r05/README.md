@@ -1,6 +1,6 @@
 # Adrenal teaching surface · r05
 
-[Compare the two surfaces before seeing the scores](compare.html). The comparison assigns the letters A and B on opening. Switch between the tissue finish and neutral surface at the same angle, inspect both glands, and then check their position in the regional view.
+[Compare the two surfaces in Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/#/compare/adrenal-r04-r05). Switch between tissue and neutral finishes at the same angle, then reveal the revisions and scores.
 
 The task is unchanged from r04. Locate the left and right adrenal relative to the kidney on the same side, then isolate the glands and inspect their gross exterior. The preceding version removed small segmentation tunnels and steps but gave the broad right gland an ochre face with a blunt lower edge. The new model takes the gland surfaces back to the retained s1233 label-derived geometry. The warm capsule and restrained gloss are illustrative. [Previous review](../adrenal-study-r04/README.md) · [Asset, source and replay](../../../assemblies/endocrine-locator/adrenal-study-r05/README.md)
 
@@ -45,8 +45,19 @@ The centroids of the left and right glands are respectively 47.05 mm and 77.72 m
 
 An independent replay reproduced the final GLB, lighter GLB and geometry measurements byte for byte. The replay rejected a wrong source and failed numerical subprocess. The plate builder rejected an altered render. The final Blender export reimported with five selectable structures. I opened the gallery’s default WebGL view and isolated the right adrenal, which rendered its expected 1,500 triangles. The browser lighting gives the glands a darker amber appearance than the studio plates. Use the matched plates to judge the finish and the live model to check the fold from another angle.
 
-The local browser check decoded 334 images and launched all 45 available 3D scenes. It exercised the two gallery routes by keyboard, browser Back and reload, and opened every blind-comparison view from both disk and loopback. The exact-version builder also rejected an unrelated digest and a missing candidate. These checks cover this checkout and selected teaching task. Specialist review and patient-specific material measurements remain open.
+The [historical standalone comparison and eight full-resolution PNGs](https://github.com/qianyizhang/med-assets/tree/f98aa527204f0e5a65a682deb79ff7ea9acecb56/reviews/endocrine-locator/adrenal-study-r05) remain at `f98aa527`. The Gallery comparison uses the [display files](display/README.md). The original [render receipt](renders.json) identifies the full-resolution images. A fresh Git LFS fetch matched all eight hashes.
 
-## Restore archived figures
+The original local browser check decoded 334 images and launched all 45 available 3D scenes. It exercised the two gallery routes by keyboard, browser Back and reload, and opened every blind-comparison view from both disk and loopback. The exact-version builder also rejected an unrelated digest and a missing candidate. Those checks covered the historical checkout and selected teaching task. Specialist review and patient-specific material measurements remain open.
 
-From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.
+## Recover the original plates
+
+For the eight PNGs that accompanied the standalone page, use a separate
+checkout at `f98aa527` and fetch the original files from Git LFS.
+
+```sh
+git lfs pull --include='reviews/endocrine-locator/adrenal-study-r05/original-*.png,reviews/endocrine-locator/adrenal-study-r05/updated-*.png'
+```
+
+The [earlier collection](../../../transport/collection-archives.json) holds
+22 other plates for this study. From the repository root, restore those
+files with `uv run python transport/tools/restore_collection.py historical-reviews-2026-01`.

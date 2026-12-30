@@ -23,7 +23,7 @@ Follow the [display image policy](design.md#display-images) and the [storage and
 
 ## Compare
 
-[Compare](../../sites/anatomy-gallery/app/src/content/gallery/Compare.jsx) opens authored reviews, including the [blind adrenal pair](../../reviews/endocrine-locator/adrenal-study-r05/compare.html). Keep exploratory views disposable. Save a finding with the question, exact inputs and presets, matched witnesses, reviewer, date, limits and attribution. Link the appropriate rubric and task scores. A single revision can be compared with source evidence. Keep captions and source links available if optional images fail.
+[Compare](../../sites/anatomy-gallery/app/src/content/gallery/Compare.jsx) opens authored reviews, including the [blind adrenal pair](https://med-assets-model-survey.landy123007.chatgpt.site/#/compare/adrenal-r04-r05). Keep exploratory views disposable. Save a finding with the question, exact inputs and presets, matched witnesses, reviewer, date, limits and attribution. Link the appropriate rubric and task scores. A single revision can be compared with source evidence. Keep captions and source links available if optional images fail.
 
 General pair selection remains planned. Match framing, light and material where relevant. Label independent frames and scales. Require alignment and physical scale for overlays or displacement measurements. Adopting a new revision remains the lesson author’s decision.
 
