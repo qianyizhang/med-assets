@@ -3,14 +3,18 @@
 import base64
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 
+from assetkit.errors import AssetKitError
+
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT), *sys.path]):
+    from models.molecular import rebuild as replay
     from models.molecular.rebuild import check_groups
     from models.molecular.recipes.packed_surface import packed_surface
 
@@ -27,6 +31,20 @@ def decode(triple):
 
 
 class MolecularModels(unittest.TestCase):
+    def test_restore_keeps_the_atlas_input_and_never_falls_back_to_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            deposits = Path(tmp)
+            with patch.object(replay, "read_verified", return_value=b"") as read, patch.object(
+                replay.gzip, "decompress", return_value=b""
+            ):
+                replay.verify_inputs(deposits)
+            reads = {(p, name) for (p, name, *_), _ in read.call_args_list if p != replay.HERE}
+            self.assertEqual({name for p, name in reads if p == replay.SOURCE}, {"2DN1.pdb"})
+            self.assertEqual(len({name for p, name in reads if p == deposits}), 34)
+            with self.assertRaisesRegex(AssetKitError, "Missing export bytes"):
+                replay.rebuild(deposits / "out", True, deposits)
+            self.assertFalse((deposits / "out").exists())
+
     def test_rotor_keeps_the_shaft_and_ring_together(self):
         specs = json.loads((MOLECULES / "synthase.json").read_bytes())
         for code, spec in specs.items():
