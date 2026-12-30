@@ -15,8 +15,8 @@ OWNERS = {
 }
 
 
-def _read(path, claim):
-    return verify_bytes(repo_file(ROOT, path).read_bytes(), {**claim, "path": path})
+def _read(path, claim, *, root=ROOT):
+    return verify_bytes(repo_file(root, path).read_bytes(), {**claim, "path": path})
 
 
 def _revision(owner, revision, exports):
@@ -41,11 +41,11 @@ def _revision(owner, revision, exports):
     return doc
 
 
-def _mesh(exports, pin):
+def _mesh(exports, pin, *, root=ROOT):
     path, claim = exports[pin["export"]]
     if pin["sha"] != claim["sha256"]:
         raise ValueError(f"Different assigned surface for {path}")
-    raw = _read(path, claim)
+    raw = _read(path, claim, root=root)
     validate_closed_slicer_mesh(raw, path)
     return raw
 
@@ -82,7 +82,7 @@ def load_scene(group, *, corrected=False):
     return scene, meshes
 
 
-def fitted_surfaces(*, extended=False):
+def fitted_surfaces(*, extended=False, control_root=None):
     """Check method identities, parent assignments and the new draft exports."""
     inputs = json.loads(
         repo_file(ROOT, TRUNK + "/recipes/registered-fits/inputs.json").read_bytes(),
@@ -90,6 +90,15 @@ def fitted_surfaces(*, extended=False):
     )
     result = {}
     hidden = {"thorax-aortic-outflow", "thorax-pulmonary-outflow", "thorax-superior-vena-cava"}
+    if extended and control_root is not None:
+        raise ValueError("The extended fit does not use the short control")
+    # Only these four surfaces move together in the extended fit.
+    replaced = {
+        "fetal-heart-wall",
+        "cardiac-blood-space",
+        "thorax-aortic-outflow",
+        "thorax-pulmonary-outflow",
+    }
     versions = [
         (
             TRUNK,
@@ -108,18 +117,7 @@ def fitted_surfaces(*, extended=False):
         (OWNERS["mid-thigh"][0], "thigh-fit-r02", {"thigh-muscle"}),
     ]
     if extended:
-        versions.append(
-            (
-                TRUNK,
-                "arch-fit-r02",
-                {
-                    "fetal-heart-wall",
-                    "cardiac-blood-space",
-                    "thorax-aortic-outflow",
-                    "thorax-pulmonary-outflow",
-                },
-            )
-        )
+        versions.append((TRUNK, "arch-fit-r02", replaced))
     for owner, revision, roles in versions:
         exports = {}
         doc = _revision(owner, revision, exports)
@@ -138,7 +136,11 @@ def fitted_surfaces(*, extended=False):
             name = role.removeprefix("thorax-").removeprefix("wall-")
             if pin["export"].split("@")[1] != revision + ":" + name:
                 raise ValueError("Mismatched role " + role)
-            raw = _mesh(exports, pin)
+            short_control = revision == "arch-fit-r01" and role in replaced
+            if extended and short_control:
+                continue
+            source = control_root if short_control and control_root is not None else ROOT
+            raw = _mesh(exports, pin, root=source)
             if len(raw) != pin["bytes"] or struct.unpack_from("<I", raw, 4)[0] != pin["triangles"]:
                 raise ValueError("Unexpected topology for " + role)
             result[role] = raw
