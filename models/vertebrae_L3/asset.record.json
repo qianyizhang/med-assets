@@ -16,7 +16,7 @@
           "evidence": [
             {
               "path": "README.md",
-              "sha256": "0156c54b485d64e0b778f66b1607524886c178b38874267677ce9f27a840abba"
+              "sha256": "2116ff985856d91a396fae58aa44c0845799a9ac74b19acf9dca13d90808330e"
             },
             {
               "path": "recipes/metadata/approved-patch.json",
@@ -54,7 +54,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
-            "sha256": "0156c54b485d64e0b778f66b1607524886c178b38874267677ce9f27a840abba"
+            "sha256": "2116ff985856d91a396fae58aa44c0845799a9ac74b19acf9dca13d90808330e"
           },
           "sourceIds": [
             "source:vertebrae-l3:metadata-cleanup-r01"

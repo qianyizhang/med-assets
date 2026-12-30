@@ -65,10 +65,6 @@
       "maxBytes": 250000,
       "maxLines": 2640
     },
-    "reviews/runtime/2026-10-23-software-ci-heart-lymph/source-expected-morph-fixture.json": {
-      "maxBytes": 250000,
-      "maxLines": 2527
-    },
     "reviews/skeleton/2026-10-24-source-candidate-03-bounded-migration/bounded-record.json": {
       "maxBytes": 250000,
       "maxLines": 2577

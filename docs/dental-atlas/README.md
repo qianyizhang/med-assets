@@ -44,7 +44,7 @@ DentalAtlas
 
 - **Source survey scope** · Public metadata at specification. ToothFairy case coverage and reuse terms require file-level evidence. Asset and code licenses apply independently.
 
-Existing repo source map: `sources/datasets/bp3d-4.0-head-studies/external-source-map.json`; attribution: `models/teeth_gums/exports/r02/ATTRIBUTION.md`; bounded reviews: `reviews/teeth_gums/2026-10-24-r02-bounded-migration/`. These are dependencies to inspect, not new license approvals. Existing display snapshot binds r02 to SHA-256 `82bfaeead46bb51b1fa5bdfdb06c918dfd01aa23b28acae733ab75ec2cd6897f`; reconfirm canonical bytes before derivative work.
+Existing repo source map: `sources/datasets/bp3d-4.0-head-studies/external-source-map.json`; attribution: `models/teeth_gums/exports/r02/ATTRIBUTION.md`; [dated reviews](https://github.com/qianyizhang/med-assets/tree/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/teeth_gums/2026-10-24-r02-bounded-migration). These are dependencies to inspect, not new license approvals. Existing display snapshot binds r02 to SHA-256 `82bfaeead46bb51b1fa5bdfdb06c918dfd01aa23b28acae733ab75ec2cd6897f`; reconfirm canonical bytes before derivative work.
 
 ## Reusable demonstration inventory
 

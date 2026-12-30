@@ -20,5 +20,5 @@ No new model licensing claim is introduced by these own-rendered evidence images
 
 ## Rendering software
 
-Three.js r180, MIT license; official exact-file license resource is identified
-in source-provenance.json. Firefox and Mesa are recorded in browser-provenance.json.
+The [source record](source-provenance.json) identifies the MIT license for Three.js r180.
+The [browser record](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/runtime/2026-10-23-software-ci-heart-lymph/browser-provenance.json) identifies Firefox and Mesa.

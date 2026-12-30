@@ -71,7 +71,7 @@
       "use": "Source-derived arterial exterior; metadata alternative",
       "limit": "Coverage ambiguous; source/context review needed",
       "evidence": {
-        "path": "reviews/accounting/2026-10-23/baseline-decisions.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/accounting/2026-10-23/baseline-decisions.json"
       },
       "image": "/assets/2866ecb138a6ede139a0ece4d02594fe80a31a571eb9418b79fe56e8ac1f92c7/preview.webp",
       "detailImage": "/assets/3863b41f055cf2e71bc44f8e73d0616e595958e8a4f3e3a930bb9d86708d0af9/preview.webp",
@@ -93,7 +93,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/aorta/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/aorta/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/aorta/exports/metadata-cleanup-r01/aorta.glb"
           ]
@@ -109,7 +109,7 @@
       "use": "15 source structures in 9 meshes; arch locators",
       "limit": "Open rims and unfused joins; no continuous lumen",
       "evidence": {
-        "path": "reviews/z-small-studies/2026-10-24-bounded-migration/aortic_tree_z/record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/z-small-studies/2026-10-24-bounded-migration/aortic_tree_z/record.json"
       },
       "image": "/assets/3462ba650030b6f245449ae19449898218d3167f95bbac216b82d7c7190fb998/preview.webp",
       "detailImage": "/assets/b67e9266478c365db71ddec622d4f7215515b57996b6d4206b3e76e06bf75e33/preview.webp",
@@ -258,7 +258,7 @@
       "use": "49 BP3D external atlas parts; source-cut annotation",
       "limit": "Faceting and truncated brainstem; no internal tissue atlas",
       "evidence": {
-        "path": "reviews/brain/2026-10-24-bodyparts3d-4.0-atlas-r2-bounded-migration/bounded-record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/brain/2026-10-24-bodyparts3d-4.0-atlas-r2-bounded-migration/bounded-record.json"
       },
       "image": "/assets/5a7cf032ee4869e0175003a7b3e625f1e5c99a34b2340ba537d37642d5a9062f/preview.webp",
       "detailImage": "/assets/83f08203611783735fe8be7df2e81be8965679ee429e4f4331e434b2ecc97b12/preview.webp",
@@ -278,7 +278,7 @@
           "title": "Brain · bodyparts3d-4.0-atlas-r2",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/brain/2026-10-24-bodyparts3d-4.0-atlas-r2-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/brain/2026-10-24-bodyparts3d-4.0-atlas-r2-bounded-migration/bounded-record.json",
           "exports": [
             "models/brain/exports/bodyparts3d-4.0-atlas-r2/brain-source-frame.glb"
           ]
@@ -291,7 +291,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/brain/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/brain/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/brain/exports/metadata-cleanup-r01/brain.glb"
           ]
@@ -307,7 +307,7 @@
       "use": "HRA sculpted layers and simplified ducts",
       "limit": "Open/nonmanifold parts; no complete microanatomy",
       "evidence": {
-        "path": "reviews/breasts_hra/2026-10-24-bounded-migration/bounded-record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/breasts_hra/2026-10-24-bounded-migration/bounded-record.json"
       },
       "image": "/assets/5c9e4ec68fde07c4388412ccbcdbfe7e888774b8f4b69a56fc7f089406e91c87/preview.webp",
       "detailImage": "/assets/8868978f4400df565aad7cadf89240963cd1978a2a49861453868cd070e2adf6/preview.webp",
@@ -325,7 +325,7 @@
           "finding": "HRA sculpted layers and simplified ducts",
           "limit": "Open/nonmanifold parts; no complete microanatomy",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/breasts_hra/2026-10-24-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/breasts_hra/2026-10-24-bounded-migration/bounded-record.json",
           "exports": [
             "models/breasts_hra/exports/source-candidate-02/breasts_hra_native_frame.glb"
           ]
@@ -368,7 +368,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/bronchial_tree/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/bronchial_tree/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/bronchial_tree/exports/metadata-cleanup-r01/bronchial_tree.glb"
           ]
@@ -468,7 +468,7 @@
       "use": "Z-native external ear envelopes",
       "limit": "No canal, tympanum, middle or inner ear",
       "evidence": {
-        "path": "reviews/z-small-studies/2026-10-24-bounded-migration/ears_z/record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/z-small-studies/2026-10-24-bounded-migration/ears_z/record.json"
       },
       "image": "/assets/187f1b16c99f2872af3e7262d69ff84b9c0cf57bd465631f6b38461261e24ce2/preview.webp",
       "detailImage": "/assets/b4ce25a9148c88da3d78dbc5769540d40bfb01f5b4abffd5c5e4563087ec448b/preview.webp",
@@ -486,7 +486,7 @@
           "finding": "Z-native external ear envelopes",
           "limit": "No canal, tympanum, middle or inner ear",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/z-small-studies/2026-10-24-bounded-migration/ears_z/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/z-small-studies/2026-10-24-bounded-migration/ears_z/record.json",
           "exports": [
             "models/ears_z/exports/r04/ears_z.glb"
           ]
@@ -616,7 +616,7 @@
       "use": "s1233 exterior with illustrative wall/duct baseline",
       "limit": "Ambiguous source/duct relationship; no accepted detailed 3D pathway",
       "evidence": {
-        "path": "reviews/accounting/2026-10-23/baseline-decisions.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/accounting/2026-10-23/baseline-decisions.json"
       },
       "image": "/assets/c0b4a4a1c02649cf3a6ee7fa92c4a25a143212fff6f6af6da61c084a8f881415/preview.webp",
       "detailImage": "/assets/cbc76513fb4b0c250a2f8930c826bed60a624df177e870ff570b5cc896507564/preview.webp",
@@ -654,7 +654,7 @@
       "use": "Coarse source-case exterior and metadata alternative",
       "limit": "Separate from detailed authored cardiac atlas; translation is not heartbeat",
       "evidence": {
-        "path": "reviews/accounting/2026-10-23/baseline-decisions.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/accounting/2026-10-23/baseline-decisions.json"
       },
       "image": "/assets/faf69422c2828fbbf57d05c3dc0e1c1e130eb604d8e2e836e70a258bc5514aae/preview.webp",
       "detailImage": "/assets/f93eccd4099f08bd8752208982f5aa1b532aa4ddac7ff404d425b56db65b9419/preview.webp",
@@ -726,7 +726,7 @@
       "use": "Right shoulder, elbow, knee; separate rotator-cuff locator",
       "limit": "Selected tissues only; no complete cartilage, attachments or mechanics",
       "evidence": {
-        "path": "reviews/joints/2026-10-24-bounded-migration/README.md"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/joints/2026-10-24-bounded-migration/README.md"
       },
       "image": "/assets/ea7f055eac0e1ab4ef21c30a418820f23986cca23215665e07ee9f0942a90207/preview.webp",
       "detailImage": "/assets/33e50ba90243d0722bce85333048f08a780fffdf3dab2400cc7fd2c329d8bf61/preview.webp",
@@ -993,7 +993,7 @@
       "use": "Retained source lobes with illustrative breathing morph",
       "limit": "Static detailed fidelity needs review; motion is not physiological validation",
       "evidence": {
-        "path": "reviews/lung_left/2026-10-23-metadata-cleanup-r01/record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/lung_left/2026-10-23-metadata-cleanup-r01/record.json"
       },
       "image": "/assets/a06eb61dea2c5a70c313e704b9ec3715e6057983cd963847b9ef4c8a860194c0/preview.webp",
       "detailImage": "/assets/414d915f8fbe7b915972657b6711f886a1a93b95e7c40c340caf754b48161fba/preview.webp",
@@ -1011,7 +1011,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/lung_left/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/lung_left/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/lung_left/exports/metadata-cleanup-r01/lung_left.glb"
           ]
@@ -1027,7 +1027,7 @@
       "use": "Combined lobes and supplied intrapulmonary branches",
       "limit": "56 open-boundary meshes; no main bronchi/trachea; five-color draft pending review",
       "evidence": {
-        "path": "reviews/lung_pair/2026-10-24-bounded-migration/record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/lung_pair/2026-10-24-bounded-migration/record.json"
       },
       "image": "/assets/1e7f718ffd9110d641f7c3368289408c1e449ffefa8871c126c3466a1602798a/preview.webp",
       "detailImage": "/assets/be1fe683252e3208bffd6f4f27ad0a6c0938a410ab667b8e7b68912ff0808d9d/preview.webp",
@@ -1045,7 +1045,7 @@
           "finding": "Combined lobes and supplied intrapulmonary branches",
           "limit": "56 open-boundary meshes; no main bronchi/trachea; five-color draft pending review",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/lung_pair/2026-10-24-bounded-migration/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/lung_pair/2026-10-24-bounded-migration/record.json",
           "exports": [
             "models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb"
           ]
@@ -1061,7 +1061,7 @@
       "use": "Retained source lobes with illustrative breathing morph",
       "limit": "Static detailed fidelity needs review; no accepted HRA motion transfer",
       "evidence": {
-        "path": "reviews/lung_right/2026-10-23-metadata-cleanup-r01/record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/lung_right/2026-10-23-metadata-cleanup-r01/record.json"
       },
       "image": "/assets/f7f0252a2ec44278ee29cd1da03d0cd1faf3b754e420082b5702708d51839884/preview.webp",
       "detailImage": "/assets/297f4d2ae6155dc98286937d8422b76c16f4376d512eea25f94c20c8e39be1f5/preview.webp",
@@ -1083,7 +1083,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/lung_right/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/lung_right/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/lung_right/exports/metadata-cleanup-r01/lung_right.glb"
           ]
@@ -1351,7 +1351,7 @@
       "use": "Z-native outer gland envelopes",
       "limit": "No ducts/deep lobes; overlaps broader salivary localization study",
       "evidence": {
-        "path": "reviews/z-small-studies/2026-10-24-bounded-migration/parotid_glands/record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/z-small-studies/2026-10-24-bounded-migration/parotid_glands/record.json"
       },
       "image": "/assets/946d602a8af99b962abe073b00146d9ac55d4ada8bffe1280cf525f1398dac3a/preview.webp",
       "detailImage": "/assets/e857648a55299f7d098110f28595bbc42b9a154ee424eb263c14bef2e2d17377/preview.webp",
@@ -1373,7 +1373,7 @@
           "finding": "Z-native outer gland envelopes",
           "limit": "No ducts/deep lobes; overlaps broader salivary localization study",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/z-small-studies/2026-10-24-bounded-migration/parotid_glands/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/z-small-studies/2026-10-24-bounded-migration/parotid_glands/record.json",
           "exports": [
             "models/parotid_glands/exports/source-candidate-02/parotid_glands_source_frame.glb"
           ]
@@ -1488,7 +1488,7 @@
       "use": "33 BP3D dissected muscle/cartilage/ligament components",
       "limit": "Disputed laterality labels; no mucosal airway or swallowing/voice mechanics",
       "evidence": {
-        "path": "reviews/pharynx_larynx/2026-10-24-r03-bounded-migration/bounded-record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/pharynx_larynx/2026-10-24-r03-bounded-migration/bounded-record.json"
       },
       "image": "/assets/2a90eeb06d76b8e6996530701d6388814fe9812a4a9864f335a6abd712a19c7e/preview.webp",
       "detailImage": "/assets/ec66b0e94a2e4499f7ef2291bcc7f70a5c89591667f94b20c67788bcad268330/preview.webp",
@@ -1510,7 +1510,7 @@
           "finding": "33 BP3D dissected muscle/cartilage/ligament components",
           "limit": "Disputed laterality labels; no mucosal airway or swallowing/voice mechanics",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/pharynx_larynx/2026-10-24-r03-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/pharynx_larynx/2026-10-24-r03-bounded-migration/bounded-record.json",
           "exports": [
             "models/pharynx_larynx/exports/r03/pharynx_larynx.glb"
           ]
@@ -1891,7 +1891,7 @@
       "use": "Source exterior plus independent authored mucosal teaching section",
       "limit": "Retained ribbing/corrugation; separate polished external baseline not bundled here",
       "evidence": {
-        "path": "reviews/accounting/2026-10-23/baseline-decisions.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/accounting/2026-10-23/baseline-decisions.json"
       },
       "image": "/assets/c208cd2f761a4c809a902c9ff9926cf90ae5c565724b6877a2124207e475afc2/preview.webp",
       "detailImage": "/assets/a9074b2babca756d12d15e53527ba18b8b70098d8e3fa6a6c1a9d7ab67553009/preview.webp",
@@ -1967,7 +1967,7 @@
       "use": "28 BP3D tooth exteriors plus two shared gingiva surfaces",
       "limit": "Not 32-tooth/primary set; exposed cut roots; no accepted whole-set anatomy",
       "evidence": {
-        "path": "reviews/teeth_gums/2026-10-24-r02-bounded-migration/bounded-record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/teeth_gums/2026-10-24-r02-bounded-migration/bounded-record.json"
       },
       "image": "/assets/610b686dd51cfc207c74026de9b2fc32e79d8f8244976f90b72d230f69fca1ed/preview.webp",
       "detailImage": "/assets/819d454c9fc96715a7bf0190e572f88762a2fef00ed153445ebf2ccceb46301b/preview.webp",
@@ -2029,7 +2029,7 @@
       "use": "Two BP3D lobe exteriors with retrosternal review context",
       "limit": "Sternum occlusion; no histology or age-dependent morphology",
       "evidence": {
-        "path": "reviews/thymus/2026-10-23-bp3d-bounded-migration/bounded-record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/thymus/2026-10-23-bp3d-bounded-migration/bounded-record.json"
       },
       "image": "/assets/64fae8aa06fd7cf3787ace67b134aa65fce22a29007d59de1281f3ce103398f8/preview.webp",
       "detailImage": "/assets/f080ade9ade8b90c348880ee91734ac91296fb878ef947f7d1d7e3a1fc04facd/preview.webp",
@@ -2051,7 +2051,7 @@
           "finding": "Two BP3D lobe exteriors with retrosternal review context",
           "limit": "Sternum occlusion; no histology or age-dependent morphology",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/thymus/2026-10-23-bp3d-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/thymus/2026-10-23-bp3d-bounded-migration/bounded-record.json",
           "exports": [
             "models/thymus/exports/source-candidate-01/thymus_source_frame.glb"
           ]
@@ -2107,7 +2107,7 @@
           "title": "Thyroid · s0189 · source-candidate-02",
           "finding": "Source-frame case s0189 exterior retained as the reference for the illustrative exterior.",
           "limit": "Case-specific segmented surface with retained irregularities. No normative claim.",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/thyroid_ct_s0189/2026-10-24-thyroid-vagina-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/thyroid_ct_s0189/2026-10-24-thyroid-vagina-bounded-migration/bounded-record.json",
           "exports": [
             "models/thyroid_ct_s0189/exports/source-candidate-02/thyroid_ct_s0189_source_frame.glb"
           ]
@@ -2299,7 +2299,7 @@
       "use": "Gross s1233 exterior; seven-field metadata-only alternative",
       "limit": "Fine anatomy unreviewed; not a whole-spine or biomechanics model",
       "evidence": {
-        "path": "reviews/vertebrae_L3/2026-10-23-metadata-cleanup-r01/record.json"
+        "url": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/vertebrae_L3/2026-10-23-metadata-cleanup-r01/record.json"
       },
       "image": "/assets/681e4268a9baa7053b9061b6f01709d457caa9d179409e0392255cbda42a1594/preview.webp",
       "detailImage": "/assets/e419db9a131d58066d7d506ddb84fb844ca3f2c7ac60b611eb782189b6e47cd1/preview.webp",
@@ -2321,7 +2321,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/vertebrae_L3/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/vertebrae_L3/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/vertebrae_L3/exports/metadata-cleanup-r01/vertebrae_L3.glb"
           ]
