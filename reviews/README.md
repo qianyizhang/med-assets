@@ -3,6 +3,22 @@
 Start with [current teaching assessments](teaching-assessments/current-assessments.json)
 or the [ultrasound bindings](ultrasound/README.md) for a current decision.
 
+## October 2026 review records
+
+The [October review tree](https://github.com/qianyizhang/med-assets/tree/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews)
+preserves closed migration and transport checks, [baseline decisions](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/accounting/2026-10-23/baseline-decisions.json)
+and the [Firefox heart and lymph run](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md).
+Use that checkout for paths in dated receipts, including the [heart morph fixture](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/runtime/2026-10-23-software-ci-heart-lymph/source-expected-morph-fixture.json).
+Some October instructions refer to validators that had already retired.
+Use the [current verification guide](../docs/WORKFLOW.md#verification) for new work.
+
+The bounded transfer preserved selected model bytes, attribution and review
+limits. It established neither complete source reconstruction nor anatomical
+approval. The Firefox result covers four sampled phases and software-rendered
+scenes. It leaves hardware performance, native controls and the lymph key 7
+label conflict unresolved. Keep current teaching records, package inputs,
+licenses and Gallery plates with their owners.
+
 ## Historical comparisons
 
 The [3ab8a616 review tree](https://github.com/qianyizhang/med-assets/tree/3ab8a616/reviews)

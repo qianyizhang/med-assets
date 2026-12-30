@@ -7,7 +7,7 @@ This package retains the previously reviewed exact r01 file and its evidence.
 Selected static regional structures only. Reviewer-inspected static visual acceptance of the annotated improvement on this exact GLB; no new promotion by this draft.
 
 - Retained GLB SHA256: `2f2bb36881fb7a5ff346906a6ac8ea9433e31291d0ebb073959d020739e67448` (671700 bytes).
-- Exact GLB geometry is bundled at this path. `reviews/joints/2026-10-24-shoulder-bounded-migration/bounded-record.json` preserves exact gzip transport/decoded GLB identities and public evidence references.
+- Exact GLB geometry is bundled at this path. The [dated review](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/joints/2026-10-24-shoulder-bounded-migration/bounded-record.json) preserves exact gzip transport/decoded GLB identities and public evidence references.
 - Selected WebP evidence is a presentation derivative, not its original PNG. Baseline comparison binds the old draft, not this candidate. No fresh URL availability or media readback check.
 - Native Z frame only; see `sources/datasets/z-anatomy/joint-regional-studies/camera-contract.json`. No BP3D/CT registration or whole-body cartilage/tendon replacement.
 
@@ -17,7 +17,7 @@ Selected static regional structures only. Reviewer-inspected static visual accep
 - Humerus.r: 4 open boundary edges; 2 nonmanifold edges (source-inherited).
 
 
-Surface-fidelity checks with source topology warnings are not a blanket technical pass. No watertightness, rigging, physics, validated attachment, clinical or new browser-runtime claim. Detailed frozen review: `reviews/joints/2026-10-24-shoulder-bounded-migration/bounded-record.json`; current public statuses are preserved verbatim in the evidence map, not widened.
+Surface-fidelity checks with source topology warnings are not a blanket technical pass. No watertightness, rigging, physics, validated attachment, clinical or new browser-runtime claim. The frozen review retains the original scope.
 
 ## Dependency boundary
 Exact stored identities are retained. Upstream original member is externally

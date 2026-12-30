@@ -16,7 +16,7 @@
           "evidence": [
             {
               "path": "exports/source-candidate-02/README.md",
-              "sha256": "01abdf61f64e6389519fc77ef8460ae47531e915d54a23646b7f920017115698"
+              "sha256": "be3cee58b5b38114ace45db3e64c1fc2b3d7a2f3c7288780212637c1e643d753"
             },
             {
               "path": {
@@ -86,7 +86,7 @@
           "status": "retained",
           "recipeEvidence": {
             "path": "exports/source-candidate-02/README.md",
-            "sha256": "01abdf61f64e6389519fc77ef8460ae47531e915d54a23646b7f920017115698"
+            "sha256": "be3cee58b5b38114ace45db3e64c1fc2b3d7a2f3c7288780212637c1e643d753"
           },
           "sourceIds": [
             "source:parotid-glands:source-candidate-02"

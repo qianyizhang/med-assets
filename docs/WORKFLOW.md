@@ -169,7 +169,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | GitHub Pages | [Pages CI](../.github/workflows/pages.yml) builds Guides on PRs using [approved public inputs](../sites/workbench/delivery/README.md#github-pages-from-main). A push or manual run on `main` can deploy the verified tip. Review publication scope before merging. |
 | Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
 | Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check the slicer and B-mode renderer. The [paired Workbench check](../sites/workbench/README.md#check-both-launchers) compares both regional screens. [Gallery](../sites/anatomy-gallery/README.md#packed-ultrasound-checks) verifies Library exports and figures. |
-| Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
+| Historical runtime evidence | The [archived Firefox run](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
 | Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. |
 
