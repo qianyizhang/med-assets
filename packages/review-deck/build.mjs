@@ -245,12 +245,14 @@ export function renderDeck(input, output, { root = process.cwd() } = {}) {
     .replace('/*DATA*/', () => payload)
 }
 
-export function writeDeck(input, output, options) {
-  const page = renderDeck(input, output, options)
+export function writePage(output, page) {
   if (!/\.html$/i.test(output)) throw Error('Expected an .html output')
   const temp = resolve(dirname(output), '.' + basename(output) + '.' + randomUUID())
   writeFileSync(temp, page, { flag: 'wx' })
   renameSync(temp, output)
+}
+export function writeDeck(input, output, options) {
+  writePage(output, renderDeck(input, output, options))
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [, , source, output] = process.argv

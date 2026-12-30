@@ -1,4 +1,4 @@
 interface:
   display_name: "Build a Review Deck"
   short_description: "Scaffold an offline visual comparison in med-assets"
-  default_prompt: "Use $build-review-deck to create an offline review deck from the selected evidence."
+  default_prompt: "Use $build-review-deck to compare the selected evidence offline. For teaching issues include the side-by-side teaching review and linked evidence deck."

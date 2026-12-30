@@ -4,6 +4,14 @@ Start from the [current study](README.md) and name the learner task. Use the [as
 
 ## Before a mesh change
 
+### Regional scan changes
+
+Slice the registered source surfaces for the exact case and variant before rebuilding a finer field. Compare the intended feature and a contrary section with the sampled cells. Check hidden structures separately. Distinguish a missing source feature, a sampling loss and a poor viewing plane. Record whether the source is an editable master or a derived display mesh. If the master is unavailable, limit the claim accordingly. Never infer a missing join from the desired picture.
+
+Decide whether to reconstruct by **who uses the part and what can be retested**. Trace the part through shared fields, variants and patches to every dependent Protocol View, preset and guide stop. A single use still needs local before/after, neighboring cuts, the original retest and a protected control. For a bounded shared use, recheck every affected task and critical phase in the same session. Reject regressions. Resolve unknown dependencies first. When complete revalidation needs a wider session, defer that repair with its affected set, evidence and reopening check. Carry any unresolved misleading use forward as a [release blocker](README.md#known-issues-and-the-v11-target). The amount of geometry edited alone cannot determine risk.
+
+Use [controlled comparisons](protocol-benchmark.md#run-a-controlled-comparison) for regional fields. For standalone packed sweep meshes also follow the preflight below.
+
 ### Wave 5 mesh preflight
 
 Before dispatching a standalone mesh trial, run the preflight on the current packed mesh and captures from the saved scene. Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay).

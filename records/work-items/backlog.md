@@ -18,6 +18,10 @@ No active work items as of 2026-12-28. This query lists any that have since beco
 rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 ```
 
+## Ultrasound campaign
+
+[Ultrasound Guides v1.1](../campaigns/ultrasound-guides-v1-1.md) completed its [private comparison](../campaigns/ultrasound-guides-v1-1.md#closeout). Six candidate improvements, two baseline reviews and ten holds or rejections. [Release](../../docs/ultrasound/README.md#known-issues-and-the-v11-target) remains blocked. Resolve the arm–cord and carotid–jugular conflicts first.
+
 ## Deferred research
 
 [TAQ-020 through TAQ-025](../campaigns/teaching-exemption-recheck.md#remaining-form-exceptions) retain their [form exceptions](../campaigns/teaching-asset-review/current-coverage.md). All six teaching tasks passed. Reopen an individual investigation when its stated teaching need or source evidence warrants another comparison.
