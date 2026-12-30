@@ -24,6 +24,8 @@ The renderer verifies both compressed inputs, their grid, the pose's slice posit
 
 ## Worked visits
 
+Use the [Exams case table](../../experiments/ultrasound-sweep/cases/README.md) to select a scenario and locate its simulation.
+
 The [visit folders](visits/) own the 32 frozen declarations, their visit-specific browser scripts and accompanying notes. A declaration binds the exact meshes, saved chapters and acquisition settings. Most visits keep an `acquisition.js` beside `visit.json`. The three AAA declarations pin their shared adapters in the original pretrial source tree. The [shared carotid ratio helper](visits/shared/carotid-ratios.js) keeps the issued name `wave5c-carotid-ratios.js` in the player.
 
 Use [Development](../../sites/workbench/README.md#historical-playback) to reopen a saved chapter. [Pack assembly](../../experiments/ultrasound-sweep/gallery-worked/README.md#rebuild-the-canonical-local-packs) requires the historical checkout. The authoring recipes in the visit notes use the original paths from the Wave 5 compact landing at `23465228` and the exact bundles named in those notes. Run those recipes from that checkout when a visit does not name a more specific revision. The [opt-in replay instructions](../../experiments/ultrasound-sweep/worked_slicer/README.md) also describe the original overlay.

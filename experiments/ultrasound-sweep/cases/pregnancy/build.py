@@ -812,21 +812,9 @@ def build():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument("--check", action="store_true", help="Verify checked-in output matches replay")
+    parser.add_argument("output", type=Path)
     args = parser.parse_args()
     outputs = build()
-    if args.check:
-        mismatches = []
-        for relative, contents in outputs.items():
-            destination = args.output / relative
-            if not destination.is_file() or destination.read_bytes() != contents.encode("utf-8"):
-                mismatches.append(relative)
-        extra = {path.relative_to(args.output).as_posix() for path in (args.output / "views").glob("*.svg")} - outputs.keys()
-        if mismatches or extra:
-            parser.exit(1, f"Replay mismatch: {', '.join(mismatches + sorted(extra))}\n")
-        print(f"Verified {len(outputs) - 2} schematic images, the retained illustration and cases.json")
-        return
     for relative, contents in outputs.items():
         destination = args.output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)

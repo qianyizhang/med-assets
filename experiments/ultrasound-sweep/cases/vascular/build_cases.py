@@ -484,7 +484,7 @@ def carotid_cases(builder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, nargs="?", default=Path(__file__).parent)
+    parser.add_argument("output", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     builder = CaseBuilder(args.output)

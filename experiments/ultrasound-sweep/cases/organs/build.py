@@ -4,7 +4,6 @@ import json
 from html import escape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
 IMAGES = {}
 
 
@@ -486,22 +485,14 @@ def build_cases():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="compare replayed sections and case data with the delivered files")
-    check = parser.parse_args().check
+    parser.add_argument("output", type=Path)
+    output = parser.parse_args().output
     cases = build_cases()
     files = {**IMAGES, "cases.json": json.dumps(cases, indent=2, ensure_ascii=False) + "\n"}
-    for relative_name, content in files.items():
-        destination = ROOT / relative_name
-        if check:
-            if not destination.is_file() or destination.read_bytes() != content.encode("utf-8"):
-                raise SystemExit(f"Missing or stale case file: {relative_name}")
-        else:
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(content, encoding="utf-8")
-    extra_images = {str(p.relative_to(ROOT)) for p in (ROOT / "images").glob("*.svg")} - IMAGES.keys()
-    if extra_images:
-        raise SystemExit(f"Unreferenced images: {', '.join(sorted(extra_images))}")
-    print(f"{'Verified' if check else 'Built'} {len(cases)} visits and {len(IMAGES)} modeled sections")
+    for name, content in files.items():
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
 
 
 if __name__ == "__main__":

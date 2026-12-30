@@ -1,28 +1,56 @@
-# Worked ultrasound cases
+# Worked ultrasound cases for Exams
 
-The four families below preserve modeled visits, evidence and limits for future Exams.
-Use the headless checks below for new work. The [archived launcher](../../../sites/workbench/README.md#historical-playback)
-is needed only to reproduce the old UI.
+Start with the learner question. Open the family file and search for a case ID.
+Each of the **32 modeled cases** gives the indication, ordered views, observations,
+measurements where applicable, impression, limitations and sources. The cases
+are teaching prototypes. Clinical coverage and fidelity still await review.
 
-| Package | Material |
-| --- | --- |
-| [Vascular](vascular/README.md) | Negative, positive and indeterminate AAA screens, diagnostic aneurysm characterization, and bilateral carotid duplex with focal stenosis and limited visualization. |
-| [Abdominal and superficial organs](organs/README.md) | Abdominal survey, biliary and urinary tract exams, thyroid and nodules, bilateral breast screening, and targeted retroareolar and axillary findings. |
-| [Pregnancy](pregnancy/README.md) | Early location and dating, the 11–14-week scan, mid-trimester anatomy and third-trimester interval growth. Each stage has its own independent cases. |
-| [Adult echo](echo/build.mjs) | A normal baseline, a high-gradient aortic stenosis case with two CW Doppler windows, and an incomplete jet envelope. The LV volumes and RV area change use the same chamber contours as the interactive echo study. Velocities are prescribed. The mean gradient integrates the squared velocity across ejection. |
+| Scenario and family file | Normal or negative | Finding | Limited or indeterminate |
+| --- | --- | --- | --- |
+| [Aortic screening](vascular/cases.json) | `aaa-negative` | `aaa-positive` · sac and thrombus | `aaa-indeterminate` |
+| [Bilateral carotid](vascular/cases.json) | `carotid-normal` | `carotid-plaque` · right internal carotid | `carotid-limited` |
+| [Abdomen](organs/cases.json) | `abdomen-survey` | `abdomen-biliary-stone`, `abdomen-renal-obstruction` | `abdomen-limited-pancreas` |
+| [Thyroid](organs/cases.json) | `thyroid-normal` | `thyroid-nodule` | `thyroid-limited` · inferior pole hidden |
+| [Breast and axilla](organs/cases.json) | `breast-supplemental-screening` | `breast-retroareolar-cyst`, `breast-axillary-node` | `breast-limited` |
+| [Adult echo](echo/cases.json) | `echo-normal` | `echo-aortic-stenosis` · two Doppler windows | `echo-limited` · incomplete envelope |
+| [Early pregnancy](pregnancy/cases.json) | `pregnancy-early-normal` | `pregnancy-early-abnormal` · ectopic | `pregnancy-early-limited` · unknown location |
+| [First trimester](pregnancy/cases.json) | `pregnancy-first-normal` | `pregnancy-first-abnormal` · increased nuchal translucency | `pregnancy-first-limited` · measurement unobtainable |
+| [Mid trimester](pregnancy/cases.json) | `pregnancy-mid-normal` | `pregnancy-mid-abnormal` · wall defect | `pregnancy-mid-limited` · incomplete outflow views |
+| [Late pregnancy](pregnancy/cases.json) | `pregnancy-late-normal` | `pregnancy-late-abnormal` · growth and flow | `pregnancy-late-limited` · growth and fluid |
 
-The [ten surveyed scenarios](../../../docs/gallery/use-cases/ultrasound-anatomy.md#exam-coverage-survey) have local playable visits with accompanying illustrated records. The four pregnancy stages reuse the underlying anatomy volumes. The adult heart uses the same beating geometry and registered windows as the standalone echo study. The abdominal, superficial-organ and vascular packages document their case-specific models. Case Doppler signals are illustrative. Sonographer review of clinical coverage, anatomy and fidelity is pending.
+## Follow one case
+
+For `echo-limited`, compare the incomplete envelope with the two windows in
+`echo-aortic-stenosis`. Follow the [chapters](echo/playable.js) to the
+[measurement functions](../cardiac/measure/calculations.js). The authored
+spectra and modeled measurements belong to their own cases. An
+[acquired comparison](acquired/README.md) has its own subject, scale and rights.
+
+Use the [chapter reader](../../../packages/ultrasound-runtime/tours/case-evidence.mjs)
+to pair each observation with its saved frame. Look up the same ID in
+[visits](../../../lessons/ultrasound-anatomy/visits/) for geometry, poses and
+exceptions. Of 410 chapters, 388 have registered acquisitions. The other 22
+retain their reasons under `heldChapters` and must stay out of registered
+tasks. A limited case and a held chapter are different. For example,
+[the baseline echo](../../../lessons/ultrasound-anatomy/visits/echo-normal/visit.json)
+has ten held chapters.
 
 ## Replay and review
 
-The four families supply 32 cases across ten scenarios for future Exams work. The [case reader](../../../src/assetkit/ultrasound/cases.py) validates each presentation, source and comparison. The [chapter reader](../../../packages/ultrasound-runtime/tours/case-evidence.mjs) uses the family simulation modules. Preserve the corresponding [visit declarations](../../../lessons/ultrasound-anatomy/visits/), held chapters, acquired comparison rights and [teaching evidence](../development/asset-reviews/).
-
-From the repository root with Node 24, run the headless simulation checks. Hydrate LFS for the second command, which replays the illustrated cases and exercises malformed inputs.
+From the repository root with Node 24 and Python 3.12:
 
 ```sh
 uv run python -m unittest discover -s tests -p test_worked_simulation.py
 uv run python experiments/ultrasound-sweep/cases/verify_cases.py
 ```
+
+The first command exercises the simulations without an installation. The
+second needs hydrated LFS inputs. It replays all families in a temporary
+directory, checks the four case files and [147 plate hashes](plates.sha256),
+parses the SVGs and tests invalid inputs. To inspect the output, append
+`--output .artifacts/exam-plates` with a fresh path. Open each view’s
+`image` relative to its family in that directory. The two retained cutaways
+are separate inputs. Acquired comparison files stay outside the output.
 
 The [frozen Workbench](../../../sites/workbench/README.md#historical-playback) owns playback. Its original asset review frames and registered playback frames can differ for the same chapter. Use the saved route and frame together. For a restored snapshot, set `WORKED` to its absolute `portable/ultrasound-player/worked` directory. These checks read the archived meshes, viewer dependencies and scan poses without running the old UI.
 

@@ -17,13 +17,9 @@ The retained WebP is the delivery master. Its case record pins the exact bytes f
 
 ## Replay
 
-Run with Python 3.11+ from the repository root. The destination accepts a fresh directory for byte-for-byte comparison. With no destination, the generator updates the consumer-ready JSON and SVGs in this package.
-
-```sh
-python3.12 experiments/ultrasound-sweep/cases/vascular/build_cases.py "$VASCULAR_REPLAY"
-```
-
-The six visit records in [cases.json](cases.json) bind each named view to an SVG beside it. The generator embeds the case data and annotations. No private inputs, subscriptions or downloads are needed for replay.
+Use the [shared replay](../README.md#replay-and-review) to reproduce the six
+[visit records](cases.json) and their SVGs under `vascular/` in a fresh
+directory. Keep the original WebP cutaway with the vascular recipe.
 
 ## Playable exams
 

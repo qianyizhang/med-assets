@@ -1,8 +1,7 @@
 // Replay with Node 24+. The same ventricular lofts, acquisition planes, disk
 // summation and Doppler integration also power the live adult echo study.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { heartFrame, heartSection, probePlane } from '../../cardiac/heart-geometry.js';
 import { chamberTrace } from '../../cardiac/measure/sections.js';
 import {
@@ -15,7 +14,8 @@ import {
 } from '../../cardiac/measure/calculations.js';
 import { BEAT_SECONDS, spectra } from '../../cardiac/measure/protocol.js';
 
-const out = resolve(process.argv[2] || dirname(fileURLToPath(import.meta.url)));
+if (!process.argv[2]) throw new Error('Supply a replay output directory');
+const out = resolve(process.argv[2]);
 mkdirSync(out, { recursive: true });
 const teal = '#72dbd0',
   gold = '#ffd38c',

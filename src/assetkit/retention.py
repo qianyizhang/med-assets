@@ -83,7 +83,7 @@ def explain(root, paths, *, archive_catalog=None):
             add(
                 path,
                 "Frozen playback byte match",
-                "experiments/ultrasound-sweep/gallery-worked/receipt.json",
+                "experiments/ultrasound-sweep/gallery-worked/geometry.json",
             )
         for rev in impact.derived_revisions:
             add(path, f"Source for {rev.asset_id}@{rev.revision_id}", rev.record)

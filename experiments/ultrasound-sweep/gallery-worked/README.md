@@ -1,20 +1,29 @@
-# Offline worked-exam playback
+# Frozen Worked geometry
 
-Use [frozen local Development](../../../sites/workbench/README.md#development) to reopen these acquisitions. Gallery resolves [Library assets](../../../reviews/ultrasound/README.md) independently. The player assembly commands below refer to the earlier checkout at `5af68c19`. The 32 visits include 388 registered and 22 ordinary playback chapters. Restore all three ZIPs from the verified local snapshot. The older Object Library collection lacks standalone additions and its exams ZIP differs from this receipt.
+[geometry.json](geometry.json) identifies 469 distinct payloads at 875 former
+mesh, volume and raster paths. AssetKit uses the digest and byte count to
+report exact matches. This is evidence of a byte match only. It cannot
+establish current use, availability, registration or teaching acceptance.
 
-[Catalog](catalog.json) lists the visits and pins the chapter-specific Library review identities. Its registered acquisitions record saved frames, approved chapter-scoped exceptions and original-playback holds. A chapter can pair its primary acquisition with a separate anatomy companion. The catalog pins the compact `catalog-objects-*.json` and `catalog-standalone-routes-*.json` files, which declare the media backings and standalone route claims. The [receipt](receipt.json) pins the assembly inputs, catalog and playback archives. `exams.zip` holds the Worked presentation and unique acquisition inputs. `aaa-acquisitions.zip` holds the registered AAA acquisitions. `standalone-additions.zip` holds the duplex and cardiac namespaces and their supporting resources. The Gallery reader restores those files before resolving the Worked aliases that reuse them.
+The source is the [catalog at e1a025ab](https://github.com/qianyizhang/med-assets/tree/e1a025ab/experiments/ultrasound-sweep/gallery-worked).
+The projection keeps all paths for every digest with a `.mesh`, `.raw`, `.u8`
+or `.nrrd` path in that revision's `assetkit.lifecycle.replay_index`.
+It preserves all 776 path matches for the 374 distinct registered export
+identities found there. The [original receipt](receipt.json) still pins the
+historical catalog, assembly inputs and ZIPs at that revision.
+
+For future Exams use the [case guide](../cases/README.md) and headless
+simulations. The 388 registered chapters and 22 held chapters stay separate.
 
 ## Restore the playback packs
 
-For a portable player, [export an earlier release containing the tours](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player). For source assembly, restore the accepted ZIPs beside
-`receipt.json`. Check each archive against its recorded size and SHA-256.
-The catalog, its shards, assessments and three playback archives retain their
-identities after retiring the one-time geometry migrations.
-
-Historical Wave 2, RGC-007 and duplicate-mesh reseals run from the
-[archived recipes and exact predecessor pins](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs).
-The placement comparison remains in [AssetKit](../../../src/assetkit/ultrasound/poses.py).
+Use the [historical launcher](../../../sites/workbench/README.md#historical-playback)
+and a separate checkout at e1a025ab for the old route table and playback.
+The private snapshot has the matching `exams.zip`, `aaa-acquisitions.zip`
+and `standalone-additions.zip`. The earlier Object Library collection lacks
+standalone additions and has a different exams ZIP. Verify the receipt before replay.
 
 ## Rebuild the canonical local packs
 
-Historical only. Use the [recorded procedure](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/gallery-worked/README.md) from the matching checkout. The retained catalogs and receipts describe previously issued inputs. New Gallery builds never assemble these packs.
+See the [original instructions and producer pins](https://github.com/qianyizhang/med-assets/blob/e1a025ab/experiments/ultrasound-sweep/gallery-worked/README.md#rebuild-the-canonical-local-packs).
+Keep the [placement checks](../../../src/assetkit/ultrasound/poses.py) with AssetKit.
