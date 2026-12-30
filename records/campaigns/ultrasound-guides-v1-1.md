@@ -1,8 +1,8 @@
 ---
-description: Controlled visibility experiments for the 18 known Ultrasound Guides limitations.
+description: Current Guides repair handoff and original visibility experiments for the 18 known limitations.
 scope: Ultrasound Guides v1.1
 status: experimental
-last_update: 2026-12-28
+last_update: 2026-12-29
 document_class: coordination
 ---
 
@@ -10,9 +10,43 @@ document_class: coordination
 
 Historical source checkpoints `2663e716`, `8d4edfe8`, `58455f59`, `0be33679`, `bd875696` predate the PR rewrite. They identify local runs against the issued study `e3269372`. Use the linked replay instructions and pinned inputs for new comparisons.
 
+## Current handoff
+
+**29 December 2026 UTC · Decide one repair at a time.** Across four campaigns, no repair has entered the installed study. Selection `e3269372` retains 116 presets, 123 stops, 18 [open teaching issues](../../sites/workbench/guides/known-issues.json) and seven [open assembly groups](ultrasound-relationship-repairs.md). The private comparisons await owner decisions.
+
+| Decision | Presets | What carries forward |
+| --- | --- | --- |
+| Review for an isolated change | 04, 09, 13, 14, 15 | Five candidates. Recheck the original task on the exact proposed study. |
+| Retain partial evidence | 01, 02, 03, 08, 11, 17, 18 | Keep the adverse examples. #01 missed shallow boundaries. #08 still has faint side echoes and a changed patch assignment. |
+| Hold for a missing boundary or source | 05, 07, 10, 12 | Require a new anatomical or acquisition finding before tuning again. |
+| Decide severity separately | 06 | Proposed Limited. Keep the fading corners and cut 17 notch. No resolution credit. |
+| Reject the combined heart fit | 16 | A genuine valve echo coexists with chamber reversals. The sampled hinge and long-axis views regressed. |
+
+The [v1.1 conditions](../../docs/ultrasound/README.md#known-issues-and-the-v11-target) still require eight net resolutions and zero misleading interpretations. Five retirements would leave 13 issues. Even adding #01 and #08 would leave 11. The separate right foot, language corrections and geometry checks earn no credit against this count.
+
+### First delivery decision
+
+**Start with #13, the lower renal branch.** The private comparison changes the longitudinal sweep, elevation setting and display window. Its obstruction anatomy and transverse control are unchanged. Both readers located the junction and branch tip on five central and offset sections. Other pockets can look detached. Keep the claim specific to the tested branch.
+
+Isolate that acquisition on the issued study. Recheck the opening, both neighbors, both historical offsets, fresh sections, all 25 positions in each obstruction sweep and the non-obstruction control. Require a continuous grayscale trace into the branch before checking the map. Keep the adverse island example, both-player opening and return, and the [selection checks](../../docs/ultrasound/README.md#make-a-change). Stop at a scoped decision. Only an explicitly approved [promotion PR](../../docs/adr/0008-promote-ultrasound-guides-by-pr.md) changes teaching.
+
+Next review #09 with the full torso and all three spinal landmarks, then #14 and #15, then #04 with G1. Keep the two iliac cases explicit in both languages. #14 is the negative case. Verify #15 by turning within the positive case. Check the right foot separately for its opening field, heel and return. Do not import a combined build to deliver one result.
+
+### Evidence to reuse
+
+| Source | What changed the decision |
+| --- | --- |
+| [Original trials](#closeout) and [two waves](ultrasound-guides-repair-campaign/results.md) | Only #09 and #15 from the original six remain in the five. An in-plane rotation can repeat one physical section. Correct tracking can hide an error on direct entry. Preserve both challenges. |
+| [Calibration and acquisition](ultrasound-guides-calibration/results.md#follow-up-comparisons) | The two revisions match throughout #09, #13, #14, #15 and the right foot. None of the 25 #04 scan/map pairs match across them. Bind elbow evidence to the exact first-trimester assembly. |
+| [Assembly results](ultrasound-guides-calibration/results.md#registered-assemblies) | G1, native G2 with G7, G3 and G6 had scoped technical successes. Keep G7’s painted-label discrepancy and #17’s identity problem open. G5 needs independent registration. In the reduced study, 12 resolved case checks yielded zero eligible claims because #16 still failed. The wider study also fails stock compatibility. |
+| [Heart](ultrasound-heart-rebuild/results.md) | Hold G4. Check anchors and three protected openings before expanding. A sampled path, real tissue response, correct chamber order and credible moving anatomy need separate evidence. |
+| [Validation](ultrasound-validation.md#study-wide-review-of-116-presets) and [architecture trials](ultrasound-guides-calibration/results.md#appearance-screen) | Adding appearance alerts increased referrals from 37 to 75 of 116. Keep them for triage. The bounded [AssetKit fit](../../src/assetkit/README.md#propose-an-assembly-fit) proposes changes for review. The hybrid renderer exceeded the GPU budget on repeat runs. Keep the current renderer. |
+
+Use the [early screen](../../docs/ultrasound/protocol-benchmark.md#screen-before-expanding) and [trial record](../../docs/ultrasound/experiment-template.md). Expand only for a surviving change or a bounded diagnostic that can affect a decision. Keep current priorities here and leave dated ledgers, source identities and recovery instructions with their original comparisons.
+
 ## Destination
 
-**Private trials. The selected study stays frozen.** The [v1.1 release conditions](../../docs/ultrasound/README.md#known-issues-and-the-v11-target) require all 123 stops, at least eight net resolutions from 18 and zero misleading interpretations. Even nine successes in A and C would leave five of the six baseline misleading tasks. Assess the unchanged retest, the specific misleading cue and formal qualification separately.
+The following record covers the original visibility trials. Even nine successes in A and C would have left five of the six baseline misleading tasks. Assess the unchanged retest, the specific misleading cue and formal qualification separately.
 
 ## Campaign result · 28 December 2026
 
@@ -154,8 +188,14 @@ Four separate blinded agent readings covered 337 image presentations across the 
 
 ### Phase 4 · protection and handoff
 
+The subsequent [nine-region occupancy audit](ultrasound-occupancy.md) reproduced the two false-continuation risks and recorded additional contacts for review. It leaves these campaign decisions and the selected models unchanged.
+
 - **Rollback and reach.** All 363 original scan/map pairs matched across 123 Guides stops. Both players passed the 49-frame heart and 41-frame pelvis checks and the sealed cardiac replay. A separate 5,540-render challenge covered the full sweeps sharing the proposed fields, including repeated controls. Removing the fields reproduced every control. A changed pixel is a regression signal requiring review, not proof of a teaching defect. Do not mount the trial fields across whole regions.
 - **Runtime.** On Chrome 159.0.8154.113 with Metal, 42 interleaved 40-frame runs on the original poses each met the existing 4 ms GPU p95 check. The highest observed p95 was 2.76 ms. Individual extra textures cost 5.22–15.41 MB decoded. These are probe measurements on one machine. They do not establish public payload, cold startup or whole-player acceptance.
 - **Private study.** The selected digest starts `e3269372dba42879`. The isolated Scanner comparison starts `0e900cae2c6ceefd`. It includes the six candidates, two baseline reviews, their controls and complementary planes. All 93 scan/map pairs on 19 short sweeps reproduced, including return to grayscale and saved position. This compact study has no release or catalog standing. Keep the 123-stop selection for teaching.
 - **Evidence.** The private workspace `.artifacts/us11-58455f59/` contains the frozen plans, local recipes, source checks, independent readings and comparison deck. At `bd875696` the [replay check](../../docs/ultrasound/protocol-benchmark.md#replay-an-isolated-trial) accepted `scanner/` with `scanner-proof.json` and rejected a substituted map digest at the exact frame. Keep private inputs and image hashes local. Review retention by 2027-01-27 while the defects remain open.
-- **Next session.** Prioritize the two false continuations. Recover source evidence before reconstructing anatomy. Recheck the 01 membrane and adjudicate 06 and 14 independently. Repeat affected full sweeps and selection review before the [promotion decision](../../docs/adr/0008-promote-ultrasound-guides-by-pr.md). A private candidate does not authorize switching the installed selection.
+- **Handoff to the two waves.** The false continuations, #01 membrane and disputed #06 and #14 baselines went to the [repair campaign](ultrasound-guides-repair-campaign.md). See the [current handoff](#current-handoff) for the remaining decisions.
+
+### Subsequent check of the archived poses
+
+The [repair campaign](ultrasound-guides-repair-campaign.md#physical-independence-of-the-cuts) rechecked stored poses on 28 December 2026. The #08 transverse control and trial in the first read and field-removal comparison each contained five different images of one physical plane. The lengthwise and transverse orientations were distinct. Through-plane robustness of the transverse view remains unverified. The short Scanner #11 pair combined a control at −0.43/+0.57 mm with the field-off trial at −0.54/+0.38 mm. Repeat these comparisons with matched, physically distinct neighboring cuts. The earlier local observations, exact playback checks and six candidate designations stand within those limits.

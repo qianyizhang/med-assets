@@ -47,20 +47,20 @@ The v1.0 baseline is **18 affected presets across 123 stops**. The independent p
 
 **Reassess severity separately.** A teaching change can reduce severity only when independent review of the revised experience demonstrates that the plausible wrong answer is avoided. Record the specific error and how reviewers distinguished it. A warning alone is insufficient. Count no resolution for a downgrade, wording change, hidden stop, renamed stop or narrower objective.
 
-The [visibility campaign](../../records/campaigns/ultrasound-guides-v1-1.md) tracks baseline presets and decisions. Use the [teaching review](../../packages/review-deck/README.md#teaching-review) for the intended landmark, current failure and severity. Freeze a [trial record](experiment-template.md) before tuning.
+The [current repair handoff](../../records/campaigns/ultrasound-guides-v1-1.md#current-handoff) groups the 18 issues and links the four dated comparisons. Freeze a [trial record](experiment-template.md) before tuning. [Screen protected views](protocol-benchmark.md#screen-before-expanding) before expanding the test. Review [form and orientation](protocol-benchmark.md#review-form-and-orientation) separately from identification. An interim readiness decision requires the same combined-study evidence as the final one.
 
 ## Make a change
 
 1. Start with a fresh [restore](../../sites/workbench/README.md#prepare-a-guided-study) from the selected private package. Preserve the original archive and digest. Use Scanner’s explicit study override for a new acquisition. Keep exploratory views outside the [authored guide catalog](../../sites/workbench/guides/guides.js).
 2. [Run a controlled comparison](protocol-benchmark.md#run-a-controlled-comparison). Follow [asset qualification](refinement-spec.md#qualification-and-acceptance) for changed anatomy.
-3. Run the [repository gates](../WORKFLOW.md#verification) and [paired player checks](../../sites/workbench/README.md#check-both-launchers). A changed selection requires a deliberate pin update. Test missing or changed bytes. Check representative saved planes and the ordered 49-frame heart and 41-frame pelvis sequences. Inspect motion and anatomical fit separately from hash agreement.
+3. Run the [repository gates](../WORKFLOW.md#verification) and [paired player checks](../../sites/workbench/README.md#check-both-launchers). A changed selection requires a deliberate pin update. Test missing or changed bytes. Check representative saved planes and the ordered 49-frame fetal heart and 41-frame pelvis sequences. Inspect motion and anatomical fit separately from hash agreement.
 4. Submit changes through the [promotion PR](../adr/0008-promote-ultrasound-guides-by-pr.md). Include the previous and proposed digests, scoped results, one reusable lesson, unresolved limits and only permitted evidence. Keep restricted reference images and private marks local. Build and restore a new private package before switching installations.
 
 ## Decision register
 
 | Topic | Disposition | What would change it |
 | --- | --- | --- |
-| RV inflow | The replacement matches the checked image with 85/85 ventricular and 16/16 tricuspid paths clear. The obstructed control remains separate. | Keep the current angle for orientation. Recheck valve visibility before retiring the limitation. The earlier hold applies to its original acquisition. |
+| RV inflow | The issued replacement clears 85/85 ventricular and 16/16 tricuspid paths. The older obstructed control is separate. The private heart rebuild loses the sampled hinge at that issued pose. | Keep the issued path control. [Valve omission and masked readings](../../records/campaigns/ultrasound-heart-rebuild/results.md#what-the-valve-test-changed) distinguish a real echo from correct chamber and valve identification. Require both across phases before retirement. |
 | Motion and measurements | Authored probe paths and discrete valve states. Continuous cardiac motion, flow and measurement qualification remain outside scope. | A new task needs independent evidence and acceptance criteria. |
 | Reference media | 83 local clinical files cover 89 primary bindings. Three mismatches and four further stop-specific comparisons are withheld. The private installation adds 16 optional, stamped AI illustrations for breast, axilla and late pregnancy. | Recheck the exact files against the candidate list and attribution records before publication. |
 | Previous playback | [Frozen Development](../../sites/workbench/README.md#development) owns old scans, Worked visits and coverage. The prior combined study differed at 13 fetal images and two outflow paths. | Reopen only for a named task. Neither archive is needed for regional startup or recovery. |
