@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teaching review</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><strong id="title"></strong><span>Teaching review</span></div>
+      <div class="headright">
+        <small>Local review only</small><button id="help">Rating guide</button
+        ><a id="deck" href="deck.html" target="_blank" rel="noopener">Evidence deck ↗</a>
+      </div>
+    </header>
+    <div id="app">
+      <aside>
+        <div class="filter">
+          <label for="filter">Saved views</label
+          ><select id="filter"></select>
+        </div>
+        <nav aria-label="Reviewed views" id="queue"></nav>
+      </aside>
+      <main tabindex="-1" id="main">
+        <div class="topline">
+          <div class="tagline">
+            <span id="trail"></span><button id="severity" title="View rating definitions"></button>
+          </div>
+          <div class="pager">
+            <button id="prev" aria-label="Previous view" title="Previous view (←)">←</button
+            ><span id="position"></span
+            ><button id="next" aria-label="Next view" title="Next view (→)">→</button>
+          </div>
+        </div>
+        <h1 id="question" aria-live="polite"></h1>
+        <div class="actions">
+          <button id="locate" aria-pressed="false">Locate landmarks</button
+          ><span>Select either image to enlarge</span>
+        </div>
+        <div class="grid">
+          <section class="panel">
+            <div class="panelhead">
+              <h2>What to look for</h2>
+              <span id="refLabel"></span>
+            </div>
+            <button id="refOpen" class="mat" aria-label="Enlarge example">
+              <span class="photo"><img id="reference" alt="" /><span class="marker"></span></span>
+            </button>
+            <div id="refTools" class="tools"></div>
+            <p id="look"></p>
+          </section>
+          <section class="panel">
+            <div class="panelhead">
+              <h2 id="rightLabel">Current view</h2>
+              <span id="rightType"></span>
+            </div>
+            <button id="scanOpen" class="mat" aria-label="Enlarge current image">
+              <span class="photo"><img id="scan" alt="" /><span class="marker"></span></span>
+            </button>
+            <div class="tools">
+              <select id="variant" aria-label="Selected image"></select
+              ><button id="map" aria-pressed="false">Overlay</button>
+            </div>
+            <p id="problem"></p>
+          </section>
+        </div>
+        <div class="analysis">
+          <section>
+            <h2>Cause <span id="reason"></span></h2>
+            <p id="cause"></p>
+          </section>
+          <section>
+            <h2>What the tests showed</h2>
+            <p id="test"></p>
+          </section>
+        </div>
+        <div class="criterion"><strong>Recheck</strong><span id="pass"></span></div>
+        <details id="sources">
+          <summary>Sources, image limits and test settings</summary>
+          <div id="sourceText"></div>
+        </details>
+        <footer><span id="revision"></span><span>← → Browse views</span></footer>
+      </main>
+    </div>
+    <dialog id="rubric" aria-label="Rating guide">
+      <form method="dialog"><button class="close" aria-label="Close rating guide">×</button></form>
+      <h2>How to read the ratings</h2>
+      <p>
+        Judge the current image at teaching size against the stated question before revealing the overlay.
+      </p>
+      <p><b class="s3">Misleading</b> · A prominent feature suggests a wrong structure or relationship.</p>
+      <p><b class="s2">Unusable</b> · The named action cannot be demonstrated in this view.</p>
+      <p><b class="s1">Limited</b> · Part of the task works, but a key detail is unreliable.</p>
+      <p>
+        Ratings describe teaching impact. They confer no approval and do not measure clinical risk, effort or
+        observed learning. Trials are exploratory. Locators mark approximate regions only.
+      </p>
+    </dialog>
+    <dialog id="zoom" aria-labelledby="zoomTitle">
+      <form method="dialog"><button class="close" aria-label="Close enlarged image">×</button></form>
+      <h2 id="zoomTitle"></h2>
+      <img id="zoomImage" alt="" />
+      <p id="zoomCaption"></p>
+    </dialog>
+    <script id="review" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

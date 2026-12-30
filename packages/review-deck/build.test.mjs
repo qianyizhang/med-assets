@@ -7,12 +7,13 @@ import { tmpdir } from 'node:os'
 import { Script } from 'node:vm'
 import { scaffold } from './scaffold.mjs'
 import { writeDeck } from './build.mjs'
+import { writeTeachingReview } from './teaching.mjs'
 
-function setup(t) {
+function setup(t, options) {
   const root = mkdtempSync(join(tmpdir(), 'review-deck-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const dir = join(root, 'example')
-  scaffold(dir)
+  scaffold(dir, options)
   const page = join(dir, 'index.html')
   const input = JSON.parse(readFileSync(join(dir, 'deck.json'), 'utf8'))
   const render = () => writeDeck(input, page, { root: dir })
@@ -20,6 +21,66 @@ function setup(t) {
   const data = () => JSON.parse(read().split('id="deck">')[1].split('</script>')[0])
   return { input, dir, render, read, data }
 }
+test('teaching review and evidence deck follow the same current image and source', (t) => {
+  const { input, dir, read } = setup(t, { teaching: true })
+  const build = () => writeTeachingReview(input, dir, { root: dir })
+  const manifest = () =>
+    JSON.parse(read().split('id="review" type="application/json">')[1].split('</script>')[0])
+  const evidence = () =>
+    JSON.parse(readFileSync(join(dir, 'deck.html'), 'utf8').split('id="deck">')[1].split('</script>')[0])
+  const first = read()
+  build()
+  assert.equal(read(), first)
+  const v = input.views[0]
+  v.variants.reverse()
+  v.review.cause = '</script><img onerror="fail()">'
+  input.views.push({ ...v, id: 'another', review: { ...v.review, severity: 'Misleading' } })
+  build()
+  new Script(read().split('<script>')[1].split('</script>')[0])
+  assert(!read().includes(v.review.cause))
+  const [item] = manifest().items
+  const deck = evidence()
+  assert.equal(item.cause, v.review.cause)
+  assert.equal(item.initial, 'offset')
+  assert.equal(item.initial, deck.views[0].initial)
+  assert.equal(item.variants[1].overlay, deck.views[0].choices[1].scan.overlay)
+  assert.equal(item.references[0].src, deck.views[0].clinical[0].src)
+  assert.deepEqual(deck.scopes.find((s) => s.name === 'Misleading').ids, ['another'])
+  assert.equal(deck.views[0].flags[0], 'Limited')
+  assert(deck.views[0].details.some((d) => d.body === v.review.recheck))
+})
+
+test('invalid teaching evidence leaves both previous pages intact', (t) => {
+  const { input, dir, read } = setup(t, { teaching: true })
+  const [view] = input.views
+  const [ref] = view.references
+  const [, trial] = view.variants
+  const pages = () => [read(), readFileSync(join(dir, 'deck.html'), 'utf8')]
+  const original = pages()
+  for (const [object, key, value] of [
+    [view.review, 'severity', 'Reviewed'],
+    [view.review, 'recheck', ' '],
+    [view.review, 'confidence', undefined],
+    [view.review, 'test', ''],
+    [view, 'initial', 'aligned'],
+    [view, 'initial', undefined],
+    [ref, 'scope', ''],
+    [ref, 'kind', 'unknown'],
+    [ref, 'url', 'javascript:alert(1)'],
+    [ref, 'locator', [0, 50, 10, 10]],
+    [trial, 'locator', [1, 2, NaN, 4]],
+    [trial, 'observation', undefined],
+    [trial, 'src', 'missing.svg'],
+    [trial, 'layerDigest', 'stale'],
+    [ref, 'sha256', 'changed'],
+  ]) {
+    const old = object[key]
+    object[key] = value
+    assert.throws(() => writeTeachingReview(input, dir, { root: dir }), key)
+    assert.deepEqual(pages(), original)
+    object[key] = old
+  }
+})
 test('fresh scaffold rebuilds offline and preserves exact image and control identities', (t) => {
   const { input, dir, render, read, data } = setup(t)
   assert.throws(() => scaffold(dir), /EEXIST/)

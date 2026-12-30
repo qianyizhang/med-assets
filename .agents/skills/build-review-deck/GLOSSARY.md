@@ -13,6 +13,9 @@ These terms apply to [offline review decks](DESIGN.md). Use **deck view** when t
 | Inspector | The area for what to check, limitations, supporting details, private notes and triage marks. |
 | Triage mark | A private status saved locally for one deck and view. Use **Reviewed**, **Flagged** or **Revisit** to organize the queue. A mark creates neither a saved Gallery review nor a Workbench qualification decision. Avoid **Pass**, **Issue**, **Hold** and **ruling** as deck status labels. |
 | Queue | The ordered list of views available after applying the current scope, search and status filter. |
+| Teaching review | A question-led comparison of a reference example with a current learner view, linked by view ID to the evidence deck. |
+| Teaching severity | The [impact of a flagged image](DESIGN.md#teaching-review) on its named task. This judgment is separate from cause confidence, repair effort, private marks and qualification. |
+| Locator | An optional visual hint on one image. It identifies an approximate area and supplies no measured boundary. |
 | Control | A variant explicitly paired with the selected image. The pair shares its overlay setting. Hold Space to swap the two when shortcuts are enabled. **Identical file** means the paired images have the same bytes. |
 | Reference | An image supplied as comparison evidence, with its own credit and limits. |
 | Target | An image showing the intended result or spatial relationship. Its stated limits determine what it can support. |

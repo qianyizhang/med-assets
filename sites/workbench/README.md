@@ -35,6 +35,8 @@ WB=sites/workbench/workbench
 
 The package contains the registered v2 study, companion valve control, selected references and any verified AI illustration set, locked viewer and the shared compiled interface. The matching checkout and Python environment supply the verifier and loopback server. [Recovery](recovery.py) checks archive identity before extraction and all selections before installing. An edited study cannot replace the default selection through this command.
 
+Match the archive to its recorded checkout. Historical archives can have the same study digest and different reference licenses or viewer inputs. For current experiments, pack the verified current installation and restore into a fresh directory as above. Keep historical pins intact. Use [trial replay](../../docs/ultrasound/protocol-benchmark.md#replay-an-isolated-trial) to check a separate Scanner comparison against its original evidence.
+
 ## Regional scanner
 
 For a trial, edit a separate restored `study/` and its declared payloads, update changed checksums and run `sites/workbench/workbench scanner --study "$TRIAL/study" --port 0`. Only an explicit [promotion PR](../../docs/adr/0008-promote-ultrasound-guides-by-pr.md) changes teaching. The four exploratory controls stay in Scanner. Both screens use the same [regional modules](../../packages/ultrasound-runtime/regional/).

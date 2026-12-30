@@ -223,6 +223,8 @@ motivate the scenarios. They do not prescribe these numbers.
 
 ## Review every stop privately
 
+Use the capture below to establish the selected baseline. For flagged stops, build a separate [teaching review](../../../packages/review-deck/README.md#teaching-review) from checked rows in `capture.json`. Join by preset ID **and stop route**, verify the cue, study, catalog and image hashes, and use the station as `initial`. Keep the registered tissue image with each frame. Curate an example for the specific landmark, preserving credit, use limits and AI banners. A stored draft needs visual inspection before reuse. Keep the full capture and its original note address intact. Follow the [trial procedure](../../../docs/ultrasound/protocol-benchmark.md#run-a-controlled-comparison) for proposed changes.
+
 Run the [deck capture](../tests/teaching-deck.mjs) on a running local candidate with the same browser configuration. Choose a new private folder inside the checkout. Keep the resulting HTML and its adjacent files together.
 
 ```sh

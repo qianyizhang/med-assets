@@ -2,7 +2,35 @@
 
 Use the [repo skill](../../.agents/skills/build-review-deck/SKILL.md) for a new report. The skill owns the [deck glossary](../../.agents/skills/build-review-deck/GLOSSARY.md) and [accepted design](../../.agents/skills/build-review-deck/DESIGN.md). This package implements those choices for all generated decks.
 
-Run with Node 24 from the repository root. No package install, server, CDN or browser framework is needed.
+Run with Node 24 from the repository root. No package install, server, CDN or browser framework is needed. Choose a fresh ignored directory. Keep the generated HTML and its media together.
+
+## Teaching review
+
+For flagged learner views, build the [question-led comparison](../../.agents/skills/build-review-deck/DESIGN.md#teaching-review) and the evidence deck together.
+
+```sh
+node packages/review-deck/scaffold.mjs --teaching .artifacts/teaching-example
+# Replace the synthetic example in deck.json and supply the local images.
+node packages/review-deck/teaching.mjs .artifacts/teaching-example/deck.json
+```
+
+Open `index.html` to compare each example with the saved view, filter by severity and examine causes and rechecks. **Evidence deck** opens the same view in `deck.html` with Focal, Pair, notes and marks. Both pages come from one manifest. Rebuild with [teaching.mjs](teaching.mjs) or `writeTeachingReview(input, directory)`. The basic builder alone produces only the evidence page.
+
+Use the [standard fields](#input-contract) plus the following. See the [executable fixture](scaffold.mjs).
+
+| Owner | Teaching fields |
+| --- | --- |
+| Deck | `revision` identifies the tested inputs. The builder adds Teaching review and nonempty severity scopes before any custom scopes. |
+| View | Use one acquisition per view. `initial` names the current variant explicitly. `question` asks for the learner action, `check` describes the evidence check, and `limit` states the current failure and consequence. `review` contains `severity` (Misleading, Unusable or Limited), `cause`, `confidence`, `test` (observation or explicit unknown) and `recheck`. Keep replay settings in `details`. |
+| Reference | Supply `kind` (acquired, illustration, ai or simulation), `look` (how to find the landmark), `scope` (what it supports), `credit`, and an optional HTTPS `url`. Include rights and limits. The first full image opens on the reading page. Panel crops stay in the evidence deck. If a comparison is missing, use the basic deck with the gap stated until an appropriate example is available. |
+| Variant | For every other image declare `role` (neighbor or trial) and `observation`. Pin the overlay to that exact image. An exploratory trial never replaces the current view. Use the basic deck for grouped acquisitions. |
+| Either image | Optional `locator` is [center X, center Y, width, height] in percentages of the full image from the top left. It must fit the image. A reference `box` instead uses the pixel convention below. |
+
+Confirm each pairing, credit, scope and view link. Switch variants with the map on, compare at the original teaching size, and test a stale pin and an unknown view. For regional ultrasound follow the [controlled experiment procedure](../../docs/ultrasound/protocol-benchmark.md#run-a-controlled-comparison). Keep private images, observations and any exported notes local.
+
+For a completed trial, use `details` to distinguish the original task, independent reading, remaining error and decision. The severity badge and filter describe the saved image even when another variant is selected. Put a specific observation under each variant and the conclusion across variants in `review.test`. Collect blinded readings separately before showing this page, since even the question and locator can give away an answer.
+
+## Technical comparison
 
 ```sh
 node packages/review-deck/scaffold.mjs .artifacts/alignment-study
