@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "assetId": "assembly:s1233:metabolic-abdomen",
+      "title": "Metabolic abdomen · seven exteriors",
+      "kind": "assembly",
+      "sources": [
+        {
+          "sourceId": "pancreas",
+          "title": "s1233 pancreas",
+          "ref": {"asset": "anatomy:s1233:pancreas", "revision": "r02", "export": "pancreas"},
+          "sha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+          "bytes": 104432,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        },
+        {
+          "sourceId": "liver",
+          "title": "s1233 liver surface",
+          "ref": {"asset": "anatomy:s1233:liver-window", "revision": "r02", "export": "liver"},
+          "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+          "bytes": 216032,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        },
+        {
+          "sourceId": "portal_vein",
+          "title": "s1233 portal and splenic vein",
+          "ref": {"asset": "anatomy:s1233:portal-splenic-vein", "revision": "r02", "export": "portal-splenic-vein"},
+          "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+          "bytes": 108008,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        },
+        {
+          "sourceId": "stomach",
+          "title": "Workshop s1233 stomach",
+          "path": {
+            "asset": "anatomy:workshop:s1233-body",
+            "member": "body-3d-source/tb3/presentation/task-explorer/anatomy/stomach.json"
+          },
+          "sha256": "6f56cb5d45d3814d1086f13008c3ac6183d719b1b8d0baf7a22e9348cceb18c0",
+          "bytes": 70959,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        },
+        {
+          "sourceId": "gallbladder",
+          "title": "Workshop s1233 gallbladder",
+          "path": {
+            "asset": "anatomy:workshop:s1233-body",
+            "member": "body-3d-source/tb3/presentation/task-explorer/anatomy/gallbladder.json"
+          },
+          "sha256": "3ce30a0b77734aebacf2bc8ec66954a2bd91515894b82374276346575d3496b4",
+          "bytes": 34866,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        },
+        {
+          "sourceId": "spleen",
+          "title": "Workshop s1233 spleen",
+          "path": {
+            "asset": "anatomy:workshop:s1233-body",
+            "member": "body-3d-source/tb3/presentation/task-explorer/anatomy/spleen.json"
+          },
+          "sha256": "e29f025133e1c504f5b7c8ab9ded973b1162f45265307c77a6ea0b48f264d285",
+          "bytes": 61114,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        },
+        {
+          "sourceId": "aorta",
+          "title": "Workshop s1233 aorta",
+          "path": {
+            "asset": "anatomy:workshop:s1233-body",
+            "member": "body-3d-source/tb3/presentation/task-explorer/anatomy/aorta.json"
+          },
+          "sha256": "af5a15bc6fea88be95ca57fdaa9351f8f4c51ea4a4f6101d613d0a2a8ffe8548",
+          "bytes": 79483,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        },
+        {
+          "sourceId": "workshop",
+          "title": "Workshop s1233 workshop",
+          "path": {
+            "asset": "anatomy:workshop:s1233-body",
+            "member": "body-3d-source/tb3/presentation/task-explorer/anatomy/manifest.json"
+          },
+          "sha256": "31d9696f77ded3e075d7c921fadcdc2258eeab6212f4720c5ee67a27d28fafec",
+          "bytes": 17760,
+          "license": "TotalSegmentator v2.0.1 s1233, CC BY 4.0, retain Workshop notices"
+        }
+      ],
+      "parts": [
+        {"partId": "pancreas", "label": "s1233 pancreas", "registration": "registered"},
+        {"partId": "liver", "label": "s1233 liver surface", "registration": "registered"},
+        {"partId": "portal-vein", "label": "s1233 portal and splenic vein", "registration": "registered"},
+        {"partId": "stomach", "label": "Workshop s1233 stomach", "registration": "registered"},
+        {"partId": "gallbladder", "label": "Workshop s1233 gallbladder", "registration": "registered"},
+        {"partId": "spleen", "label": "Workshop s1233 spleen", "registration": "registered"},
+        {"partId": "aorta", "label": "Workshop s1233 aorta", "registration": "registered"}
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {
+            "convention": "anatomy-local-mm",
+            "units": "mm",
+            "axes": ["right-handed", "+X left", "+Y superior", "+Z anterior"],
+            "evidence": "README.md"
+          },
+          "sourceIds": ["pancreas", "liver", "portal_vein", "stomach", "gallbladder", "spleen", "aorta", "workshop"],
+          "partIds": ["pancreas", "liver", "portal-vein", "stomach", "gallbladder", "spleen", "aorta"],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "ef7057dd84a097d60e00a47a25a226ad2394b66e65192f3da6fd33911d13c6d2",
+              "bytes": 223504,
+              "format": "json.gz",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/abdomen.json.gz",
+              "partIds": ["pancreas", "liver", "portal-vein", "stomach", "gallbladder", "spleen", "aorta"]
+            }
+          ],
+          "recipeEvidence": {"path": "rebuild.py", "sha256": "227c03c32cb45bd67738999e6cd022b25a0623c8be3701d9655585af371e49a5", "bytes": 3132},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:assembly:s1233:metabolic-abdomen:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/abdomen.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/abdomen.json.gz",
+          "sha256": "ef7057dd84a097d60e00a47a25a226ad2394b66e65192f3da6fd33911d13c6d2",
+          "bytes": 223504
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/abdomen.webp",
+          "sha256": "ffd507fc21b5c2d9b4c26059e7a24c8c0bf4900d242846d5ad06f745f83f3d43",
+          "bytes": 19910,
+          "exportSha256": "ef7057dd84a097d60e00a47a25a226ad2394b66e65192f3da6fd33911d13c6d2",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Faded liver and stomach, then enlarged isolated pancreas. Orientation only."
+        }
+      ]
+    }
+  ]
+}

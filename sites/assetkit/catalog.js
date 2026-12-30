@@ -21,6 +21,17 @@ export const products = {
     description: '3D lesson layers and plate inputs',
     image: 'anatomy:workshop:s1233-body',
   },
+  'bio-os': {
+    title: 'Bio OS',
+    description: 'Prepared film models and anatomy sources',
+    image: 'anatomy:authored:mitochondrion',
+    examples: [
+      'assembly:s1233:metabolic-abdomen',
+      'anatomy:authored:mitochondrion',
+      'anatomy:pdb:6zpo',
+      'anatomy:pdb:3j9m',
+    ],
+  },
   workshop: {
     title: 'Workshop',
     description: 'Organ inputs for breathing motion',
@@ -34,7 +45,7 @@ export const products = {
 }
 export const roles = {
   'regional-source': 'Regional input',
-  display: 'Display mesh',
+  display: 'Display geometry',
   contact: 'Contact surface',
   upstream: 'Upstream input',
   acquisition: 'Acquisition reference',

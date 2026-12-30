@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "assetId": "anatomy:authored:mitochondrion",
+      "title": "Mitochondrion section",
+      "kind": "generator",
+      "sources": [
+        {
+          "sourceId": "bio-os:mitochondrion",
+          "title": "Bio OS · Mitochondrion section",
+          "url": "https://github.com/qianyizhang/bio-os/blob/36829c28351a76dfdd0c731ab6c359269fdb15a1/journeys/source/shared/mitochondrion.js",
+          "license": "MIT · Bio OS contributors",
+          "limitations": [
+            "Schematic, no measured physical scale."
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "partId": "inner",
+          "label": "Inner membrane",
+          "registration": "illustrative"
+        },
+        {
+          "partId": "outer",
+          "label": "Outer membrane",
+          "registration": "illustrative"
+        },
+        {
+          "partId": "folds",
+          "label": "Cristae",
+          "registration": "illustrative"
+        },
+        {
+          "partId": "edges",
+          "label": "Cut rim",
+          "registration": "illustrative"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {
+            "convention": "illustrative-local",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y up",
+              "+Z toward viewer"
+            ],
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "bio-os:mitochondrion"
+          ],
+          "partIds": [
+            "inner",
+            "outer",
+            "folds",
+            "edges"
+          ],
+          "exports": [
+            {
+              "id": "shape",
+              "sha256": "41c77cd226ff818686be2d1a9fcace6f5d7dd2477ff66deeca7bdb556cd4ce44",
+              "bytes": 1574,
+              "format": "mjs",
+              "role": "shape-generator",
+              "localPath": "exports/r01/mitochondrion.mjs",
+              "partIds": [
+                "inner",
+                "outer",
+                "folds",
+                "edges"
+              ]
+            }
+          ],
+          "recipeEvidence": {
+            "path": "exports/r01/mitochondrion.mjs",
+            "sha256": "41c77cd226ff818686be2d1a9fcace6f5d7dd2477ff66deeca7bdb556cd4ce44",
+            "bytes": 1574
+          },
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:authored:mitochondrion:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/mitochondrion.mjs",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/mitochondrion.mjs",
+          "sha256": "41c77cd226ff818686be2d1a9fcace6f5d7dd2477ff66deeca7bdb556cd4ce44",
+          "bytes": 1574
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/mitochondrion.webp",
+          "sha256": "1333574ba20676a287921db769a9e56155cc42c6bbb347c63770fbdf99f0280a",
+          "bytes": 34700,
+          "exportSha256": "41c77cd226ff818686be2d1a9fcace6f5d7dd2477ff66deeca7bdb556cd4ce44",
+          "revisionId": "r01",
+          "exportId": "shape",
+          "caption": "Two membrane edges and thirteen illustrative folds. Open cutaway."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:authored:red-cell",
+      "title": "Red-cell profiles · tracked and distant",
+      "kind": "generator",
+      "sources": [
+        {
+          "sourceId": "bio-os:red-cell",
+          "title": "Bio OS · Red-cell profiles · tracked and distant",
+          "url": "https://github.com/qianyizhang/bio-os/blob/36829c28351a76dfdd0c731ab6c359269fdb15a1/journeys/source/rbc/geometry.js",
+          "license": "MIT · Bio OS contributors",
+          "limitations": [
+            "Schematic, no measured physical scale."
+          ]
+        },
+        {
+          "sourceId": "bio-os:flow",
+          "title": "Bio OS · background red-cell profile",
+          "url": "https://github.com/qianyizhang/bio-os/blob/36829c28351a76dfdd0c731ab6c359269fdb15a1/journeys/source/metabolism/blood.js",
+          "license": "MIT · Bio OS contributors"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {
+            "convention": "illustrative-local",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y up",
+              "+Z toward viewer"
+            ],
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "bio-os:red-cell",
+            "bio-os:flow"
+          ],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "shape",
+              "sha256": "cf5eb7276fbd9a03a0662da4245ff657526f04e1e07abaf8e7a3fb517e7896f2",
+              "bytes": 464,
+              "format": "mjs",
+              "role": "shape-generator",
+              "localPath": "exports/r01/red-cell.mjs",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {
+            "path": "exports/r01/red-cell.mjs",
+            "sha256": "cf5eb7276fbd9a03a0662da4245ff657526f04e1e07abaf8e7a3fb517e7896f2",
+            "bytes": 464
+          },
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:authored:red-cell:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/red-cell.mjs",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/red-cell.mjs",
+          "sha256": "cf5eb7276fbd9a03a0662da4245ff657526f04e1e07abaf8e7a3fb517e7896f2",
+          "bytes": 464
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/red-cell.webp",
+          "sha256": "51f9aaac5c03853a50d9825f46d5c692d15f134bda7827f3d87e4a430cdc8a21",
+          "bytes": 16212,
+          "exportSha256": "cf5eb7276fbd9a03a0662da4245ff657526f04e1e07abaf8e7a3fb517e7896f2",
+          "revisionId": "r01",
+          "exportId": "shape",
+          "caption": "Resting profile. Illustrative proportions."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:authored:membrane",
+      "title": "Lipid bilayer and fusion profile",
+      "kind": "generator",
+      "sources": [
+        {
+          "sourceId": "bio-os:membrane",
+          "title": "Bio OS · Lipid bilayer and fusion profile",
+          "url": "https://github.com/qianyizhang/bio-os/blob/36829c28351a76dfdd0c731ab6c359269fdb15a1/journeys/source/metabolism/membrane.js",
+          "license": "MIT · Bio OS contributors",
+          "limitations": [
+            "Schematic, no measured physical scale."
+          ]
+        },
+        {
+          "sourceId": "bio-os:fusion",
+          "title": "Bio OS · vesicle section",
+          "url": "https://github.com/qianyizhang/bio-os/blob/36829c28351a76dfdd0c731ab6c359269fdb15a1/journeys/source/metabolism/fusion.js",
+          "license": "MIT · Bio OS contributors"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {
+            "convention": "illustrative-local",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y up",
+              "+Z toward viewer"
+            ],
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "bio-os:membrane",
+            "bio-os:fusion"
+          ],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "shape",
+              "sha256": "59470b9d46e53c538cddf6d5d0c2a238f767b24b02b3ea9c2452aa8aaea7b45c",
+              "bytes": 2710,
+              "format": "mjs",
+              "role": "shape-generator",
+              "localPath": "exports/r01/membrane.mjs",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {
+            "path": "exports/r01/membrane.mjs",
+            "sha256": "59470b9d46e53c538cddf6d5d0c2a238f767b24b02b3ea9c2452aa8aaea7b45c",
+            "bytes": 2710
+          },
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:authored:membrane:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/membrane.mjs",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/membrane.mjs",
+          "sha256": "59470b9d46e53c538cddf6d5d0c2a238f767b24b02b3ea9c2452aa8aaea7b45c",
+          "bytes": 2710
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/membrane.webp",
+          "sha256": "2a13aeb4abced26f52ce693c36afc3db5439246622ef389541e1bf02b2e4754f",
+          "bytes": 16882,
+          "exportSha256": "59470b9d46e53c538cddf6d5d0c2a238f767b24b02b3ea9c2452aa8aaea7b45c",
+          "revisionId": "r01",
+          "exportId": "shape",
+          "caption": "Two leaflets around a display slot. Static section."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:authored:packed-cell",
+      "title": "Contact-fitted cell envelope",
+      "kind": "generator",
+      "sources": [
+        {
+          "sourceId": "bio-os:packed-cell",
+          "title": "Bio OS · Contact-fitted cell envelope",
+          "url": "https://github.com/qianyizhang/bio-os/blob/36829c28351a76dfdd0c731ab6c359269fdb15a1/journeys/source/metabolism/packing.js",
+          "license": "MIT · Bio OS contributors",
+          "limitations": [
+            "Schematic, no measured physical scale."
+          ]
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {
+            "convention": "illustrative-local",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y up",
+              "+Z toward viewer"
+            ],
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "bio-os:packed-cell"
+          ],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "shape",
+              "sha256": "0fe5f35931cd461d2b54fb36db4b8877c6ab6797852a625903277477dfc7f504",
+              "bytes": 1744,
+              "format": "mjs",
+              "role": "shape-generator",
+              "localPath": "exports/r01/packed-cell.mjs",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {
+            "path": "exports/r01/packed-cell.mjs",
+            "sha256": "0fe5f35931cd461d2b54fb36db4b8877c6ab6797852a625903277477dfc7f504",
+            "bytes": 1744
+          },
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:authored:packed-cell:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/packed-cell.mjs",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/packed-cell.mjs",
+          "sha256": "0fe5f35931cd461d2b54fb36db4b8877c6ab6797852a625903277477dfc7f504",
+          "bytes": 1744
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/packed-cell.webp",
+          "sha256": "e7ab10a7770e6de6f118206aa54ac246b750cd3499b695fea83ef00b0fb42bda",
+          "bytes": 19014,
+          "exportSha256": "0fe5f35931cd461d2b54fb36db4b8877c6ab6797852a625903277477dfc7f504",
+          "revisionId": "r01",
+          "exportId": "shape",
+          "caption": "Four fitted cells. Illustrative arrangement."
+        }
+      ]
+    }
+  ]
+}

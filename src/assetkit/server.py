@@ -79,6 +79,8 @@ class Library:
                 for row in item["exports"]:
                     if row["storage"] in {"verified", "hydrated"}:
                         bind(row)
+                    if row.get("inspection"):
+                        bind(row["inspection"])
                     for review in row["reviews"]:
                         for view in review["views"]:
                             preview = view.get("preview")

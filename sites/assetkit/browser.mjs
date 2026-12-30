@@ -173,6 +173,29 @@ try {
   assert.equal(await page.locator('#state').inputValue(), 'all')
   await page.locator('#product').selectOption('gallery')
   assert.equal(await page.locator('#region').inputValue(), '')
+  await page.goto(base + '#products/bio-os')
+  await page.getByText(/Prepared copies travel with the offline films/).waitFor()
+  const gallery = page.locator('.four .tile img')
+  await n('.four .tile img', 4)
+  for (const img of await gallery.all()) {
+    await img.scrollIntoViewIfNeeded()
+    await img.evaluate((image) => image.decode())
+    assert.equal(await img.evaluate((image) => image.naturalWidth), 1200)
+  }
+  await fits()
+  await shot('bio-os')
+  const geometryKey = 'anatomy:pdb:6zpo@r01:traces'
+  await page
+    .locator('.four .tile')
+    .filter({ has: page.locator('img[data-id="anatomy:pdb:6zpo"]') })
+    .click()
+  await page.waitForSelector('#views img')
+  await page.locator('#views img').evaluate((image) => image.decode())
+  assert.equal(await page.locator('#primary').inputValue(), geometryKey)
+  assert.match(await page.locator('#views .controls').innerText(), /Bovine reference with IF1/)
+  assert.equal(await page.locator('#views canvas').count(), 0)
+  await fits()
+  await shot('bio-os-inspection')
   await page.goto(base + '#products/gallery')
   await page.getByRole('link', { name: /Retained on recommended routes/ }).press('Enter')
   await n('.exports tbody tr', 3)
@@ -200,7 +223,7 @@ try {
     await page.locator('#results').innerText(),
     new RegExp(maintained.length + ' exports'),
   )
-  for (const kind of ['assembly', 'model']) {
+  for (const kind of ['assembly', 'model', 'generator', 'rig']) {
     await page.locator('#kind').selectOption(kind)
     const expected = active
       .filter((a) => a.kind === kind)
@@ -362,6 +385,10 @@ try {
     key: sample.key,
     evidence: sample.path,
   })
+  const unpictured = changed.items.find((a) => a.id === 'anatomy:pdb:3j9m')
+  const compressed = unpictured.exports.find((e) => e.format === 'json.gz')
+  assert(compressed.inspection.url)
+  delete compressed.inspection
   const pair = changed.plan.sources[0].pairs[0]
   changed.plan.issues.push({ ...pair, problems: ['Reopened for fixture'] })
   const missing = 'fixture:missing@r01:unknown'
@@ -374,6 +401,17 @@ try {
   await page.route('**/refresh.json', (r) => r.fulfill({ json: changed }), { times: 1 })
   await page.locator('#refresh').click()
   await page.waitForSelector('#refresh:enabled')
+  await page.goto(
+    base +
+      '#inspect/' +
+      encodeURIComponent(unpictured.id) +
+      '/' +
+      encodeURIComponent(compressed.key),
+  )
+  await page.getByText('No saved inspection available · verified').waitFor()
+  await page.goto(base + '#products/bio-os')
+  await n('.four .tile', 4)
+  assert.equal(await page.locator('.four img[data-id="anatomy:pdb:3j9m"]').count(), 0)
   await nav('overview')
   assert.match(await sourceSummary.textContent(), new RegExp('across ' + sourceCount + ' assets'))
   await nav('products')

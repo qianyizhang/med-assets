@@ -23,6 +23,8 @@ Anatomy, product and dependency filters combine on one export. Use **Filters →
 
 Choose **All statuses** in the asset grid to include lessons, diagrams and path searches for undeclared files. Lessons and diagrams have their own owners and carry no 3D lifecycle. A file card describes its role and availability and lets you copy the path. The viewer serves only verified media. Search gives no additional filesystem access. Copy the URL to share a filtered view with someone running the same checkout.
 
+[Bio OS](http://127.0.0.1:8891/#products/bio-os) separates display geometry from source inputs needed for regeneration. [The handoff ledger](../../lessons/bio-os/README.md) identifies the reviewed uses. JSON and generator files have saved inspection pairs, with color on the left and a neutral view on the right. The viewer never executes a generator. Open Film Studio for a moving view.
+
 ## Inspect an asset
 
 **Copy ID** beside an export copies its full key, including the revision. Paste it into the Overview search to open the exact export or into Assets to filter the grid. For example, `uv run assetkit show anatomy:kuczynski:trabecular-reference@comparison-2026-10-23:reference` opens the exact comparison mesh. In Compare each selector has its own copy button.

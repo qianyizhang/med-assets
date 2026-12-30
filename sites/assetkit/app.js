@@ -21,7 +21,8 @@ const types = {
   blend: 'preview',
   u8: 'data',
 }
-const view = (e) => e.reviews.flatMap((r) => r.views).find((v) => v.url) ?? e.relatedView
+const view = (e) =>
+  e.reviews.flatMap((r) => r.views).find((v) => v.url) ?? e.inspection ?? e.relatedView
 const icon =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10zM2 7.5l10 5 10-5M12 12.5V23"/></svg>'
 const first = [
@@ -406,10 +407,17 @@ function inspect(a, e, presentation) {
               ? 'Volume data · No surface preview'
               : row.format === 'blend'
                 ? 'Blender source · No rendered preview'
-                : 'No local model · ' + row.storage,
+                : ['json', 'json.gz', 'mjs'].includes(row.format)
+                  ? 'No saved inspection available · ' + row.storage
+                  : 'No local model · ' + row.storage,
           ) +
           '</p>'
       if (url) host.firstChild.onerror = () => (host.textContent = 'Preview unavailable')
+      if (url && view(row) === row.inspection && row.inspection) {
+        host.firstChild.alt = row.inspection.caption
+        tools.textContent = 'Saved inspection · ' + row.inspection.caption + ' · ' + row.storage
+        return
+      }
       tools.textContent =
         (view(row)?.url
           ? row.relatedView
