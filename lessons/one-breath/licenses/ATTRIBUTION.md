@@ -13,9 +13,9 @@ The exact files in `../assets.json` retain the source s1233 display frame.
 - Original lesson implementation: shared state, ports/route guides, diaphragm/rib
   schematics and separately authored exchange diagram. No Techartist code/assets
   or OpenStax artwork incorporated. No new blanket license is declared.
-- Three.js 0.180.0: MIT; official files/hash pins are reused from the repository's
-  runtime fixture. Its full LICENSE is retained in `.local/vendor/LICENSE` after
-  preparation. It is a software dependency, not an anatomical source.
+- The [historical player](../README.md#historical-player) used Three.js 0.180.0
+  under the MIT license. Its preparation step staged the full license at
+  `.local/vendor/LICENSE` in that checkout.
 
 Retain [CC BY 4.0](CC-BY-4.0.txt), the [original source notice](SOURCE-NOTICE.md)
 and the [separate Apache 2.0 label-source license](TotalSegmentator-v2.0.1-LICENSE.txt).

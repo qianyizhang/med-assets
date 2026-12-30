@@ -81,7 +81,7 @@
           "evidence": [
             {
               "path": "exports/open-airway-r06/README.md",
-              "sha256": "0856bcb1af38b08de33c373709bed71f154728a4dcf0336ff1952787ea016d1a"
+              "sha256": "63db52b329128eb326707d6cccff8e37077677fec0826cdb374b147ad7997a13"
             },
             {
               "path": "exports/open-airway-r06/ATTRIBUTION.md",
@@ -370,7 +370,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/open-airway-r06/README.md",
-            "sha256": "0856bcb1af38b08de33c373709bed71f154728a4dcf0336ff1952787ea016d1a"
+            "sha256": "63db52b329128eb326707d6cccff8e37077677fec0826cdb374b147ad7997a13"
           },
           "sourceIds": [
             "source:trachea:open-airway-r06"

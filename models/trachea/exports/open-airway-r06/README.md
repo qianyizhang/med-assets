@@ -14,8 +14,8 @@ derivative. This is not recovered specimen wall, normal lumen caliber or histolo
 The Gallery opens the exact open shell in **Airway Review → Trachea** and the
 exact cutaway in [**One Breath**](../../../../lessons/one-breath/README.md).
 Each lesson has its own camera and can isolate the wall from its illustrative bands.
-Both variants rebuild from this one recipe and source cast. The interactive
-One Breath context is staged separately so the cutaway loads once.
+Both variants rebuild from this one recipe and source cast. The retired local
+One Breath player staged its context separately to avoid a second cutaway load.
 
 ## Reproduce
 
