@@ -1,7 +1,7 @@
 # Dental layer controls
 
 - **Outcome** · Portable Canvas2D viewer for the pinned prepared FDI31 specimen. Reveal, isolate and reset four source-labeled layers. Edit an editorial shot, camera and opaque palette. [Issue #216](https://github.com/qianyizhang/med-assets/issues/216).
-- **Deliverable** · Self-contained HTML and source-bound JSON. [Blender shooting script](../dental-animation/fdi31-layer-reveal/README.md) is a separate deliverable.
+- **Deliverable** · Self-contained HTML and source-bound JSON.
 - **Coverage** · Source-bound CPU state, rendering and failure checks. Supported-browser behavior, accessibility, performance and clinical use remain unverified.
 
 ![Original, edited palette, edited camera and reset](media/presentation-review.jpg)

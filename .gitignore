@@ -11,7 +11,7 @@ node_modules/
 /sites/workbench/guides/dist/
 .env*
 
-# Body-systems teaching backup and generated dental experiment outputs
+# Body Systems teaching backup and private dental replay files
 /assemblies/cardiovascular-loop/*.blend
 /assemblies/cardiovascular-loop/*.glb
 /assemblies/digestive-route/r01/*.blend
@@ -30,7 +30,7 @@ node_modules/
 /assemblies/skeletal-teaching/knee-motion-r01/*.glb
 /assemblies/urinary-junctions/r01/*.blend
 /assemblies/urinary-junctions/r01/*.glb
-/experiments/dental-image26/results/
+/experiments/dental-image26/
 
 # Optional replay of the retired FDI31 interface-locked comparison
 /reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb

@@ -7,7 +7,7 @@ Browse [Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.sit
 | Find a model or its evidence | [AssetKit](src/assetkit/README.md) · [Maintained teaching files](docs/gallery/maintained-models.md) · [Source studies](sources/) |
 | Rebuild, review or retire an asset | [Workflow](docs/WORKFLOW.md#maintaining-an-asset) · [Teaching rubric](docs/guides/asset-quality.md) · [Collection maintenance](docs/WORKFLOW.md#collection-maintenance) · [Retention](docs/WORKFLOW.md#retention) |
 | Contribute | [Instructions](AGENTS.md) · [Glossary](GLOSSARY.md) · [Decisions](docs/DECISIONS.md) · [Open work](records/work-items/backlog.md) |
-| Replay an experiment | [Dental films](experiments/dental-image26/) · [Collection archives](transport/README.md#restore-an-archived-collection) |
+| Restore an archived collection | [Recovery instructions](transport/README.md#restore-an-archived-collection) |
 
 ## Anatomy Gallery
 
