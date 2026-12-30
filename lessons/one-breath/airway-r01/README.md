@@ -21,10 +21,11 @@ The [terminal airspace cutaway](../terminal-airspaces/README.md) is a standalone
 
 ## Replay
 
-From the repository root with Blender 5.2.3, hydrated inputs and fresh output directories:
+From the repository root, hydrate Git LFS inputs and fetch the pinned larynx into the Gallery cache. Use Blender 5.2.3 and fresh output directories.
 
 ```sh
 owner=lessons/one-breath/airway-r01
+uv run python transport/tools/fetch_asset.py --recovery models/pharynx_larynx/exports/r03/pharynx_larynx.glb
 blender -b -t 1 --factory-startup --disable-autoexec --python-exit-code 1 -P "$owner/build.py" -- .artifacts/airway-route-replay
 shasum -a 256 .artifacts/airway-route-replay/airway-route.glb
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$owner/check.py" -- .artifacts/airway-route-replay/airway-route.glb

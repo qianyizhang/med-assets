@@ -10,6 +10,9 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.gallery_recovery import replay_input
+
 # Cross sections for the uninterrupted food route: X, Z and local radius (mm).
 # A station shared by consecutive organs is a single sampled rim.
 FOOD = [
@@ -99,13 +102,14 @@ def loft(parts, tones, flattened=False):
 
 def build(out):
     inputs = json.loads((HERE/'inputs.json').read_text())
-    for spec in inputs.values():
-        if hashlib.sha256((ROOT/spec['path']).read_bytes()).hexdigest() != spec['sha256']:
+    sources = {name: replay_input(ROOT, spec) for name, spec in inputs.items()}
+    for name, spec in inputs.items():
+        if hashlib.sha256(sources[name].read_bytes()).hexdigest() != spec['sha256']:
             raise ValueError(f"Input hash mismatch: {spec['path']}")
     out.mkdir(parents=True, exist_ok=False)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for name,spec in inputs.items():
-        bpy.ops.import_scene.gltf(filepath=str(ROOT/spec['path']))
+        bpy.ops.import_scene.gltf(filepath=str(sources[name]))
         imported = list(bpy.context.selected_objects)
         bowel = 'intestine' in name
         for obj in imported:

@@ -18,9 +18,11 @@ The right plate uses named illustrative segments and an abbreviated intestinal c
 
 ## Replay
 
-At the repository root with Blender 5.2.3 and Python 3.12, choose fresh output directories. The build refuses an existing output or mismatched source bytes.
+At the repository root with Blender 5.2.3 and Python 3.12, hydrate the Workshop meshes with Git LFS. Fetch the small bowel into the Gallery cache and restore the large bowel from [its collection](../../../transport/README.md#on-demand-gallery-revisions). The build refuses an existing output or mismatched source bytes.
 
 ```sh
+uv run python transport/tools/fetch_asset.py --recovery models/small-intestine/exports/source-candidate-v4/small-intestine.glb
+uv run python transport/tools/restore_collection.py gallery-replay-and-wave5a-04
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assemblies/digestive-route/r01/build.py -- .artifacts/digestive-replay
 python3.12 assemblies/digestive-route/r01/check.py .artifacts/digestive-replay/digestive-route.glb
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/render_teaching.py -- --glb .artifacts/digestive-replay/digestive-route.glb --views assemblies/digestive-route/r01/views.json --output .artifacts/digestive-render-replay
