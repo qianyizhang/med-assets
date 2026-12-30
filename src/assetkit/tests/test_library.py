@@ -44,7 +44,7 @@ def test_import_direction():
             "vocab",
         ]
     )
-    adapters = {"gallery", "body_systems", "ultrasound", "ultrasound_reviews", "sweep_loads"}
+    adapters = {"gallery", "body_systems", "ultrasound", "ultrasound_reviews"}
     graph: dict[str, set[str]] = {}
     for p in KIT.glob("*.py"):
         if p.stem.startswith("__"):

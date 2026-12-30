@@ -341,6 +341,7 @@ def _load_ultrasound_sweep_consumers(
                     requirement_id=f"part:{part}",
                     registration=ref.registration,
                     pose=ref.pose,
+                    stage="replay",
                 )
                 for part, ref in exact_refs.items()
             )

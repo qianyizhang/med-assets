@@ -34,7 +34,6 @@ from .lifecycle import replay_index
 from .models import AssetModel
 from .recovery import RecoveryLocator
 from .registry import AssetRegistry, CoordinateFrame, Part, Provenance, VoxelGrid
-from .sweep_loads import SweepLoadBudgets
 from .ultrasound_reviews import (
     LIVER_REVIEW_ID,
     UltrasoundReview,
@@ -288,8 +287,7 @@ class Workspace:
         return self.delivery.bundle_for(consumer_id, self.registry)
 
     def economy(self, policy: BudgetPolicy | None = None) -> EconomyReport:
-        budgets = SweepLoadBudgets.read(self.repository) if policy is None else None
-        return self.delivery.economy(self.registry, policy, sweep_load_budgets=budgets)
+        return self.delivery.economy(self.registry, policy)
 
     def inventory(
         self,

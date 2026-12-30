@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Literal, Protocol
+from typing import Any, Literal
 
 from pydantic import Field, computed_field
 
@@ -16,18 +16,9 @@ from .curation import (
     Selection,
 )
 from .errors import AssetKitError
-from .evidence import SweepLoadProjection
 from .models import AssetModel
 from .registry import REGISTRATION_STATES, AssetRegistry, Part
 from .vocab import ConceptGraph
-
-
-class LoadBudgets(Protocol):
-    @property
-    def routes(self) -> dict[str, dict[str, int]]: ...
-    def validate_consumers(self, consumers: tuple[Consumer, ...]) -> None: ...
-    def project(self, consumer: Consumer, registry: AssetRegistry) -> SweepLoadProjection: ...
-
 
 CONSUMER_KINDS = frozenset(
     {
@@ -163,7 +154,6 @@ class UseCaseMetrics(AssetModel):
     byte_utilization: float | None = None
     open_gaps: int = 0
     budget_flags: tuple[str, ...] = ()
-    sweep_load_projection: SweepLoadProjection | None = None
 
 
 class Recommendation(AssetModel):
@@ -448,12 +438,8 @@ class DeliveryGraph:
         self,
         registry: AssetRegistry,
         policy: BudgetPolicy | None = None,
-        *,
-        sweep_load_budgets: LoadBudgets | None = None,
     ) -> EconomyReport:
         policy = policy or BudgetPolicy()
-        if sweep_load_budgets is not None:
-            sweep_load_budgets.validate_consumers(self.consumers)
         asset_reuse: dict[str, set[str]] = {a.id: set() for a in registry.assets}
         export_reuse: dict[str, set[str]] = {
             f"{a.id}@{r.id}:{e.id}": set() for a, r, e in registry.iter_exports()
@@ -573,12 +559,6 @@ class DeliveryGraph:
             )
             flags: list[str] = []
             hard_loads = policy.consumer_loads_hard
-            projection = None
-            if sweep_load_budgets is not None and loads > hard_loads:
-                baseline = sweep_load_budgets.routes.get(consumer.id)
-                if baseline is not None and loads <= len(baseline):
-                    projection = sweep_load_budgets.project(consumer, registry)
-                    hard_loads = projection.hard_loads
             if loads > hard_loads:
                 flags.append("loads-over-hard-cap")
                 recs.append(
@@ -650,7 +630,6 @@ class DeliveryGraph:
                     byte_utilization=byte_util,
                     open_gaps=open_gaps,
                     budget_flags=tuple(flags),
-                    sweep_load_projection=projection,
                 )
             )
 
