@@ -15,8 +15,8 @@ OWNERS = {
 }
 
 
-def _read(path, claim, *, root=ROOT):
-    return verify_bytes(repo_file(root, path).read_bytes(), {**claim, "path": path})
+def _read(path, claim):
+    return verify_bytes(repo_file(ROOT, path).read_bytes(), {**claim, "path": path})
 
 
 def _revision(owner, revision, exports):
@@ -41,11 +41,11 @@ def _revision(owner, revision, exports):
     return doc
 
 
-def _mesh(exports, pin, *, root=ROOT):
+def _mesh(exports, pin):
     path, claim = exports[pin["export"]]
     if pin["sha"] != claim["sha256"]:
         raise ValueError(f"Different assigned surface for {path}")
-    raw = _read(path, claim, root=root)
+    raw = _read(path, claim)
     validate_closed_slicer_mesh(raw, path)
     return raw
 
@@ -82,16 +82,16 @@ def load_scene(group, *, corrected=False):
     return scene, meshes
 
 
-def fitted_surfaces(*, extended=False, control_root=None):
-    """Check method identities, parent assignments and the new draft exports."""
+def fitted_surfaces(*, extended, short_replay=None):
+    """Load the extended assembly or check the four regenerated short controls."""
     inputs = json.loads(
         repo_file(ROOT, TRUNK + "/recipes/registered-fits/inputs.json").read_bytes(),
         object_pairs_hook=unique_keys,
     )
     result = {}
     hidden = {"thorax-aortic-outflow", "thorax-pulmonary-outflow", "thorax-superior-vena-cava"}
-    if extended and control_root is not None:
-        raise ValueError("The extended fit does not use the short control")
+    if extended != (short_replay is None):
+        raise ValueError("Supply rebuilt short controls only for the short comparison")
     # Only these four surfaces move together in the extended fit.
     replaced = {
         "fetal-heart-wall",
@@ -121,7 +121,8 @@ def fitted_surfaces(*, extended=False, control_root=None):
     for owner, revision, roles in versions:
         exports = {}
         doc = _revision(owner, revision, exports)
-        if doc["parts"].keys() != roles or len(exports) != len(roles):
+        controls = replaced if revision == "arch-fit-r01" else set()
+        if doc["parts"].keys() != roles or len(exports) != len(roles - controls):
             raise ValueError("Incomplete fit " + revision)
         for method in doc["methods"]:
             _read(method["path"], method)
@@ -136,11 +137,18 @@ def fitted_surfaces(*, extended=False, control_root=None):
             name = role.removeprefix("thorax-").removeprefix("wall-")
             if pin["export"].split("@")[1] != revision + ":" + name:
                 raise ValueError("Mismatched role " + role)
-            short_control = revision == "arch-fit-r01" and role in replaced
-            if extended and short_control:
-                continue
-            source = control_root if short_control and control_root is not None else ROOT
-            raw = _mesh(exports, pin, root=source)
+            if role in controls:
+                if short_replay is None:
+                    continue
+                if role not in short_replay:
+                    raise ValueError("Missing short control " + role)
+                raw = verify_bytes(
+                    short_replay[role],
+                    {"path": role, "sha256": pin["sha"], "bytes": pin["bytes"]},
+                )
+                validate_closed_slicer_mesh(raw, role)
+            else:
+                raw = _mesh(exports, pin)
             if len(raw) != pin["bytes"] or struct.unpack_from("<I", raw, 4)[0] != pin["triangles"]:
                 raise ValueError("Unexpected topology for " + role)
             result[role] = raw

@@ -107,12 +107,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--extended", action="store_true", help="Require arch-fit-r02 and all unchanged ports"
     )
-    parser.add_argument(
-        "--control-root", type=Path, help="Root of the four restored arch-fit-r01 control files"
-    )
     args = parser.parse_args()
     rebuilt = {path.stem: path.read_bytes() for path in args.study.glob("*.mesh")}
-    registered = fitted_surfaces(extended=args.extended, control_root=args.control_root)
+    registered = fitted_surfaces(
+        extended=args.extended, short_replay=None if args.extended else rebuilt
+    )
     if rebuilt != registered:
         changed = sorted(
             k for k in rebuilt.keys() | registered.keys() if rebuilt.get(k) != registered.get(k)
