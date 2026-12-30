@@ -8,7 +8,10 @@ import bpy
 from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parents[2]/'tools'))
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(ROOT / 'tools'))
+from med_assets.gallery_recovery import replay_input
 from teaching_scene import bounds, colorize, export, load_meshes, material, tube
 
 def xyz(p):
@@ -60,7 +63,11 @@ def main():
     air=material('Air path • teal',(.12,.43,.46))
     bronchiole=material('Distal passage • sage',(.32,.56,.47))
     distal=material('Alveolar wall • coral',(.65,.38,.33))
-    larynx=load_meshes(**inputs['larynx'],select=lambda name:name.startswith(('FJ2769','FJ2770','FJ2808')))
+    pin = inputs['larynx']
+    larynx = load_meshes(
+        replay_input(ROOT, pin), pin['sha256'],
+        select=lambda name: name.startswith(('FJ2769', 'FJ2770', 'FJ2808')),
+    )
     cricoid,=[o for o in larynx if o.name.startswith('FJ2769')]
     lo,hi=bounds([cricoid])
     foundation=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
