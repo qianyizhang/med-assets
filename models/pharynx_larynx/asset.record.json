@@ -40,7 +40,7 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "09887f58780a5a48f1d406d4fb46a1ed65ff044ed1a10fa7d5b1ed62e7870353"
+              "sha256": "954f49795a803f1383c824c8552eb466816a8c038caab46bf4c528db5d0ed242"
             },
             {
               "path": "exports/r03/ATTRIBUTION.md",
@@ -54,6 +54,7 @@
               "sha256": "c5f364d6bbfd974e126f6141dd13514c08cb95c98dc01f391f08b4491fc04942"
             }
           ],
+          "recovery": {"kind": "gallery", "route": "/assets/d691a60f12d448b9b36d362270429c672c01c7fae0f10a8789ef188dd4c08530/pharynx_larynx.glb"},
           "path": "exports/r03/pharynx_larynx.glb",
           "sha256": "d691a60f12d448b9b36d362270429c672c01c7fae0f10a8789ef188dd4c08530",
           "bytes": 5050088
@@ -288,6 +289,7 @@
                 "fj2808-thyroid-cartilage",
                 "fj2809-transverse-arytenoid"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/d691a60f12d448b9b36d362270429c672c01c7fae0f10a8789ef188dd4c08530/pharynx_larynx.glb"},
               "localPath": "exports/r03/pharynx_larynx.glb"
             }
           ],
@@ -323,7 +325,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "09887f58780a5a48f1d406d4fb46a1ed65ff044ed1a10fa7d5b1ed62e7870353"
+            "sha256": "954f49795a803f1383c824c8552eb466816a8c038caab46bf4c528db5d0ed242"
           },
           "sourceIds": [
             "source:pharynx-larynx:teaching-economy-r01"

@@ -9,11 +9,12 @@ Unchanged HRA Prostate Male v1.1 source, retained once as the model. The URL use
 
 ## Reproduce
 
-Run `git lfs pull`, then with Blender 4.3.2 on PATH:
+Restore the bladder context and fetch the original prostate model. Run with Blender 4.3.2 on PATH.
 
 ```sh
-python models/prostate/recipes/replay.py --output /tmp/prostate-source-replay
-python tests/review_records/validate_record.py --root . reviews/prostate/2026-10-23-hra-v1.1/record.json
+uv run python transport/tools/restore_collection.py hra-replay-sources
+uv run python transport/tools/fetch_asset.py --recovery models/prostate/exports/hra-v1.1/VH_M_Prostate.glb
+uv run python models/prostate/recipes/replay.py --output /tmp/prostate-source-replay
 ```
 
 Replay checks both original hashes, imports the exact source in its native frame, renders original layers and separate context, and runs an exact-coordinate edge audit. Output must be new; historical evidence is never overwritten. Fresh rendering is not an automatic visual or runtime pass. Layer hiding is an inspection aid, not a modeled cut surface.

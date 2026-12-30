@@ -7,7 +7,7 @@ The historical schematic URL returned HTTP 404 on 2026-12-22. The annotated comp
 ```sh
 T=models/nose_sinuses/recipes/nih3d-airspace-r01
 R=reviews/nose_sinuses/2026-10-26-nih3d-airspace-r01
-C=models/nose_sinuses/exports/nih3d-airspace-r01/nasal_airspace.glb
+C=$(uv run python transport/tools/fetch_asset.py --recovery models/nose_sinuses/exports/nih3d-airspace-r01/nasal_airspace.glb)
 blender -b --python-exit-code 1 --python "$T/build.py" -- --source "$SOURCE" --out new-build
 blender -b --python-exit-code 1 --python "$T/export_verify.py" -- --source "$SOURCE" --candidate "$C" --record "$R/export-record.json" --out new-check
 blender -b --python-exit-code 1 --python "$T/render.py" -- --candidate "$C" --out new-renders

@@ -495,6 +495,7 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]))
 
         nasal = 'models/nose_sinuses/asset.record.json'
         for path in (
+            'sites/anatomy-gallery/app/src/content/assets/delivery-index.json',
             'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json',
             *(p.relative_to(recipe.parents[3]) for p in manifests(recipe.parents[3], 'asset.record.json')),
         ):
