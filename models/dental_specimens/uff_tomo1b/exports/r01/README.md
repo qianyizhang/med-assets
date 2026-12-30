@@ -1,6 +1,6 @@
-# UFF Tomo1B — DRAFT research-display candidate
+# UFF Tomo1B · identifying an extraction failure
 
-Owner-requested repository and Site browser review. **Not an approved dental teaching asset.**
+The [maintained task](../../../../../reviews/teaching-assessments/reopen-source/decisions.json) asks learners to identify where the extraction closes an open space. It passed with a [form exemption](../../../../../records/campaigns/teaching-asset-review/current-coverage.md). The proxy remains unsuitable for teaching complete canal anatomy.
 
 ## What you can review
 
@@ -51,6 +51,6 @@ Bounds include 0.00001 mm numerical allowance. Source grid: 0.020002117 mm. Near
 - [Dated review](../../../../../reviews/dental_specimens/uff_tomo1b/2026-10-26-r01/README.md)
 - [Attribution and changes](ATTRIBUTION.md)
 
-Raw source ZIP, ROI, high-poly master and rejected candidates are external replay inputs/outputs, not repository payloads. No clinical, complete-canal, tissue-interface or simulation approval follows from publishing this DRAFT review candidate.
+Raw source ZIP, ROI, high-poly master and rejected candidates are external replay inputs/outputs, not repository payloads. No clinical, complete-canal, tissue-interface or simulation approval follows from publishing this research display.
 
 [Adjacent source sections 0969–0972](../../../../../reviews/teaching-assessments/reopen-source/uff.webp) locate the transition to an open channel. At the same seed, a connected-background alternative selects 128 pixels in 0970 and reaches the exterior in 0971. The original per-slice extraction drops its interior selection there. The source-view comparison supports the extraction-method lesson.

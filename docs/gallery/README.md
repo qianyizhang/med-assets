@@ -15,7 +15,7 @@ Use the [glossary](../../GLOSSARY.md#gallery-and-surfaces) for canonical names. 
 
 ## Site and media governance
 
-Give each Gallery experience an address on the existing Site. Preserve consumed bookmarks and evidence links. Model Survey names the dated catalogue. [Ultrasound Guides](../ultrasound/README.md#delivery-strategy) has its own player and release cycle on Gallery and Pages. Its Scanner and frozen Development views stay local.
+Give each Gallery experience an address on the existing Site. Preserve consumed bookmarks and evidence links. Model Survey names the dated catalogue. [Ultrasound Guides](../ultrasound/README.md#delivery-strategy) has its own player and release cycle on Gallery and Pages. Scanner stays local. Replaying the frozen Development views requires the [archived launcher](../../sites/workbench/README.md#historical-playback) and matching private inputs.
 
 List independently reusable public assets in the [Library](asset-library.md), including those encountered in lessons or reviews. Use the shared [Stage](#3d-stage) for interactive model showcases. Keep narrative and evidence in the lesson or review and pass the scene preset to Stage.
 

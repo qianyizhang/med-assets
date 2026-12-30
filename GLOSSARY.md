@@ -8,7 +8,7 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 
 ## Gallery and surfaces
 
-**Anatomy Gallery** is the unified public teaching-asset Site. A **Gallery destination**, also called a **surface**, is a place within it. **Model Survey** is the dated catalogue imported by Anatomy Gallery and retained in its archive.
+**Anatomy Gallery** is the unified public teaching-asset Site. A **Gallery destination**, also called a **surface**, is a place within it. **Model Survey** is the dated catalogue imported by Anatomy Gallery. Use the [frozen v10 rehearsal](sites/anatomy-gallery/README.md#replay-frozen-v10) to inspect the historical catalog. The former Archive surface is retired.
 
 | Canonical term | Meaning |
 | --- | --- |
