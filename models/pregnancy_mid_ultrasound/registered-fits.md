@@ -45,7 +45,16 @@ together from the same locked roots. The original tracheal pair, superior
 vena cava, lungs and thymus from the first fit stay fixed. The changed
 course carries the posterior limb beyond the confluence. It does not
 add a second connection or extend the teaching claim. Keep the shorter
-shape as a matched control.
+shape as a matched control. The short distal course made the common
+descending segment hard to follow. Both fits remain engineering comparisons.
+
+[PR #352](https://github.com/qianyizhang/med-assets/pull/352) separated
+the four short controls from the extended reader. Replay reproduced all four
+originals byte for byte (2,367,752 bytes), so the current package keeps only
+the five shared surfaces from `arch-fit-r01`. The original [assignment](arch-fit-r01.json)
+still records all nine hashes. Its four superseded export IDs identify the
+[historical comparison](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/models/pregnancy_mid_ultrasound/exports/arch-fit-r01).
+A fresh Git LFS fetch at that revision matched all four original digests.
 
 ## Pelvis and thigh
 
@@ -97,7 +106,10 @@ run_surface_check "$G/check.py" "$STUDY/extended" --extended
 ```
 
 The [checker](recipes/registered-fits/check.py) requires all 12 regenerated
-files to match the assigned owner bytes before inspecting the triangles,
+files in each fit to match their assignments. The short check verifies the
+four rebuilt controls against the original SHA-256 and byte counts. It reads
+the other eight surfaces from their owners. The extended check uses all 12
+current exports. Both checks inspect the triangles,
 including pairs sharing one vertex. It checks the retained basal faces,
 topology, selector contacts and the solids against the body, cavity and
 other inputs. Allow the original valve and flap interfaces inside the

@@ -30,7 +30,7 @@ def test_lifecycle_anatomy_and_product_membership(library):
     assert len(maintained) == 170
     assert Counter(e["status"] for a in maintained for e in a["exports"]) == {
         "maintained": 514,
-        "draft": 103,
+        "draft": 99,
         "retained": 56,
     }
     assert (
@@ -151,7 +151,7 @@ def test_gallery_roles_do_not_define_support_or_create_extra_pins(library):
 def test_playback_matches_and_reviewed_holds(library):
     rows = [e for x in library["items"] for e in x["exports"] if e.get("status")]
     held = [e for e in rows if e["status"] == "draft"]
-    assert len(held) == 112 and all(e.get("draftReview") for e in held)
+    assert len(held) == 108 and all(e.get("draftReview") for e in held)
     assert len(library["promotion"]) == 5 and all(
         c["state"] == "On promotion" for c in library["promotion"]
     )

@@ -88,18 +88,10 @@ The [trunk and thigh assembly](trunk-fit.md) has separate provisional surfaces f
 
 [Upper chest and pelvic fits](registered-fits.md) use the corrected assembly. The extended junction keeps the original vessel roots.
 
-For the extended check, read the heart wall, blood space and two outflow
-selectors from `arch-fit-r02` only. The five unchanged chest surfaces, pelvis
-and thigh still come from their assigned revisions. The short junction remains
-a comparison control. To test a separate local restore, use the environment
-and scratch paths in [registered fits](registered-fits.md) and run
-
-```sh
-run_surface_check "$G/check.py" "$STUDY/short" --control-root "$RESTORED"
-```
-
-The restore root must contain all four original files at their repository
-paths. Missing or altered controls fail the comparison even when a local copy
-exists. Use the regular `--extended` check for the later fit.
+The extended assembly uses the heart wall, blood space and two outflow
+selectors from `arch-fit-r02`. The five shared chest surfaces stay in
+`arch-fit-r01`. [Rebuild both fits](registered-fits.md#replay-the-surfaces)
+to compare the earlier junction. The short check verifies the four regenerated
+controls against their original digests. It needs no archived mesh directory.
 
 [Selectable heart parts](cardiac-parts.md) include the four chambers, vessel branches, four pulmonary venous inlets, ventricular relief and two valve configurations for the local guided case.

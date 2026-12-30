@@ -1922,10 +1922,6 @@
             "evidence": "README.md"
           },
           "partIds": [
-            "fetal-heart-wall",
-            "cardiac-blood-space",
-            "aortic-outflow",
-            "pulmonary-outflow",
             "superior-vena-cava",
             "trachea",
             "fetal-airway-lumen",
@@ -1933,10 +1929,6 @@
             "thymus"
           ],
           "exports": [
-            {"id": "fetal-heart-wall", "format": "mesh", "partIds": ["fetal-heart-wall"], "triangles": 71864, "sha256": "417b346a021a707bbf2995f9507618b24f7b0d4962f74b216f888d49d3ccec24", "bytes": 1293584, "localPath": "exports/arch-fit-r01/fetal-heart-wall.mesh"},
-            {"id": "cardiac-blood-space", "format": "mesh", "partIds": ["cardiac-blood-space"], "triangles": 29226, "sha256": "a7a340a4766869908cd64957482d62729bda98e0526d7d816bbc60ee97ed24bd", "bytes": 526076, "localPath": "exports/arch-fit-r01/cardiac-blood-space.mesh"},
-            {"id": "aortic-outflow", "format": "mesh", "partIds": ["aortic-outflow"], "triangles": 10542, "sha256": "f7e52823424b06e03b612fa4c2764078fa6f00cf2e2cd4272e7282deeb42497c", "bytes": 189788, "localPath": "exports/arch-fit-r01/aortic-outflow.mesh"},
-            {"id": "pulmonary-outflow", "format": "mesh", "partIds": ["pulmonary-outflow"], "triangles": 19904, "sha256": "b8806235a8d4b88d5fed44f749353f367df99bd18c77bea4f865053bcd7acb32", "bytes": 358304, "localPath": "exports/arch-fit-r01/pulmonary-outflow.mesh"},
             {"id": "superior-vena-cava", "format": "mesh", "partIds": ["superior-vena-cava"], "triangles": 9386, "sha256": "fdae327a9faf6db23d9fcef822fae6d480d5ed3d748181ca2151dfaf96bcd749", "bytes": 168980, "localPath": "exports/arch-fit-r01/superior-vena-cava.mesh"},
             {"id": "trachea", "format": "mesh", "partIds": ["trachea"], "triangles": 9476, "sha256": "3cbd4c5ff60aa04eda53005340c5644a96fbe049575f02085f78a2c92f0f64aa", "bytes": 170624, "localPath": "exports/arch-fit-r01/trachea.mesh"},
             {"id": "fetal-airway-lumen", "format": "mesh", "partIds": ["fetal-airway-lumen"], "triangles": 1476, "sha256": "57d1c180925f1f7197de162bf000eea6ce8b20eb84d868f7003e4fd50312c7b6", "bytes": 26600, "localPath": "exports/arch-fit-r01/fetal-airway-lumen.mesh"},
@@ -1948,12 +1940,12 @@
             "ref": {
               "asset": "anatomy:authored:pregnancy-mid",
               "revision": "trunk-fit-r01",
-              "export": "fetal-heart-wall"
+              "export": "lungs"
             },
             "affectedParts": [
-              "fetal-heart-wall"
+              "lungs"
             ],
-            "teachingGap": "A rigid shift cannot change the distal confluence while keeping the original lower cardiac connections. Fit the two arches, airway, upper lungs and anterior thymic tissue together for the three-vessel and trachea comparison."
+            "teachingGap": "The upper lung surfaces must fit the airway and thymus around both arch courses while preserving the original lower cardiac connections."
           }
         },
         {
@@ -2426,10 +2418,6 @@
         {"sha256": "7a83f43e468f353ed05e0577156694c59df1b51a537608df18102a6da8b205e2", "bytes": 44228, "localPath": "exports/trunk-fit-r02/mitral-plane.mesh"},
         {"sha256": "a7cbbd3891e7a3f7e557374f5d559f2440cd92b16ec30e0bc5a3a8e07e4e3531", "bytes": 59912, "localPath": "exports/trunk-fit-r02/tricuspid-plane.mesh"},
         {"sha256": "5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a", "bytes": 590432, "localPath": "exports/trunk-fit-r02/fetus.mesh"},
-        {"sha256": "417b346a021a707bbf2995f9507618b24f7b0d4962f74b216f888d49d3ccec24", "bytes": 1293584, "localPath": "exports/arch-fit-r01/fetal-heart-wall.mesh"},
-        {"sha256": "a7a340a4766869908cd64957482d62729bda98e0526d7d816bbc60ee97ed24bd", "bytes": 526076, "localPath": "exports/arch-fit-r01/cardiac-blood-space.mesh"},
-        {"sha256": "f7e52823424b06e03b612fa4c2764078fa6f00cf2e2cd4272e7282deeb42497c", "bytes": 189788, "localPath": "exports/arch-fit-r01/aortic-outflow.mesh"},
-        {"sha256": "b8806235a8d4b88d5fed44f749353f367df99bd18c77bea4f865053bcd7acb32", "bytes": 358304, "localPath": "exports/arch-fit-r01/pulmonary-outflow.mesh"},
         {"sha256": "fdae327a9faf6db23d9fcef822fae6d480d5ed3d748181ca2151dfaf96bcd749", "bytes": 168980, "localPath": "exports/arch-fit-r01/superior-vena-cava.mesh"},
         {"sha256": "3cbd4c5ff60aa04eda53005340c5644a96fbe049575f02085f78a2c92f0f64aa", "bytes": 170624, "localPath": "exports/arch-fit-r01/trachea.mesh"},
         {"sha256": "57d1c180925f1f7197de162bf000eea6ce8b20eb84d868f7003e4fd50312c7b6", "bytes": 26600, "localPath": "exports/arch-fit-r01/fetal-airway-lumen.mesh"},

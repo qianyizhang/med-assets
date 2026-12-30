@@ -73,17 +73,17 @@
       "scopeSha256": "e7460175f639eb2ad0edaecae3b12bbd32eeacbb90af7d6ac3dd91a533932557"
     },
     "anatomy:authored:pregnancy-mid@arch-fit-r01": {
-      "reason": "The upper chest uses coupled positions and case-specific junctions. Keep the two arch fits distinct.",
+      "reason": "The five shared chest surfaces support both arch courses. Rebuild the four short controls for the earlier comparison.",
       "recheck": "Compare branch continuity and contact at the fixed ports.",
       "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
-      "evidenceSha256": "24bb0e82db9d752b051d20cbbdbe28128769f63b28b1e48ab07fb20f03590e5c",
-      "scopeSha256": "0deaacdf405033f037048e7a5fa9626725936f2c5411ad72a10866e8d64e2aab"
+      "evidenceSha256": "b8301632860e62a54dfdde4b890fcaa6fba6e9966791d7e688f22b129d59b94b",
+      "scopeSha256": "16b9930e6c66c1d653bef028343e17f578ad08f0208b8e78e4263935c1de72a3"
     },
     "anatomy:authored:pregnancy-mid@arch-fit-r02": {
       "reason": "The extended arch fit remains a comparison and recipe input. It has a distinct registration constraint.",
       "recheck": "Review the branches with the closed heart wall and the earlier assembly.",
       "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
-      "evidenceSha256": "24bb0e82db9d752b051d20cbbdbe28128769f63b28b1e48ab07fb20f03590e5c",
+      "evidenceSha256": "b8301632860e62a54dfdde4b890fcaa6fba6e9966791d7e688f22b129d59b94b",
       "scopeSha256": "d2aae6b890f26e5a5a12314dde319fb207a505f98db63c800a4cf1c05d9d46ad"
     },
     "anatomy:authored:pregnancy-mid@cardiac-parts-r01": {
@@ -104,7 +104,7 @@
       "reason": "The pelvic blades and arteries fit the existing cord envelope and maternal frame.",
       "recheck": "Check the paired paths, bladder and endpoints together.",
       "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
-      "evidenceSha256": "24bb0e82db9d752b051d20cbbdbe28128769f63b28b1e48ab07fb20f03590e5c",
+      "evidenceSha256": "b8301632860e62a54dfdde4b890fcaa6fba6e9966791d7e688f22b129d59b94b",
       "scopeSha256": "6eb522fdda4b73f72353e67631bc48408bcc20d60ba12bf2a54451ed60211e68"
     },
     "anatomy:authored:pregnancy-mid@trunk-fit-r01": {
