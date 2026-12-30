@@ -8,11 +8,11 @@ Source metadata/license: sources/datasets/hra/placenta-full-term-v1.1. Review/ga
 
 ## Reproduce without the native Blender scene
 
-After git lfs pull, from repository root:
+Hydrate the teaching export with Git LFS and restore the [HRA original](../../sources/datasets/hra/README.md) before running the recipe from the repository root.
 
 ```sh
-python models/placenta/recipes/rebuild_material_variant.py --source sources/datasets/hra/placenta-full-term-v1.1/3d-vh-f-placenta-full-term.glb --output /tmp/placenta-rebuild.glb --audit /tmp/placenta-material-audit.json
-python tests/review_records/validate_record.py --root . reviews/placenta/2026-10-23-hra-v1.1-r02/record.json
+uv run python transport/tools/restore_collection.py hra-replay-sources
+uv run python models/placenta/recipes/rebuild_material_variant.py --source sources/datasets/hra/placenta-full-term-v1.1/3d-vh-f-placenta-full-term.glb --output /tmp/placenta-rebuild.glb --audit /tmp/placenta-material-audit.json
 blender --background --factory-startup --disable-autoexec --python models/placenta/recipes/render_exact_export.py -- --model models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb --review reviews/placenta/2026-10-23-hra-v1.1-r02 --output /tmp/placenta-render-new
 ```
 

@@ -23,7 +23,6 @@ skin=models/skin/teaching-block-r01
 blender -b -t 1 --factory-startup --disable-autoexec --python-exit-code 1 -P "$skin/build.py" -- .artifacts/skin-block-replay
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$skin/check.py" -- .artifacts/skin-block-replay/skin-block.glb
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/render_teaching.py -- --glb .artifacts/skin-block-replay/skin-block.glb --views "$skin/views.json" --output .artifacts/skin-block-review
-python3.12 tests/review_records/validate_record.py reviews/skin/teaching-block-r01/record.json
 ```
 
 [Review, views and technical limits](../../../reviews/skin/teaching-block-r01/README.md)
