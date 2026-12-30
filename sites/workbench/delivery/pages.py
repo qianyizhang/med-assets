@@ -14,12 +14,11 @@ from ..frontend_bundle import compiled_app
 from ..regional_player import REPO
 from .candidate import pinned_inputs
 from .packs import canonical, digest
-from .portable import compile_player, model_notices, player_files
+from .portable import compile_player, player_files
 
 HERE = Path(__file__).parent
-# Pin the data-only inventory. The player and Echo Atlas are rebuilt from this checkout.
+# Pin the data-only inventory. The player is rebuilt from this checkout.
 INVENTORY = "d9e7345686cbc74df1367628ab4bdd5c703a27cf0aa969b43e1673b37d585b56"
-ATLAS = REPO / "sites/echo-atlas"
 
 
 def public_inputs(source: Path, lock: dict) -> dict[str, bytes]:
@@ -84,9 +83,6 @@ def build(source: Path, output: Path) -> str:
         assets = compiled_app(dist, guides_only=True)
         assets["assets/three-LICENSE.txt"] = notices
         files.update(player_files(assets, files["release.json"]))
-        for name in ("index.html", "atlas.js", "style.css", "organs.svg", "frames.json"):
-            files["echo-atlas/" + name] = repo_file(ATLAS, name).read_bytes()
-        files["echo-atlas/credits.txt"] = model_notices()
         site = root / "site"
         site.mkdir()
         for name, raw in files.items():

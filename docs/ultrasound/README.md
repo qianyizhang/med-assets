@@ -12,7 +12,7 @@ The [selection](../../packages/ultrasound-runtime/regional/guided-studies.json) 
 
 GitHub Pages and Gallery 0.4.1 both serve [Ultrasound Anatomy v1.0.1](release-v1.0.1.md#published-copies) in English and Simplified Chinese. [Gallery](../../sites/anatomy-gallery/README.md#include-ultrasound-guides) serves the package from Gallery Site R2. Pages uses relative static files with no runtime dependency on Git LFS, Gallery, Object Library or Vercel Blob.
 
-[Pages CI](../../sites/workbench/delivery/README.md#github-pages-from-main) builds the player and Echo Atlas from source with the pinned public study. Review the PR build before merging. A push to `main` triggers publication. Gallery releases separately.
+[Pages CI](../../sites/workbench/delivery/README.md#github-pages-from-main) builds the player from source with the pinned public study. Review the PR build before merging. A push to `main` triggers publication. Gallery releases separately.
 
 For a new study, build with the [packaging SDK](../../sites/workbench/delivery/README.md) and `--media selected`. Other profiles contain private metadata and stay on loopback. Record the full inventory digest and update the public input revision, digest and selection locks together in the promotion PR. Investigate distributions over 80 MB or opening scans over 12 MB (decimal). Keep mandatory Blob traffic at zero. Test the affected networks before considering an [optional mirror](../../transport/README.md#public-distribution-mirror) and retain the static path.
 

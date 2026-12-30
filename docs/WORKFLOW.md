@@ -166,7 +166,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | Boundary | Owner and completion |
 | --- | --- |
 | Offline PR CI | Each PR runs the [read-only workflow](../.github/workflows/offline-verification.yml) with offline verification and the separate AssetKit suite. |
-| GitHub Pages | [Pages CI](../.github/workflows/pages.yml) builds Guides and Echo Atlas on PRs using [approved public inputs](../sites/workbench/delivery/README.md#github-pages-from-main). A push or manual run on `main` can deploy the verified tip. Review publication scope before merging. |
+| GitHub Pages | [Pages CI](../.github/workflows/pages.yml) builds Guides on PRs using [approved public inputs](../sites/workbench/delivery/README.md#github-pages-from-main). A push or manual run on `main` can deploy the verified tip. Review publication scope before merging. |
 | Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
 | Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check the slicer and B-mode renderer. The [paired Workbench check](../sites/workbench/README.md#check-both-launchers) compares both regional screens. [Gallery](../sites/anatomy-gallery/README.md#packed-ultrasound-checks) verifies Library exports and figures. Frozen playback has a separate [on-demand check](../sites/workbench/README.md#build-and-serve). |
 | Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
