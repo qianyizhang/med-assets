@@ -124,8 +124,8 @@ for suffix in 01 02 03 04 05; do
 done
 ```
 
-[Workbench](../sites/workbench/README.md) uses the two separate review collections
-in its local review cache. The offline metadata gate checks pinned member
+[AssetKit](../experiments/ultrasound-sweep/development/README.md#restore-the-reviewed-figures)
+reads restored review figures from its local cache. The offline metadata gate checks pinned member
 manifests without fetching or installing these payloads.
 
 ## Offline backup verification
@@ -188,9 +188,9 @@ archive catalog and writing apply receipts. New catalog entries also pin a
 tracked copy of the exact ZIP member manifest in `transport/collection-members/`.
 When a selected ultrasound review image matches its package's committed
 `evidenceSha256`, the planner groups it with other bound images and records
-the `ultrasound-review` role in the plan and catalog. Workbench uses that
+the `ultrasound-review` role in the plan and catalog. AssetKit uses that
 role to locate images named by current reviews. An archive member alone
-never creates a Workbench route. General recovery files stay in separate chunks.
+never creates a preview. General recovery files stay in separate chunks.
 
 AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the private film restriction after Gallery playback retirement.
 
