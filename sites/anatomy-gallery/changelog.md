@@ -1,6 +1,11 @@
 # Anatomy Gallery changelog
 
-**The current Gallery release is 0.4.0.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+**The current Gallery release is 0.4.1.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+
+## 0.4.1 · Ultrasound Anatomy v1.0.1 · December 30, 2026
+
+- [Ultrasound Guides](/guides/?from=gallery) keeps all 123 stops and updates the simulated views and English and Chinese teaching cues.
+- Six visibility issues have been resolved. Select **Prototype** to review the 12 remaining limitations, including the right ventricular inflow view.
 
 ## 0.4.0 · Ultrasound Anatomy v1.0 · December 25, 2026
 

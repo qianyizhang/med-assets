@@ -21,7 +21,7 @@ and [imported Blender scenes](../../transport/README.md#editable-blender-sources
 
 ### Ultrasound Anatomy
 
-Gallery 0.4.0 retains native meshes, provenance, review scores and on-demand figures in Asset Library. It retires the quiz, progress cards and packed playback. Open [Ultrasound Guides](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) from Use Cases. [Include the selected package](#include-ultrasound-guides) to reproduce this entry locally. Without it Gallery keeps the Library view only. The [launch scope](../../docs/ultrasound/README.md#public-release-scope) records the separate product version and the treatment of earlier learner links.
+Gallery 0.4.1 serves Ultrasound Anatomy v1.0.1 and retains native meshes, provenance, review scores and on-demand figures in Asset Library. The quiz, progress cards and packed playback remain retired. Open [Ultrasound Guides](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) from Use Cases. [Include the selected package](#include-ultrasound-guides) to reproduce this entry locally. Without it Gallery keeps the Library view only. The [launch scope](../../docs/ultrasound/README.md#public-release-scope) records the separate product version and the treatment of earlier learner links.
 
 ### Offline teaching deck
 
@@ -35,7 +35,7 @@ With hydrated evidence, run `node sites/anatomy-gallery/tools/teaching_deck.mjs`
 | `app/.openai/hosting.json` | Existing Site identity and DB/BUCKET bindings. |
 | `framework.lock.json` | Pinned external framework and frozen ZIP URL/size/hash. |
 | `viewer.lock.json` | Official Three.js r180 module and MIT license URLs, sizes and SHA-256 values. |
-| `snapshot-reference.json` | `livePublication` binds the current product release to its Site build, HTML, snapshot and API response. `previousGalleryPublication` pins the build 16 rollback. `previousChangelogPublication` pins build 15. `previousPackedPublication` pins build 14 and its pack archive. `frozenV10Publication` and `surveySeedPublication` retain the earlier rollback and recovery pins. |
+| `snapshot-reference.json` | `livePublication` binds the current product release to its Site build, HTML, snapshot and API response. `guidesV10Publication` pins the build 18 rollback and the base archive for [build 20 recovery](../../transport/README.md#gallery-release-recovery). Skip temporary staging build 19. `previousGalleryPublication` pins the build 16 rollback. `previousChangelogPublication` pins build 15. `previousPackedPublication` pins build 14 and its pack archive. `frozenV10Publication` and `surveySeedPublication` retain the earlier rollback and recovery pins. |
 | `tools/` | Seed recovery, local preview and framework assembly. |
 | [Transport tools](../../transport/tools/) | Seed and collection restore, delivery manifest preparation, fetch and upload. |
 | `.local/publication/` | Ignored publishing Git checkout; retain its remote ancestry. |

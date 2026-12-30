@@ -1,6 +1,6 @@
 # Ultrasound Anatomy v1.0 · December 25, 2026
 
-[GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Gallery 0.4.0](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Promotion review](https://github.com/qianyizhang/med-assets/pull/323)
+[GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Current Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Promotion review](https://github.com/qianyizhang/med-assets/pull/323)
 
 The desktop lesson covers anatomy orientation, landmark identification and probe-to-plane practice. All 123 stops across nine regions remain available. **Prototype** links to the 18 [known visibility limitations](README.md#known-issues-and-the-v11-target). This release has engineering and teaching checks only. It carries no clinical sign-off.
 
@@ -35,7 +35,7 @@ The only change to the reviewed package was to append the previous player's mode
 ## Recovery
 
 - **Pages** launched Guides at the project root in [f9ce1218](https://github.com/qianyizhang/med-assets/commit/f9ce12184d1208491688eeb9a76de1ce84c99788). [Echo Atlas](https://qianyizhang.github.io/med-assets/echo-atlas/) moved to its own directory. Reverting that Pages commit restores the prior Atlas root at `733675fe`.
-- **Gallery** serves Guides under `/guides/`. The [publication record](../../sites/anatomy-gallery/snapshot-reference.json) pins the Site version, Worker, manifest and Object Library backup in `livePublication`. Follow the [recovery instructions](../../sites/anatomy-gallery/README.md#restore-and-build-locally) and verify the manifest before reuse. For an independent rollback, restore the saved version in `previousGalleryPublication` (build 16, Gallery 0.3.0). Skip temporary staging build 17.
+- **Gallery** serves Guides under `/guides/`. The [publication record](../../sites/anatomy-gallery/snapshot-reference.json) pins the Site version, Worker, manifest and Object Library backup for build 18 in `guidesV10Publication`. Follow the [recovery instructions](../../sites/anatomy-gallery/README.md#restore-and-build-locally) and verify the manifest before reuse. For an independent rollback, restore the saved version in `previousGalleryPublication` (build 16, Gallery 0.3.0). Skip temporary staging build 17.
 
 ## Launch checks
 

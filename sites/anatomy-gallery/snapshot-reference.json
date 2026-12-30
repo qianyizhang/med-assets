@@ -43,6 +43,50 @@
     "sourceSeedBytes": 520272
   },
   "livePublication": {
+    "version": 20,
+    "productVersion": "0.4.1",
+    "publicationCommit": "7654aa8205194d3df8392c8309fce0cc63a3788f",
+    "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_c104db73e8ec8191948054175a501fd8",
+    "deploymentId": "appgdep_6b349e17d4148191a44fae7b4194846d",
+    "environmentRevision": 12,
+    "publishedAt": "2026-12-30T06:01:14.110625+00:00",
+    "accessMode": "public",
+    "archiveSha256": "931abd94c64fff96cde58e0ea058fab6bcc8250aae2bf3471000e25ff828e9e4",
+    "repositoryRevision": "ed09ba49cd834195b867ac1b3da2ed1a06b115fa",
+    "workerSha256": "e8f966fe0c23a830de430f78fef7ac6da84c46f54a636dc901f28deed41c7383",
+    "manifestSha256": "58536a2f7305cc6fc98eeeea6e57dc1f0e21af453cd033aadf6eafa1aed3cc69",
+    "changelogSha256": "08e0faa059a41acf26a0b35dd76e12eed92488b9d0e85c14ad9198a074f9cea9",
+    "html": {
+      "key": "data-app/html/53c91c9ec6fd235bdee302af01be0dc547c47e6d691d9ea89de71246619a0100",
+      "bytes": 6760699,
+      "sha256": "53c91c9ec6fd235bdee302af01be0dc547c47e6d691d9ea89de71246619a0100"
+    },
+    "snapshot": {
+      "key": "data-app/snapshot/41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "sha256": "41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "bytes": 409860
+    },
+    "snapshotResponse": {
+      "sha256": "89525017f3873260cbb24a04ce8177c60b63b39cbd8586f36521d283fc1a9984",
+      "bytes": 409860,
+      "queryCount": 4,
+      "rowCount": 238
+    },
+    "studiesResponseSha256": "1a05160b61c464cb6601aaccf9ea6c2d0f6da9a0a42dc9148cf43011fdd68827",
+    "presentationRevision": 0,
+    "recoveryBase": "guidesV10Publication",
+    "deltaArchive": {
+      "bytes": 17899520,
+      "sha256": "82701079344bb33b5e90e6e3fe74da681c3471243c649828b977ec81c0c755ca",
+      "key": "library/med-assets/gallery/82701079344bb33b5e90e6e3fe74da681c3471243c649828b977ec81c0c755ca--gallery-delta-9e8059f9867b-58536a2f7305.tar"
+    },
+    "guides": {
+      "inventorySha256": "f3f91ac39e3e908fe03b591400fb3a0869b19a8cdbf4445e1ed5abc68690ded4",
+      "files": 59
+    },
+    "rollbackVersion": "guidesV10Publication"
+  },
+  "guidesV10Publication": {
     "version": 18,
     "productVersion": "0.4.0",
     "publicationCommit": "ee629eced656e15065e8aca7635b0892f88a2ddf",

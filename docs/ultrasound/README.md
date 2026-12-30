@@ -10,7 +10,7 @@ The [selection](../../packages/ultrasound-runtime/regional/guided-studies.json) 
 
 ## Delivery strategy
 
-The Pages selection advances to v1.0.1 on merge. Gallery keeps its previous selection until a separate publication. [Gallery](../../sites/anatomy-gallery/README.md#include-ultrasound-guides) serves the package from Gallery Site R2. Pages uses relative static files with no runtime dependency on Git LFS, Gallery, Object Library or Vercel Blob.
+GitHub Pages and Gallery 0.4.1 both serve [Ultrasound Anatomy v1.0.1](release-v1.0.1.md#published-copies) in English and Simplified Chinese. [Gallery](../../sites/anatomy-gallery/README.md#include-ultrasound-guides) serves the package from Gallery Site R2. Pages uses relative static files with no runtime dependency on Git LFS, Gallery, Object Library or Vercel Blob.
 
 [Pages CI](../../sites/workbench/delivery/README.md#github-pages-from-main) builds the player and Echo Atlas from source with the pinned public study. Review the PR build before merging. A push to `main` triggers publication. Gallery releases separately.
 
@@ -18,7 +18,7 @@ For a new study, build with the [packaging SDK](../../sites/workbench/delivery/R
 
 ## Public release scope
 
-[PR #323](https://github.com/qianyizhang/med-assets/pull/323) promoted the desktop-first lesson with all 18 documented visibility limits. Gallery 0.4.0 retains the launch player. [Pages added Simplified Chinese](release-v1.md#simplified-chinese-on-pages). The product version, regional file format and Gallery release advance independently.
+[PR #323](https://github.com/qianyizhang/med-assets/pull/323) promoted the desktop-first lesson with all 18 documented visibility limits. Gallery 0.4.0 was the launch release. [Pages added Simplified Chinese](release-v1.md#simplified-chinese-on-pages). The product version, regional file format and Gallery release advance independently.
 
 Use pathological examples for anatomical variation only. Diagnosis, measurement and flow assessment are outside scope. There is no clinical sign-off.
 
@@ -66,6 +66,6 @@ The [repair handoff](../../records/campaigns/ultrasound-guides-v1-1.md#current-h
 | Motion and measurements | Authored probe paths and discrete valve states. Continuous cardiac motion, flow and measurement qualification remain outside scope. | A new task needs independent evidence and acceptance criteria. |
 | Reference media | 83 local clinical files cover 89 primary bindings. Three mismatches and four further stop-specific comparisons are withheld. The private installation adds 16 optional, stamped AI illustrations for breast, axilla and late pregnancy. | Recheck the exact files against the candidate list and attribution records before publication. |
 | Previous playback | [Frozen Development](../../sites/workbench/README.md#development) owns old scans, Worked visits and coverage. The prior combined study differed at 13 fetal images and two outflow paths. | Reopen only for a named task. Neither archive is needed for regional startup or recovery. |
-| Recovery | The candidate and rollback archives are local to the same machine. The installed v1.0 package is unchanged. | An independently verified second copy is needed for protection against loss of this machine. |
+| Recovery | Keep the private v1.0 rollback alongside the v1.0.1 installation. The public Gallery archive omits private study inputs. | An independently verified second copy is needed for protection against loss of this machine. |
 
 The [asset map](asset-map.md) and [decision ledger](../../records/campaigns/ultrasound-refinement/README.md) identify evidence retained for older acquisitions. Preserve the exact exports and assessments used by the [Library](../../reviews/ultrasound/README.md) independently of playback.
