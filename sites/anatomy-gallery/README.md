@@ -96,7 +96,7 @@ For recovery, verify the [Gallery release](../../transport/README.md#gallery-rel
 
 The candidate checks every ultrasound Library download and review figure, rejects retired player assets and checks the study API. With Guides selected it also tests entry, return, redirects, legacy explanations and retry after a missing pack. Historical Worked delivery has its own [replay records](../../experiments/ultrasound-sweep/gallery-worked/README.md).
 
-Build a fresh candidate with bootstrap. Compatible builds reuse verified packs and npm installs from `.local/build-cache/`. Each build checks its own dependency copy before Vite can write to it. Bootstrap rebuilds a missing or damaged npm seed from the lockfile. Use `--clean-build` for a fresh npm install and seal from pinned inputs. Set `MED_ASSETS_GALLERY_BUILD_CACHE` to one local directory to share the cache across isolated worktrees. The cache is local scratch and may be retired when its builders have stopped.
+Bootstrap reuses verified packs and npm installs in `.local/build-cache/`. Each build checks its own dependency copy before Vite writes. Bootstrap rebuilds missing or damaged npm seeds from the lockfile. Use `--clean-build` for a fresh install and seal, or `MED_ASSETS_GALLERY_BUILD_CACHE` to share a cache across worktrees. Retire the cache after builders stop. Keep [release recovery](../../transport/README.md#gallery-release-recovery) separate.
 
 Set the browser environment from [Recipes and checks](#recipes-and-checks), then run the maintained ultrasound checks through a pinned loopback preview.
 

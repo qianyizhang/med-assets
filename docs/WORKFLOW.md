@@ -175,15 +175,13 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 
 ## Retention
 
-Before adding an asset or review output, name the lesson, open defect, replay,
-delivery or recovery task that needs it after review. Revisit that use when
-replacing a revision. A Gallery listing, Workbench card, test or import record
-alone does not establish a continuing need for a checkout copy.
+Name the post-review use before keeping a file. Recheck it when replacing a
+revision. A catalog entry alone does not require a checkout copy.
 
 | Continuing use | What to keep and how to check it |
 | --- | --- |
 | Current teaching, qualification or unresolved defect | Keep decisive evidence in a tracked record or verified archive. Bind it to the exact [review](#review-records), export or acquisition. Preserve holds and contrary findings. Verify the surviving task and run `uv run assetkit review check` for affected teaching records. |
-| Supporting comparisons | Start in [scratch](#scratch-workspaces). For authorized sharing, prefer a PR artifact on the originating PR at the tested revision. Follow the [shared delivery guide](#contribution-and-delivery). Keep restricted media private. |
+| Comparisons and video | Use [scratch](#scratch-workspaces) and [PR artifacts](#contribution-and-delivery). Render MP4s on demand. After verification or delivery remove exports and intermediate encodes. Keep required playback media, originals and decisive motion evidence. Keep restricted media private. |
 | Reproducible derivative | Keep the input and recipe. Verify a fresh build against the owner's byte, geometry, motion or pixel contract before dropping the tracked output. Check the package that consumes it. |
 | Editable master, replay input or issued download | Follow [storage policy](../transport/README.md#storage-policy). For a collection move, verify recovery and bind the exact member to its owner. Check metadata without local bytes, then restore and exercise the consuming recipe or download. |
 | Closed trial | Record the question, dated result, limits, reason for retirement and original revision with the owner. For a local archive, record its location, digest and byte count and verify a restore. For historical LFS recovery, verify a fresh fetch against the recorded digests. Preserve unique private inputs and required rollback copies independently. |
@@ -208,28 +206,21 @@ claims that lose their evidence. Stage removals before the [verification gates](
 
 ### Scratch workspaces
 
-Follow the [shared artifact practice](https://github.com/qianyizhang/repo-kit/blob/main/user/practices/artifacts.md)
-for ignored `.artifacts/<outcome>/` workspaces, reuse, ownership and retirement.
-Use fresh outputs for each check. Record why any isolated checkout is needed and
-when to retire it. Reuse a verified Gallery seal only for identical selections
-and inputs unless an independent rebuild is the check. Record the manifest identity.
+Follow [shared artifact practice](https://github.com/qianyizhang/repo-kit/blob/main/user/practices/artifacts.md).
+Use fresh ignored `.artifacts/<outcome>/` directories. Record why an isolated checkout
+is needed and when to retire it. Reuse a Gallery seal only for identical inputs
+and selections. Record the manifest digest. Rebuild for independent checks.
 
 Run `uv run python tools/cleanup_local.py --top 15` for a read-only review of
-`.artifacts/` and Gallery's `.local/`. Use `--json` for every entry and the
-references found. The audit checks literal paths in tracked Markdown, JSON,
-TOML and YAML, the private ultrasound installation and recovery READMEs, and
-symlinks between scanned entries. It holds those targets, reserved directories,
-top-level symlinks and Git checkouts for review. Check other readers separately.
+`.artifacts/` and Gallery’s `.local/`. Use `--json` for all references.
+The audit flags recorded paths, symlinks, Git checkouts and reserved directories.
+Age follows the newest entry. Hard links count once. Shared blocks and open
+files can reduce actual savings.
 
-Age follows the newest file, directory or link. Logical totals count each inode
-once within each reported set. Reclaimable estimates include file blocks only
-when every hard link is in the same review set (aged scratch or unprotected
-Gallery builds). Shared blocks and open files can reduce actual savings.
-
-Check readers, running previews and symlink targets at closeout. Remove stale
-test pointers with obsolete builds. Delete reproducible scratch without
-creating archives or restore scripts for it. Protect [required recovery data](../transport/README.md#artifact-backups)
-and review exceptions within 30 days.
+Before deletion, check other readers, running previews and link targets.
+Remove obsolete test pointers and reproducible builds without archiving them.
+Keep [rollback inputs](../transport/README.md#artifact-backups) and verify
+a fresh restore before consolidating historical releases. Recheck holds within 30 days.
 
 ## Contribution and delivery
 
