@@ -165,32 +165,17 @@ def proof(path: Path):
         [match] = [q for q in regions[region]["contacts"] if set(q["roles"]) == {a, b}]
         return match
 
-    def positions(pair):
-        return sum(
-            len(v["center"]) + len(v["sidesOnly"])
-            for case in pair["uses"].values()
-            for v in case["exposure"].values()
-        )
-
-    arm = contact("pregnancy-first", "right-arm", "umbilical-cord")
-    artery = contact("carotid-neck", "right-eca", "right-jugular")
     first = regions["pregnancy-first"]
     neck = regions["carotid-neck"]
-    assert (arm["native"]["cells"], positions(arm), round(arm["solid"]["mm3"], 2)) == (
-        25,
-        19,
-        35.77,
-    )
-    assert arm["uses"]["base"]["materials"] == {"23": 25}
-    assert contact("pregnancy-first", "fetus", "umbilical-cord")["native"]["corners"] == [25, 10]
+    # Separation is a property of the v1.0.1 fit. Keep both actual insertions.
+    for region, role, other in [
+        (first, "right-arm", "umbilical-cord"),
+        *((neck, vessel, "right-jugular") for vessel in ("right-cca", "right-ica", "right-eca")),
+    ]:
+        assert not any(set(q["roles"]) == {role, other} for q in region["contacts"])
+    assert contact("pregnancy-first", "fetus", "umbilical-cord")["native"]["corners"] == [10]
     assert contact("pregnancy-first", "placenta", "umbilical-cord")["native"]["cells"] == 45
-    assert first["example"]["cuts"][12]["components"][0] == 2
-    assert (artery["native"]["cells"], positions(artery), round(artery["solid"]["mm3"], 2)) == (
-        986,
-        97,
-        225.68,
-    )
-    assert artery["uses"]["base"]["materials"] == {"12": 986}
+    assert first["example"]["cuts"][12]["components"][0] == 1
     assert neck["example"]["cuts"][12]["shared"] == 0
     assert all(q["interface"]["cells"] > 0 for q in neck["cases"]["base"]["interfaces"])
     plaque = contact("carotid-neck", "posterior-plaque", "right-ica")
@@ -199,7 +184,7 @@ def proof(path: Path):
     base = [case for r in regions.values() for key, case in r["cases"].items() if key != "filling"]
     assert len(base) == 26 and sum(len(q["presets"]) for q in base) == 116
     assert sum(sum(q["scans"].values()) for q in base) == 2941
-    print("Reproduced #04 and #17, intended controls, case isolation and all nine regions")
+    print("Verified arm and carotid separation, retained contacts and all nine regions")
 
 
 if __name__ == "__main__":

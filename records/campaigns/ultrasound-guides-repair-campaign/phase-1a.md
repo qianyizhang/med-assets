@@ -4,7 +4,7 @@ Historical source checkpoint `0e467c26` predates the PR rewrite. It identifies a
 
 **Phase 0 and 1A finished on 28 December 2026.** The [owner’s decisions](../ultrasound-guides-repair-campaign.md#nine-view-checkpoint) superseded the preliminary recommendations below, including beam alone for #02 and two scales for #09. See the [completed campaign](results.md) for the subsequent revisions and current holds.
 
-[Teaching tasks](teaching.md) · [Original retests](../../../sites/workbench/guides/known-issues.json) · [Visual procedure](../../../docs/ultrasound/protocol-benchmark.md#review-form-and-orientation) · [Release conditions](../../../docs/ultrasound/README.md#known-issues-and-the-v11-target)
+[Teaching tasks](teaching.md) · [Original retests](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) · [Visual procedure](../../../docs/ultrasound/protocol-benchmark.md#review-form-and-orientation) · [Release conditions](../../../docs/ultrasound/README.md#known-issues-and-the-v11-target)
 
 ## Findings before owner review
 

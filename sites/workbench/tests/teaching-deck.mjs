@@ -212,7 +212,7 @@ const views = record.stops.map((s) => {
       attention ||
       'Find the landmark in grayscale. Check the tissue map and neighboring cuts. Record any misleading boundary.',
     limit:
-      (issue ? 'Kept in v1.0 · ' + issue.summary + ' ' : 'Private review · Anatomy and probe practice only. ') +
+      (issue ? 'Open issue · ' + issue.summary + ' ' : 'Private review · Anatomy and probe practice only. ') +
       (note?.mismatch
         ? 'This clinical example is excluded from Guides. '
         : !s.clinical

@@ -24,11 +24,11 @@
       "scopeSha256": "442ceb64cec5e36e965c70c8b8454688ef4669372798d93443e4e02692c7fbf8"
     },
     "anatomy:authored:z-anatomy-right-jugular-volume@r02": {
-      "reason": "The capped jugular supports volumetric fill and a display surface. Terminal caps limit the anatomical claim.",
+      "reason": "The capped jugular was the v1.0 input. The fitted v1.0.1 vein has different bytes. Retain the original as the cap and placement control.",
       "recheck": "Check the two terminal rings, all 24 caps and the open vessel before promotion.",
       "evidence": "models/duplex_neck_jugular_volume/README.md",
       "evidenceSha256": "bfe270b1474fa2ae5c1bfaadf5f0a048da712cfc86659202cf332addbe386e2a",
-      "scopeSha256": "b6e6aa4f5c306a3f43b9cae29762825fc8b9159f237e45a7ade38076162c52f2"
+      "scopeSha256": "16219f4048988781a37fd0e31d20c5015da73d8e379824f677bee1b90a2ba32a"
     },
     "anatomy:authored:pregnancy-first-normal-worked@spinal-fit-r01": {
       "reason": "This is a normal-case spinal comparison. The saved visit retains the earlier selection.",
@@ -115,11 +115,11 @@
       "scopeSha256": "9822e92e62ea0dbafe590378ecae2e0098055a84b9a9be43a0e9b35ccedc0707"
     },
     "anatomy:authored:pregnancy-mid@trunk-fit-r02": {
-      "reason": "The corrected surfaces retain the original comparison and the exact maternal frame.",
+      "reason": "The v1.0.1 cord adjustment changes the selected bindings. Retain the original trunk fit and maternal frame for comparison. The valve planes remain outside the selected assembly.",
       "recheck": "Repeat the intersection and displacement checks before expanding the use.",
       "evidence": "models/pregnancy_mid_ultrasound/trunk-fit.md",
       "evidenceSha256": "c0428520be37d52676f799d56339f69417c87c6738aee8db9d49e8ec93f88a0d",
-      "scopeSha256": "c4446944f61b70d6da26b71698c9b9297869ee1624a4b541c4bcc7d12a5d06a3"
+      "scopeSha256": "2dd96389b6f5d962f2939c5085592bb7017f4864703679ea668addc3ec5ec9f7"
     }
   },
   "onPromotion": [

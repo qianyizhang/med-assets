@@ -14,7 +14,7 @@ The owner moved the visual stop to the end of both waves on 28 December 2026. Th
 
 ## Teaching decisions
 
-The numbered tasks retain their original [issue identities and retests](../../../sites/workbench/guides/known-issues.json). **Five leads** merit visual review (#04, #07, #09, #13, #15). The combined test also included #11 and #17 to expose their limits. A lead earns no resolution credit. #16 and #18 were previously rated Limited. Their wrong readings require escalation review. The four blocks below are verified adverse records on this specific selection, not an exhaustive count of unresolved risks.
+The numbered tasks retain their original [issue identities and retests](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json). **Five leads** merit visual review (#04, #07, #09, #13, #15). The combined test also included #11 and #17 to expose their limits. A lead earns no resolution credit. #16 and #18 were previously rated Limited. Their wrong readings require escalation review. The four blocks below are verified adverse records on this specific selection, not an exhaustive count of unresolved risks.
 
 | Task | Evidence and decision | What would change it |
 | --- | --- | --- |

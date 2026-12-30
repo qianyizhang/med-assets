@@ -17,8 +17,8 @@ from .packs import canonical, digest
 from .portable import compile_player, model_notices, player_files
 
 HERE = Path(__file__).parent
-# Only decoded study inputs and cleared media survive from the prior public build.
-INVENTORY = "dfdac3f80aa37544468343eff442fce640e71a3f4a51ffe68415291b44eb6e48"
+# Pin the data-only inventory. The player and Echo Atlas are rebuilt from this checkout.
+INVENTORY = "d9e7345686cbc74df1367628ab4bdd5c703a27cf0aa969b43e1673b37d585b56"
 ATLAS = REPO / "sites/echo-atlas"
 
 

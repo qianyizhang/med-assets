@@ -30,8 +30,16 @@ def test_offline_selected_inputs_and_replay_cost(tmp_path):
     assert len(readers) == 10 and all(not c.runtime_pins for c in readers)
     pins = [p for c in readers for p in c.pins]
     assert all(p.sha256 for p in pins)
-    assert len({p.asset_id for p in pins if p.stage == "regional-source"}) == 49
-    assert len({p.asset_id for p in pins if p.stage != "upstream"}) == 50
+    assert len({p.asset_id for p in pins if p.stage == "regional-source"}) == 46
+    assert len({p.asset_id for p in pins if p.stage != "upstream"}) == 49
+    # The fitted vein no longer has the exact bytes of the capped donor.
+    jugular = [
+        member
+        for group in doc.regions["carotid-neck"].scopes
+        for member in group.members
+        if member.part == "right-jugular"
+    ]
+    assert jugular and all(member.ref is None for member in jugular)
     assert Counter(p.revision_id for p in readers[0].pins) == {"cardiac-parts-r02": 4}
     assert {p.asset_id for p in pins if p.stage == "upstream"} >= {
         "anatomy:authored:volumetric-breast-poc",

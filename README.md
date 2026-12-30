@@ -15,13 +15,13 @@ Use **Asset Library** to choose a revision and **Use Cases** to open a lesson. F
 
 ## Ultrasound Anatomy
 
-**[Try Ultrasound Anatomy v1.0](https://qianyizhang.github.io/med-assets/)** · [中文版](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open in Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery)
+**[Try Ultrasound Anatomy](https://qianyizhang.github.io/med-assets/)** · [中文版](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open in Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery)
 
 Why does the same blood vessel look like a circle in one scan and a long channel in another? Open the [right carotid guide](https://qianyizhang.github.io/med-assets/#carotid/0/0), compare its first two views and watch where the scan plane crosses the vessel. Select **Anatomy** to check the tissues in that slice, then **Match angle** to try to reproduce the view yourself.
 
 The [renderer](packages/ultrasound-runtime/volumetric/shaders.js) samples the same plane for the grayscale scan and tissue map. The [fetal heart](models/pregnancy_mid_ultrasound/cardiac-parts.md) shows how the model places vessels and valves in a shared frame. See [teaching scope and known limitations](docs/ultrasound/README.md) before using the simulator. It has no clinical validation for diagnosis or measurement.
 
-[Pages builds and recovery](sites/workbench/delivery/README.md#github-pages-from-main) · Pull requests build the public site for review. A push to `main` publishes the verified build through GitHub Actions.
+[v1.0.1 selection and remaining limits](docs/ultrasound/release-v1.0.1.md) · [Pages builds and recovery](sites/workbench/delivery/README.md#github-pages-from-main) · Pull requests build the public site for review. A push to `main` publishes the verified build through GitHub Actions.
 
 ### Ultrasound entry points
 

@@ -1,0 +1,8 @@
+{
+  "pregnancy-first-normal--limb-0": "Find the joint and follow the segments on both sides across adjacent cuts.",
+  "pregnancy-mid-normal--axial-spine": "Distinguish all three landmarks on the same cross section and a neighboring cut.",
+  "abdomen-renal-obstruction--renal-right-hydro": "Trace a continuous dark space into a branch in grayscale and check it in the tissue map.",
+  "aaa-negative--right-iliac-short": "Locate the vessel in cross section and follow it on the neighboring cuts.",
+  "aaa-positive--right-iliac-long": "Trace a continuous lumen along the long axis and verify the direction against the short axis.",
+  "thyroid-normal--thyroid-node": "Distinguish the node from the vessel before using the tissue map to check the identification."
+}

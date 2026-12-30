@@ -21,6 +21,20 @@ def part(name, *xs, pieces=1):
 
 
 class ReportTests(unittest.TestCase):
+    def test_retired_retests_stay_available_without_reopening_the_issue(self):
+        from validate_guides import TASKS, historical_retests
+
+        live = {key: {"retest": "Trace the landmark"} for key in TASKS}
+        key = next(iter(live))
+        retired = {key: "Compare both cuts"}
+        with self.assertRaisesRegex(ValueError, "Reconcile"):
+            historical_retests(live, retired)
+        del live[key]
+        self.assertEqual(historical_retests(live, retired)[key], "Compare both cuts")
+        for missing in ({}, {key: ""}, {"unknown": "Wrong preset"}):
+            with self.assertRaises(ValueError):
+                historical_retests(live, missing)
+
     def test_independent_masks_and_source_only_contact(self):
         a = part("a", 0, 1)
         b = part("b", 2, 3)
