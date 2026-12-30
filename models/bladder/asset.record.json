@@ -53,6 +53,7 @@
           "title": "HRA female pelvic geometry master",
           "sourceType": "atlas-derived GLB",
           "subject": "HRA United Female v1.10 atlas",
+          "recovery": {"kind": "gallery", "route": "/assets/91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9/bladder_hra_female_context_r03.glb"},
           "path": "exports/hra-female-context-r03/bladder_hra_female_context_r03.glb",
           "sha256": "91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9",
           "bytes": 2449600,
@@ -67,14 +68,14 @@
                 "owner": "assemblies/hra-female-pelvis",
                 "member": "README.md"
               },
-              "sha256": "6d60894d97424f1e38e215c869a235530a875f0ec63beb6ebd270e052227cc76"
+              "sha256": "9ce712f516dce99e167ae54d50386b52f50ebf35291412ada4eb1b1d9ad6655f"
             },
             {
               "path": {
                 "owner": "assemblies/hra-female-pelvis",
                 "member": "build.py"
               },
-              "sha256": "fa946bf80137275374c4764085cddc94d74173ee07c45fcf878383ffc20fa175"
+              "sha256": "3c6aa9e724cc4034650e28b2faf5650e7af0b93392dfc018721cd50db08bc2f3"
             }
           ],
           "limitations": [
@@ -298,6 +299,7 @@
                 "cervicovaginal-junction",
                 "rectum"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9/bladder_hra_female_context_r03.glb"},
               "localPath": "exports/hra-female-context-r03/bladder_hra_female_context_r03.glb"
             }
           ],

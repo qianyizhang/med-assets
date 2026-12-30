@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'src'))
 from med_assets.glb import buffer_view_bytes, decode, encode, pack_buffer_view
 from med_assets.glb_selection import select
+from med_assets.gallery_recovery import replay_input
 
 STYLE = ROOT / 'models/vagina_hra/exports/context-r02/vagina_hra_same_atlas_context_r02.glb'
 SHA256 = 'c649de4db766ba00020315029c922de1d018061c1a34bd95c850a05255ab3037'
@@ -109,7 +110,8 @@ def read_bladder_selection():
 
 def read_inputs():
     bladder = read_bladder_selection()
-    return (ROOT / bladder['source']).read_bytes(), STYLE.read_bytes(), bladder
+    master = replay_input(ROOT, {'path': bladder['source'], 'sha256': bladder['sha256']})
+    return master.read_bytes(), STYLE.read_bytes(), bladder
 
 
 def main():

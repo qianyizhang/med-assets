@@ -9,7 +9,7 @@ Use the middle panel for source shape and the right panel for the authored exerc
 | Exact file | What to identify | Comparison |
 | --- | --- | --- |
 | [Gallbladder](../../../models/gallbladder/exports/metadata-cleanup-r01/gallbladder.glb) | The source sac contour, the continuous editorial cut rim, and the separately authored cystic duct. The duct is schematic. The apparent interruption where it approaches the wall does not establish a connected lumen. | [Co-visible versus isolated parts](views/12-isolation.webp) |
-| [Stomach](../../../models/stomach/exports/metadata-cleanup-r01/stomach.glb) | The elongated s1233 exterior and the rugae pattern in the independent schematic section. The cut face, depth and fold layout are authored. The section omits the gastric inlet and outlet. | [Co-visible versus isolated parts](views/17-isolation.webp) |
+| [Stomach](https://med-assets-model-survey.landy123007.chatgpt.site/assets/ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6/stomach.glb) | The elongated s1233 exterior and the rugae pattern in the independent schematic section. The cut face, depth and fold layout are authored. The section omits the gastric inlet and outlet. | [Co-visible versus isolated parts](views/17-isolation.webp) |
 
 In a clean Blender glTF import choose one alternative in the Outliner. For gallbladder, show **Gallbladder | source surface** alone for the exterior. For the section, hide it and show **gallbladder | anterior teaching section** and **Cystic duct · schematic**. For stomach, show **Stomach | source surface** alone, or hide it and show **stomach | authored closed-back teaching section** and all **Gastric mucosal fold** parts. Keep the two alternatives separate when framing or explaining the view.
 

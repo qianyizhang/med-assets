@@ -57,7 +57,7 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r02/README.md",
-              "sha256": "09658f9b955c865b609b69204f64aa12b2f3f6a444bef3ca10b6defe632d1e00"
+              "sha256": "d59a8f75ffba673a2f40cb94c5e4ed8256b9e3d39d20657bef6f12406498d029"
             },
             {
               "path": "recipes/metadata/approved-patch.json",
@@ -71,6 +71,7 @@
               "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
             }
           ],
+          "recovery": {"kind": "gallery", "route": "/assets/ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6/stomach.glb"},
           "path": "exports/metadata-cleanup-r01/stomach.glb",
           "sha256": "ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6",
           "bytes": 3402184
@@ -230,6 +231,7 @@
                 "gastric-mucosal-fold-10",
                 "gastric-mucosal-fold-11"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6/stomach.glb"},
               "localPath": "exports/metadata-cleanup-r01/stomach.glb"
             }
           ],
@@ -256,7 +258,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r02/README.md",
-            "sha256": "09658f9b955c865b609b69204f64aa12b2f3f6a444bef3ca10b6defe632d1e00"
+            "sha256": "d59a8f75ffba673a2f40cb94c5e4ed8256b9e3d39d20657bef6f12406498d029"
           },
           "sourceIds": [
             "source:stomach:teaching-economy-r02",
