@@ -49,7 +49,7 @@
   "text_evidence": [
     {
       "file": "interface-independent-validation.json",
-      "sha256": "4299bf7abc3ec7c3a1420629573b6270bf4b3e4795c3d239fe6baad9e974370a"
+      "sha256": "26a0b9739aafd5aac5f4b5b1ee1de589bb7320cd9211d1a865a89d2fefa1f89f"
     },
     {
       "file": "old-witness-location-check.json",

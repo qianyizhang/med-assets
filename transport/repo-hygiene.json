@@ -73,10 +73,6 @@
       "maxBytes": 250000,
       "maxLines": 2577
     },
-    "reviews/swirendo_fdi31/2026-10-27-interface-locked/interface-independent-validation.json": {
-      "maxBytes": 250000,
-      "maxLines": 8684
-    },
     "reviews/teeth_gums/2026-10-26-set-contact-checkpoint/contacts.json": {
       "maxBytes": 250000,
       "maxLines": 2671
