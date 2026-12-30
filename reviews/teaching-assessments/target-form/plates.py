@@ -3,16 +3,25 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import runpy
 
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-PRIOR = HERE.parent / "refinement-form/compose-plates.py"
 FONT = ROOT / "sources/fonts/dejavu/DejaVuSans.ttf"
 PAPER, INK, BACK = "#f5f2e9", "#17242c", "#292a2b"
 GAP, SIZE = 18, 410
+
+
+def wrap(draw, message, width, font):
+    lines = [""]
+    for word in message.split():
+        trial = f"{lines[-1]} {word}".strip()
+        if draw.textlength(trial, font=font) > width:
+            lines.append(word)
+        else:
+            lines[-1] = trial
+    return lines
 
 
 def checked(folder, frame):
@@ -47,7 +56,6 @@ def panel(image, mark=None):
 
 def board(out, title, rows, notes):
     fonts = {size: ImageFont.truetype(FONT, size) for size in (24, 27, 39)}
-    wrap = runpy.run_path(str(PRIOR))["wrap"]
     cols = max(len(row) for row in rows)
     width = GAP * (cols + 1) + SIZE * cols
     card = Image.new("RGB", (width, 93 + 453 * len(rows) + 300), PAPER)
