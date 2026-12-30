@@ -34,7 +34,7 @@ Check the [selector](../../../lessons/arch-identification/README.md) in both lan
 ### Historical studies
 
 The [dental archive](https://github.com/qianyizhang/med-assets/tree/27612d5e/sites/anatomy-gallery/app/src/content/gallery/Archive.jsx)
-combined film experiments with specimen shot studies. Keep the [dental layer controls](../../../lessons/dental-layer-controls/README.md)
+combined film experiments with specimen shot studies. Keep the [dental layer comparison sheet](../../../lessons/dental-layer-controls/README.md)
 and arch exercise available directly in Lessons. Retain films and subtitles for private recovery only.
 
 The [kidney trial](../../../reviews/kidney_left/2026-10-30-location-prototype/README.md) closed. Use [AssetKit](../../../src/assetkit/README.md#quickstart) for inventory and the [v10 rehearsal](../../../sites/anatomy-gallery/README.md#replay-frozen-v10) for the dated Model Survey.
