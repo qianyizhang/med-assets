@@ -25,7 +25,7 @@
             },
             {
               "path": "README.md",
-              "sha256": "e7c041baa7077a1fc3a52e51c196f07432499e3b0268b58ba7d9a46662e43491"
+              "sha256": "cbc997c735b26b647e4a07f3698473932ff2c6ebae7c8829a16a93173733334f"
             },
             {
               "path": "ATTRIBUTION.md",
@@ -49,6 +49,7 @@
           "subject": "HRA male right eye v1.3",
           "sourceType": "retained source or source receipt",
           "license": "Kristen Browne and Heidi Schlehlein, Human Reference Atlas, CC BY 4.0. Retain the package attribution.",
+          "recovery": {"kind": "gallery", "route": "/assets/457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750/anterior_segment.glb"},
           "path": "exports/hra-v1.3-r01/anterior_segment.glb",
           "sha256": "457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750",
           "bytes": 10054784,
@@ -62,7 +63,7 @@
             },
             {
               "path": "exports/eye-order-r01/README.md",
-              "sha256": "1f0102cfb3da19ca46d6d9214c3838bbe888762633727267cb9f09c4e88fda94"
+              "sha256": "01a53aaa53a3c2e039fcbc359cba84d05954fd0bb64a594f2988dd3cea16c4a7"
             }
           ],
           "limitations": []
@@ -126,7 +127,7 @@
           ],
           "recipeEvidence": {
             "path": "exports/eye-order-r01/README.md",
-            "sha256": "1f0102cfb3da19ca46d6d9214c3838bbe888762633727267cb9f09c4e88fda94"
+            "sha256": "01a53aaa53a3c2e039fcbc359cba84d05954fd0bb64a594f2988dd3cea16c4a7"
           },
           "frame": {
             "convention": "glb-y-up-m",
@@ -167,7 +168,7 @@
           ],
           "recipeEvidence": {
             "path": "README.md",
-            "sha256": "e7c041baa7077a1fc3a52e51c196f07432499e3b0268b58ba7d9a46662e43491"
+            "sha256": "cbc997c735b26b647e4a07f3698473932ff2c6ebae7c8829a16a93173733334f"
           },
           "frame": {
             "convention": "glb-y-up-m",
@@ -199,6 +200,7 @@
                 "zonular-diagnostic"
               ],
               "triangles": 150793,
+              "recovery": {"kind": "gallery", "route": "/assets/457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750/anterior_segment.glb"},
               "localPath": "exports/hra-v1.3-r01/anterior_segment.glb"
             }
           ],

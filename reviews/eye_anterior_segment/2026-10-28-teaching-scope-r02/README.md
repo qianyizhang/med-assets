@@ -27,7 +27,7 @@ References were screened on 2026-10-28. NEI and NLM terminology support broad fa
 
 ## Rendering and omitted teaching geometry
 
-The exact export remains [anterior_segment.glb](../../../models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb), SHA-256 `457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750`. The reproducible [detail renderer](../../../models/eye_anterior_segment/recipes/detail_review.py) imports it into an empty Blender scene. It makes no geometry, transform or material edits. Full/hidden pairs share camera, projection, scale, lighting and exposure.
+The exact export remains [anterior_segment.glb](https://med-assets-model-survey.landy123007.chatgpt.site/assets/457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750/anterior_segment.glb), SHA-256 `457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750`. The reproducible [detail renderer](../../../models/eye_anterior_segment/recipes/detail_review.py) imports it into an empty Blender scene. It makes no geometry, transform or material edits. Full/hidden pairs share camera, projection, scale, lighting and exposure.
 
 The permitted `anterior-order-three-structures` and `corneal-profile-three-structures` images hide the ciliary body, ciliary muscle, ciliary processes and suspensory-ligament nodes. This **omits** unsupported attachment geometry from the teaching image; it does not reconstruct tissue or turn a hidden-layer image into a physical section. Posterior and oblique endpoint views retain the source labels only for diagnostic review. They are not recommended teaching plates.
 

@@ -7,10 +7,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 from PIL import Image, ImageStat
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.gallery_recovery import replay_input
 EXPECTED = '457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750'
 OMITTED = {'VH_M_ciliary_body_R', 'VH_M_ciliary_muscle_R', 'VH_M_ciliary_processes_R',
            'VH_M_suspensory_ligament_of_lens_R'}
@@ -31,7 +34,8 @@ def check(output):
     require(receipt['artifact']['sha256'] == EXPECTED, 'wrong reviewed artifact')
     require(receipt['artifact']['file'] == 'models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb',
             'wrong artifact path')
-    require(hashlib.sha256((ROOT / receipt['artifact']['file']).read_bytes()).hexdigest() == EXPECTED,
+    source = replay_input(ROOT, {'path': receipt['artifact']['file'], 'sha256': EXPECTED})
+    require(hashlib.sha256(source.read_bytes()).hexdigest() == EXPECTED,
             'local artifact missing or changed')
     require(receipt['geometryAndMaterialsEdited'] is False, 'unexpected authoring changes')
     require(receipt['renderer'] == '4.3.2' and receipt['resolution'] == [1000, 1000],
