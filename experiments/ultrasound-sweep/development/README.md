@@ -1,0 +1,34 @@
+# Ultrasound review evidence
+
+For current asset decisions use the [Library selection](../../../reviews/ultrasound/README.md)
+and mesh-bound `reviews.json` files. The four older case families below used
+a different player recipe. Their findings retain agent judgments, incomplete
+ratings, evidence hashes and licensing limits. They confer no current qualification.
+
+| Historical task | Findings | Images at e1a025ab |
+| --- | ---: | ---: |
+| [Carotid cut planes and blood pools](asset-reviews/vascular/findings.json) | 8 | 37 |
+| [Organ surfaces and comparison limits](asset-reviews/organs/findings.json) | 27 | 89 |
+| [Pregnancy surfaces and fluid boundary](asset-reviews/pregnancy/findings.json) | 3 | 32 |
+| [Aortic valve cusp](asset-reviews/echo/findings.json) | 1 | 9 |
+
+## Recover the earlier images
+
+The December 30 retirement removed 167 historical images and eight
+[illustrative placeholders](https://github.com/qianyizhang/med-assets/tree/e1a025ab/experiments/ultrasound-sweep/development/illustrations)
+from the checkout. A fresh Git LFS fetch matched all 175 original pointers.
+The comparison paths in the findings are relative to this directory **at the
+recorded revision**. The four evidence maps use image basenames within each family.
+
+In a separate full clone, check out the historical revision and hydrate only
+the relevant family. For example, to inspect the vessel cut ends:
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git switch --detach e1a025ab8534e97a2350877a251b9b10c1a751b5
+git lfs pull --include='experiments/ultrasound-sweep/development/asset-reviews/vascular/*.webp'
+```
+
+Check the recovered image against its `evidenceSha256` entry. Keep source
+terms with each comparison. Independent acquired subjects have their own
+scale and rights. The [earlier PR comparisons](https://github.com/qianyizhang/med-assets/pull/263/artifacts)
+are supporting copies. The asset and transport checks still use the retained records.

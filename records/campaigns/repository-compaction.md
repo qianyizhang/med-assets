@@ -71,7 +71,7 @@ Two local Gallery builds matched HTML and manifest
 
 On 2026-12-22 the [PR #263 review](https://github.com/qianyizhang/med-assets/pull/263/artifacts)
 took over 236 comparison images for 81 historical tasks. The current player no longer matches
-the recorded recipes. The four findings files preserve 39 records and 167 images for defects,
+the recorded recipes. The four findings files preserve 39 records and [167 historical image identities](../../experiments/ultrasound-sweep/development/README.md) for defects,
 incomplete ratings, exemplars, licensing and the earlier echo observation. They carry no
 current qualification. Workbench now loads only mesh-bound reviews. The earlier pancreas
 and thyroid cards left Gallery Development while the survey still checks their failures.
