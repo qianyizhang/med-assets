@@ -30,7 +30,7 @@ rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 
 | Question | Decision and evidence |
 | --- | --- |
-| Did the contact-constrained solver improve probe dragging? | [US-GUIDES-001](items/US-GUIDES-001-contact-constrained-probe.md) · [Original comparison](../../sites/workbench/tests/grip-study/CONTACT.md) · [Next-step check recovered five of six regressions but missed the runtime budget](../../sites/workbench/tests/grip-study/TRACKING.md). Keep the current grip. |
+| Did the contact-constrained solver improve probe dragging? | [US-GUIDES-001](items/US-GUIDES-001-contact-constrained-probe.md#decision-and-replay) · Keep the current grip. The last prototype missed the tracking and runtime targets. |
 | Which compatibility paths were retired? | [Gallery links, Workbench frames and Worked verification](../campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
 | Should imported atlases move? | [Keep the original paths](../campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
 | Which Gallery journeys, bookmarks and downloads survived migration? | [Gallery closeout](../campaigns/anatomy-gallery-consolidation.md#delivery-decisions) and [collection ledger](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) |
