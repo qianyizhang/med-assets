@@ -41,12 +41,3 @@ class UltrasoundReview(AssetModel):
     export_path: str
     mesh_sha256: str
     chapter_sha256: str | None = None
-
-
-class SweepLoadProjection(AssetModel):
-    """Economy projection against a prior packed runtime load."""
-
-    hard_loads: int
-    projected_mesh_bytes: int
-    baseline_mesh_bytes: int
-    baseline_manifest_sha256: str

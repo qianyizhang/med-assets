@@ -7,6 +7,7 @@ import importlib.util
 import json
 import struct
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -1024,7 +1025,29 @@ def test_standalone_sweep_pins() -> None:
     repo = Path(__file__).resolve().parents[3]
     native = {c.id: c for c in read_consumers(repo).consumers if c.kind == "ultrasound-sweep"}
     assert len(native) == 28
-    assert all(c.pins and all(p.registration == "native" for p in c.pins) for c in native.values())
+    assert all(
+        c.pins and all(p.registration == "native" and p.stage == "replay" for p in c.pins)
+        for c in native.values()
+    )
+
+
+def test_replaying_a_track_does_not_exempt_a_runtime_consumer_with_the_same_id() -> None:
+    ws = Workspace.load(Path(__file__).resolve().parents[3])
+    sweep = ws.delivery.get("ultrasound:sweep:gestational-tracks:pregnancy-mid-brain")
+    assert sweep is not None
+    assert not ws.bundle(sweep.id).items
+    assert next(m for m in ws.economy().consumer_metrics if m.consumer_id == sweep.id).loads == 0
+
+    pins = tuple(pin.model_copy(update={"stage": None}) for pin in sweep.pins)
+    runtime = sweep.model_copy(update={"pins": pins})
+    active = replace(ws, delivery=DeliveryGraph(consumers=(runtime,)))
+    report = active.economy()
+    (metric,) = report.consumer_metrics
+    assert metric.loads == len(active.bundle(sweep.id).items) == 17
+    assert "loads-over-hard-cap" in metric.budget_flags
+    (finding,) = (r for r in report.recommendations if r.target == sweep.id)
+    assert finding.severity == "hard"
+    assert finding.metrics == {"loads": 17, "hardCap": 12}
 
 
 def test_authored_torso_pin_uses_its_native_scene_frame(
