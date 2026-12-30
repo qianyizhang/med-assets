@@ -59,8 +59,10 @@ the retained exact-canonical fixture. All 228 track names/node indices, 247 mesh
 and 251 primitive counts, and 912 scalar weights at 0, 0.2, 0.4 and 0.8 seconds
 agree, with zero numerical error. The source has 248 nodes; the canonical receipt
 records 249. See [the recorded result](checks/canonical-fixture-compatibility.json).
-The harness was retired from the current checkout. Replay its source and fixtures
-from the last revision before retirement, using the hydrated GLB in the current checkout.
+The comparator requires the archived harness and fixtures. Its remaining
+standalone copy was retired on 2026-12-30 because this checkout no longer
+provides the harness. Restore the matching sources together at `584542cf`.
+Run from the repository root with the original clinical Atlas GLB hydrated.
 
 ```sh
 scratch=$(mktemp -d)
