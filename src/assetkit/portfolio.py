@@ -28,6 +28,7 @@ def product(consumer: str) -> str | None:
         return "exams"
     return {
         "body-systems": "body",
+        "bio-os": "bio-os",
         "gallery": "gallery",
         "guides": "guides",
         "visit": "exams",
@@ -47,6 +48,7 @@ def classify(repo: Path, items: list[Row]) -> None:
         if (repo / SELECTIONS).exists()
         else {}
     )
+    labels.update({"cellular": "Cellular structures", "molecular": "Molecular structures"})
     more = read(ANATOMY) if (repo / ANATOMY).exists() else {}
     groups: dict[str, list[str]] = defaultdict(list)
     for group, ids in more.items():

@@ -300,6 +300,8 @@ export function dashboard(ui) {
       body: 'The lesson player uses 3D layers and rendered plates. The teaching register is a broader selection across systems.',
       replay:
         'Standalone sweep and recipe bindings belong to the earlier player. The sealed playback inventory is separate evidence of matching bytes.',
+      'bio-os':
+        'Prepared copies travel with the offline films. Recipe inputs remain with their source packages. Check Film Studio for the affected cuts and review times.',
       workshop:
         'The breathing build uses individual organ GLBs from the original Workshop. These recipe inputs remain available for replay.',
     }
@@ -420,15 +422,19 @@ export function dashboard(ui) {
                 'View archive matches',
               )
             : ''
-    const examples = p.assets
-      .flatMap((a) => {
-        const e = a.exports.find(
-          (e) =>
-            local(e) && ['mesh', 'glb'].includes(e.format) && (id !== 'guides' || directInput(e)),
-        )
-        return e ? [{ a, e }] : []
-      })
-      .slice(0, 4)
+    const featured = (p.examples ?? []).flatMap((asset) => {
+      const a = p.assets.find((item) => item.id === asset)
+      const e = a?.exports.find((e) => local(e) && e.inspection?.url)
+      return e ? [{ a, e }] : []
+    })
+    const models = p.assets.flatMap((a) => {
+      const e = a.exports.find(
+        (e) =>
+          local(e) && ['mesh', 'glb'].includes(e.format) && (id !== 'guides' || directInput(e)),
+      )
+      return e ? [{ a, e }] : []
+    })
+    const examples = [...featured, ...models].slice(0, 4)
     main.innerHTML =
       '<div class="library products-view">' +
       menu(

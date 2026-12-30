@@ -27,9 +27,9 @@ def test_lifecycle_anatomy_and_product_membership(library):
     assert not set(sum(configured.values(), [])) - items.keys()
     declared = [a for a in items.values() if a["status"]]
     maintained = [a for a in declared if a["status"] == "maintained"]
-    assert len(maintained) == 135
+    assert len(maintained) == 170
     assert Counter(e["status"] for a in maintained for e in a["exports"]) == {
-        "maintained": 479,
+        "maintained": 514,
         "draft": 103,
         "retained": 56,
     }
@@ -45,6 +45,13 @@ def test_lifecycle_anatomy_and_product_membership(library):
         sum(e["status"] == "maintained" for e in items["anatomy:authored:pregnancy-mid"]["exports"])
         == 41
     )
+    reference = items["anatomy:pdb:6zpo"]
+    assert reference["anatomy"] == ["Molecular structures"]
+    synthase = reference["exports"][0]
+    assert any(u["product"] == "bio-os" and u["stage"] == "display" for u in synthase["uses"])
+    assert not synthase["selected"]
+    if synthase["inspection"]:
+        assert synthase["inspection"]["exportSha256"] == synthase["sha256"]
     aorta = items["anatomy:s1233:aorta"]
     assert aorta["anatomy"] == ["Cardiovascular"]
     assert {u["product"] for e in aorta["exports"] for u in e["uses"]} >= {

@@ -31,7 +31,8 @@
     "anatomy:s1233:pancreas",
     "anatomy:s1233:portal-splenic-vein",
     "diagram:biliary_pathway",
-    "lesson:digestive"
+    "lesson:digestive",
+    "assembly:s1233:metabolic-abdomen"
   ],
   "endocrine": [
     "anatomy:authored:s1127-thyroid-nodule",
@@ -106,5 +107,43 @@
     "anatomy:s1233:kidney-right",
     "diagram:urinary_outflow",
     "lesson:urinary"
+  ],
+  "cellular": [
+    "anatomy:authored:mitochondrion",
+    "anatomy:authored:red-cell",
+    "anatomy:authored:membrane",
+    "anatomy:authored:packed-cell"
+  ],
+  "molecular": [
+    "anatomy:pdb:6zpo",
+    "anatomy:pdb:6fkf",
+    "anatomy:pdb:5gup",
+    "anatomy:pdb:1hrc",
+    "anatomy:pdb:3jbt",
+    "anatomy:pdb:3j9m",
+    "anatomy:pdb:1bna",
+    "anatomy:pdb:1tf7",
+    "rig:pdb:atp-synthase",
+    "anatomy:pdb:1hny",
+    "anatomy:pdb:7wmv",
+    "anatomy:pdb:1v4s",
+    "anatomy:pdb:1trz",
+    "anatomy:pdb:6c3p",
+    "anatomy:pdb:4pyp",
+    "anatomy:pdb:6pxv",
+    "anatomy:pdb:7wsn",
+    "anatomy:pdb:6x18",
+    "anatomy:pdb:7ki0",
+    "anatomy:pdb:1nu8",
+    "anatomy:pdb:1e7h",
+    "anatomy:pdb:2cv5",
+    "anatomy:pdb:2hhb",
+    "anatomy:pdb:2dn1",
+    "anatomy:pdb:globin-shells",
+    "anatomy:pdb:3v83",
+    "anatomy:pdb:6ta4",
+    "assembly:pdb:replication",
+    "assembly:pdb:expression",
+    "assembly:pdb:precursor"
   ]
 }

@@ -1,0 +1,2101 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "assetId": "anatomy:pdb:6zpo",
+      "title": "ATP synthase · bovine with IF1",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:6zpo",
+          "title": "PDB 6ZPO",
+          "url": "https://www.rcsb.org/structure/6ZPO",
+          "path": "source/6ZPO.cif.gz",
+          "sha256": "43dfcc64dcdeeb82aede5356fd1cd0222f1090bf3b561bd1e2d5ee5db3b734e7",
+          "bytes": 1733944,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:6zpo"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "traces",
+              "sha256": "79ca231f4261dc857e5387ba57c3197c3b168c82bcc3d1f87d2bb77fbe14c7b7",
+              "bytes": 87818,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/6ZPO.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/traces.mjs", "sha256": "4f52179173496a16da2f18e5bd21fa71b044ceadd933410d056f8a956a74c413", "bytes": 3811},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:6zpo:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/6ZPO.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/6ZPO.json",
+          "sha256": "79ca231f4261dc857e5387ba57c3197c3b168c82bcc3d1f87d2bb77fbe14c7b7",
+          "bytes": 87818
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/6ZPO.webp",
+          "sha256": "cbc5d53a5f4cd7fb85020fe01abbb7378460ee3bf47a39aef384223faedd36b3",
+          "bytes": 91188,
+          "exportSha256": "79ca231f4261dc857e5387ba57c3197c3b168c82bcc3d1f87d2bb77fbe14c7b7",
+          "revisionId": "r01",
+          "exportId": "traces",
+          "caption": "Bovine reference with IF1. Deposited backbone, illustrative colors."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:6fkf",
+      "title": "ATP synthase · spinach",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:6fkf",
+          "title": "PDB 6FKF",
+          "url": "https://www.rcsb.org/structure/6FKF",
+          "path": "source/6FKF.cif.gz",
+          "sha256": "b089bf214306302121a58a1a47b77bb53d961eca613f1e6c62f2a8258ba25c7a",
+          "bytes": 876817,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:6fkf"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "traces",
+              "sha256": "b8d9cac172fd371e10fadff63924c981fb140573572a53b9621d22b12041ef37",
+              "bytes": 88399,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/6FKF.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/traces.mjs", "sha256": "4f52179173496a16da2f18e5bd21fa71b044ceadd933410d056f8a956a74c413", "bytes": 3811},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:6fkf:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/6FKF.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/6FKF.json",
+          "sha256": "b8d9cac172fd371e10fadff63924c981fb140573572a53b9621d22b12041ef37",
+          "bytes": 88399
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/6FKF.webp",
+          "sha256": "0a4769e079e7bcefd9e208b4aa9e8fd09d7480f5b42a985ec33136535f3f9359",
+          "bytes": 85624,
+          "exportSha256": "b8d9cac172fd371e10fadff63924c981fb140573572a53b9621d22b12041ef37",
+          "revisionId": "r01",
+          "exportId": "traces",
+          "caption": "Spinach reference. Deposited backbone, illustrative colors."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:5gup",
+      "title": "Respiratory supercomplex · pig",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:5gup",
+          "title": "PDB 5GUP",
+          "url": "https://www.rcsb.org/structure/5GUP",
+          "path": "source/5GUP.cif.gz",
+          "sha256": "c7c27ceb8f94a1f408de7854174fd3901e97373f314aa93e4d2d13b95a020655",
+          "bytes": 2660860,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:5gup"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "traces",
+              "sha256": "f1de557beb01fc606a92c0794b8fbcd14b9f6b70def1fdbcc6389b49941821e2",
+              "bytes": 237388,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/5GUP.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/traces.mjs", "sha256": "4f52179173496a16da2f18e5bd21fa71b044ceadd933410d056f8a956a74c413", "bytes": 3811},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:5gup:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/5GUP.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/5GUP.json",
+          "sha256": "f1de557beb01fc606a92c0794b8fbcd14b9f6b70def1fdbcc6389b49941821e2",
+          "bytes": 237388
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/5GUP.webp",
+          "sha256": "4a8d1b0cc49b3864ed657ce7e68549941d587b7e3b5c220db561b8721566baf3",
+          "bytes": 133366,
+          "exportSha256": "f1de557beb01fc606a92c0794b8fbcd14b9f6b70def1fdbcc6389b49941821e2",
+          "revisionId": "r01",
+          "exportId": "traces",
+          "caption": "Supercomplex in its deposited frame, before illustrative separation."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1hrc",
+      "title": "Cytochrome c · horse",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1hrc",
+          "title": "PDB 1HRC",
+          "url": "https://www.rcsb.org/structure/1HRC",
+          "path": "source/1HRC.cif.gz",
+          "sha256": "ed598e84371eef6fdec767396b53196e5b1505845b821f755bbb53a3c6f37ca9",
+          "bytes": 39298,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1hrc"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "traces",
+              "sha256": "f8a76409703a1feb49ac2deeb8a958cdf057e2829bb84173babf088df2fdaf10",
+              "bytes": 1534,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1HRC.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/traces.mjs", "sha256": "4f52179173496a16da2f18e5bd21fa71b044ceadd933410d056f8a956a74c413", "bytes": 3811},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1hrc:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1HRC.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1HRC.json",
+          "sha256": "f8a76409703a1feb49ac2deeb8a958cdf057e2829bb84173babf088df2fdaf10",
+          "bytes": 1534
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1HRC.webp",
+          "sha256": "682ba4e834c9e8a57364f049b565d19ddb7248a46298fabfb8b56960c8414476",
+          "bytes": 51310,
+          "exportSha256": "f8a76409703a1feb49ac2deeb8a958cdf057e2829bb84173babf088df2fdaf10",
+          "revisionId": "r01",
+          "exportId": "traces",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:3jbt",
+      "title": "Apoptosome · human and horse",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:3jbt",
+          "title": "PDB 3JBT",
+          "url": "https://www.rcsb.org/structure/3JBT",
+          "path": "source/3JBT.cif.gz",
+          "sha256": "1de465fa9c87c75987a50593b431436414875d9c37bbd950fc0088104f3eb575",
+          "bytes": 1553226,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:3jbt"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "traces",
+              "sha256": "515c24de264bef8136187cca6277778250ef1911dd37fe7d1781273e54ca4d9a",
+              "bytes": 147914,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/3JBT.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/traces.mjs", "sha256": "4f52179173496a16da2f18e5bd21fa71b044ceadd933410d056f8a956a74c413", "bytes": 3811},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:3jbt:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/3JBT.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/3JBT.json",
+          "sha256": "515c24de264bef8136187cca6277778250ef1911dd37fe7d1781273e54ca4d9a",
+          "bytes": 147914
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/3JBT.webp",
+          "sha256": "6a5b146328a436540300908986e348b2e3f87fbc643a761f7ec9b7c62a127191",
+          "bytes": 119908,
+          "exportSha256": "515c24de264bef8136187cca6277778250ef1911dd37fe7d1781273e54ca4d9a",
+          "revisionId": "r01",
+          "exportId": "traces",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:3j9m",
+      "title": "Mitochondrial ribosome · human",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:3j9m",
+          "title": "PDB 3J9M",
+          "url": "https://www.rcsb.org/structure/3J9M",
+          "path": "source/3J9M.cif.gz",
+          "sha256": "67b0d336a366625d5cccaaf05472671b2c6779784e62bdbd151a4e9ac978bba9",
+          "bytes": 4071209,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:3j9m"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "traces",
+              "sha256": "1d18f6cfc39ec9c28e0e8400833ef93230784e268fd019d22d14abcd3974eddd",
+              "bytes": 97051,
+              "format": "json.gz",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/3J9M.json.gz",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/traces.mjs", "sha256": "4f52179173496a16da2f18e5bd21fa71b044ceadd933410d056f8a956a74c413", "bytes": 3811},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:3j9m:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/3J9M.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/3J9M.json.gz",
+          "sha256": "1d18f6cfc39ec9c28e0e8400833ef93230784e268fd019d22d14abcd3974eddd",
+          "bytes": 97051
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/3J9M.webp",
+          "sha256": "3b139b6ab36b4911609679f3629c6dce6e3df5d5485e43348f5f6fd4b0945ac0",
+          "bytes": 120180,
+          "exportSha256": "1d18f6cfc39ec9c28e0e8400833ef93230784e268fd019d22d14abcd3974eddd",
+          "revisionId": "r01",
+          "exportId": "traces",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1bna",
+      "title": "DNA duplex · dodecamer",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1bna",
+          "title": "PDB 1BNA",
+          "url": "https://www.rcsb.org/structure/1BNA",
+          "path": "source/1BNA.cif.gz",
+          "sha256": "cebd6519f305e2c33203d095eb89b0943329a9ffac5fa47a7e410d3002d2df31",
+          "bytes": 24717,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1bna"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "atoms",
+              "sha256": "953b8ef368831404e25e74755f3b464f8fb39dcabe25fda995a51a39f3cbb1ad",
+              "bytes": 13179,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1bna.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/crystal.mjs", "sha256": "d24f2855101b81435e6909d5e46bc52455bc1456e7c347dec46666ef675a8f05", "bytes": 1057},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1bna:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1bna.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1bna.json",
+          "sha256": "953b8ef368831404e25e74755f3b464f8fb39dcabe25fda995a51a39f3cbb1ad",
+          "bytes": 13179
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1bna.webp",
+          "sha256": "6065d8a59c47293d1008908141ed6c02db2001333fd4bf6e961898659cad85bd",
+          "bytes": 56510,
+          "exportSha256": "953b8ef368831404e25e74755f3b464f8fb39dcabe25fda995a51a39f3cbb1ad",
+          "revisionId": "r01",
+          "exportId": "atoms",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1tf7",
+      "title": "KaiC clock · hexamer",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1tf7",
+          "title": "PDB 1TF7",
+          "url": "https://www.rcsb.org/structure/1TF7",
+          "path": "source/1TF7.pdb",
+          "sha256": "3da254840cd4027245ae51154573b828fe31ffe8edc6639920698b4a19f9fc1b",
+          "bytes": 2025567,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1tf7"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "traces",
+              "sha256": "a53859e7bcfe07566dcd9c3777cb4a1fd14515121ed89af3a9d753167da48d06",
+              "bytes": 42061,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1tf7.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/clock.mjs", "sha256": "8c29a318806101a95f1568070fbf8d47799834c16bc143f7a5245c5c86b6a7c5", "bytes": 974},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1tf7:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1tf7.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1tf7.json",
+          "sha256": "a53859e7bcfe07566dcd9c3777cb4a1fd14515121ed89af3a9d753167da48d06",
+          "bytes": 42061
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1tf7.webp",
+          "sha256": "e256fd7857a0439807f63ca294f2fe16578529138c7022b0f4a74a840b8a21db",
+          "bytes": 94622,
+          "exportSha256": "a53859e7bcfe07566dcd9c3777cb4a1fd14515121ed89af3a9d753167da48d06",
+          "revisionId": "r01",
+          "exportId": "traces",
+          "caption": "KaiC hexamer with illustrative marker size."
+        }
+      ]
+    },
+    {
+      "assetId": "rig:pdb:atp-synthase",
+      "title": "ATP synthase · rotary groups and origins",
+      "kind": "rig",
+      "sources": [
+        {
+          "sourceId": "input:anatomy:pdb:6zpo",
+          "title": "ATP synthase · bovine with IF1",
+          "ref": {"asset": "anatomy:pdb:6zpo", "revision": "r01", "export": "traces"},
+          "sha256": "79ca231f4261dc857e5387ba57c3197c3b168c82bcc3d1f87d2bb77fbe14c7b7",
+          "bytes": 87818,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "input:anatomy:pdb:6fkf",
+          "title": "ATP synthase · spinach",
+          "ref": {"asset": "anatomy:pdb:6fkf", "revision": "r01", "export": "traces"},
+          "sha256": "b8d9cac172fd371e10fadff63924c981fb140573572a53b9621d22b12041ef37",
+          "bytes": 88399,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "bio-os:rotor",
+          "title": "Illustrative alignment and parts",
+          "url": "https://github.com/qianyizhang/bio-os/blob/36829c28351a76dfdd0c731ab6c359269fdb15a1/collections/what-is-life/turbine/machines.js",
+          "license": "MIT · Bio OS contributors"
+        }
+      ],
+      "parts": [
+        {"partId": "head", "label": "Catalytic head", "registration": "illustrative"},
+        {"partId": "rotor", "label": "Ring and shaft", "registration": "illustrative"},
+        {"partId": "stator", "label": "Stationary support", "registration": "illustrative"},
+        {"partId": "inhibitor", "label": "IF1 · bovine reference only", "registration": "illustrative"}
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X deposited X", "+Y deposited Y", "+Z deposited Z"], "evidence": "README.md"},
+          "sourceIds": ["input:anatomy:pdb:6zpo", "input:anatomy:pdb:6fkf", "bio-os:rotor"],
+          "partIds": ["head", "rotor", "stator", "inhibitor"],
+          "exports": [
+            {
+              "id": "assembly",
+              "sha256": "8681da7c77006cbab1ce2355b1f3edbc16ceec133c327bcd4a9c43c8bbb91d1f",
+              "bytes": 271,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/synthase.json",
+              "partIds": ["head", "rotor", "stator", "inhibitor"]
+            }
+          ],
+          "recipeEvidence": {"path": "exports/r01/synthase.json", "sha256": "8681da7c77006cbab1ce2355b1f3edbc16ceec133c327bcd4a9c43c8bbb91d1f", "bytes": 271},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:rig:pdb:atp-synthase:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/synthase.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/synthase.json",
+          "sha256": "8681da7c77006cbab1ce2355b1f3edbc16ceec133c327bcd4a9c43c8bbb91d1f",
+          "bytes": 271
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/synthase.webp",
+          "sha256": "8945ef2e9550a9c5d03cc6aad39fceddc879fb02aaa6a821bd57913f46380cc3",
+          "bytes": 89964,
+          "exportSha256": "8681da7c77006cbab1ce2355b1f3edbc16ceec133c327bcd4a9c43c8bbb91d1f",
+          "revisionId": "r01",
+          "exportId": "assembly",
+          "caption": "Bovine rotary illustration with IF1 removed."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1hny",
+      "title": "Pancreatic amylase",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1hny",
+          "title": "PDB 1HNY",
+          "url": "https://www.rcsb.org/structure/1HNY",
+          "path": "source/1HNY.cif.gz",
+          "sha256": "b7fbaa28092627c7a51663cd86b670295de5fcbb765e3805d7a64ac8d16749fd",
+          "bytes": 122120,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1hny"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "e28589f36618f9ac54d4789f3e63bde0ad35d5219fc2abf69458f05ac68c8010",
+              "bytes": 126057,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1HNY.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1hny:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1HNY.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1HNY.json",
+          "sha256": "e28589f36618f9ac54d4789f3e63bde0ad35d5219fc2abf69458f05ac68c8010",
+          "bytes": 126057
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1HNY.webp",
+          "sha256": "5090ec703865510b5980bc20b34e4e9bd39b0d57c1f65562db4358dcdc19cb76",
+          "bytes": 49856,
+          "exportSha256": "e28589f36618f9ac54d4789f3e63bde0ad35d5219fc2abf69458f05ac68c8010",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:7wmv",
+      "title": "SGLT1 and MAP17",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:7wmv",
+          "title": "PDB 7WMV",
+          "url": "https://www.rcsb.org/structure/7WMV",
+          "path": "source/7WMV.cif.gz",
+          "sha256": "e7c2e57b6719f1c7ffa26fa211c380dbd4c7091f36476da7f34f86747e7740dd",
+          "bytes": 139013,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:7wmv"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "d70f4290e89399e276c9f3171cc6f2d4f9d6dbea9dc12f0af85c00e6896665e8",
+              "bytes": 193861,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/7WMV.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:7wmv:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/7WMV.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/7WMV.json",
+          "sha256": "d70f4290e89399e276c9f3171cc6f2d4f9d6dbea9dc12f0af85c00e6896665e8",
+          "bytes": 193861
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/7WMV.webp",
+          "sha256": "cea55f68e3c68ee439f118dae52b2e5708004f9a65ccf48dfa640c77c51d1d62",
+          "bytes": 49194,
+          "exportSha256": "d70f4290e89399e276c9f3171cc6f2d4f9d6dbea9dc12f0af85c00e6896665e8",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1v4s",
+      "title": "Glucokinase",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1v4s",
+          "title": "PDB 1V4S",
+          "url": "https://www.rcsb.org/structure/1V4S",
+          "path": "source/1V4S.cif.gz",
+          "sha256": "2b4e85244acc048a6c2a6fe947dc2fae2bef2faf21acdecac78b1550a10023ab",
+          "bytes": 108870,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1v4s"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "afc290341259bcfd779dfbf53a7fa97611e8e877afee03c447c3eff9174d502c",
+              "bytes": 121623,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1V4S.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1v4s:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1V4S.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1V4S.json",
+          "sha256": "afc290341259bcfd779dfbf53a7fa97611e8e877afee03c447c3eff9174d502c",
+          "bytes": 121623
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1V4S.webp",
+          "sha256": "f11401aebb2564994e8bb7f4fa8acf8a329d956a7ce953baef8acef6623354d8",
+          "bytes": 47602,
+          "exportSha256": "afc290341259bcfd779dfbf53a7fa97611e8e877afee03c447c3eff9174d502c",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1trz",
+      "title": "Insulin · one chain pair",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1trz",
+          "title": "PDB 1TRZ",
+          "url": "https://www.rcsb.org/structure/1TRZ",
+          "path": "source/1TRZ.cif.gz",
+          "sha256": "be30c16807f07a5d95b23c746be0f36f414f6727f3adedcc34869dac2ae73fc3",
+          "bytes": 38890,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1trz"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "6396706537b3ee899798c91d5c596b2538c228d78551c96f15019a458bc28641",
+              "bytes": 95568,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1TRZ.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1trz:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1TRZ.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1TRZ.json",
+          "sha256": "6396706537b3ee899798c91d5c596b2538c228d78551c96f15019a458bc28641",
+          "bytes": 95568
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1TRZ.webp",
+          "sha256": "2e8c87eb9086b66ee56c8c6e51c303ef8e0bca2e5e266f914573b2fb8bd85ff6",
+          "bytes": 26768,
+          "exportSha256": "6396706537b3ee899798c91d5c596b2538c228d78551c96f15019a458bc28641",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:6c3p",
+      "title": "ATP-sensitive potassium channel · subunit pair",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:6c3p",
+          "title": "PDB 6C3P",
+          "url": "https://www.rcsb.org/structure/6C3P",
+          "path": "source/6C3P.cif.gz",
+          "sha256": "40321a3bc21d685b148c3c9819d53f93f7d088309c9cd418c012aaac0c9500f6",
+          "bytes": 1169519,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:6c3p"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "0f569a33970ce14ba4d702241ba0fbc5718584bda0ff73f9a86cecf1a7c71ef6",
+              "bytes": 187482,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/6C3P.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:6c3p:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/6C3P.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/6C3P.json",
+          "sha256": "0f569a33970ce14ba4d702241ba0fbc5718584bda0ff73f9a86cecf1a7c71ef6",
+          "bytes": 187482
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/6C3P.webp",
+          "sha256": "96ff6642b34955c96d3801a6abfcf69ab14e390f89d21b899ca692d8e8bcf57e",
+          "bytes": 67772,
+          "exportSha256": "0f569a33970ce14ba4d702241ba0fbc5718584bda0ff73f9a86cecf1a7c71ef6",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:4pyp",
+      "title": "GLUT1",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:4pyp",
+          "title": "PDB 4PYP",
+          "url": "https://www.rcsb.org/structure/4PYP",
+          "path": "source/4PYP.cif.gz",
+          "sha256": "6bca483c5b9bd5a711d2862ade386f3b9f2f7994a3a120faff975df8f74004d5",
+          "bytes": 195333,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:4pyp"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "b89bd6ccb397ad7f4e842719d2d74cf5bf9e3c3901d0dd47d1a38d9b784d7dae",
+              "bytes": 125379,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/4PYP.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:4pyp:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/4PYP.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/4PYP.json",
+          "sha256": "b89bd6ccb397ad7f4e842719d2d74cf5bf9e3c3901d0dd47d1a38d9b784d7dae",
+          "bytes": 125379
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/4PYP.webp",
+          "sha256": "58bd32944ba2ac6c4ba46fac3641a18590ba2741ca3cd9cd999235f12d27739b",
+          "bytes": 38004,
+          "exportSha256": "b89bd6ccb397ad7f4e842719d2d74cf5bf9e3c3901d0dd47d1a38d9b784d7dae",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:6pxv",
+      "title": "Insulin receptor ectodomain",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:6pxv",
+          "title": "PDB 6PXV",
+          "url": "https://www.rcsb.org/structure/6PXV",
+          "path": "source/6PXV.cif.gz",
+          "sha256": "c0d75967391941cce87a2662d1c419e6bb58cd658342f224bc15030d7258537a",
+          "bytes": 463701,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:6pxv"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "fdb5821cc545c8ec9c861960b1ee81e0ccf7eaac8a70998faca0cf91664fa74f",
+              "bytes": 291673,
+              "format": "json.gz",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/6PXV.json.gz",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:6pxv:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/6PXV.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/6PXV.json.gz",
+          "sha256": "fdb5821cc545c8ec9c861960b1ee81e0ccf7eaac8a70998faca0cf91664fa74f",
+          "bytes": 291673
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/6PXV.webp",
+          "sha256": "41562914fc788112736dd32a58429997847d5ef4510ec40d4163fbc42222b5d0",
+          "bytes": 59086,
+          "exportSha256": "fdb5821cc545c8ec9c861960b1ee81e0ccf7eaac8a70998faca0cf91664fa74f",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:7wsn",
+      "title": "GLUT4",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:7wsn",
+          "title": "PDB 7WSN",
+          "url": "https://www.rcsb.org/structure/7WSN",
+          "path": "source/7WSN.cif.gz",
+          "sha256": "954f591ede4adea2cde21139bcc904d6457dd94a91a71eec78c4e108f7e6518b",
+          "bytes": 96296,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:7wsn"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "2f5727c9a3b208db0645a592b8fbd3732a5fbb92cd776907951a534d0b28072c",
+              "bytes": 98914,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/7WSN.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:7wsn:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/7WSN.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/7WSN.json",
+          "sha256": "2f5727c9a3b208db0645a592b8fbd3732a5fbb92cd776907951a534d0b28072c",
+          "bytes": 98914
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/7WSN.webp",
+          "sha256": "3cb88b01692315f465883016b62b22e6296f33cb78a0a429e592efeb7bfe712b",
+          "bytes": 35476,
+          "exportSha256": "2f5727c9a3b208db0645a592b8fbd3732a5fbb92cd776907951a534d0b28072c",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:6x18",
+      "title": "GLP-1 receptor complex",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:6x18",
+          "title": "PDB 6X18",
+          "url": "https://www.rcsb.org/structure/6X18",
+          "path": "source/6X18.cif.gz",
+          "sha256": "e99c54dd178230ffc444cd53a4fd59b8f0109357e009981f2c658c6af6ec9386",
+          "bytes": 268014,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:6x18"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "767527cfed4aec1a6398a4be1bc944cbd68d444b61d42b3642c19f48b887ae05",
+              "bytes": 257001,
+              "format": "json.gz",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/6X18.json.gz",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:6x18:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/6X18.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/6X18.json.gz",
+          "sha256": "767527cfed4aec1a6398a4be1bc944cbd68d444b61d42b3642c19f48b887ae05",
+          "bytes": 257001
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/6X18.webp",
+          "sha256": "25560b76409e74c651933ba1292bbb8f0fff7c99b8564237ca0918bfe345652f",
+          "bytes": 38130,
+          "exportSha256": "767527cfed4aec1a6398a4be1bc944cbd68d444b61d42b3642c19f48b887ae05",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:7ki0",
+      "title": "Semaglutide and GLP-1 receptor",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:7ki0",
+          "title": "PDB 7KI0",
+          "url": "https://www.rcsb.org/structure/7KI0",
+          "path": "source/7KI0.cif.gz",
+          "sha256": "0576aeab446c2fb697312f458b5ce96f115fd9f07a0902b80c10d1a76e455da9",
+          "bytes": 230056,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:6x18",
+          "title": "PDB 6X18",
+          "url": "https://www.rcsb.org/structure/6X18",
+          "path": "source/6X18.cif.gz",
+          "sha256": "e99c54dd178230ffc444cd53a4fd59b8f0109357e009981f2c658c6af6ec9386",
+          "bytes": 268014,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:7ki0", "pdb:6x18"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "91bb054cbbaf4e12be2a6f591effcbda21211528222903c66a149309863dd0fd",
+              "bytes": 173137,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/7KI0.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:7ki0:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/7KI0.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/7KI0.json",
+          "sha256": "91bb054cbbaf4e12be2a6f591effcbda21211528222903c66a149309863dd0fd",
+          "bytes": 173137
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/7KI0.webp",
+          "sha256": "63a13e89bc739d1cc1dd62dd197cf7a5acc47c57b6beb3a98a2f23e815bbfa55",
+          "bytes": 31054,
+          "exportSha256": "91bb054cbbaf4e12be2a6f591effcbda21211528222903c66a149309863dd0fd",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1nu8",
+      "title": "DPP-4",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1nu8",
+          "title": "PDB 1NU8",
+          "url": "https://www.rcsb.org/structure/1NU8",
+          "path": "source/1NU8.cif.gz",
+          "sha256": "8c52406e6c791f067b5aecbff339bdb295a68a6e87d29b7127f64a8aa2bbd832",
+          "bytes": 316394,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1nu8"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "ec58ac0ada78f610759777eac8b69ec1fbd680c713e45483d43e8b3a75d0f60f",
+              "bytes": 223516,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1NU8.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1nu8:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1NU8.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1NU8.json",
+          "sha256": "ec58ac0ada78f610759777eac8b69ec1fbd680c713e45483d43e8b3a75d0f60f",
+          "bytes": 223516
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1NU8.webp",
+          "sha256": "d0d170366fa46d4ad7e20e16bddccfcab70607a2ff965902e7289f1e4f1333f7",
+          "bytes": 47528,
+          "exportSha256": "ec58ac0ada78f610759777eac8b69ec1fbd680c713e45483d43e8b3a75d0f60f",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:1e7h",
+      "title": "Serum albumin",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:1e7h",
+          "title": "PDB 1E7H",
+          "url": "https://www.rcsb.org/structure/1E7H",
+          "path": "source/1E7H.cif.gz",
+          "sha256": "37b37926da542becd1c94b76442e24d410f7768aa9addbf2d8f8029e817d9a62",
+          "bytes": 129326,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:1e7h"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "7fbfe1aeab6ea06c92c59b2a774488c71eb8623c590fa22b042aaabf4548a272",
+              "bytes": 162561,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/1E7H.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/metabolism.py", "sha256": "a4bffcbff8ccc74395917521738d9ecc4ef8a87ea9679079777488b88e6301e6", "bytes": 5924},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:1e7h:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/1E7H.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/1E7H.json",
+          "sha256": "7fbfe1aeab6ea06c92c59b2a774488c71eb8623c590fa22b042aaabf4548a272",
+          "bytes": 162561
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/metabolism.txt", "sha256": "4489624654cdee3b877bdf6255fa54e3fe4c4941ad55ebdf813ee69a29a6eeec", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/1E7H.webp",
+          "sha256": "2ad017d3f4d5e9ada3a16c55de4741c70c6f17c8b5e11d6149216c94393ef3ab",
+          "bytes": 41322,
+          "exportSha256": "7fbfe1aeab6ea06c92c59b2a774488c71eb8623c590fa22b042aaabf4548a272",
+          "revisionId": "r01",
+          "exportId": "envelope",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:2cv5",
+      "title": "Nucleosome · histone and DNA paths",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:2cv5",
+          "title": "PDB 2CV5",
+          "url": "https://www.rcsb.org/structure/2CV5",
+          "path": "source/2CV5.pdb.gz",
+          "sha256": "e4bc673585344ba9acfd76cea8e669b9020de5b156a8b754d8b500a892d32f6d",
+          "bytes": 255751,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:2cv5"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "94f149453fb6e3a747a5cd3c5ea65cbedf00fa0cd331c310d5ffd43e68b11889",
+              "bytes": 21191,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/nucleosome.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/core.mjs", "sha256": "c3e84c8544a3d59bea405ba1124b8d4c77e59d8e927de58a64a8ed60c982803e", "bytes": 1156},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:2cv5:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/nucleosome.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/nucleosome.json",
+          "sha256": "94f149453fb6e3a747a5cd3c5ea65cbedf00fa0cd331c310d5ffd43e68b11889",
+          "bytes": 21191
+        }
+      ],
+      "artifacts": [
+        {
+          "role": "inspection",
+          "path": "inspection/r01/nucleosome.webp",
+          "sha256": "b52b6cc2f990b4da3d489d6154996d87c7aff84e82866ad5759201f36c00e1ae",
+          "bytes": 64966,
+          "exportSha256": "94f149453fb6e3a747a5cd3c5ea65cbedf00fa0cd331c310d5ffd43e68b11889",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:2hhb",
+      "title": "Hemoglobin · deoxygenated",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:2hhb",
+          "title": "PDB 2HHB",
+          "url": "https://www.rcsb.org/structure/2HHB",
+          "path": "source/2hhb.pdb",
+          "sha256": "d04b447c1177616e37d39e5af23b44d6aa85b5de74ed7ead84e1f0f5ff1fd40d",
+          "bytes": 453438,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:2hhb"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "66fb3ffc5c590037b094277f3c4de4f036f588bbec76c5f1f59fd8219d81e56a",
+              "bytes": 15535,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/2hhb.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/expression.py", "sha256": "1e73c713d50628f840f47d231f2b16d69c039e61f1e4f055218c9e1434d7929e", "bytes": 8468},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:2hhb:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/2hhb.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/2hhb.json",
+          "sha256": "66fb3ffc5c590037b094277f3c4de4f036f588bbec76c5f1f59fd8219d81e56a",
+          "bytes": 15535
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/2hhb.webp",
+          "sha256": "a35faf117d2bc970afe96462dfbcceb197e1e754b6e6ef5ce389192ff4378a27",
+          "bytes": 87422,
+          "exportSha256": "66fb3ffc5c590037b094277f3c4de4f036f588bbec76c5f1f59fd8219d81e56a",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Deoxygenated chains. Enlarged iron markers."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:2dn1",
+      "title": "Hemoglobin · oxygenated, aligned",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:2dn1",
+          "title": "PDB 2DN1",
+          "url": "https://www.rcsb.org/structure/2DN1",
+          "path": "source/2DN1.pdb",
+          "sha256": "4251fa525fb3378c87094495d39e449fb2368aad40d94c3ee8f2e61c130e44e1",
+          "bytes": 450441,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "input:anatomy:pdb:2hhb",
+          "title": "Hemoglobin · deoxygenated",
+          "ref": {"asset": "anatomy:pdb:2hhb", "revision": "r01", "export": "display"},
+          "sha256": "66fb3ffc5c590037b094277f3c4de4f036f588bbec76c5f1f59fd8219d81e56a",
+          "bytes": 15535,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:2dn1", "input:anatomy:pdb:2hhb"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "2d0e89b72bd5d6cc5a56f32749241d5a06a8dc9eb2f16c505e2c7804e3de0886",
+              "bytes": 17134,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/2dn1.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/oxygenated.py", "sha256": "1ead09a1b3a97f3260af3b418fcdedb76644d2e2a3055856212a4375f4c17684", "bytes": 2368},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:2dn1:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/2dn1.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/2dn1.json",
+          "sha256": "2d0e89b72bd5d6cc5a56f32749241d5a06a8dc9eb2f16c505e2c7804e3de0886",
+          "bytes": 17134
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/2dn1.webp",
+          "sha256": "ef24aa99df46fae6e36b5c548dab6ee12d00837ecb8bab935471fe9820c890f3",
+          "bytes": 88028,
+          "exportSha256": "2d0e89b72bd5d6cc5a56f32749241d5a06a8dc9eb2f16c505e2c7804e3de0886",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Oxygenated pose aligned to 2HHB. Enlarged iron and oxygen markers."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:globin-shells",
+      "title": "Hemoglobin · reduced chain surfaces",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:2hhb",
+          "title": "PDB 2HHB",
+          "url": "https://www.rcsb.org/structure/2HHB",
+          "path": "source/2hhb.pdb",
+          "sha256": "d04b447c1177616e37d39e5af23b44d6aa85b5de74ed7ead84e1f0f5ff1fd40d",
+          "bytes": 453438,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "input:anatomy:pdb:2hhb",
+          "title": "Hemoglobin · deoxygenated",
+          "ref": {"asset": "anatomy:pdb:2hhb", "revision": "r01", "export": "display"},
+          "sha256": "66fb3ffc5c590037b094277f3c4de4f036f588bbec76c5f1f59fd8219d81e56a",
+          "bytes": 15535,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:2hhb", "input:anatomy:pdb:2hhb"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "3982016eaa3378012b252c800c9945981e945331e13c8eacc386797b283669b0",
+              "bytes": 157673,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/globin-shells.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:globin-shells:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/globin-shells.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/globin-shells.json",
+          "sha256": "3982016eaa3378012b252c800c9945981e945331e13c8eacc386797b283669b0",
+          "bytes": 157673
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/globin-shells.webp",
+          "sha256": "68af67e98d22a46bfab489c7d6492e8c1b4616e5bfb6a93d7628f0cab3918481",
+          "bytes": 28672,
+          "exportSha256": "3982016eaa3378012b252c800c9945981e945331e13c8eacc386797b283669b0",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Illustrative color and neutral oblique view."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:3v83",
+      "title": "Transferrin · two iron sites",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:3v83",
+          "title": "PDB 3V83",
+          "url": "https://www.rcsb.org/structure/3V83",
+          "path": "source/3V83.pdb.gz",
+          "sha256": "f0f52d9cdac522e6a3a5f2bd4915f1e5876be6b4662e0fde52280ce89711190e",
+          "bytes": 1356540,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:3v83"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "bfa0cb9967eb55d0ed58c8d3070f9a28136c16af457eecccb55d4a1462418f9a",
+              "bytes": 143656,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/transferrin.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:3v83:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/transferrin.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/transferrin.json",
+          "sha256": "bfa0cb9967eb55d0ed58c8d3070f9a28136c16af457eecccb55d4a1462418f9a",
+          "bytes": 143656
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/transferrin.webp",
+          "sha256": "41378d1a6324eca561e77b1fcedc801413ecdf6da02b657521e2ab8cc9997a42",
+          "bytes": 19926,
+          "exportSha256": "bfa0cb9967eb55d0ed58c8d3070f9a28136c16af457eecccb55d4a1462418f9a",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Smoothed chain A envelope."
+        }
+      ]
+    },
+    {
+      "assetId": "anatomy:pdb:6ta4",
+      "title": "Kinesin-5 head and tubulin relief",
+      "kind": "model",
+      "sources": [
+        {
+          "sourceId": "pdb:6ta4",
+          "title": "PDB 6TA4",
+          "url": "https://www.rcsb.org/structure/6TA4",
+          "path": "source/6TA4.cif.gz",
+          "sha256": "f7a61552fefdd7fc1ef2731e2a02f94edda9c4bf0358f9436c4df504479a92d9",
+          "bytes": 240338,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:6ta4"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "eaa7aa4d3d60e9dbfb617beda08188e5b5ba5bbfaa84f53c7b363a0e50cf00ca",
+              "bytes": 76521,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/motor.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/motor.py", "sha256": "86150e80707e44207e117aad7a141cedad833de7f7b20c26320c80698926335b", "bytes": 1616},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:anatomy:pdb:6ta4:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/motor.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/motor.json",
+          "sha256": "eaa7aa4d3d60e9dbfb617beda08188e5b5ba5bbfaa84f53c7b363a0e50cf00ca",
+          "bytes": 76521
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/motor.webp",
+          "sha256": "bc532029d7ce142e50afe675d06463c47010cbf36ab7e8b5320f04b63ddd717d",
+          "bytes": 19544,
+          "exportSha256": "eaa7aa4d3d60e9dbfb617beda08188e5b5ba5bbfaa84f53c7b363a0e50cf00ca",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Motor head. The track relief is omitted."
+        }
+      ]
+    },
+    {
+      "assetId": "assembly:pdb:replication",
+      "title": "Replication machinery · independent cutaways",
+      "kind": "assembly",
+      "sources": [
+        {
+          "sourceId": "pdb:7pfo",
+          "title": "PDB 7PFO",
+          "url": "https://www.rcsb.org/structure/7PFO",
+          "path": "source/7PFO.cif.gz",
+          "sha256": "e4ad31a40cc5095575a09e91822a17604c12552bebb7a18e525c685a3b0ecc7e",
+          "bytes": 3027829,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:9b8t",
+          "title": "PDB 9B8T",
+          "url": "https://www.rcsb.org/structure/9B8T",
+          "path": "source/9B8T.cif.gz",
+          "sha256": "effc9154f47b141076b661d48da0eccf29c932f17e3a85cdc12567e01a83e5b5",
+          "bytes": 456103,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:6tny",
+          "title": "PDB 6TNY",
+          "url": "https://www.rcsb.org/structure/6TNY",
+          "path": "source/6TNY.cif.gz",
+          "sha256": "b8bcf90412faa2cf185d2bc7c22678983d325baaca90b649e1ee3b13124b7e51",
+          "bytes": 478132,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:1x9n",
+          "title": "PDB 1X9N",
+          "url": "https://www.rcsb.org/structure/1X9N",
+          "path": "source/1X9N.cif.gz",
+          "sha256": "6f9464f0c1247e4b3dec2eb8d536e3acfa581eb190f2ab0173dd3057872a3141",
+          "bytes": 164678,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "angstrom", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:7pfo", "pdb:9b8t", "pdb:6tny", "pdb:1x9n"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "37fcaa854bdddf1e2956df3b459fc828654f0993da8ac0cf00b36223542231f6",
+              "bytes": 307887,
+              "format": "json.gz",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/fork.json.gz",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/fork.py", "sha256": "05706246b73726a9e3b84b9f3795aded050d6c85f2bf09a63b73f81c97bffa35", "bytes": 2247},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:assembly:pdb:replication:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/fork.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/fork.json.gz",
+          "sha256": "37fcaa854bdddf1e2956df3b459fc828654f0993da8ac0cf00b36223542231f6",
+          "bytes": 307887
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {"path": "recipes/surfaces.py", "sha256": "07461628047adb1b6d80b7f3973ece203f0ed234deef83acd8921cc093ec4820", "bytes": 2247},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/fork.webp",
+          "sha256": "622a8010ee6a486a3bf941e6127556b8691fc4c6567a892c7edda076b1675622",
+          "bytes": 26946,
+          "exportSha256": "37fcaa854bdddf1e2956df3b459fc828654f0993da8ac0cf00b36223542231f6",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Six helicase subunits only. Independent enzyme examples omitted."
+        }
+      ]
+    },
+    {
+      "assetId": "assembly:pdb:expression",
+      "title": "Expression · ribosome, pore, factors and bases",
+      "kind": "assembly",
+      "sources": [
+        {
+          "sourceId": "pdb:7tbj",
+          "title": "PDB 7TBJ",
+          "url": "https://www.rcsb.org/structure/7TBJ",
+          "path": "source/7TBJ.cif.gz",
+          "sha256": "9e170af5854e14b6cea3e99f979be97ab1fd2ac2dd84b7e5e7ee4aec1b374f11",
+          "bytes": 8742887,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:6qzp",
+          "title": "PDB 6QZP",
+          "url": "https://www.rcsb.org/structure/6QZP",
+          "path": "source/6QZP.cif.gz",
+          "sha256": "e3491949e1566f2a12320c9b68707840695423a2d2fdea9af699a5eb052aac67",
+          "bytes": 5018926,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:1dt9",
+          "title": "PDB 1DT9",
+          "url": "https://www.rcsb.org/structure/1DT9",
+          "path": "source/1DT9.cif.gz",
+          "sha256": "2a7c27d78e86ab5b9792a07c802562b8ba9596e7e958311942fc3a9a2abbec7e",
+          "bytes": 94267,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:1n52",
+          "title": "PDB 1N52",
+          "url": "https://www.rcsb.org/structure/1N52",
+          "path": "source/1N52.cif.gz",
+          "sha256": "f8aef6b6d2a81745e78622bbe8ed683ebdd68ee37aa6cf53ac69aebdcff7326a",
+          "bytes": 208820,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:2cv5",
+          "title": "PDB 2CV5",
+          "url": "https://www.rcsb.org/structure/2CV5",
+          "path": "source/2CV5.pdb.gz",
+          "sha256": "e4bc673585344ba9acfd76cea8e669b9020de5b156a8b754d8b500a892d32f6d",
+          "bytes": 255751,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:8xrj",
+          "title": "PDB 8XRJ",
+          "url": "https://www.rcsb.org/structure/8XRJ",
+          "path": "source/8XRJ.cif.gz",
+          "sha256": "95343c553b596401b802661bc7c3034dc8720110e1b6d74330fd9ecadddefa9a",
+          "bytes": 1009009,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:1ehz",
+          "title": "PDB 1EHZ",
+          "url": "https://www.rcsb.org/structure/1EHZ",
+          "path": "source/1EHZ.cif.gz",
+          "sha256": "0ad5fc52452739f3d09726915314453a0d3de84d9a0f9a866da8da6fecd3e293",
+          "bytes": 59064,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "per-part", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:7tbj", "pdb:6qzp", "pdb:1dt9", "pdb:1n52", "pdb:2cv5", "pdb:8xrj", "pdb:1ehz"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "5647278563293f6f36091a4593e1e5193553ceed151f5007df926ba0d86ff128",
+              "bytes": 1555199,
+              "format": "json.gz",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/models.json.gz",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/expression.py", "sha256": "1e73c713d50628f840f47d231f2b16d69c039e61f1e4f055218c9e1434d7929e", "bytes": 8468},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:assembly:pdb:expression:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/models.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/models.json.gz",
+          "sha256": "5647278563293f6f36091a4593e1e5193553ceed151f5007df926ba0d86ff128",
+          "bytes": 1555199
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/models.webp",
+          "sha256": "ba2488b85e2a40a1de639442f33e229aa4eaa2af1cd7595b68656df8f06510d6",
+          "bytes": 55076,
+          "exportSha256": "5647278563293f6f36091a4593e1e5193553ceed151f5007df926ba0d86ff128",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Large and small ribosomal subunits from the expression set."
+        }
+      ]
+    },
+    {
+      "assetId": "assembly:pdb:precursor",
+      "title": "Pore and ribosome · reduced cell landmarks",
+      "kind": "assembly",
+      "sources": [
+        {
+          "sourceId": "pdb:7tbj",
+          "title": "PDB 7TBJ",
+          "url": "https://www.rcsb.org/structure/7TBJ",
+          "path": "source/7TBJ.cif.gz",
+          "sha256": "9e170af5854e14b6cea3e99f979be97ab1fd2ac2dd84b7e5e7ee4aec1b374f11",
+          "bytes": 8742887,
+          "license": "PDB CC0"
+        },
+        {
+          "sourceId": "pdb:6qzp",
+          "title": "PDB 6QZP",
+          "url": "https://www.rcsb.org/structure/6QZP",
+          "path": "source/6QZP.cif.gz",
+          "sha256": "e3491949e1566f2a12320c9b68707840695423a2d2fdea9af699a5eb052aac67",
+          "bytes": 5018926,
+          "license": "PDB CC0"
+        }
+      ],
+      "parts": [],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "maintained",
+          "frame": {"convention": "molecular-local", "units": "per-part", "axes": ["right-handed", "+X local X", "+Y local Y", "+Z local Z"], "evidence": "README.md"},
+          "sourceIds": ["pdb:7tbj", "pdb:6qzp"],
+          "partIds": [],
+          "exports": [
+            {
+              "id": "display",
+              "sha256": "c1ab9e05ab51e842da3222c3ba1c7d692c255388a195cb10f7d1e2ccfe3aa874",
+              "bytes": 147808,
+              "format": "json",
+              "role": "teaching-geometry",
+              "localPath": "exports/r01/precursor.json",
+              "partIds": []
+            }
+          ],
+          "recipeEvidence": {"path": "recipes/expression.py", "sha256": "1e73c713d50628f840f47d231f2b16d69c039e61f1e4f055218c9e1434d7929e", "bytes": 8468},
+          "releaseVersion": "1.0.0"
+        }
+      ],
+      "defaultRevision": "r01",
+      "uses": [
+        {
+          "useId": "bio-os:assembly:pdb:precursor:r01",
+          "consumerId": "bio-os:journeys/source/assets/prepared/precursor.json",
+          "status": "provisional",
+          "revisionId": "r01",
+          "exportPath": "exports/r01/precursor.json",
+          "sha256": "c1ab9e05ab51e842da3222c3ba1c7d692c255388a195cb10f7d1e2ccfe3aa874",
+          "bytes": 147808
+        }
+      ],
+      "artifacts": [
+        {"path": "recipes/inputs.py", "sha256": "7ff9686353b9cf00448a0e53db4addd07b5c41a27c6a555cd35ce48ec9b01e2a", "bytes": 155},
+        {"path": "recipes/cell.txt", "sha256": "2e4074e254a9f613057d43a434bacaa9b6e3dd30731490adb4b0e797e3264138", "bytes": 61},
+        {"path": "recipes/packed_surface.py", "sha256": "feffdc8ae2afd32e31c538b2d0b91153180061399ec6f25492c3f21b7d62dad6", "bytes": 2888},
+        {
+          "role": "inspection",
+          "path": "inspection/r01/precursor.webp",
+          "sha256": "72b9342f32429a0e97b470af7959d2ab8b2a6a626f767c08cd9ea524a8f8ab4d",
+          "bytes": 24666,
+          "exportSha256": "c1ab9e05ab51e842da3222c3ba1c7d692c255388a195cb10f7d1e2ccfe3aa874",
+          "revisionId": "r01",
+          "exportId": "display",
+          "caption": "Reduced ribosomal subunits for cellular views."
+        }
+      ]
+    }
+  ]
+}

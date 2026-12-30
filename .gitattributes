@@ -22,3 +22,9 @@ reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-lower.svg filter=lf
 reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-pair.svg filter=lfs diff=lfs merge=lfs -text
 reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-whole.svg filter=lfs diff=lfs merge=lfs -text
 models/**/exports/**/*.u8 filter=lfs diff=lfs merge=lfs -text
+
+# Pinned PDB deposits for offline replay of biological teaching models.
+models/molecular/source/*.gz filter=lfs diff=lfs merge=lfs -text
+models/molecular/source/*.pdb filter=lfs diff=lfs merge=lfs -text
+models/molecular/exports/**/*.json.gz filter=lfs diff=lfs merge=lfs -text
+assemblies/s1233-abdomen/exports/**/*.json.gz filter=lfs diff=lfs merge=lfs -text

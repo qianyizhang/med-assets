@@ -61,6 +61,8 @@ Follow the [similarity review](../reviews/asset-similarity/README.md) when expor
 
 ## Asset admission
 
+For biological models shared with other products, use [admission and refinement](guides/biological-assets.md) for molecular references, generated geometry and moving uses.
+
 Record the learner task, observable improvement, owner, review and storage costs.
 Follow [ADR 0003](adr/0003-universal-atlas-base-and-reuse.md). Prefer an unchanged
 base or named part, then a parametric pose. Store only the differing geometry
@@ -96,7 +98,7 @@ Add `--verbose` for individual tests and full command output. The verifier alway
 | Every change | `uv run python tools/verify.py offline` | [Verifier](../tools/verify.py) runs regressions, lint, types, builds, teaching, recipe, ultrasound, LFS and staging metadata checks. Supports shallow pointer checkouts. |
 | Staged changes | `uv run pre-commit run` | [Selected hooks](../.pre-commit-config.yaml) check style, types and hygiene. |
 | Alongside offline CI | `uv run pytest src/assetkit/tests` | AssetKit contracts. Restore the archived liver input for full geometry replay. |
-| Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and staged backup blob, and the Workshop and Cardiac texture checks. Unresolved pointers and missing staged blobs fail. |
+| Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and staged backup blob, the Workshop and Cardiac texture checks, and a fresh Bio OS handoff with decoded geometry checks. Unresolved pointers and missing staged blobs fail. |
 | UFF dental changes | `uv run python tools/verify.py dental` | Separate suite including the actual pinned GLB hash. Use an isolated environment with [UFF requirements](../models/dental_specimens/uff_tomo1b/recipes/requirements-uff.txt). Missing dependencies leave coverage unavailable. |
 | Changed recipes, consumers or recovery | Owning recipe and stable entry points | Representative source → export → clean reimport, consumer behavior and changed failure paths. Major refactors and releases need full applicable checks. |
 

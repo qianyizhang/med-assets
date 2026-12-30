@@ -18,6 +18,7 @@ from med_assets.ultrasound.slicer_topology import validate_closed_slicer_mesh
 
 from .blobs import HEX64, BlobRef, MeshStats, inspect_mesh_bytes, read_verified, safe_path, verify
 from .delivery import ImpactResult
+from .entities import LOCAL_UNITS
 from .errors import AssetKitError
 from .models import AssetModel
 from .package_records import ASSET_ID, RECORD, PackagePaths, record_assets
@@ -152,7 +153,7 @@ def _frame(raw: object, unresolved: tuple[str, ...], context: str) -> Coordinate
     expected_units = {"blender-z-up-bu": "BU", "authored-sweep": "scene-unit"}.get(
         frame.convention, "m"
     )
-    if frame.convention not in {"voxel-index", "packed-mesh-mm"} and (
+    if frame.convention not in {"voxel-index", "packed-mesh-mm", *LOCAL_UNITS} and (
         frame.units != expected_units
         or not frame.axes
         or any(not axis.strip() for axis in frame.axes)

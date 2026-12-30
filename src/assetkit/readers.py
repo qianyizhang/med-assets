@@ -7,6 +7,7 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
+from .bio_os import bio_os_consumers
 from .delivery import Consumer, DeliveryGraph, Pin, Requirement
 from .discovery import manifests
 from .errors import AssetKitError
@@ -398,6 +399,7 @@ ConsumerReader = Callable[[Path, AssetRegistry | None], Iterable[Consumer]]
 READERS: tuple[ConsumerReader, ...] = (
     _study_consumers,
     _body_systems_consumers,
+    bio_os_consumers,
     _respiratory_motion,
     portable_consumers,
     _gallery_consumers,

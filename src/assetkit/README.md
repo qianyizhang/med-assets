@@ -24,6 +24,8 @@ The [selected Guides index](../../reviews/ultrasound/README.md#trace-guides-inpu
 
 Gallery Library entries and recipe inputs appear in `impact`. A candidate Library route can list several downloads without loading any of them. The [Gallery release guide](../../docs/gallery/asset-library.md#making-a-release-selection) describes how to update those bindings.
 
+[Bio OS](../../lessons/bio-os/README.md) uses prepared display files and upstream recipe inputs. Run `uv run assetkit impact anatomy:pdb:6zpo@r01:traces` to find its copy and rotary grouping. Follow the copy in Film Studio for affected films. A saved inspection shows a specific use and angle. It grants no qualification.
+
 ## Local library
 
 Run `uv run assetkit serve` for the [local viewer](../../sites/assetkit/README.md). Use `uv run assetkit library` for JSON, `uv run assetkit audit` for unregistered files, findings, promotion checks and source decisions, and `uv run assetkit inventory --lifecycle retained` for stored revisions. Declared bytes count export keys. Checkout bytes count each local path once. Both JSON views include the same `plan` of registered pairs, saved consolidations and outstanding issues. Gallery pins carry the exact route roles under `contexts`. A recommended route can depend on a retained revision.

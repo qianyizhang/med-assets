@@ -26,6 +26,7 @@ GALLERY_NODE_TESTS = (
 PAYLOAD_CHECKS = (
     ('tools/restore_textures.py', 'workshop', '--check'),
     ('tools/restore_textures.py', 'cardiac', '--check'),
+    ('tests/biological/test_payloads.py',),
 )
 
 
@@ -255,7 +256,7 @@ def payload_integrity(root, pointers, *, verbose=False):
         total += size
     for command in PAYLOAD_CHECKS:
         run_check(root, sys.executable, *command, verbose=verbose)
-    print(f'PASS payload-integrity: staged blobs, {len(pointers)} local LFS files / {total} bytes and Workshop/Cardiac texture checks. '
+    print(f'PASS payload-integrity: staged blobs, {len(pointers)} local LFS files / {total} bytes plus Workshop/Cardiac textures and Bio OS model checks. '
           'No dental suite, reconstruction, visual/anatomy/runtime or remote-availability claim.', flush=True)
 
 

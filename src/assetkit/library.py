@@ -14,7 +14,7 @@ from med_assets.delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX
 from med_assets.derivatives import AssessmentIdentities
 from med_assets.teaching import target_result
 
-from .blobs import verify
+from .blobs import safe_path, verify
 from .lifecycle import apply_audit
 from .portfolio import classify, guide_coverage, mesh_evidence, package_guides, product, source_uses
 from .recovery import GalleryRecovery
@@ -211,6 +211,37 @@ def review_preview(repo: Path, claim: Row, identities: AssessmentIdentities) -> 
     return None
 
 
+def inspection_views(repo: Path, owner: str, asset: Row) -> dict[tuple[str, str], Row]:
+    """Bind rendered inspection pairs without granting a teaching assessment."""
+    views: dict[tuple[str, str], Row] = {}
+    declared = set()
+    for entry in asset.get("artifacts", []):
+        if entry.get("role") != "inspection":
+            continue
+        key = entry["revisionId"], entry["exportId"]
+        source = next(
+            (
+                e
+                for rev in asset["revisions"]
+                if rev["revisionId"] == key[0]
+                for e in rev["exports"]
+                if e["id"] == key[1]
+            ),
+            None,
+        )
+        if source is None or source["sha256"] != entry["exportSha256"] or key in declared:
+            raise ValueError(f"Stale or ambiguous inspection for {asset['assetId']} {key}")
+        declared.add(key)
+        local = safe_path(repo / owner, entry["path"])
+        if local.suffix != ".webp":
+            raise ValueError(f"Expected a WebP inspection in {owner}")
+        path = local.relative_to(repo).as_posix()
+        checked = verify(repo, path, entry["sha256"], entry["bytes"])
+        if checked.status == "verified":
+            views[key] = dict(entry, path=path)
+    return views
+
+
 def catalog(ws: Workspace) -> list[Row]:
     repo = ws.repository
     choices = {s.export_path: s for s in ws.curation.selections}
@@ -264,6 +295,7 @@ def catalog(ws: Workspace) -> list[Row]:
         record = read(repo / str(a.source_manifest))
         raw = next(entry for entry in record["assets"] if entry["assetId"] == a.id)
         sources = {s["sourceId"]: s for s in raw.get("sources", [])}
+        inspections = inspection_views(repo, a.owner_dir, raw)
         rows = []
         for rev in a.revisions:
             raw_rev = next(v for v in raw["revisions"] if v["revisionId"] == rev.id)
@@ -295,6 +327,7 @@ def catalog(ws: Workspace) -> list[Row]:
                         affine=e.voxel_grid.ras_mm_from_voxel if e.voxel_grid else None,
                         provenance=rev.provenance.to_dict(),
                         recipe=rev.recipe,
+                        inspection=inspections.get((rev.id, e.id)),
                         uses=uses[key],
                         selected=e.path in choices,
                         registerId=choice.family_id if choice else None,
