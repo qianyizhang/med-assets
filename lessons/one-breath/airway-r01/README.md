@@ -2,7 +2,7 @@
 
 Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../body-systems/README.md#restore-the-media).
 
-[The route GLB](airway-route.glb) combines inspectable nasal, pharyngeal, laryngeal, tracheal, lobar and terminal sections. [The editable scene](airway-route.blend) retains the curves and individual landmarks. The **Follow the air** stage in [One Breath](../README.md) presents this route over the actual paired breathing lung models. Its upper, branch and terminal views isolate junctions. **Open gas exchange** leads into the existing O₂/CO₂ diagram.
+[The route GLB](airway-route.glb) combines inspectable nasal, pharyngeal, laryngeal, tracheal, lobar and terminal sections. [The editable scene](airway-route.blend) retains the curves and individual landmarks. The [One Breath storyboard](../review/README.md) illustrates where this route fits between the breathing and exchange stages.
 
 ## Geometry and admissions
 
@@ -15,7 +15,7 @@ Restore the local Blender scene and GLB files from the [body-systems teaching ba
 
 [Inputs](inputs.json) binds the imported GLBs. [Placement](placement.json) records the sole external translation. [The lesson manifest](../assets.json) owns the spatial centerline points in glTF metres, +X patient left, +Y superior, +Z anterior. Blender +X is left, +Y posterior and +Z superior. Source and schematic scales differ, notably at the alveoli. No cross-patient registration, measured lumen, deposition, CFD or tissue-layer reconstruction is asserted.
 
-The Body Systems teaching archive uses the complete portable. Interactive One Breath instead stages `airway-context.glb` from the same portable through [its preparation command](../README.md#open-locally). The context preserves 27 authored objects, including the route guides, and shares the pinned V7 cutaway from the trachea package. The generated companion removes the portable's 19 V7 wall and band meshes and their payloads. It retains source transforms, geometry and materials for every displayed context object. [Source attribution and rights](../licenses/ATTRIBUTION.md). The sequence was screened against [OpenStax 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) and [22.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs).
+The Body Systems teaching archive uses the complete portable. The [historical player](../README.md#historical-player) paired 27 context objects with the separate V7 cutaway to avoid duplicating its wall and bands. [Source attribution and rights](../licenses/ATTRIBUTION.md). The sequence was screened against [OpenStax 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) and [22.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs).
 
 The [terminal airspace cutaway](../terminal-airspaces/README.md) is a standalone gallery detail. Select its airway regions to follow the open duct into the illustrated recesses.
 
@@ -34,6 +34,6 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/re
 uv run python tools/verify.py offline
 ```
 
-After [preparing the lesson](../README.md), run `node lessons/one-breath/airway-r01/check-phases.mjs` to compare all five lung lobes at rest and peak inspiration and check exact geometric recovery. [Evidence and gate results](../../../reviews/one-breath/airway-r01/README.md).
+The [original phase check](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/lessons/one-breath/airway-r01/check-phases.mjs) runs in the [historical checkout](../README.md#historical-player). [Evidence and gate results](../../../reviews/one-breath/airway-r01/README.md).
 
 The [October record validator](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/review_records/validate_record.py) remains available with the historical receipts.
