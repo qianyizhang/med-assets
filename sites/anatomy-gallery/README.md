@@ -116,19 +116,9 @@ to verify or repair the release. Set `RELEASE` to the verified directory and
 MODEL_SURVEY_MANIFEST_SHA256="$RELEASE_SHA256" node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
 ```
 
-The [historical launcher](../workbench/README.md#historical-playback) resolves frozen sweep, Worked and cardiac links. Port 8859 below is only an example for inspecting a temporary standalone export. Stop that server with Ctrl-C after inspection.
-
-Only earlier releases containing the player support this export. To serve one locally, run
-
-```sh
-node transport/tools/gallery_release.mjs export "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --output "$PORTABLE"
-python3.12 -m http.server 8859 --bind 127.0.0.1 --directory "$PORTABLE"
-```
-
-Open `http://127.0.0.1:8859/ultrasound-player/` for the standalone player or
-`http://127.0.0.1:8859/ultrasound-player/worked/tours/` for the worked tours. The
-export includes the shared runtime, credits and licenses. When preview logs a
-missing or corrupt pack, run its restore command and retry the same route.
+The [historical launcher](../workbench/README.md#historical-playback) resolves frozen sweep, Worked and cardiac links.
+Use the [original export command](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player)
+from checkout `1a081e6c` only for older releases containing the standalone player.
 
 ### Replay frozen v10
 

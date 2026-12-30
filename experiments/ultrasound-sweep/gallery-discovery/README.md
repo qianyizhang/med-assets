@@ -20,7 +20,7 @@ uv run python transport/tools/restore_collection.py ultrasound-gallery-discovery
 uv run python transport/tools/restore_collection.py ultrasound-gallery-discovery-05
 ```
 
-Run the historical Gallery builder from `5af68c19` with the restored packs and hydrated tracked media. The build verifies the ZIPs against the tracked receipt. The candidate seals the player, pinned Three.js runtime and assembled playback files into verified release packs. Serve the Gallery with its packed preview. To use a static HTTP server, [export a portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) from the selected release.
+Run the historical Gallery builder from `5af68c19` with the restored packs and hydrated tracked media. The build verifies the ZIPs against the tracked receipt. The candidate seals the player, pinned Three.js runtime and assembled playback files into verified release packs. Serve the Gallery with its packed preview. To use a static HTTP server, use the [historical portable export command](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) in its original checkout.
 
 ## Refresh the playback packs
 

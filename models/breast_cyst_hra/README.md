@@ -6,7 +6,7 @@ The [AssetKit record](asset.record.json) pins the HRA native-focused female tors
 
 The focused torso retains the displayed left exterior. The modeled 16 mm aperture is seated with a 0.12–3.70 mm coupling gap across both 25-frame sweeps. Independent raw HRA-skin probes found at most 0.068 mm difference from the fitted exterior at the saved and end frames. The 294 sampled cyst-envelope points stayed at least 4.19 mm inside the exact left fat envelope along the native anterior–posterior test rays. The source envelope stays pose-only because its full boundary has open edges. The lesion itself is a closed outward convex shell.
 
-Replay in the pinned [sweep Python environment](../../experiments/ultrasound-sweep/worked_slicer/README.md) with Trimesh 5.2.0 and the hydrated model exports. Choose a fresh output directory.
+Replay in the pinned [sweep Python environment](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/README.md) with Trimesh 5.2.0 and the hydrated model exports. Choose a fresh output directory.
 
 ```sh
 PYTHONPATH=experiments/ultrasound-sweep uv run --with numpy==2.2.6 --with Pillow==11.3.0 \

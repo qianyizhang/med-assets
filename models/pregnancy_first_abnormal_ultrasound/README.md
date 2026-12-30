@@ -12,10 +12,14 @@ The [donor pins](inputs.json) bind the fetal profile, fluid concept and separate
 
 ## Replay
 
-Run from the repository root in the Wave 5 Python 3.12 ultrasound environment.
+Run from the repository root with Python 3.12 and a fresh output directory.
 
 ```sh
-python models/pregnancy_first_abnormal_ultrasound/rebuild.py "$FRESH_EXPORTS"
+export PYTHONPATH="$PWD/experiments/ultrasound-sweep"
+export OMP_NUM_THREADS=1
+uv run --with numpy==2.2.6 --with scipy==1.16.1 --with scikit-image==0.25.2 \
+  --with trimesh==5.2.0 --with pillow==11.3.0 \
+  python models/pregnancy_first_abnormal_ultrasound/rebuild.py "$FRESH_EXPORTS"
 ```
 
 The recipe checks all pinned inputs before writing and emits the mesh identities and triangle counts. Compare each result with the exact [owner record](asset.record.json), then replay the [worked declarations and checks](../../lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/README.md). The fitted exports are provisional until the composed acquisitions pass independent review.

@@ -49,7 +49,7 @@ The integration verification receipt SHA-256 is `2c5f48ef3a2f09b4456b9c644659634
 
 ## Replay
 
-Use the [pinned sweep environment](../../../../experiments/ultrasound-sweep/worked_slicer/README.md), hydrated AssetKit exports and the local [pilot inputs](../wave-5b-trial/README.md#verification-and-evidence-ownership). Obtain native TotalSegmentator v2.0.1 s1127 CT and label inputs through the [sweep source instructions](../../../../experiments/ultrasound-sweep/README.md#replay). The pilot freeze (historical capture) pins full volume identities, affine and browser settings. The nodule and limited reference recipes accept `S1127_CASE` for a relocated copy of those bytes. Each visit declaration pins the media and reference bytes it consumes.
+Use the [pinned sweep environment](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/README.md), hydrated AssetKit exports and the local [pilot inputs](../wave-5b-trial/README.md#verification-and-evidence-ownership). Obtain native TotalSegmentator v2.0.1 s1127 CT and label inputs through the [sweep source instructions](../../../../experiments/ultrasound-sweep/README.md#replay). The pilot freeze (historical capture) pins full volume identities, affine and browser settings. The nodule and limited reference recipes accept `S1127_CASE` for a relocated copy of those bytes. Each visit declaration pins the media and reference bytes it consumes.
 
 Run the historical replay from the Wave 5 compact landing at `23465228` using Bash or Zsh, Node 24 and a fresh `FRESH_OUTPUT` path. This checkout contains the original visit paths and the thyroid-normal pilot declaration read by the limited reference recipe.
 

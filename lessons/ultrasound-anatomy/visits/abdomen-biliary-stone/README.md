@@ -21,7 +21,7 @@ The reference (`biliary-reference.json`, historical) is SHA-256 `36bf97786bf4907
 
 The shared renderer images (`renderer-comparison.png`, historical) and pixel readback (`renderer-probes.json`, historical) show the bright stone and the dark shadow in both display modes. Deliberately dropping the barrier exposes signal at the protected probe locations. Cumulative Chromium, missing-mesh retry and Workbench results belong to the campaign gate.
 
-Replay from the repository root using Node 24, the [pinned science dependencies](../../../../experiments/ultrasound-sweep/worked_slicer/README.md) and a case directory holding the exact public s1233 source. Set `S1233_CASE` and choose a fresh output path.
+Replay from the repository root using Node 24, the [pinned science dependencies](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/README.md) and a case directory holding the exact public s1233 source. Set `S1233_CASE` and choose a fresh output path.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep"

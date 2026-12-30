@@ -14,8 +14,8 @@
           "subject": "authored-pregnancy-12-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "rebuild.py",
-          "sha256": "5b757e392f223eeb15af00ff51cb82ffed93b6dea96678737d703677e09e9442",
-          "bytes": 6833,
+          "sha256": "4a8c8a7e1a64f8cefded0f17b538585b9683fc0bac0f430b37c39e8a126972da",
+          "bytes": 6819,
           "evidence": [
             {
               "path": {
@@ -132,7 +132,7 @@
             {
               "path": {
                 "owner": "experiments/ultrasound-sweep",
-                "member": "worked_slicer/first_trimester_placement.py"
+                "member": "first_trimester_placement.py"
               },
               "bytes": 2367,
               "sha256": "cbad751f0c551853ac254443a22309920fdf4aade90176145fbe596781066e53"
