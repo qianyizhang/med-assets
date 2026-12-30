@@ -81,7 +81,7 @@
           "evidence": [
             {
               "path": "exports/open-airway-r06/README.md",
-              "sha256": "6e2f7b926fac5a6686d440029b22f8a397d749ca64e68cc9f87c821d0e6446b4"
+              "sha256": "0856bcb1af38b08de33c373709bed71f154728a4dcf0336ff1952787ea016d1a"
             },
             {
               "path": "exports/open-airway-r06/ATTRIBUTION.md",
@@ -89,9 +89,10 @@
             },
             {
               "path": "recipes/open-airway/README.md",
-              "sha256": "ec90f418199ea08d9e4210b83442d373ddb429068952be0f079e3027741f2c1b"
+              "sha256": "352925f1f2311d357ee2b58175b0bd152f1c81b2adf72381bb0e1b89c02c66eb"
             }
           ],
+          "recovery": {"kind": "gallery", "route": "/assets/af54ca254e47910ded53c6b690b475ab17236ba47d314fbdd5357dc67849bf4d/trachea_host_conforming_illustration.glb"},
           "path": "exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb",
           "sha256": "af54ca254e47910ded53c6b690b475ab17236ba47d314fbdd5357dc67849bf4d",
           "bytes": 707132
@@ -335,6 +336,7 @@
                 "authored-illustrative-c-band-17",
                 "authored-illustrative-c-band-18"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/af54ca254e47910ded53c6b690b475ab17236ba47d314fbdd5357dc67849bf4d/trachea_host_conforming_illustration.glb"},
               "localPath": "exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb"
             }
           ],
@@ -368,7 +370,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/open-airway-r06/README.md",
-            "sha256": "6e2f7b926fac5a6686d440029b22f8a397d749ca64e68cc9f87c821d0e6446b4"
+            "sha256": "0856bcb1af38b08de33c373709bed71f154728a4dcf0336ff1952787ea016d1a"
           },
           "sourceIds": [
             "source:trachea:open-airway-r06"

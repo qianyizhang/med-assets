@@ -28,10 +28,12 @@
           "evidence": [
             {
               "path": "exports/authored-roots-r04/README.md",
-              "sha256": "724667aec234620984655b3deb35e249ad5dd38b7a27774307d67000c566fd93"
+              "sha256": "0792d0c57b1b16b234e7bcfc13921f669ac2d6d39602e8bf034b9ec17dabdd0c"
             }
           ],
           "unresolved": "The owning package has no separately declared redistribution licence for this authored geometry.",
+          "recovery": {"kind": "gallery", "route": "/assets/5d9f0f88ff8498f611aea583e080558691d592a3ce50c89ecb847cf18b4d1471/spinal_relationships.glb"},
+          "license": "Project-authored geometry. No separate redistribution licence is declared.",
           "path": "exports/authored-relationships-r03/spinal_relationships.glb",
           "sha256": "5d9f0f88ff8498f611aea583e080558691d592a3ce50c89ecb847cf18b4d1471",
           "bytes": 1561260
@@ -160,6 +162,7 @@
                 "representative-mixed-nerve-upper-1-side1",
                 "representative-dorsal-root-upper-2-side-1"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/5d9f0f88ff8498f611aea583e080558691d592a3ce50c89ecb847cf18b4d1471/spinal_relationships.glb"},
               "localPath": "exports/authored-relationships-r03/spinal_relationships.glb"
             }
           ],
@@ -181,7 +184,7 @@
           "status": "retained",
           "recipeEvidence": {
             "path": "exports/authored-roots-r04/README.md",
-            "sha256": "724667aec234620984655b3deb35e249ad5dd38b7a27774307d67000c566fd93"
+            "sha256": "0792d0c57b1b16b234e7bcfc13921f669ac2d6d39602e8bf034b9ec17dabdd0c"
           },
           "sourceIds": [
             "source:spinal-cord:authored-roots-r04"

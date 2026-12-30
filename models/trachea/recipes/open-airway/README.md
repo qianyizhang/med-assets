@@ -6,6 +6,7 @@ ordinary exit status alone can conceal a script failure. New output paths are re
 Run from the repository root after the [build](../../exports/open-airway-r06/README.md).
 
 ```sh
+baseline=$(uv run python transport/tools/fetch_asset.py --recovery models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb)
 blender --background --factory-startup --python-exit-code 1 \
   --python models/trachea/recipes/open-airway/check_geometry.py -- \
   --candidate /tmp/trachea-r06-new/trachea-open.glb \
@@ -16,7 +17,7 @@ blender --background --factory-startup --python-exit-code 1 \
   --out /tmp/trachea-r06-new/cutaway-geometry.json
 blender --background --factory-startup --python-exit-code 1 \
   --python models/trachea/recipes/open-airway/check_lumen.py -- \
-  --baseline models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb \
+  --baseline "$baseline" \
   --candidate /tmp/trachea-r06-new/trachea-open.glb \
   --record /tmp/trachea-r06-new/build-record.json \
   --out /tmp/trachea-r06-new/lumen-check.json
@@ -43,11 +44,11 @@ PNGs as V7.
 ```sh
 blender --background --factory-startup --python-exit-code 1 \
   --python models/trachea/recipes/open-airway/render.py -- \
-  --baseline models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb \
+  --baseline "$baseline" \
   --candidate-dir /tmp/trachea-r06-new --out /tmp/trachea-r06-renders-new
 blender --background --factory-startup --python-exit-code 1 \
   --python models/trachea/recipes/open-airway/project.py -- \
-  --baseline models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb \
+  --baseline "$baseline" \
   --candidate-dir /tmp/trachea-r06-new --out /tmp/trachea-r06-svg-new
 python3 tools/verify.py offline
 ```

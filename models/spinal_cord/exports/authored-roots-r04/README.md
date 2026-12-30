@@ -23,19 +23,19 @@ revision**; no quality-count increase is claimed.
 
 ## Reproduce locally
 
-Requires Blender **4.3.2** and the existing hydrated r03 baseline. No downloads or
-uploads are performed by these scripts. Run from the repository root; every
+Fetch the r03 baseline from Gallery once, then use Blender **4.3.2**. The Blender scripts run offline. Run from the repository root; every
 output directory must be new.
 
 ```sh
+baseline=$(uv run python transport/tools/fetch_asset.py --recovery models/spinal_cord/exports/authored-relationships-r03/spinal_relationships.glb)
 blender --background --factory-startup --python-exit-code 1 \
   --python models/spinal_cord/exports/authored-roots-r04/build.py -- \
-  --baseline models/spinal_cord/exports/authored-relationships-r03/spinal_relationships.glb \
+  --baseline "$baseline" \
   --out /tmp/spinal-r04-build
 
 blender --background --factory-startup --python-exit-code 1 \
   --python models/spinal_cord/recipes/authored-roots-r04/render.py -- \
-  --baseline models/spinal_cord/exports/authored-relationships-r03/spinal_relationships.glb \
+  --baseline "$baseline" \
   --candidate /tmp/spinal-r04-build/candidate.glb --out /tmp/spinal-r04-renders
 
 blender --background --factory-startup --python-exit-code 1 \
@@ -51,7 +51,7 @@ blender --background --factory-startup --python-exit-code 1 \
 
 blender --background --factory-startup --python-exit-code 1 \
   --python models/spinal_cord/recipes/authored-roots-r04/project.py -- \
-  --baseline models/spinal_cord/exports/authored-relationships-r03/spinal_relationships.glb \
+  --baseline "$baseline" \
   --candidate /tmp/spinal-r04-build/candidate.glb --out /tmp/spinal-r04-projections
 ```
 
