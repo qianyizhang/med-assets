@@ -6,6 +6,7 @@ from pathlib import Path
 from assetkit import AssetRegistry, CurationStore
 from assetkit.readers import read_consumers
 from assetkit.ultrasound import GALLERY_REFERENCE_CONFIG, read_gallery_references
+from med_assets.delivery_catalog import DELIVERY_INDEX
 
 REPO = Path(__file__).resolve().parents[3]
 WORKBENCH = "ultrasound:recipe:gallery-reference-assets"
@@ -42,7 +43,7 @@ def test_reference_donors_are_recipe_reads_and_mammary_has_both_readers(tmp_path
         for source in owner.get("sources", [])
         if "collection" in source.get("recovery", {})
     }
-    for relative in (GALLERY_REFERENCE_CONFIG, *records, catalog, *manifests):
+    for relative in (GALLERY_REFERENCE_CONFIG, *records, catalog, DELIVERY_INDEX, *manifests):
         path = tmp_path / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((REPO / relative).read_bytes())

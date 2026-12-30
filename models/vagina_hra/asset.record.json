@@ -62,7 +62,7 @@
                 "owner": "assemblies/hra-female-pelvis",
                 "member": "README.md"
               },
-              "sha256": "6d60894d97424f1e38e215c869a235530a875f0ec63beb6ebd270e052227cc76"
+              "sha256": "9ce712f516dce99e167ae54d50386b52f50ebf35291412ada4eb1b1d9ad6655f"
             },
             {
               "path": {
@@ -238,7 +238,7 @@
               "owner": "assemblies/hra-female-pelvis",
               "member": "README.md"
             },
-            "sha256": "6d60894d97424f1e38e215c869a235530a875f0ec63beb6ebd270e052227cc76"
+            "sha256": "9ce712f516dce99e167ae54d50386b52f50ebf35291412ada4eb1b1d9ad6655f"
           },
           "sourceIds": [
             "source:hra:female-pelvis-shared-geometry",

@@ -29,9 +29,10 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "1e278ba8dc9e164c9c41cb1a61e0b18df80382d74f4ed338fa594055e2cff65d"
+              "sha256": "df44b86b084b01f3a4c89a582fe5ef0044dcb20a6ed632e78c3684595632beb4"
             }
           ],
+          "recovery": {"kind": "gallery", "route": "/assets/a9459afc67cb13c28084b518615fdbb5e05c135a47eafa3036908139aece94da/small-intestine.glb"},
           "path": "exports/source-candidate-v4/small-intestine.glb",
           "sha256": "a9459afc67cb13c28084b518615fdbb5e05c135a47eafa3036908139aece94da",
           "bytes": 2366552
@@ -77,6 +78,7 @@
               "partIds": [
                 "small-intestine-bodyparts3d-surface"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/a9459afc67cb13c28084b518615fdbb5e05c135a47eafa3036908139aece94da/small-intestine.glb"},
               "localPath": "exports/source-candidate-v4/small-intestine.glb"
             }
           ],
@@ -91,7 +93,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "1e278ba8dc9e164c9c41cb1a61e0b18df80382d74f4ed338fa594055e2cff65d"
+            "sha256": "df44b86b084b01f3a4c89a582fe5ef0044dcb20a6ed632e78c3684595632beb4"
           },
           "sourceIds": [
             "source:small-intestine:teaching-economy-r01"

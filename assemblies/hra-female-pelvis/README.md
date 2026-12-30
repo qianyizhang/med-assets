@@ -2,7 +2,7 @@
 
 Use one native atlas group for two close-ups. The urinary selection shows the body and base of the bladder, the outlet and the ureteral entry landmarks. The reproductive selection shows the cervix and vaginal exterior between the bladder and rectum.
 
-The [21-part editorial atlas group](../../models/bladder/exports/hra-female-context-r03/bladder_hra_female_context_r03.glb) owns positions and topology for both selections. It opens as editable meshes in Blender. Both source studies trace to the same [HRA United Female v1.10 export](../../sources/datasets/hra/united-female-v1.10/external-source.json), in native glTF metres with identity node transforms. All seven structures in the reproductive selection have exact position and index streams in both source studies. These surfaces support external relationships. The group establishes neither a patent lumen nor anatomical variation or measured fill state.
+The [21-part editorial atlas group](https://med-assets-model-survey.landy123007.chatgpt.site/assets/91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9/bladder_hra_female_context_r03.glb) owns positions and topology for both selections. It opens as editable meshes in Blender. Both source studies trace to the same [HRA United Female v1.10 export](../../sources/datasets/hra/united-female-v1.10/external-source.json), in native glTF metres with identity node transforms. All seven structures in the reproductive selection have exact position and index streams in both source studies. These surfaces support external relationships. The group establishes neither a patent lumen nor anatomical variation or measured fill state.
 
 | Task | Selection | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
@@ -16,6 +16,7 @@ The assembly owns the [bladder selection and source identity](bladder-selection.
 Rebuild both exact exports from hydrated inputs using Python 3.11+ and a fresh destination. The check compares both rebuilt files against their reviewed payloads, moves one dome vertex 0.10 mm in a disposable model and verifies that both selections reach the same new position. It also rejects an incompatible vertex count. The retained files are read-only during either command.
 
 ```sh
+uv run python transport/tools/fetch_asset.py --recovery models/bladder/exports/hra-female-context-r03/bladder_hra_female_context_r03.glb
 python3.12 assemblies/hra-female-pelvis/build.py .artifacts/hra-pelvis-replay
 python3.12 assemblies/hra-female-pelvis/check.py .artifacts/hra-pelvis-replay/checks.json
 ```
