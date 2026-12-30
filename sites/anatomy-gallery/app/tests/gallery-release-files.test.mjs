@@ -8,14 +8,14 @@ import { fileURLToPath } from 'node:url';
 import { sealRelease } from '../../tools/pack_gallery.mjs';
 import { clonePack, packFile, sha256 } from '../../../../transport/tools/gallery_release_files.mjs';
 
-test('restore and export keep cloned files independent and reject linked packs', async t => {
+test('restore verifies all packed members, keeps clones independent and rejects linked packs', async t => {
   const directory = await mkdtemp(join(await realpath(tmpdir()), 'gallery-release-files-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  const player = '/ultrasound-player/';
+  const root = '/lesson/';
   const html = Buffer.from('<p>fixture</p>');
-  const files = [[player + 'index.html', html, 'independent'],
-    [player + 'a.txt', Buffer.from('first slice'), 'fixture'],
-    [player + 'b.txt', Buffer.from('second slice'), 'fixture']];
+  const files = [[root + 'index.html', html, 'independent'],
+    [root + 'a.txt', Buffer.from('first slice'), 'fixture'],
+    [root + 'b.txt', Buffer.from('second slice'), 'fixture']];
   const inputs = new Map();
   const resources = files.map(([url, raw, packOwner]) => {
     const digest = sha256(raw);
@@ -36,16 +36,13 @@ test('restore and export keep cloned files independent and reject linked packs',
   const run = (...args) => spawnSync(process.execPath,
     [cli, ...args, '--manifest-sha256', sha256(manifest)], { encoding: 'utf8' });
 
-  const output = join(directory, 'exported');
-  const exported = run('export', directory, '--output', output);
-  assert.equal(exported.status, 0, exported.stderr);
-  for (const [url, raw] of files) assert.deepEqual(await readFile(join(output, url)), raw);
-  await writeFile(join(output, player, 'index.html'), 'modified export');
-
   const target = join(directory, 'restored');
   const restored = run('restore', target, '--from', directory);
   assert.equal(restored.status, 0, restored.stderr);
+  const verified = run('verify', target);
+  assert.equal(verified.status, 0, verified.stderr);
   await writeFile(packFile(target, hash), 'modified restore');
+  assert.equal(run('verify', target).status, 1);
   assert.deepEqual(await readFile(pack), html);
 
   await rename(pack, pack + '.original');

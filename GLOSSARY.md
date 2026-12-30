@@ -62,7 +62,7 @@ Use [AssetKit’s similarity definitions](src/assetkit/GLOSSARY.md#similarity) t
 | Delivery index | The public write-admitted asset catalog (`delivery-index.json`) declaring `/assets/<sha256>/<name>` routes served from Gallery Site R2 as single-member packs. |
 | Delivery-only artifact | A retained public Gallery file with no remaining tracked source path in Git, recovered by exact digest from Gallery Site R2 or `.local/recovery/delivery/<sha256>`. |
 | Local-only media | Restricted or non-public media (such as Image 2.6 films) kept in private recovery storage and excluded from Gallery Site R2, Object Library and portable exports. |
-| Portable player export | An on-demand static directory materialized from a [historical Gallery release containing the player](sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) so standalone ultrasound sweeps and worked exams run on a plain HTTP server. |
+| Portable player export | A static directory extracted from older packed releases for standalone sweep and Worked exam playback. The [historical exporter](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) runs in its original checkout. |
 
 ## Anatomy and spatial alignment
 

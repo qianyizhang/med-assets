@@ -2,7 +2,7 @@
 
 Run the offline authoring commands below from revision `23465228` with the recorded input bundles.
 
-Open the eight saved frame-12 chapters through the [Batch 1 opt-in overlay](../../../../experiments/ultrasound-sweep/worked_slicer/README.md). The smooth right mid-lobe lesion drives the primary scan and measurements. The two dedicated chapters retain their Wave 4 3D companion and same-scale irregular variant with seven illustrative foci. The saved report retains the smooth lesion's 14 × 8 × 11 mm dimensions and seven-point teaching finding.
+Open the eight saved frame-12 chapters through the [Batch 1 opt-in overlay](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/README.md). The smooth right mid-lobe lesion drives the primary scan and measurements. The two dedicated chapters retain their Wave 4 3D companion and same-scale irregular variant with seven illustrative foci. The saved report retains the smooth lesion's 14 × 8 × 11 mm dimensions and seven-point teaching finding.
 
 ## Saved acquisitions
 

@@ -8,13 +8,13 @@ from pathlib import Path
 
 import numpy as np
 import pregnancy_anatomy as authored
+from first_trimester_placement import place_ellipsoid
 from prepare_scenes import mesh_bytes
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
 from skimage.measure import marching_cubes
 from trimesh import Trimesh
 from trimesh.intersections import mesh_plane
-from worked_slicer.first_trimester_placement import place_ellipsoid
 
 from assetkit.recipe_inputs import load_recipe_asset
 

@@ -337,7 +337,7 @@ JS
 node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
 ```
 
-[Preview or export](../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player)
+[Preview](../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player)
 the verified release directly. To install a fresh copy or atomically repair
 missing or corrupt packs, run the following command. It verifies the manifest
 and each member slice and can resume after interruption.

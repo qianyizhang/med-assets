@@ -16,7 +16,7 @@ The [bifurcation chapter](visit.json) stays on ordinary playback at saved frame 
 
 ## Exact replay
 
-Use Node 24 and Python 3.12 with the pinned dependencies below. Set `S1233_CASE` to the verified TotalSegmentator case directory. Set `WAVE_5B_MANIFEST` to the packed manifest pinned by the declaration and `WAVE_5B_PLAYER` to its verified portable `ultrasound-player` directory. [Worked slicer setup](../../../../experiments/ultrasound-sweep/worked_slicer/README.md) · Source pins (`source-pins.json`, historical)
+Use Node 24 and Python 3.12 with the pinned dependencies below. Set `S1233_CASE` to the verified TotalSegmentator case directory. Set `WAVE_5B_MANIFEST` to the packed manifest pinned by the declaration and `WAVE_5B_PLAYER` to its verified portable `ultrasound-player` directory. [Worked slicer setup](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/worked_slicer/README.md) · Source pins (`source-pins.json`, historical)
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools${PYTHONPATH:+:$PYTHONPATH}"
