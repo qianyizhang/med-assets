@@ -2,7 +2,7 @@
 
 For current teaching and authoring, use [Ultrasound Guides and Scanner](../../ultrasound/README.md). Their regional study has its own review and release process. The [3D modeling standard](#3d-modeling-standard-for-sweeps-and-tours) below still applies when the task matches.
 
-[Start frozen Development](../../../sites/workbench/README.md#build-and-serve) to replay the earlier sweeps, exams and reviews. The learner connects probe contact, imaging field, section and image at a saved frame. Check differences in shape, depth and landmarks against the credited comparison. The model’s calipers, Doppler exercises and exam reports belong to that snapshot. Keep their conclusions within the recorded case and task.
+The loopback links in this historical specification require the old launcher. [Start frozen Development](../../../sites/workbench/README.md#historical-playback) to replay the earlier sweeps, exams and reviews. The learner connects probe contact, imaging field, section and image at a saved frame. Check differences in shape, depth and landmarks against the credited comparison. The model’s calipers, Doppler exercises and exam reports belong to that snapshot. Keep their conclusions within the recorded case and task.
 
 [Full tour specification and sources](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md) · [Replay inputs](../../../experiments/ultrasound-sweep/README.md) · [Campaign](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-gallery.md)
 
@@ -111,7 +111,7 @@ The [four modeled stages and comparison planes](https://github.com/qianyizhang/m
 
 ## Development review
 
-[Start Development](../../../sites/workbench/README.md#build-and-serve) and open [Assets](http://127.0.0.1:8874/development/assets.html?panel=assets). Filter by region and tour, then select an exact use.
+[Start Development](../../../sites/workbench/README.md#historical-playback) and open [Assets](http://127.0.0.1:8874/development/assets.html?panel=assets). Filter by region and tour, then select an exact use.
 
 - **Asset** isolates parts. **Scene** preserves their placement among neighboring assets. Change acquisitions to inspect another case or chapter.
 - **Compare** groups meshes by digest and physical scale. A verified placement reopens the saved probe and scan plane. **Centered overlay** aligns bounding-box centers at one scale. Keep the saved witness available when the pose or mesh cannot load.

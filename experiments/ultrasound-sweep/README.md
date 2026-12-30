@@ -2,15 +2,10 @@
 
 Use [Guides and Scanner](../../sites/workbench/README.md) for current teaching and regional authoring. This directory retains [Worked case records, evidence and simulations](cases/README.md), source reconstruction and the [3D modeling standard](../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) for those acquisitions. The legacy player, tour builders and Development dashboard generator are retired. The installed snapshot remains available for replay.
 
-Start [Development on demand](../../sites/workbench/README.md#build-and-serve). Open the [local tour](http://127.0.0.1:8874/index.html) for abdomen, thyroid, carotid, breast and pregnancy. The [bilateral carotid duplex exam](http://127.0.0.1:8874/carotid-survey/) adds gated velocity measurements and a reconstructed volume from recorded transverse sections. The [pregnancy sequence](http://127.0.0.1:8874/index.html?sweep=pregnancy-early) includes eleven sweeps across four gestational windows. The stage links open the early pregnancy, first-trimester anatomy, mid-trimester survey and third-trimester sequences. The probe, patient and imaging field occupy one 3D scene, with simulated and acquired ultrasound images below. The camera orbits the selected organ or the named region of a larger vessel. **Oblique**, **Axial**, **Coronal** and **Sagittal** set the 3D viewing direction. Select a preset again after orbiting to restore its framing. Changing the camera preserves the selected ultrasound frame and torso opacity.
-
-Choose [Tours](http://127.0.0.1:8874/tours/index.html) to play an entire visit, scrub its acquisitions and return from an impression to the measured frame. [Worked cases](http://127.0.0.1:8874/cases/index.html) contains companion plates and acquired examples. [Case packages and verification](cases/README.md)
-
-Scrub the timeline, play the sweep, or jump directly to a named reference tick. **Anatomy overlay** identifies the tissue intersected by that plane, using CT labels, atlas surfaces or the pregnancy model’s tissue boundaries. Each acquired image retains its own subject, scale and orientation. Differences in plane, level and crop are identified on the card or in Sources. **Keyframe assets** groups the current frame into 3D anatomy, simulated scan and acquired ultrasound. Open **Related anatomy** on a supported sweep for additional acquired views and their credits. Returning to the tour preserves the selected frame. Use the inspector for [motion and B-mode review](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review). [Full tour specification](../../docs/gallery/use-cases/ultrasound-anatomy.md) · [Reference records](research/README.md)
-
-## Teaching and Development
-
-Use [Workbench](../../sites/workbench/README.md) for the current study and the frozen snapshot. The [Library](../../reviews/ultrasound/README.md) resolves its admitted exports directly.
+See the [case inventory](cases/README.md), [research sources](research/README.md)
+and [Library evidence](../../reviews/ultrasound/README.md). For historical UI
+behavior use the [frozen tour specification](../../docs/gallery/use-cases/ultrasound-anatomy.md)
+and [archived launcher](../../sites/workbench/README.md#historical-playback).
 
 ## Review a renderer change
 

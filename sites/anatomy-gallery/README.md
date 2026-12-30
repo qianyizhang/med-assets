@@ -116,7 +116,7 @@ to verify or repair the release. Set `RELEASE` to the verified directory and
 MODEL_SURVEY_MANIFEST_SHA256="$RELEASE_SHA256" node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
 ```
 
-For routine local review, [start Development on demand](../workbench/README.md#build-and-serve). It resolves the sweep, Worked and cardiac links together. Port 8859 below is only an example for inspecting a temporary standalone export. Stop that server with Ctrl-C after inspection.
+The [historical launcher](../workbench/README.md#historical-playback) resolves frozen sweep, Worked and cardiac links. Port 8859 below is only an example for inspecting a temporary standalone export. Stop that server with Ctrl-C after inspection.
 
 Only earlier releases containing the player support this export. To serve one locally, run
 
