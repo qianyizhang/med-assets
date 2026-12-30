@@ -1,0 +1,15 @@
+{
+  "anatomy:authored:pregnancy-early-abnormal@r01:uterus": {
+    "sha256": "ced5c11c7aefe43ab281624a649832229e99628ca65fdc95aa975ea758be9e9f",
+    "shells": {
+      "Uterus exterior": 5448
+    }
+  },
+  "anatomy:authored:pregnancy-early@r01:uterus": {
+    "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+    "shells": {
+      "Uterus exterior": 5448,
+      "Inner cavity": 1552
+    }
+  }
+}

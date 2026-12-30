@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import Any, Literal
 
@@ -29,6 +30,7 @@ from .delivery import (
 )
 from .errors import AssetKitError
 from .inventory import InventoryReport, build_inventory
+from .lifecycle import replay_index
 from .models import AssetModel
 from .recovery import RecoveryLocator
 from .registry import AssetRegistry, CoordinateFrame, Part, Provenance, VoxelGrid
@@ -259,6 +261,10 @@ class Workspace:
             consumer_id, self.registry, self.vocab, self.curation, requirement_id
         )
 
+    @cached_property
+    def replay(self) -> dict[tuple[str, int], tuple[str, ...]]:
+        return replay_index(self.repository)
+
     def impact(self, target: str) -> ImpactResult:
         matched = [
             (a, r, e)
@@ -270,7 +276,13 @@ class Workspace:
             if matched
             else ()
         )
-        return self.delivery.impact(target, self.registry, self.curation, extra_reviews=extra)
+        result = self.delivery.impact(target, self.registry, self.curation, extra_reviews=extra)
+        matches = {
+            f"{a.id}@{r.id}:{e.id}": paths
+            for a, r, e in matched
+            if e.sha256 and e.bytes and (paths := self.replay.get((e.sha256, e.bytes)))
+        }
+        return result.model_copy(update={"archive_matches": matches})
 
     def bundle(self, consumer_id: str) -> RuntimeBundle:
         return self.delivery.bundle_for(consumer_id, self.registry)

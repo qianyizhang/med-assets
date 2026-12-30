@@ -27,7 +27,7 @@
             },
             {
               "path": "recipes/median-wrist-r01/README.md",
-              "sha256": "b26a663c540c8c9661425b1ef4cdc8323e29cc9ca42638ed94a78c14be89d888"
+              "sha256": "cfd53b7aa4fa0c456335ccddffa3c1817cd19b8bbb71b194b5ae1cd20f46efb1"
             }
           ]
         }
@@ -79,8 +79,8 @@
           "revisionId": "median-wrist-r01",
           "status": "maintained",
           "recipeEvidence": {
-            "path": "exports/median-wrist-r01/README.md",
-            "sha256": "b0383350e33405a54de9acc467c724b2827022d9e1ad7c94977e989fecc2ae47"
+            "path": "recipes/median-wrist-r01/README.md",
+            "sha256": "cfd53b7aa4fa0c456335ccddffa3c1817cd19b8bbb71b194b5ae1cd20f46efb1"
           },
           "sourceIds": [
             "source:peripheral-nerves-median-wrist:median-wrist-r01"
@@ -153,7 +153,7 @@
             },
             {
               "path": "recipes/sciatic-hip-r01/README.md",
-              "sha256": "04ed6bfdaf5db0acd5ba98f1262766b9579e55514a067a298ec329651676b946"
+              "sha256": "82ad3f1c99a959f26435a0969d80f80ec52dae87ef63a68274d002e87b5b627a"
             }
           ]
         }
@@ -197,8 +197,8 @@
           "revisionId": "sciatic-hip-r01",
           "status": "maintained",
           "recipeEvidence": {
-            "path": "exports/sciatic-hip-r01/README.md",
-            "sha256": "4f662338687c04943e87cc995eef81253ef9e75c55e3b292a91a3de75a009f0e"
+            "path": "recipes/sciatic-hip-r01/README.md",
+            "sha256": "82ad3f1c99a959f26435a0969d80f80ec52dae87ef63a68274d002e87b5b627a"
           },
           "sourceIds": [
             "source:peripheral-nerves-sciatic-hip:sciatic-hip-r01"

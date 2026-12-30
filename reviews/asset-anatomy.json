@@ -1,0 +1,110 @@
+{
+  "cardiovascular": [
+    "anatomy:authored:atrioventricular-leaflets",
+    "anatomy:authored:cardiac-echo-chambers",
+    "anatomy:authored:cardiac-echo-valves",
+    "anatomy:authored:pregnancy-mid-thorax-outflow",
+    "anatomy:authored:s1127-carotid-plaque",
+    "anatomy:authored:s1233-aaa-thrombus",
+    "anatomy:authored:s1233-hepatic-veins",
+    "anatomy:authored:z-anatomy-carotid-fork",
+    "anatomy:authored:z-anatomy-carotid-plaque",
+    "anatomy:authored:z-anatomy-right-jugular-volume",
+    "anatomy:bp3d:cardiac-echo-chest",
+    "anatomy:heart:cardiac-atlas-static",
+    "anatomy:s1127:carotid-left",
+    "anatomy:s1127:carotid-right",
+    "anatomy:s1127:internal-jugular-left",
+    "anatomy:s1127:internal-jugular-right",
+    "anatomy:s1233:iliac-arteries",
+    "anatomy:s1233:ivc",
+    "anatomy:s1233:portal-splenic-vein",
+    "anatomy:z-anatomy:duplex-arteries",
+    "anatomy:z-anatomy:duplex-neck",
+    "lesson:cardiovascular"
+  ],
+  "digestive": [
+    "anatomy:authored:s1233-gallbladder-calculus",
+    "anatomy:authored:s1233-hepatic-veins",
+    "anatomy:s1233:gallbladder",
+    "anatomy:s1233:liver-window",
+    "anatomy:s1233:pancreas",
+    "anatomy:s1233:portal-splenic-vein",
+    "diagram:biliary_pathway",
+    "lesson:digestive"
+  ],
+  "endocrine": [
+    "anatomy:authored:s1127-thyroid-nodule",
+    "anatomy:s1127:thyroid",
+    "lesson:endocrine"
+  ],
+  "lymphatic-tissue": [
+    "anatomy:authored:axilla-ultrasound",
+    "anatomy:authored:axillary-worked",
+    "anatomy:authored:breast-left-axilla-trial",
+    "anatomy:s1127:cervical-nodes",
+    "anatomy:s1233:spleen",
+    "lesson:lymphatic"
+  ],
+  "musculoskeletal": [
+    "anatomy:bp3d:right-femur-exterior",
+    "anatomy:kuczynski:trabecular-reference",
+    "anatomy:s1233:ribs",
+    "anatomy:s1233:screening-vertebrae",
+    "lesson:muscular",
+    "lesson:skeletal"
+  ],
+  "nervous-senses": [
+    "lesson:nervous"
+  ],
+  "oral-dental": [
+    "diagram:oral_spaces"
+  ],
+  "reproductive": [
+    "anatomy:authored:axilla-ultrasound",
+    "anatomy:authored:axillary-worked",
+    "anatomy:authored:breast-axillary-tail-trial",
+    "anatomy:authored:breast-left-axilla-trial",
+    "anatomy:authored:breast-ultrasound",
+    "anatomy:authored:breast-worked-fat",
+    "anatomy:authored:ectopic-pregnancy-ultrasound",
+    "anatomy:authored:hra-left-retroareolar-cyst",
+    "anatomy:authored:nuchal-translucency",
+    "anatomy:authored:pregnancy-early",
+    "anatomy:authored:pregnancy-early-abnormal",
+    "anatomy:authored:pregnancy-early-context",
+    "anatomy:authored:pregnancy-early-limited",
+    "anatomy:authored:pregnancy-early-normal-worked",
+    "anatomy:authored:pregnancy-first",
+    "anatomy:authored:pregnancy-first-abnormal",
+    "anatomy:authored:pregnancy-first-limited",
+    "anatomy:authored:pregnancy-first-normal-worked",
+    "anatomy:authored:pregnancy-late",
+    "anatomy:authored:pregnancy-late-abnormal",
+    "anatomy:authored:pregnancy-late-free-loop-artery",
+    "anatomy:authored:pregnancy-late-limited-biometry",
+    "anatomy:authored:pregnancy-late-normal-worked",
+    "anatomy:authored:pregnancy-mid",
+    "anatomy:authored:pregnancy-mid-biometry-worked",
+    "anatomy:authored:pregnancy-mid-thorax-outflow",
+    "anatomy:authored:pregnancy-mid-wall",
+    "anatomy:authored:volumetric-breast-poc",
+    "diagram:testis_pathway",
+    "lesson:reproductive"
+  ],
+  "respiratory": [
+    "anatomy:s1127:trachea",
+    "lesson:respiratory"
+  ],
+  "skin": [
+    "anatomy:bp3d:skin",
+    "lesson:integumentary"
+  ],
+  "urinary": [
+    "anatomy:authored:s1233-renal-obstruction",
+    "anatomy:s1233:kidney-left",
+    "anatomy:s1233:kidney-right",
+    "diagram:urinary_outflow",
+    "lesson:urinary"
+  ]
+}

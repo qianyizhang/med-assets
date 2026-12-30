@@ -15,10 +15,15 @@ const readers = {
     })
     const gltf = await new GLTFLoader(manager).parseAsync(bytes, '')
     // Keep original node names across Three.js name sanitization and multi-primitive groups.
-    const nodes = gltf.parser.json.nodes
+    const { nodes, scenes, scene = 0 } = gltf.parser.json
+    // The loader prunes associations separately for each scene. Recover the
+    // default scene's roots by their declared order without mixing eye sides.
+    const roots = new Map()
+    if (scenes.length > 1 && scenes[scene].nodes?.length === gltf.scene.children.length)
+      gltf.scene.children.forEach((obj, i) => roots.set(obj, scenes[scene].nodes[i]))
     const seen = new Set()
     gltf.scene.traverse((obj) => {
-      const idx = gltf.parser.associations.get(obj)?.nodes
+      const idx = gltf.parser.associations.get(obj)?.nodes ?? roots.get(obj)
       if (idx == null || nodes[idx]?.mesh == null) return
       let name = nodes[idx].name || 'Node ' + idx
       if (seen.has(name)) name += ' #' + idx
@@ -74,6 +79,23 @@ function originalName(mesh) {
 }
 function comparisonModel(model, options, side) {
   const { fit, mode } = options
+  // Preserve the original index order. The verifier names complete connected
+  // components by triangle membership, including interleaved cavity faces.
+  const faces = fit.faceGroups?.[side]
+  if (faces && Object.keys(faces).length) {
+    const parts = new T.Group()
+    const original = model.geometry
+    const indices = original.index.array
+    for (const [name, group] of Object.entries(faces)) {
+      const geometry = original.clone()
+      geometry.setIndex(group.flatMap(i => [indices[3*i], indices[3*i+1], indices[3*i+2]]))
+      const part = new T.Mesh(geometry, model.material)
+      part.userData.assetKitNode = name
+      parts.add(part)
+    }
+    original.dispose()
+    model = parts
+  }
   const matched = new Set(fit.shared.map((pair) => pair[side]))
   const wrapper = new T.Group()
   wrapper.add(model)

@@ -746,12 +746,19 @@ def test_liver_sweep_indexes_the_governed_export_and_checks_its_grid() -> None:
     assert {use.consumer_id for use in renal.consumers} == {
         "gallery:candidate:library/anatomy-s1233-liver-window/right-renal-r01",
         "ultrasound:sweep:abdomen-tracks:kidney-right",
+        "guides:abdomen-s1233",
+        "visit:abdomen-limited-pancreas",
+        "visit:abdomen-survey",
     }
     current = native_ws.impact("anatomy:s1233:liver-window@r02:liver")
     assert {use.owner_path for use in current.consumers} == {
         "sites/anatomy-gallery/library-admission.json",
         "experiments/ultrasound-sweep/abdomen-tracks.json",
         "experiments/ultrasound-sweep/cases/organs/consumer.json",
+        "reviews/ultrasound/guide-bindings.json",
+        "lessons/ultrasound-anatomy/visits/abdomen-biliary-stone/visit.json",
+        "lessons/ultrasound-anatomy/visits/abdomen-limited-pancreas/visit.json",
+        "lessons/ultrasound-anatomy/visits/abdomen-survey/visit.json",
     }
     resolved = native_ws.registry.resolve_export(ref.asset, ref.revision, ref.export)
     assert resolved is not None

@@ -1,6 +1,6 @@
 # AssetKit
 
-Find a reusable 3D export, check the exact file and trace its consumers before changing it. See [design and ownership](DESIGN.md) for package boundaries and [the metadata fixture](pilot/README.md) for a self-contained example.
+Find a reusable 3D export, check the exact file and trace its consumers before changing it. Use the [AssetKit glossary](GLOSSARY.md) to interpret statuses and decisions. See [design and ownership](DESIGN.md) for package boundaries and [the metadata fixture](pilot/README.md) for a self-contained example.
 
 ## Quickstart
 
@@ -18,11 +18,17 @@ uv run assetkit validate --strict
 
 A bundle preserves one item per use, including its transform. Totals count each pinned export once. Check each item’s storage status and digest before runtime use. R2 projections include demand from exact maintained selections. The transport owner controls upload admission.
 
+Use the [lifecycle audit](../../reviews/ultrasound/README.md#review-lifecycle-and-replay) to distinguish saved limitations from open checks. `archiveMatches` lists frozen playback paths with the same size and digest. This evidence does not identify a current reader or verify archive availability.
+
+The [selected Guides index](../../reviews/ultrasound/README.md#trace-guides-inputs) and Worked visits appear in `impact`. Check `stage` on each pin. `regional-source` identifies input geometry, `display` and `contact` identify matching pack members, `upstream` follows package recipes and `acquisition` traces the prior reference. `replay` identifies a preserved visit. Only the owning player determines which parts appear at a stop. Pack downloads have their own byte accounting.
+
 Gallery Library entries and recipe inputs appear in `impact`. A candidate Library route can list several downloads without loading any of them. The [Gallery release guide](../../docs/gallery/asset-library.md#making-a-release-selection) describes how to update those bindings.
 
 ## Local library
 
-Run `uv run assetkit serve` for the [local viewer](../../sites/assetkit/README.md). Use `uv run assetkit library` for JSON, `uv run assetkit audit` for unregistered files and findings, and `uv run assetkit inventory --lifecycle retained` for stored revisions. Declared bytes count export keys. Checkout bytes count each local path once.
+Run `uv run assetkit serve` for the [local viewer](../../sites/assetkit/README.md). Use `uv run assetkit library` for JSON, `uv run assetkit audit` for unregistered files, findings, promotion checks and source decisions, and `uv run assetkit inventory --lifecycle retained` for stored revisions. Declared bytes count export keys. Checkout bytes count each local path once. Both JSON views include the same `plan` of registered pairs, saved consolidations and outstanding issues. Gallery pins carry the exact route roles under `contexts`. A recommended route can depend on a retained revision.
+
+Run `uv run assetkit similar --maintenance` to check source bindings and decisions. Add `--verify` with hydrated models to test the recorded geometric relationships. The `sourceOnly` count covers explicit source commitments without a confirmed surface match. A motion plan checks the input identities separately from its Blender replay. Run the [owner checks](../../reviews/asset-similarity/README.md#shared-source-without-a-surface-match) separately for source rebuilds and edit propagation. Inventory’s legacy JSON field `nearDuplicates` groups similar names. Use `similar --verify` to measure surfaces.
 
 ## Check reuse before registration
 
@@ -52,7 +58,7 @@ Run `uv run assetkit review check` to validate the maintained teaching register 
 
 ### Package format
 
-[Revision status](../../docs/adr/0007-assetkit-lifecycle.md) belongs on each revision. Choose one `defaultRevision` for a maintained lineage. Preserve the reason for retaining older revisions.
+Set [revision status, default and retention reasons](GLOSSARY.md#lifecycle) according to [ADR 0007](../../docs/adr/0007-assetkit-lifecycle.md#ownership).
 
 Use a v2 `asset.record.json` with a nonempty `assets` array. See [declaration parsing](declarations.py), [package ownership](package_records.py) and [executable examples](tests/test_location_independent_packages.py). Keep recipe and export paths package-relative. Reference a governed export by asset, revision and export IDs. Use an asset-scoped member locator for another package’s ancillary file. Follow [package move checks](DESIGN.md#moving-a-package) before relocating files.
 

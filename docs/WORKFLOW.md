@@ -57,7 +57,7 @@ Choose the increment by what a consumer must change. A coordinate-frame change t
 
 [Body Systems](gallery/use-cases/body-systems.md) and [Ultrasound Anatomy](ultrasound/README.md) own their sequences, learner checks and evidence. Pin each lesson’s revision, export and parts. Repeat the affected [teaching check](guides/teaching-assessments.md) before adopting a replacement. A Library recommendation alone never changes a lesson.
 
-Keep one maintained revision per purpose. Follow [ADR 0007](adr/0007-assetkit-lifecycle.md) for the default. Record each alternative’s consumer, required inputs and retirement condition. Keep editable masters, attribution and replay instructions with the package. Verify a fresh restore before relying on archived bytes. Offer a master for [public download](../transport/README.md#public-r2-downloads) only where rights permit.
+Follow the [similarity review](../reviews/asset-similarity/README.md) when exports share a source or overlap. Check a disposable edit in each dependent teaching selection. Keep one maintained revision per purpose. Follow [ADR 0007](adr/0007-assetkit-lifecycle.md) for the default. Record each alternative’s consumer, required inputs and retirement condition. Keep editable masters, attribution and replay instructions with the package. Verify a fresh restore before relying on archived bytes. Offer a master for [public download](../transport/README.md#public-r2-downloads) only where rights permit.
 
 ## Asset admission
 

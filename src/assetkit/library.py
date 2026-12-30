@@ -7,14 +7,18 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 from med_assets.artifacts import unique_keys
 from med_assets.delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX
 from med_assets.derivatives import AssessmentIdentities
+from med_assets.teaching import target_result
 
 from .blobs import verify
+from .lifecycle import apply_audit
+from .portfolio import classify, guide_coverage, mesh_evidence, package_guides, product, source_uses
 from .recovery import GalleryRecovery
+from .similarity import add_plan
 from .workspace import Workspace
 
 
@@ -23,6 +27,7 @@ class Finding(TypedDict):
     severity: str
     message: str
     evidence: str
+    key: NotRequired[str]
 
 
 @dataclass(frozen=True)
@@ -52,38 +57,64 @@ def identity_issues(item: Row) -> Iterable[Finding]:
                 message=f"{e['revision']} · {e['storage']}"
                 + (" locally, recovery declared" if recoverable else ""),
                 evidence=e["path"],
+                key=e["key"],
             )
 
 
 def maintenance(item: Row) -> Iterable[Finding]:
     if item["kind"] in {"diagram", "lesson"}:
         return
-    if not item["guide"]:
+    if not item["guides"] and item["status"] == "maintained":
         yield Finding(
             kind="Documentation",
-            severity="Check",
-            message="No package guide",
+            severity="Note",
+            message="No package or revision guide",
             evidence=item["owner"],
         )
-    if not any(e["uses"] or e.get("selected") for e in item["exports"]):
-        yield Finding(
-            kind="Usage",
-            severity="Check",
-            message="No indexed consumer. Check external uses before retirement.",
-            evidence=item["owner"],
-        )
-    if item["status"] == "draft":
-        yield Finding(
-            kind="Lifecycle",
-            severity="Check",
-            message="No maintained revision",
-            evidence=item["owner"],
-        )
+    stale = {e["revision"] for e in item["exports"] if e.get("changedReview")}
     for e in item["exports"]:
+        if e.get("changedReview"):
+            yield Finding(
+                kind="Lifecycle",
+                severity="Check",
+                message="Recheck the draft after an input or evidence change",
+                evidence=e["changedReview"],
+                key=e["key"],
+            )
+        if e["status"] == "maintained" and not (
+            e["uses"] or e["selected"] or e.get("dependents") or e.get("archive")
+        ):
+            yield Finding(
+                kind="Usage",
+                severity="Check",
+                message="No indexed reader for this export. Check external uses.",
+                evidence=item["owner"],
+                key=e["key"],
+            )
+        if (
+            e["status"] == "draft"
+            and e["revision"] not in stale
+            and not e.get("draftReview")
+            and any(
+                u["product"] == "guides" and u["stage"] in {"regional-source", "contact", "display"}
+                for u in e["uses"]
+            )
+        ):
+            yield Finding(
+                kind="Lifecycle",
+                severity="Check",
+                message="Draft used by the selected Guides study",
+                evidence=item["owner"],
+                key=e["key"],
+            )
         for r in e["reviews"]:
-            if r["selected"] and any(x is not None and x < 3 for x in r["scores"]):
+            if r["selected"] and (r["outcome"] == "Open" or r["status"] == "blocked"):
                 yield Finding(
-                    kind="Quality", severity="Check", message=r["task"], evidence=r["owner"]
+                    kind="Assessment",
+                    severity="Check",
+                    message=r["task"],
+                    evidence=r["owner"],
+                    key=e["key"],
                 )
 
 
@@ -102,6 +133,11 @@ def related_media(repo: Path) -> Iterable[Row]:
                 kind="diagram",
                 owner=folder.parent.relative_to(repo).as_posix() + "/README.md",
                 paths=paths,
+                sources=[
+                    p.relative_to(repo).as_posix()
+                    for p in sorted((folder.parent / "recipes").glob("*/*.svg"))
+                    if not p.is_symlink()
+                ],
             )
     index = repo / "lessons/body-systems/display/index.json"
     if index.is_file():
@@ -143,33 +179,9 @@ def media_item(repo: Path, item: Row) -> Row:
     return dict(
         **item,
         guide=item["owner"],
-        status="collection",
-        collection="Diagrams" if item["kind"] == "diagram" else "Body Systems",
+        status=None,
         exports=rows,
     )
-
-
-def _worked(repo: Path, links: dict[str, list[Row]]) -> None:
-    def refs(x: Any) -> Iterable[str]:
-        if isinstance(x, dict):
-            if {"asset", "revision", "export"} <= x.keys():
-                yield f"{x['asset']}@{x['revision']}:{x['export']}"
-            for child in x.values():
-                yield from refs(child)
-        elif isinstance(x, list):
-            for child in x:
-                yield from refs(child)
-
-    for p in sorted((repo / "lessons/ultrasound-anatomy/visits").glob("*/visit.json")):
-        for key in set(refs(read(p))):
-            links[key].append(
-                dict(
-                    id="visit:" + p.parent.name,
-                    title=p.parent.name,
-                    stage="runtime",
-                    owner=p.relative_to(repo).as_posix(),
-                )
-            )
 
 
 def review_preview(repo: Path, claim: Row, identities: AssessmentIdentities) -> Row | None:
@@ -202,23 +214,33 @@ def review_preview(repo: Path, claim: Row, identities: AssessmentIdentities) -> 
 def catalog(ws: Workspace) -> list[Row]:
     repo = ws.repository
     choices = {s.export_path: s for s in ws.curation.selections}
-    labels = {}
-    register = repo / "docs/gallery/maintained-selections.json"
-    if register.is_file():
-        labels = {c["id"]: c["label"] for c in read(register)["collections"]}
     uses: dict[str, list[Row]] = defaultdict(list)
     for c in ws.delivery.consumers:
         for p in c.pins:
             uses[f"{p.asset_id}@{p.revision_id}:{p.export_id}"].append(
-                dict(stage=p.stage or "runtime", id=c.id, title=c.title, owner=c.owner_path)
+                dict(
+                    stage=p.stage or "runtime",
+                    id=c.id,
+                    title=c.title,
+                    owner=c.owner_path,
+                    product=product(c.id),
+                    contexts=p.contexts,
+                    presets=p.presets,
+                )
             )
-    _worked(repo, uses)
     reviews: dict[str, list[Row]] = defaultdict(list)
+    mesh_reviews = mesh_evidence(repo, ws.registry)
     identities = AssessmentIdentities(repo)
     for review in ws.curation.reviews:
         choice = choices.get(review.export_path)
         reviews[review.export_path].append(
             dict(
+                kind="teaching",
+                status=review.status,
+                rubric=review.rubric,
+                outcome=target_result(list(review.scores.values()), review.target),
+                exemptions=(review.target or {}).get("exemptions", {}),
+                observations=[ax.get("observation") for ax in review.axes or ()],
                 task=review.task,
                 assessment=review.id,
                 owner=review.owner_path,
@@ -235,20 +257,20 @@ def catalog(ws: Workspace) -> list[Row]:
     delivery = repo / DELIVERY_INDEX
     public = {row.get("sha256") for row in read(delivery)["assets"]} if delivery.exists() else set()
     items = []
+    owners = {a.owner_dir for a in ws.registry.assets}
+    guides = {d: package_guides(repo, d, owners) for d in owners}
     for a in ws.registry.assets:
         guide = a.owner_dir + "/README.md"
         record = read(repo / str(a.source_manifest))
         raw = next(entry for entry in record["assets"] if entry["assetId"] == a.id)
         sources = {s["sourceId"]: s for s in raw.get("sources", [])}
-        collection = "Other anatomy"
         rows = []
         for rev in a.revisions:
             raw_rev = next(v for v in raw["revisions"] if v["revisionId"] == rev.id)
             upstream = [ref.to_dict() for ref in rev.upstream]
             for e in rev.exports:
                 key = f"{a.id}@{rev.id}:{e.id}"
-                if e.path in choices:
-                    collection = labels.get(choices[e.path].collection_id, collection)
+                choice = choices.get(e.path)
                 frame = e.frame or rev.frame
                 rows.append(
                     dict(
@@ -265,6 +287,7 @@ def catalog(ws: Workspace) -> list[Row]:
                         role=e.role,
                         triangles=e.triangles,
                         storage=e.storage_status,
+                        archive=ws.replay.get((e.sha256 or "", e.bytes or 0), ()),
                         recovery=e.recovery.to_dict() if e.recovery else None,
                         listed=e.sha256 in public,
                         parts=[dict(label=p.label, selectors=p.selectors) for p in e.parts],
@@ -274,7 +297,9 @@ def catalog(ws: Workspace) -> list[Row]:
                         recipe=rev.recipe,
                         uses=uses[key],
                         selected=e.path in choices,
-                        reviews=reviews[e.path],
+                        registerId=choice.family_id if choice else None,
+                        collectionId=choice.collection_id if choice else None,
+                        reviews=reviews[e.path] + mesh_reviews[key],
                         upstream=upstream,
                         sources=sorted(
                             {
@@ -300,8 +325,6 @@ def catalog(ws: Workspace) -> list[Row]:
                 r["storage"] != "verified",
             )
         )
-        if rows and all(r["format"] in {"mesh", "u8"} for r in rows):
-            collection = "Ultrasound"
         items.append(
             dict(
                 id=a.id,
@@ -311,10 +334,11 @@ def catalog(ws: Workspace) -> list[Row]:
                 kind=a.kind,
                 status=a.status,
                 default=a.default_revision,
-                collection=collection,
+                guides=guides[a.owner_dir],
                 exports=rows,
             )
         )
+    source_uses(items)
     return items
 
 
@@ -328,6 +352,28 @@ def inspect_library(
     items = catalog(ws)
     for contribute in contributors:
         items.extend(media_item(repo, item) for item in contribute(repo))
+    classify(repo, items)
+    promotion = apply_audit(repo, items)
     for item in items:
         item["findings"] = [f for rule in rules for f in rule(item)]
-    return dict(items=items, unregistered=ws.undeclared_files(), counts=ws.registry.counts())
+    covered = {
+        p
+        for item in items
+        if item["kind"] == "diagram"
+        for p in [*item.get("sources", []), *(e["path"] for e in item["exports"])]
+    }
+    return dict(
+        items=items,
+        unregistered=[r for r in ws.undeclared_files() if r["path"] not in covered],
+        counts=ws.registry.counts(),
+        regions=guide_coverage(repo),
+        promotion=promotion,
+    )
+
+
+def dashboard(repo: Path, *, presentations: bool = False) -> Row:
+    """Join the read-only inventory with saved source decisions for CLI and browser."""
+    root = repo.resolve()
+    result = inspect_library(root)
+    add_plan(root, result, presentations=presentations)
+    return result

@@ -429,6 +429,13 @@ def table(columns, rows):
 
 STATES = ("Full", "Partial", "Unrated")
 
+def target_result(scores, target):
+    """One assessment outcome shared by the scorecard and local asset inspection."""
+    if len(scores) == 4 and all(score is not None and score >= 3 for score in scores):
+        return "At target"
+    return "Exemption" if target and target.get("exemptions") else "Open"
+
+
 def render_scorecard(current):
     rows = []
     counts = defaultdict(Counter)
@@ -439,8 +446,7 @@ def render_scorecard(current):
         scores = [axis["score"] for axis in row["axes"]]
         rated = sum(score is not None for score in scores)
         coverage = "Full" if rated == 4 else "Partial" if rated else "Unrated"
-        target = "At target" if all(score is not None and score >= 3 for score in scores) else (
-            "Exemption" if row.get("target", {}).get("exemptions") else "Open")
+        target = target_result(scores, row.get("target"))
         collection = selection.collection
         counts[collection].update({target: 1, coverage: 1, "Export–task pairs": 1})
         entry_ids[collection].add(selection.family_id)

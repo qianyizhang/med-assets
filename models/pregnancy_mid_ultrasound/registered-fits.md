@@ -8,7 +8,9 @@ millimetres. The recipe works around (−31, 35, 94) mm with the fetal axes
 of the trunk. It converts the older scene-unit inputs exactly once.
 
 These project-authored drafts support an engineering comparison on one
-synthetic 20-week case. They have no teaching selection or qualification.
+synthetic 20-week case. The [selected Guides study](../../reviews/ultrasound/README.md#trace-guides-inputs)
+includes some of these exact surfaces. They remain outside the teaching register
+and carry no independent teaching qualification.
 The existing Worked visits, measurement surfaces and reference anatomy
 remain available. AssetKit reuse found different geometry against the
 listed parents. Repositioning the old parts cannot change an internal

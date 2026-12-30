@@ -1,20 +1,23 @@
 """Evaluate named surfaces from the pinned Z-Anatomy Startup.blend member."""
 
+from __future__ import annotations
+
+import json
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from hashlib import file_digest
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Callable, Mapping, Sequence
+from typing import TYPE_CHECKING
 
-import bpy
-from mathutils import Matrix
+if TYPE_CHECKING:
+    import bpy
+    from mathutils import Matrix
 
 
 PROVENANCE = (
-    Path(__file__).resolve().parents[1]
-    / "sources/datasets/z-anatomy/ulnar-elbow/provenance.json"
+    Path(__file__).resolve().parents[1] / "sources/datasets/z-anatomy/ulnar-elbow/provenance.json"
 )
 
 
@@ -37,6 +40,7 @@ def new_export_directory(destination: Path):
 class NativeSurface:
     mesh: bpy.types.Mesh
     matrix_world: Matrix
+    source_type: str
 
 
 def pinned_member_hash() -> str:
@@ -45,6 +49,8 @@ def pinned_member_hash() -> str:
 
 def verified_member_hash(source: Path) -> str:
     """Check the exact source member before loading any Blender datablocks."""
+    import bpy
+
     if bpy.context.preferences.filepaths.use_scripts_auto_execute:
         raise ValueError("Run Blender with --disable-autoexec for the external atlas source")
     with source.open("rb") as handle:
@@ -66,6 +72,8 @@ def load_native_surfaces(
     can verify that an intentional source change reaches dependent exports.
     The caller owns the scene, presentation, and export scope.
     """
+    import bpy
+
     verified_member_hash(source)
     if not names or len(set(names)) != len(names):
         raise ValueError("Expected a nonempty selection of unique source names")
@@ -92,6 +100,7 @@ def load_native_surfaces(
             result[name] = NativeSurface(
                 mesh=bpy.data.meshes.new_from_object(evaluated, depsgraph=depsgraph),
                 matrix_world=evaluated.matrix_world.copy(),
+                source_type=obj.type,
             )
     finally:
         for obj in originals.values():

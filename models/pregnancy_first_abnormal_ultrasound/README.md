@@ -7,7 +7,7 @@ The [donor pins](inputs.json) bind the fetal profile, fluid concept and separate
 - The fetus and fetal landmarks start with a longitudinal scale of 62/63. A monotone local fit places the exact crown and rump at the frozen landmarks for the 62 mm dating line. It leaves the neck, trunk and insertion levels on the global scale.
 - A closed nuchal fluid pocket and a separate skin layer follow the frozen 4.5 mm midsagittal space and its authored transverse taper. The existing r01 amnion adds a separate orientation window outside the skin.
 - Four isolated limb envelopes retain the original right and left tapered limb fields and each proximal, joint and distal landmark. They share the visit’s longitudinal fit.
-- The heart interface follows the frozen sampler's modeled chamber and saved interface position. The stomach uses its independent authored stage field.
+- The heart interface and stomach reuse the [normal case’s two ellipsoids](../pregnancy_first_normal_worked/asset.record.json). The replay places each at its own case-specific center and preserves the saved phase-zero cardiac interface.
 - Native maternal context, cord, and amnion use their existing AssetKit identities. The visit also reuses the unscaled cervical canal from the first-trimester limited package in the exact same maternal frame. The worked recipe’s saved crop and beam govern the external transducer pose.
 
 ## Replay

@@ -15,7 +15,9 @@ Fifteen families select another exact file; five keep the previously selected by
 
 ## Remaining form exceptions
 
-| Family | What the evidence supports | Owned next action |
+The six investigations were deferred on 2026-12-28. Each record names the condition for reopening it. The teaching selections and their limits remain unchanged.
+
+| Family | What the evidence supports | Deferred investigation |
 | --- | --- | --- |
 | Prepared FDI31 | The acquisition truncates the bone block. The tested bone-only adjustment preserves the seated root and leaves the rough edge visible. | [TAQ-020 · Dental specimen maintainer](../work-items/items/TAQ-020-fdi31-root-seat.md) |
 | Single lymph node | Source slices separate the four named tissues. The identity of the capsule aperture and medullary clefts remains unresolved. | [TAQ-021 · Lymphatic asset maintainer](../work-items/items/TAQ-021-lymph-node-clefts.md) |
@@ -40,6 +42,6 @@ The [maintained register](../../docs/gallery/maintained-models.md), [previous ta
 
 The [lymph-node entry](../../models/lymph_node/README.md), [earlier tissue edition](../../models/lymph_node/exports/hra-tissue-layers-r01/README.md), [heart metadata edition](../../models/heart/exports/metadata-cleanup-r01/README.md) and [local scene records](../../sites/anatomy-gallery/app/src/content/gallery/local-models.js) distinguish the earlier editions from the current downloads. The [hypothalamus](../../models/hypothalamus/README.md) identifies the registered ventricular evidence. The [source ovary](../../models/ovaries/exports/hra-ovary-tubal-r01/README.md) distinguishes its native surfaces from the interpreted edition. The [parathyroid](../../models/parathyroids/exports/z-localization-r01/README.md), [penile](../../models/penis/exports/z-native-components-r04/README.md), [prepared incisor](../../models/swirendo_fdi31/exports/balanced-20261028/README.md) and [UFF](../../models/dental_specimens/uff_tomo1b/exports/r01/README.md) package notes link the new source tests and limits. The [incisor source review](../../reviews/teaching-assessments/reopen-source/README.md) explicitly separates the padding line outside the acquisition from the interior discrepancy.
 
-## Approved queue
+## Subsequent work
 
-[AG-GAL-026](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-026-consolidate-overlapping-lessons.md) follows this round. It consolidates the bilingual ovary/tubal-end lesson while preserving both discovery routes and source-scale transitions. [AG-GAL-027](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-027-merge-reusable-organ-assets.md) depends on those lesson requirements and investigates a shared cardiac model first.
+[AG-GAL-026](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-026-consolidate-overlapping-lessons.md) consolidated the [bilingual ovary and tubal-end lesson](organ-and-lesson-overlaps.md#lesson-decisions) while preserving both discovery routes. [AG-GAL-027](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-027-merge-reusable-organ-assets.md) recorded the [shared cardiac source and other reuse decisions](organ-and-lesson-overlaps.md#asset-decisions). See the [backlog](../work-items/backlog.md) for current work.

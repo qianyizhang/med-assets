@@ -77,7 +77,21 @@ class Pin(AssetModel):
     pose: str | None = None
     transform: tuple[float, ...] | None = None
     limits: tuple[str, ...] = ()
-    stage: Literal["recipe", "catalog"] | None = None
+    stage: (
+        Literal[
+            "recipe",
+            "catalog",
+            "regional-source",
+            "acquisition",
+            "display",
+            "contact",
+            "upstream",
+            "replay",
+        ]
+        | None
+    ) = None
+    contexts: tuple[str, ...] = ()
+    presets: tuple[str, ...] = ()
     record: str | None = None
 
     def validate_invariants(self, consumer_id: str) -> None:
@@ -249,6 +263,7 @@ class ImpactResult(AssetModel):
     matched_assets: tuple[str, ...] = ()
     matched_export_paths: tuple[str, ...] = ()
     derived_revisions: tuple[DerivedRevision, ...] = ()
+    archive_matches: dict[str, tuple[str, ...]] = Field(default_factory=dict)
     consumers: tuple[AffectedConsumer, ...] = ()
     adoptions: tuple[Adoption, ...] = ()
     reviews: tuple[ExportReview, ...] = ()

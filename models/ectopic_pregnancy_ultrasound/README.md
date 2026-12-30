@@ -18,6 +18,8 @@ HRA source anatomy by Kristen Browne and Heidi Schlehlein, HuBMAP, CC BY 4.0. Th
 
 Use Blender 5.2.3 LTS RC `fab76e95306d` and a hydrated HRA GLB. Run from the repository root with fresh output paths.
 
+For byte comparisons, start with Blender’s default thread count. Two local runs with the commands below reproduced all four registered files. Forcing one or four threads changed the right tube’s face order while preserving all 3,250 vertex positions and 6,500 oriented triangles. Check the registered hashes before using a replay as an exact input.
+
 ```sh
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
   --python models/ectopic_pregnancy_ultrasound/rebuild.py \

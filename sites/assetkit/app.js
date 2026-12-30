@@ -1,29 +1,17 @@
+import { $, $$, esc, link, option, keys, label, attachCopy, details, path } from './widgets.js'
+import { exceptions } from './maintenance.js'
+import { dashboard } from './dashboard.js'
+import { searchIndex, products, kinds, stageName, quantity, select } from './catalog.js'
 import { guideFor } from './inspection.js'
 
-const $ = (q) => document.querySelector(q),
-  $$ = (q) => [...document.querySelectorAll(q)]
-const esc = (x) =>
-  String(x ?? '').replace(
-    /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
-  )
 const main = $('#main'),
   notice = $('#notice')
-const link = (page = '', id = '', key = '') =>
-  '#' + page + (id ? '/' + encodeURIComponent(id) : '') + (key ? '/' + encodeURIComponent(key) : '')
-const option = (val, text, selected) =>
-  '<option value="' +
-  esc(val) +
-  '" ' +
-  (val === selected ? 'selected' : '') +
-  '>' +
-  esc(text) +
-  '</option>'
 const metric = (label, val) =>
-  val ? '<div class="metric"><span>' + esc(label) + '</span><strong>' + esc(val) + '</strong></div>' : ''
+  val
+    ? '<div class="metric"><span>' + esc(label) + '</span><strong>' + esc(val) + '</strong></div>'
+    : ''
 const count = (n) => n.toLocaleString('en')
 const size = (b) => (b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' kB')
-const keys = (e) => e.revision + ' / ' + e.id + ' · ' + e.format.toUpperCase()
 const types = {
   glb: 'model',
   mesh: 'model',
@@ -34,7 +22,6 @@ const types = {
   u8: 'data',
 }
 const view = (e) => e.reviews.flatMap((r) => r.views).find((v) => v.url) ?? e.relatedView
-const label = (s) => '<span class="badge ' + esc(s) + '">' + esc(s) + '</span>'
 const icon =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10zM2 7.5l10 5 10-5M12 12.5V23"/></svg>'
 const first = [
@@ -54,12 +41,11 @@ let activeObserver,
   focusKey,
   abort,
   viewer,
-  query = '',
-  group = '',
-  state = '',
-  format = '',
-  listScroll = 0
-const find = (id) => items.find((x) => x.id === id)
+  dash,
+  dirty = false,
+  origin = { url: '#assets', title: 'Assets' }
+let itemsById = new Map()
+const find = (id) => itemsById.get(id)
 const isModel = (e) => types[e.format] === 'model' && e.url
 function placeholder(img) {
   img.hidden = true
@@ -97,180 +83,58 @@ function observe() {
     { rootMargin: '160px' },
   ))
   $$('img[data-id]').forEach((img) => io.observe(img))
-  abort.signal.addEventListener('abort', () => io.disconnect(), { once: true })
 }
-const quantity = (n, unit) => count(n) + ' ' + unit + (n === 1 ? '' : 's')
-function inventory(shown) {
-  const lessons = shown.filter((a) => a.kind === 'lesson').length
-  const diagrams = shown.filter((a) => a.kind === 'diagram').length
-  const assets = shown.filter((a) => a.kind !== 'lesson' && a.kind !== 'diagram')
-  const exports = assets.reduce((n, a) => n + a.exports.length, 0)
-  return (
-    [
-      assets.length && quantity(assets.length, '3D asset') + ' with ' + quantity(exports, 'export'),
-      lessons && quantity(lessons, 'lesson'),
-      diagrams && quantity(diagrams, 'diagram'),
-    ]
-      .filter(Boolean)
-      .join(' · ') || 'No results'
-  )
-}
-function tile(a) {
-  const e =
-    a.exports.find((x) => x.key === query.trim()) ??
-    a.exports.find((x) => x.format === format) ??
-    a.exports[0]
+function tile(a, e = a.exports[0], showState = false) {
+  const formats = e?.format?.toUpperCase() || ''
+  const history = itemsById.get(a.id)?.exports || a.exports
+  const hidden = history.filter((x) => x.status && x.status !== e.status)
+  const other =
+    hidden.length && e.status === 'maintained'
+      ? [...new Set(hidden.map((v) => v.status))]
+          .map((status) =>
+            quantity(hidden.filter((v) => v.status === status).length, status + ' export'),
+          )
+          .join(' · ')
+      : ''
+  const mixed = new Set(a.exports.map((x) => x.status)).size > 1
+  const subtitle = e.status
+    ? quantity(a.exports.length, 'export') + (mixed && showState ? ' across statuses' : '')
+    : kinds[a.kind]
   return (
     '<a class="tile" title="' +
     esc(a.title + ' · ' + keys(e)) +
     '" href="' +
-    link('inspect', a.id, e?.key) +
+    link('inspect', a.id, e.key) +
     '"><div class="photo"><img alt="" data-id="' +
     esc(a.id) +
     '" data-key="' +
-    esc(e?.key) +
+    esc(e.key) +
     '" data-message="' +
-    esc(e?.storage === 'verified' ? 'No rendered preview' : e?.storage) +
+    esc(e.storage === 'verified' ? 'No rendered preview' : e.storage) +
     '"><span class="type">' +
     (isModel(e) ? icon : '') +
-    esc(e?.format.toUpperCase()) +
-    '</span></div><div class="caption"><strong>' +
+    esc(formats) +
+    '</span>' +
+    (showState && e.status ? label(e.status) : '') +
+    '</div><div class="caption"><strong>' +
     esc(a.title) +
     '</strong><small>' +
-    esc(a.collection) +
-    ' <b>·</b> ' +
-    esc(e?.status ? quantity(a.exports.length, 'export') : e?.revision) +
-    '</small></div></a>'
+    esc((a.anatomy.join(' · ') || a.collection) + ' · ' + subtitle) +
+    '</small>' +
+    (!showState && other ? '<span class="other-history">Also ' + esc(other) + '</span>' : '') +
+    '</div></a>'
   )
-}
-function filtered() {
-  const q = query.toLowerCase().trim()
-  const exact = items.find((a) => a.exports.some((e) => e.key === query.trim()))
-  const owner = items.find((a) => a.id === query.trim())
-  return items.filter(
-    (a) =>
-      (!group || group === a.collection) &&
-      (!state || a.status === state) &&
-      (!format || a.exports.some((e) => e.format === format)) &&
-      (exact
-        ? a === exact &&
-          a.exports.some((e) => e.key === query.trim() && (!format || e.format === format))
-        : owner ? a === owner : !q || a.search.includes(q)),
-  )
-}
-function renderCards() {
-  const shown = filtered()
-  const needle = query.trim().toLowerCase()
-  const files = state || group ? [] : data.unregistered.filter(({ path }) =>
-    (!format || path.toLowerCase().endsWith('.' + format)) &&
-    (needle ? path.toLowerCase().includes(needle) : Boolean(format)),
-  )
-  const fileCards = files.map(({ path, role, availability }) =>
-    '<article class="file-result"><strong>Undeclared file</strong><code>' + esc(path) +
-    '</code><small>' + esc(role === availability ? role : role + ' · ' + availability) +
-    '</small></article>',
-  )
-  $('#results').textContent = [
-    shown.length || !files.length ? inventory(shown) : '',
-    files.length ? quantity(files.length, 'undeclared file') : '',
-  ].filter(Boolean).join(' · ')
-  $('#cards').innerHTML =
-    shown.map(tile).concat(fileCards).join('') || '<p>No matching assets. <button id="clear">Clear filters</button></p>'
-  $$('#cards .file-result small').forEach((label, i) =>
-    attachCopy(label, 'Copy path for ' + files[i].path, files[i].path, 'path'),
-  )
-  if ($('#clear'))
-    $('#clear').onclick = () => {
-      query = state = format = group = ''
-      library()
-    }
-  observe()
-}
-function library() {
-  const groups = [...new Set(items.map((a) => a.collection))].sort()
-  const choices = (key, values, value, all) =>
-    '<select id="' +
-    key +
-    '" aria-label="' +
-    all +
-    '">' +
-    option('', all, value) +
-    values
-      .sort()
-      .map((v) => option(v, v, value))
-      .join('') +
-    '</select>'
-  main.innerHTML =
-    '<div class="library"><aside><h3>Collections</h3>' +
-    ['', ...groups]
-      .map(
-        (g) =>
-          '<button class="group ' +
-          (g === group ? 'on' : '') +
-          '" data-group="' +
-          esc(g) +
-          '">' +
-          esc(g || 'All items') +
-          '<span>' +
-          items.filter((a) => !g || a.collection === g).length +
-          '</span></button>',
-      )
-      .join('') +
-    '</aside><section class="browse"><div class="heading"><h1>' +
-    esc(group || 'Asset library') +
-    '</h1><span id="results" role="status"></span></div><div class="filters"><input id="search" type="search" aria-label="Search assets" placeholder="Search anatomy, IDs or file paths…" value="' +
-    esc(query) +
-    '">' +
-    choices('state', [...new Set(items.map((a) => a.status))], state, 'All states') +
-    choices(
-      'format',
-      [...new Set([
-        ...items.flatMap((a) => a.exports.map((e) => e.format)),
-        ...data.unregistered.map(({ path }) => path.split('.').pop().toLowerCase()),
-      ])],
-      format,
-      'All formats',
-    ) +
-    '</div><div id="cards"></div></section></div>'
-  $$('.group').forEach(
-    (b) =>
-      (b.onclick = () => {
-        group = b.dataset.group
-        library()
-        $('.group.on').focus()
-      }),
-  )
-  $('#search').oninput = (ev) => {
-    query = ev.target.value
-    if ((group || state || format) && items.some((a) => a.exports.some((e) => e.key === query.trim()))) {
-      group = state = format = ''
-      listScroll = 0
-      library()
-      $('#search').focus()
-      return
-    }
-    renderCards()
-  }
-  $('#state').onchange = (ev) => {
-    state = ev.target.value
-    renderCards()
-  }
-  $('#format').onchange = (ev) => {
-    format = ev.target.value
-    renderCards()
-  }
-  renderCards()
-  $('.browse').scrollTop = listScroll
-  $('.browse').onscroll = (ev) => {
-    listScroll = ev.target.scrollTop
-  }
 }
 function bar(a, page, e) {
   return (
-    '<div class="bar"><a href="#">← Library</a><h2>' +
+    '<div class="bar"><a href="' +
+    esc(origin.url) +
+    '">← ' +
+    esc(origin.title) +
+    '</a><h2>' +
     esc(a.title) +
     '</h2>' +
-    label(a.status) +
+    (e.status ? label(e.status) : label(kinds[a.kind])) +
     '<div class="spacer"></div><a href="' +
     link(page === 'inspect' ? 'relationships' : 'inspect', a.id, e.key) +
     '">' +
@@ -283,58 +147,19 @@ function dropdown(a, e, id) {
     '<select aria-label="Choose export" id="' +
     id +
     '">' +
-    a.exports.map((x) => option(x.key, keys(x) + (x.selected ? ' · Teaching' : ''), e.key)).join('') +
+    [...new Set(a.exports.map((x) => x.status))]
+      .map((status) => {
+        const options = a.exports
+          .filter((x) => x.status === status)
+          .map((x) => option(x.key, keys(x) + (x.selected ? ' · Teaching' : ''), e.key))
+          .join('')
+        return status ? '<optgroup label="' + esc(status) + '">' + options + '</optgroup>' : options
+      })
+      .join('') +
     '</select>'
   )
 }
 
-function attachCopy(select, label, fixedKey, noun = 'ID') {
-  const selectedKey = () => fixedKey ?? select.value
-  const button = document.createElement('button')
-  button.className = 'copy-id'
-  button.type = 'button'
-  button.setAttribute('aria-label', label)
-  button.innerHTML =
-    '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"/></svg><span aria-live="polite">Copy ID</span>'
-  const caption = button.lastElementChild
-  let timer
-  function reset() {
-    clearTimeout(timer)
-    caption.textContent = 'Copy ' + noun
-    button.title = label + ' · ' + selectedKey()
-  }
-  reset()
-  select.addEventListener('change', reset)
-  button.onclick = async () => {
-    const key = selectedKey()
-    try {
-      await navigator.clipboard.writeText(key)
-      if (!button.isConnected || key !== selectedKey()) return
-      clearTimeout(timer)
-      caption.textContent = 'Copied'
-      timer = setTimeout(reset, 1600)
-    } catch {
-      if (!button.isConnected || key !== selectedKey()) return
-      const dialog = document.createElement('dialog')
-      dialog.className = 'manual-copy'
-      dialog.innerHTML =
-        '<form method="dialog"><label>Copy the selected ' + noun + ' with ⌘C or Ctrl+C<input readonly></label><button>Done</button></form>'
-      const field = dialog.querySelector('input')
-      field.value = key
-      dialog.onclose = () => dialog.remove()
-      document.body.append(dialog)
-      dialog.showModal()
-      field.select()
-    }
-  }
-  select.after(button)
-  return button
-}
-const details = (title, html, open = false) =>
-  html
-    ? '<details ' + (open ? 'open' : '') + '><summary>' + esc(title) + '</summary>' + html + '</details>'
-    : ''
-const path = (p) => (p ? '<code>' + esc(p) + '</code>' : '')
 function guidance(e) {
   const guide = guideFor(e)
   if (!guide || !isModel(e)) return ''
@@ -357,42 +182,100 @@ function guidance(e) {
   )
 }
 
-function info(a, e) {
-  const prov = e.provenance || {}
-  const evidence = e.reviews
-    .map(
-      (r) =>
-        '<article><strong>' +
-        esc(r.task) +
-        '</strong><p>' +
-        esc([r.reviewer, r.date].filter(Boolean).join(' · ')) +
-        '</p>' +
-        r.scores
-          .map((s, i) =>
-            metric(
-              ['Fidelity', 'Form', 'Readability', 'Economy'][i],
-              s === null ? 'Unrated' : s + ' / 4',
-            ),
-          )
-          .join('') +
-        r.views
-          .filter((v) => v.url)
-          .map(
-            (v) =>
-              '<a href="' +
-              v.url +
-              '" target="_blank" rel="noopener"><img class="evidence" alt="' +
-              esc(v.label || 'Review image') +
-              '" src="' +
-              v.url +
-              '"></a>' +
-              (v.preview?.sha256 !== v.sha256 ? '<small>Verified display copy</small>' : ''),
-          )
-          .join('') +
-        path(r.owner) +
-        '</article>',
+function evidenceFor(r, focused) {
+  const context =
+    r.kind === 'ultrasound'
+      ? [r.case, r.chapter, r.part].filter(Boolean).join(' · ')
+      : r.selected
+        ? 'Teaching register · ' + r.outcome
+        : 'Teaching assessment'
+  const views = r.views
+    .map((v) =>
+      v.url
+        ? '<a href="' +
+          v.url +
+          '" target="_blank" rel="noopener"><img loading="lazy" class="evidence" alt="' +
+          esc(v.label || 'Review image') +
+          '" src="' +
+          v.url +
+          '"></a>' +
+          (v.preview?.sha256 !== v.sha256 ? '<small>Verified display copy</small>' : '')
+        : '<p>Image unavailable · ' +
+          esc(v.archive ? 'Archived' : v.availability || 'Check local copy') +
+          '</p>' +
+          path(v.path),
     )
     .join('')
+  return (
+    '<article' +
+    (focused ? ' class="chosen-evidence" tabindex="-1"' : '') +
+    '><small>' +
+    esc(context) +
+    '</small><strong>' +
+    esc(r.task) +
+    '</strong>' +
+    '<p>' +
+    esc([r.reviewer, r.date].filter(Boolean).join(' · ')) +
+    '</p>' +
+    (r.scope ? '<p>' + esc(r.scope) + '</p>' : '') +
+    r.scores
+      .map((s, i) =>
+        metric(
+          ['Fidelity', 'Form', 'Readability', 'Economy'][i],
+          s == null ? 'Unrated' : s + ' / 4',
+        ),
+      )
+      .join('') +
+    (r.limits || []).map((x) => '<p>' + esc(x) + '</p>').join('') +
+    details(
+      'Score evidence',
+      (r.observations || [])
+        .filter(Boolean)
+        .map((x) => '<p>' + esc(x) + '</p>')
+        .join(''),
+    ) +
+    views +
+    path(r.rubric?.path || r.rubric) +
+    path(r.owner) +
+    '</article>'
+  )
+}
+function inputDetails(u) {
+  const region = data.regions.find((r) => 'guides:' + r.id === u.id)
+  const presets = u.presets
+    .map((id) => {
+      const target = region?.targets[id]
+      return path([id, target?.volume, target?.patch].filter(Boolean).join(' · '))
+    })
+    .join('')
+  return (
+    '<p><b>' +
+    esc(products[u.product]?.title || 'Package') +
+    '</b> · ' +
+    esc(stageName(u)) +
+    '</p><p>' +
+    esc(u.title) +
+    '</p>' +
+    (u.contexts.length ? u.contexts.map(path).join('') : '') +
+    details(quantity(u.presets.length, 'preset'), presets) +
+    path(u.owner)
+  )
+}
+function info(a, e) {
+  const prov = e.provenance || {}
+  const selected = e.reviews.find((r) => r.selected)
+  const target = new URLSearchParams(location.hash.split('?')[1]).get('assessment')
+  const isTarget = (r) => Boolean(target && (r.evidenceId || r.assessment) === target)
+  const evidence = e.reviews.map((r) => evidenceFor(r, isTarget(r))).join('')
+  const gallery = [...new Set(e.uses.filter((u) => u.product === 'gallery').map(stageName))]
+  const related = data.plan.sources.filter((s) =>
+    s.pairs.some((p) =>
+      [p.left, p.right, p.donor, ...Object.values(p.organs || {})].includes(e.key),
+    ),
+  )
+  const draft = e.draftReview
+  const purposes = [...new Set(e.uses.map((u) => products[u.product]?.title).filter(Boolean))]
+  const stages = [...new Set(e.uses.filter((u) => u.product === 'guides').map(stageName))]
   return (
     guidance(e) +
     '<h3>Current export</h3>' +
@@ -400,27 +283,56 @@ function info(a, e) {
       ? '<a class="similar-link" href="' + link('similar', e.key) + '">Find similar assets →</a>'
       : '') +
     metric('Revision', e.revision) +
-    metric('Default', a.default) +
-    metric('Lifecycle', e.status) +
+    metric('Default revision', a.default) +
+    metric('Revision status', e.status) +
+    metric('Asset status', a.status) +
     metric('Release', e.version) +
-    metric('Use', e.selected ? 'Teaching selection' : e.role) +
+    metric('Role', e.role) +
+    metric('Use', purposes.join(' · ')) +
+    metric('Guides role', stages.join(' · ')) +
+    metric('Gallery role', gallery.join(' · ')) +
     metric(e.checkoutPath ? 'Recovery cache' : 'Local file', e.storage) +
     metric('Delivery', e.listed ? 'Indexed' : '') +
     metric('Size', e.bytes && size(e.bytes)) +
     metric('Triangles', e.triangles && count(e.triangles)) +
     metric('Coordinates', e.frame?.convention) +
     metric('Axes', e.frame?.axes?.join(' · ')) +
-    '<p>' +
-    esc(e.reason || a.description) +
-    '</p>' +
-    details('Review evidence · ' + e.reviews.length, evidence, true) +
+    (e.reason || a.description ? '<p>' + esc(e.reason || a.description) + '</p>' : '') +
+    (draft
+      ? '<div class="provisional"><strong>Draft review</strong><p>' +
+        esc(draft.reason) +
+        '</p><p>Recheck · ' +
+        esc(draft.recheck) +
+        '</p>' +
+        path(draft.evidence) +
+        '</div>'
+      : '') +
+    (selected ? metric('Teaching register', selected.outcome) + exceptions(selected) : '') +
+    details(
+      'Shared sources · ' + related.length,
+      related
+        .map((s) => '<p><a href="' + link('sources', s.title) + '">' + esc(s.title) + ' →</a></p>')
+        .join(''),
+    ) +
+    details('Dependencies · ' + e.uses.length, e.uses.map(inputDetails).join('')) +
+    details(
+      'Frozen playback matches · ' + (e.archive?.length || 0),
+      e.archive?.length
+        ? '<p>Matching bytes in the sealed catalog. Current use and recovery availability are separate.</p>' +
+            e.archive.map(path).join('')
+        : '',
+    ) +
+    (target && !e.reviews.some(isTarget)
+      ? '<p class="caution">The linked assessment is no longer attached to this export.</p>'
+      : '') +
+    details(
+      'Review evidence · ' + e.reviews.length,
+      evidence,
+      e.reviews.length === 1 || Boolean(target),
+    ) +
     details(
       'Named parts · ' + e.parts.length,
       e.parts.map((p) => '<p>' + esc(p.label) + '</p>').join(''),
-    ) +
-    details(
-      'Used by · ' + e.uses.length,
-      e.uses.map((u) => '<p>' + esc(u.stage) + ' · ' + esc(u.title) + '</p>' + path(u.owner)).join(''),
     ) +
     details(
       'Source and recipe',
@@ -430,11 +342,12 @@ function info(a, e) {
         esc(prov.license) +
         '</p>' +
         path(e.recipe) +
-        path(a.guide) +
         path(a.owner) +
         path(e.path) +
         path(e.sha256) +
-        path(e.recovery?.route || e.recovery?.member),
+        path(e.recovery?.route || e.recovery?.member) +
+        (a.guides || []).map(path).join('') +
+        (a.sources || []).map(path).join(''),
       !evidence,
     )
   )
@@ -445,9 +358,9 @@ function inspect(a, e, presentation) {
     '<div class="work"><section class="desk"><div class="tools">' +
     dropdown(a, e, 'primary') +
     '<button id="compare">Compare</button></div><div id="views"></div><div id="hint"></div><div id="rail">' +
-    items
-      .filter((x) => x.collection === a.collection || x === a)
-      .map(tile)
+    select(items, { kind: a.kind, state: e.status })
+      .filter((x) => x.id === a.id || x.anatomy.some((t) => a.anatomy.includes(t)))
+      .map((x) => tile(x, x.id === a.id ? e : x.exports[0]))
       .join('') +
     '</div></section><aside class="info">' +
     info(a, e) +
@@ -457,9 +370,16 @@ function inspect(a, e, presentation) {
   const activeTile = $$('#rail .tile').find((tile) => tile.querySelector('img').dataset.id === a.id)
   if (activeTile) {
     activeTile.setAttribute('aria-current', 'true')
-    activeTile.scrollIntoView({ block: 'nearest', inline: 'center' })
+    const rail = $('#rail')
+    rail.scrollLeft =
+      activeTile.offsetLeft - rail.offsetLeft - (rail.clientWidth - activeTile.clientWidth) / 2
   }
   observe()
+  const chosen = $('.chosen-evidence')
+  if (chosen) {
+    chosen.focus({ preventScroll: true })
+    chosen.scrollIntoView({ block: 'start' })
+  }
   const panel = $('#views')
   const signal = abort.signal
   let secondary,
@@ -491,7 +411,11 @@ function inspect(a, e, presentation) {
           '</p>'
       if (url) host.firstChild.onerror = () => (host.textContent = 'Preview unavailable')
       tools.textContent =
-        (view(row)?.url ? (row.relatedView ? 'Related revision preview · ' : 'Saved evidence · ') : '') +
+        (view(row)?.url
+          ? row.relatedView
+            ? 'Related revision preview · '
+            : 'Saved evidence · '
+          : '') +
         (row.storage === 'missing' ? 'Model absent locally' : row.storage) +
         (row.recovery ? ' · Recovery declared' : '')
       return
@@ -615,7 +539,9 @@ function inspect(a, e, presentation) {
     }
     secondary = document.createElement('select')
     secondary.setAttribute('aria-label', 'Comparison export')
-    secondary.innerHTML = candidates.map(({ x, y }) => option(y.key, x.title + ' · ' + keys(y))).join('')
+    secondary.innerHTML = candidates
+      .map(({ x, y }) => option(y.key, x.title + ' · ' + keys(y)))
+      .join('')
     compare.before(secondary)
     secondaryCopy = attachCopy(secondary, 'Copy comparison ID')
     compare.textContent = 'Close comparison'
@@ -672,7 +598,9 @@ function graph(a, e) {
     .flatMap((x) =>
       x.exports
         .filter((y) =>
-          y.upstream?.some((r) => r.asset === a.id && r.revision === e.revision && r.export === e.id),
+          y.upstream?.some(
+            (r) => r.asset === a.id && r.revision === e.revision && r.export === e.id,
+          ),
         )
         .map((y) => node(x.title, keys(y), link('relationships', x.id, y.key))),
     )
@@ -688,14 +616,8 @@ function graph(a, e) {
         .map(({ x, y }) => node(x.title, keys(y), link('relationships', x.id, y.key)))
         .join('')
       return details(
-        u.title,
-        '<p>' +
-          esc(u.stage) +
-          ' · ' +
-          esc(u.id) +
-          '</p>' +
-          path(u.owner) +
-          (links ? '<h3>Also used here</h3>' + links : ''),
+        (products[u.product]?.title || 'Recipe') + ' · ' + u.title + ' · ' + stageName(u),
+        inputDetails(u) + (links ? '<h3>Also used here</h3>' + links : ''),
       )
     })
     .join('')
@@ -718,7 +640,8 @@ function graph(a, e) {
     tileWithExport(a, e) +
     path(e.key) +
     '</div><div><h3>Downstream</h3>' +
-    (children + users || '<p>No indexed users</p>') +
+    (children + users + details('Frozen playback paths', (e.archive || []).map(path).join('')) ||
+      '<p>No indexed users</p>') +
     '</div></div></section>'
   $('#choose').onchange = (ev) => (location.hash = link('relationships', ev.target.value))
   $('#primary').onchange = (ev) => (location.hash = link('relationships', a.id, ev.target.value))
@@ -744,64 +667,90 @@ function tileWithExport(a, e) {
     '</small></div></a>'
   )
 }
-function maintenance() {
-  const rows = items.flatMap((a) => a.findings.map((f) => ({ a, f })))
-  main.innerHTML =
-    '<section class="scroll"><h1>Maintenance</h1><p>Checks need investigation. A missing reader alone cannot establish safe retirement. <a href="#similar">Review similar assets →</a></p><div class="filters"><select aria-label="Filter findings" id="kind">' +
-    option('', 'All findings') +
-    [...new Set(rows.map((r) => r.f.kind))].map((k) => option(k, k)).join('') +
-    '</select></div><div id="issues"></div>' +
-    details(
-      'Outside the registry · ' + data.unregistered.length,
-      data.unregistered.map((r) => metric(r.role, r.path)).join(''),
-    ) +
-    '</section>'
-  const update = () =>
-    ($('#issues').innerHTML =
-      rows
-        .filter(({ f }) => !$('#kind').value || f.kind === $('#kind').value)
-        .map(
-          ({ a, f }) =>
-            '<a class="issue" href="' +
-            link('inspect', a.id, a.exports.find((e) => e.key === f.key || e.path === f.evidence)?.key) +
-            '">' +
-            label(f.severity) +
-            '<strong>' +
-            esc(a.title) +
-            '</strong><span>' +
-            esc(f.kind) +
-            ' · ' +
-            esc(f.message) +
-            path(f.evidence) +
-            '</span></a>',
-        )
-        .join('') || '<p>No findings</p>')
-  $('#kind').onchange = update
-  update()
-}
 function route() {
   if (!items.length) return
+  if (dirty) {
+    refresh(true)
+    return
+  }
+  activeObserver?.disconnect()
   abort?.abort()
   abort = new AbortController()
-  const [page, id, key, presentation] = location.hash
-    .slice(1)
-    .split('/')
-    .map((v) => {
-      try {
-        return decodeURIComponent(v)
-      } catch {
-        return v
-      }
-    })
-  const a = id ? find(id) : current || items[0]
-  const e = key ? a?.exports.find((y) => y.key === key) : !id && current === a ? focusKey : a?.exports[0]
-  $$('nav a').forEach((el) => {
-    const active =
-      el.dataset.page === (['relationships', 'maintenance', 'similar'].includes(page) ? page : 'library')
-    el.toggleAttribute('aria-current', active)
-    if (el.dataset.page === 'relationships') el.href = link('relationships', a?.id, e?.key)
+  const [raw, params = ''] = location.hash.slice(1).split('?')
+  const [page, id, key, presentation] = raw.split('/').map((v) => {
+    try {
+      return decodeURIComponent(v)
+    } catch {
+      return v
+    }
   })
-  if (!page) library()
+  const relation = ['sources', 'relationships', 'similar'].includes(page)
+  if (
+    ['assets', 'products', 'maintenance', 'sources', 'library', 'overview', ''].includes(page) ||
+    (page === 'relationships' && !id)
+  ) {
+    origin = {
+      url: location.hash || '#',
+      title:
+        {
+          library: 'Assets',
+          assets: 'Assets',
+          products: 'Products',
+          maintenance: 'Review queue',
+          sources: 'Sources',
+          relationships: 'Sources',
+        }[page] || 'Overview',
+    }
+  }
+  const a = id ? find(id) : current || items[0]
+  const e = key
+    ? a?.exports.find((y) => y.key === key)
+    : !id && current === a
+      ? focusKey
+      : a?.exports[0]
+  const active = relation
+    ? 'relationships'
+    : ['inspect', 'library'].includes(page)
+      ? 'assets'
+      : page || 'overview'
+  $$('header nav a').forEach((el) => {
+    if (el.dataset.page === active) el.setAttribute('aria-current', 'page')
+    else el.removeAttribute('aria-current')
+  })
+  const tabs = $('#related')
+  tabs.hidden = !relation
+  if (relation) {
+    const target = a && page === 'relationships' && id ? a : current || items[0]
+    const currentKey = target === current ? focusKey?.key : target.exports[0].key
+    const part =
+      page === 'similar' ? 'similar' : page === 'relationships' && id ? 'graph' : 'sources'
+    tabs.innerHTML = [
+      ['sources', '#relationships', 'Shared sources'],
+      ['graph', link('relationships', target.id, currentKey), 'Dependencies'],
+      ['similar', '#similar', 'Similar assets'],
+    ]
+      .map(
+        ([name, href, label]) =>
+          '<a data-page="' +
+          name +
+          '" href="' +
+          href +
+          '" ' +
+          (part === name ? 'aria-current="page"' : '') +
+          '>' +
+          label +
+          '</a>',
+      )
+      .join('')
+  }
+  main.scrollTop = 0
+  main.dataset.page = page || 'overview'
+  document.title = 'AssetKit · ' + ($('header [aria-current]')?.textContent || 'Local library')
+  if (!page || page === 'overview') dash.overview()
+  else if (page === 'assets' || page === 'library') dash.browse(new URLSearchParams(params))
+  else if (page === 'products') dash.productPage(id)
+  else if (page === 'maintenance') dash.reviewPage(id)
+  else if (page === 'sources' || (page === 'relationships' && !id)) dash.sources(id)
   else if (page === 'similar') {
     const signal = abort.signal
     main.innerHTML = '<p class="empty">Screening local geometry…</p>'
@@ -821,16 +770,19 @@ function route() {
             attachCopy,
             loadViewer,
             size,
+            saved: () => {
+              dirty = true
+            },
           })
       })
       .catch((error) => {
         if (!signal.aborted)
           main.innerHTML = '<p class="empty">' + esc(error.message) + ' · Refresh to retry.</p>'
       })
-  } else if (page === 'maintenance') maintenance()
-  else if (!a || !e)
-    main.innerHTML = '<p class="empty">Unknown export. <a href="#">Return to library</a></p>'
-  else {
+  } else if (!a || !e || !['inspect', 'relationships'].includes(page)) {
+    main.innerHTML =
+      '<p class="empty">Unknown export or page. <a href="#assets">Return to assets</a></p>'
+  } else {
     current = a
     focusKey = e
     if (page === 'relationships') graph(a, e)
@@ -844,22 +796,13 @@ async function refresh(reload) {
   try {
     const response = await fetch(reload ? '/refresh.json' : '/library.json')
     if (!response.ok) throw Error('Inventory could not be verified')
-    data = await response.json()
+    const next = await response.json()
+    if (!next.plan || !Array.isArray(next.regions))
+      throw Error('Restart the AssetKit server to load the current dashboard')
+    data = next
     items = data.items
-    for (const a of items)
-      a.search = [
-        a.title,
-        a.id,
-        a.collection,
-        ...a.exports.flatMap((e) => [
-          e.key,
-          e.path,
-          e.provenance?.source,
-          ...e.parts.map((p) => p.label),
-        ]),
-      ]
-        .join(' ')
-        .toLowerCase()
+    itemsById = new Map(items.map((a) => [a.id, a]))
+    const byKey = searchIndex(items)
     const rank = (a) =>
       first.includes(a.id)
         ? first.indexOf(a.id)
@@ -871,17 +814,35 @@ async function refresh(reload) {
               ? 12
               : 13
     items.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
+    dash = dashboard({ main, data, byKey, items, tile, observe })
     current = find(current?.id)
     focusKey = current?.exports.find((e) => e.key === focusKey?.key) ?? current?.exports[0]
+    dirty = false
     notice.textContent = ''
     route()
   } catch (err) {
-    notice.textContent = err.message + ' · Refresh to retry.'
-    if (!data) main.innerHTML = ''
+    notice.textContent =
+      err.message + (data ? ' · Last snapshot shown. Refresh to retry.' : ' · Refresh to retry.')
+    if (!data)
+      main.innerHTML =
+        '<p class="empty">Could not read the local records. Check AssetKit validation and retry.</p>'
   } finally {
     btn.disabled = false
   }
 }
+main.addEventListener('change', (ev) => {
+  if (ev.target.matches('select[data-navigate]') && ev.target.value) location.hash = ev.target.value
+})
+// A filter updates the current hash in place. Remember the final query when
+// opening a detail view, including a keyboard-activated link.
+main.addEventListener('click', (event) => {
+  if (
+    event.target.closest('a') &&
+    !['inspect', 'similar'].includes(main.dataset.page) &&
+    (main.dataset.page !== 'relationships' || $('#sourceList'))
+  )
+    origin.url = location.hash || '#'
+})
 $('#refresh').onclick = () => refresh(true)
 window.addEventListener('hashchange', route)
 refresh(false)

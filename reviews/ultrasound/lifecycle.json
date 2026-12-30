@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-27",
+  "drafts": {
+    "anatomy:authored:breast-axillary-tail-trial@r01": {
+      "reason": "The right mantle anchors the placement study for the opposite side. Its source role does not qualify a new survey.",
+      "recheck": "Rebuild the left assembly and compare both folds before expanding its use.",
+      "evidence": "models/breast_axillary_tail_trial/README.md",
+      "evidenceSha256": "0028326d88657d6464190279b9aa2c1d27189e8f77b012a6505a12b0de569403",
+      "scopeSha256": "b26d32db162ac048c5d3085078bd9670680b83b289e0b46e08cd6d484c7f4625"
+    },
+    "anatomy:authored:breast-left-axilla-trial@r01": {
+      "reason": "Six provisional surfaces support the selected left axilla. Preserve their common frame, simulation limits and exact pins.",
+      "recheck": "Check both node cases, contacts and saved sections before accepting independent reuse.",
+      "evidence": "models/breast_left_axilla_trial/README.md",
+      "evidenceSha256": "6231945d30aa856bdae68f0675c7ccac7539b6ded19fa1749b92697fbc6b3ba1",
+      "scopeSha256": "ac4ab9e541a6cf2b6ab2f5fd43ecbea269f0a43d3acc150f55d758486e8450f0"
+    },
+    "anatomy:authored:volumetric-breast-poc@gland-r01": {
+      "reason": "The reconstructed gland supplies topology to the left mantle. Keep it as a reconstruction input.",
+      "recheck": "Reproduce the reflected fit and check winding against its donors.",
+      "evidence": "models/breast_ultrasound/volumetric_poc/README.md",
+      "evidenceSha256": "4bf4bbae58fd483e6696f2818e3248818f7fe6634e125aac8bfcfbfa31ee24ac",
+      "scopeSha256": "442ceb64cec5e36e965c70c8b8454688ef4669372798d93443e4e02692c7fbf8"
+    },
+    "anatomy:authored:z-anatomy-right-jugular-volume@r02": {
+      "reason": "The capped jugular supports volumetric fill and a display surface. Terminal caps limit the anatomical claim.",
+      "recheck": "Check the two terminal rings, all 24 caps and the open vessel before promotion.",
+      "evidence": "models/duplex_neck_jugular_volume/README.md",
+      "evidenceSha256": "bfe270b1474fa2ae5c1bfaadf5f0a048da712cfc86659202cf332addbe386e2a",
+      "scopeSha256": "b6e6aa4f5c306a3f43b9cae29762825fc8b9159f237e45a7ade38076162c52f2"
+    },
+    "anatomy:authored:pregnancy-first-normal-worked@spinal-fit-r01": {
+      "reason": "This is a normal-case spinal comparison. The saved visit retains the earlier selection.",
+      "recheck": "Check the crown and rump fit, fluid separation and spinal landmarks together.",
+      "evidence": "models/pregnancy_first_normal_worked/README.md",
+      "evidenceSha256": "413b9195e30f8dd3577067f8d64b48229b56c643857f251a08dcec6621bfed3b",
+      "scopeSha256": "6509758d61df0b47861561e6c0931689a217ee7fe1f5ec985aa2f0bd0f331aa3"
+    },
+    "anatomy:authored:pregnancy-late-normal-worked@r02": {
+      "reason": "The regional study references the femur. Keep the shell and tissue comparisons bound to this case.",
+      "recheck": "Recheck shaft bow, calvarial alignment and opposed tissue boundaries.",
+      "evidence": "models/pregnancy_late_normal_worked/README.md",
+      "evidenceSha256": "04c3bad2999ac8168854a6f8fa1d036cac252ac89175065e30c40e4345df29f8",
+      "scopeSha256": "cf11e6ccda506e57696ae8953aaf9060f832db2ee12cb63bc3321aa9b52e2139"
+    },
+    "anatomy:authored:pregnancy-late@bladder-fit-r01": {
+      "reason": "The bladder fit is a supplemental scanner experiment with separate presentation controls.",
+      "recheck": "Check fluid and wall labels, the presenting pole and canal against the saved comparison.",
+      "evidence": "models/pregnancy_late_ultrasound/README.md",
+      "evidenceSha256": "8365d3b9a26734814fdc66ff9ee8dc75fe528d98a7089951297a0af9780bdb71",
+      "scopeSha256": "e03e9e29c6b6f5fa0aa9e1b7338fd740b20d9bb8206a4952acd428e5c33d40d0"
+    },
+    "anatomy:authored:pregnancy-mid-biometry-worked@r02": {
+      "reason": "The regional input and the original biometry case have distinct femur and head evidence. Preserve each measurement frame.",
+      "recheck": "Check femoral spans, head boundaries and adjacent saved planes in all three cases.",
+      "evidence": "models/pregnancy_mid_biometry_worked/README.md",
+      "evidenceSha256": "690eca99bf7c9988c093d73e825bae9b0b2ffe43969396311487ddf3986672bf",
+      "scopeSha256": "9b0a3fcea027631ada104c6bee059deef68fd5c734edf72cda501fce1e548e25"
+    },
+    "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01": {
+      "reason": "The thigh and cartilage surfaces share a fitted fetal assembly. Preserve the source and the separate clearance correction.",
+      "recheck": "Recheck the shafts, both cartilage ends and the fitted trunk together.",
+      "evidence": "models/pregnancy_mid_biometry_worked/README.md",
+      "evidenceSha256": "690eca99bf7c9988c093d73e825bae9b0b2ffe43969396311487ddf3986672bf",
+      "scopeSha256": "b6579db399de3be11b3708ab2538711f63ac1dcb46b84ffac501ee418dc17b9b"
+    },
+    "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r02": {
+      "reason": "The clearance adjustment serves the selected display and preserves the fixed shaft and cartilage.",
+      "recheck": "Replay muscle clearance and inspect both ends of the shaft before changing the fit.",
+      "evidence": "models/pregnancy_mid_biometry_worked/README.md",
+      "evidenceSha256": "690eca99bf7c9988c093d73e825bae9b0b2ffe43969396311487ddf3986672bf",
+      "scopeSha256": "e7460175f639eb2ad0edaecae3b12bbd32eeacbb90af7d6ac3dd91a533932557"
+    },
+    "anatomy:authored:pregnancy-mid@arch-fit-r01": {
+      "reason": "The upper chest uses coupled positions and case-specific junctions. Keep the two arch fits distinct.",
+      "recheck": "Compare branch continuity and contact at the fixed ports.",
+      "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
+      "evidenceSha256": "24bb0e82db9d752b051d20cbbdbe28128769f63b28b1e48ab07fb20f03590e5c",
+      "scopeSha256": "0deaacdf405033f037048e7a5fa9626725936f2c5411ad72a10866e8d64e2aab"
+    },
+    "anatomy:authored:pregnancy-mid@arch-fit-r02": {
+      "reason": "The extended arch fit remains a comparison and recipe input. It has a distinct registration constraint.",
+      "recheck": "Review the branches with the closed heart wall and the earlier assembly.",
+      "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
+      "evidenceSha256": "24bb0e82db9d752b051d20cbbdbe28128769f63b28b1e48ab07fb20f03590e5c",
+      "scopeSha256": "d2aae6b890f26e5a5a12314dde319fb207a505f98db63c800a4cf1c05d9d46ad"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-parts-r01": {
+      "reason": "The earlier chamber assembly supplies comparison and recipe geometry. Keep it reproducible alongside the updated heart.",
+      "recheck": "Review topology and shared inputs against the updated chamber assembly.",
+      "evidence": "models/pregnancy_mid_ultrasound/cardiac-parts.md",
+      "evidenceSha256": "31f653d91905357de972afb105f045d3ac9323817ae86681c99fae02381ff1be",
+      "scopeSha256": "7f9d4c6f0cb5d02789b381a6300b16411c1543cfeb8dd2e5ee197bc3c19e7819"
+    },
+    "anatomy:authored:pregnancy-mid@cardiac-parts-r02": {
+      "reason": "The ejection display and filling control use the same draft assembly. Two authored states do not establish motion between them.",
+      "recheck": "Verify both states, pulmonary inlets and valve contacts in the saved views.",
+      "evidence": "models/pregnancy_mid_ultrasound/cardiac-parts.md",
+      "evidenceSha256": "31f653d91905357de972afb105f045d3ac9323817ae86681c99fae02381ff1be",
+      "scopeSha256": "94ec334c913830d9202aba5ca0204381f95ba7318ee4a904a2baaeceaedb3b35"
+    },
+    "anatomy:authored:pregnancy-mid@pelvis-fit-r01": {
+      "reason": "The pelvic blades and arteries fit the existing cord envelope and maternal frame.",
+      "recheck": "Check the paired paths, bladder and endpoints together.",
+      "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
+      "evidenceSha256": "24bb0e82db9d752b051d20cbbdbe28128769f63b28b1e48ab07fb20f03590e5c",
+      "scopeSha256": "6eb522fdda4b73f72353e67631bc48408bcc20d60ba12bf2a54451ed60211e68"
+    },
+    "anatomy:authored:pregnancy-mid@trunk-fit-r01": {
+      "reason": "The original assembly is a crossing benchmark. Some unchanged components also serve the display. Preserve the failing controls.",
+      "recheck": "Recheck the corrected envelope and valve planes against their original crossings.",
+      "evidence": "models/pregnancy_mid_ultrasound/trunk-fit.md",
+      "evidenceSha256": "c0428520be37d52676f799d56339f69417c87c6738aee8db9d49e8ec93f88a0d",
+      "scopeSha256": "9822e92e62ea0dbafe590378ecae2e0098055a84b9a9be43a0e9b35ccedc0707"
+    },
+    "anatomy:authored:pregnancy-mid@trunk-fit-r02": {
+      "reason": "The corrected surfaces retain the original comparison and the exact maternal frame.",
+      "recheck": "Repeat the intersection and displacement checks before expanding the use.",
+      "evidence": "models/pregnancy_mid_ultrasound/trunk-fit.md",
+      "evidenceSha256": "c0428520be37d52676f799d56339f69417c87c6738aee8db9d49e8ec93f88a0d",
+      "scopeSha256": "c4446944f61b70d6da26b71698c9b9297869ee1624a4b541c4bcc7d12a5d06a3"
+    }
+  },
+  "onPromotion": [
+    {
+      "left": "anatomy:authored:z-anatomy-right-jugular-volume@r02:right-jugular",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-jugular",
+      "reason": "Recheck as a derived volume when the draft is promoted. Keep the open reference available."
+    },
+    {
+      "left": "anatomy:authored:pregnancy-late-normal-worked@r01:head",
+      "right": "anatomy:authored:pregnancy-late-normal-worked@r02:calvarium",
+      "reason": "At draft promotion, bind the outer surface to the matching head and test the new inner wall separately."
+    },
+    {
+      "left": "anatomy:authored:pregnancy-mid-biometry-worked@r01:abnormal-head",
+      "right": "anatomy:authored:pregnancy-mid-biometry-worked@r02:abnormal-calvarium",
+      "reason": "At draft promotion, bind the outer surface to the matching head and test the new inner wall separately."
+    },
+    {
+      "left": "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-head",
+      "right": "anatomy:authored:pregnancy-mid-biometry-worked@r02:limited-calvarium",
+      "reason": "At draft promotion, bind the outer surface to the matching head and test the new inner wall separately."
+    },
+    {
+      "left": "anatomy:authored:pregnancy-mid-biometry-worked@r01:normal-head",
+      "right": "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-calvarium",
+      "reason": "At draft promotion, bind the outer surface to the matching head and test the new inner wall separately."
+    }
+  ]
+}

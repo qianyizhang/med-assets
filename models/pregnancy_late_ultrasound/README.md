@@ -14,7 +14,7 @@ The source is the project-authored [late gestation field](../../experiments/ultr
 
 ## Late-trimester context ports
 
-The provisional r05 exports retain seven exact meshes already delivered in the standalone sweeps. The [replay and source ledger](recipes/late-context-r05/README.md) records their native frame and recovery inputs. The [scoped teaching reviews](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-context-wave-5a/reviews.json) record eight exact static orientation uses.
+The maintained r05 revision preserves seven exact meshes delivered in the standalone sweeps. Its teaching evidence covers the listed orientation tasks only. The [replay and source ledger](recipes/late-context-r05/README.md) records their native frame and recovery inputs. The [scoped teaching reviews](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-context-wave-5a/reviews.json) record eight exact static orientation uses.
 
 | Port | Saved orientation task |
 | --- | --- |
@@ -48,12 +48,12 @@ Both clean replays matched all four packed exports. All four ports met the topol
 | Port | Triangles | Maximum 3D distance | Turning silhouette |
 | --- | ---: | ---: | ---: |
 | Amniotic cavity | 7,998 | 0.33 mm | 0.56 px |
-| Placenta (r01, retained schematic) | 8,000 | 0.42 mm | 0.50 px |
+| Placenta (r01, earlier schematic) | 8,000 | 0.42 mm | 0.50 px |
 | Cord | 5,000 | 0.09 mm | 0.50 px |
-| Fetus (r01, retained trial) | 8,000 | 1.48 mm | 1.52 px |
+| Fetus (r01, correction baseline) | 8,000 | 1.48 mm | 1.52 px |
 | Fetus (r03, adopted) | 8,000 | 1.48 mm | 1.00 px |
 
-The r01 fetal exterior and the subsequent full-exterior trial both exceeded the turning limit at the flexed hand. The r03 display uses the authored fetal field as its acquisition reference. [Calvarium geometry and earlier full-exterior trial](calvarium-geometry.json)
+Revision r01 remains maintained. The cavity and cord still serve the sweeps, the original placental schematic supports frozen playback and the [r03 correction](fetus-corrections.json) consumes the exact r01 fetal exterior. The r01 fetal exterior and the subsequent full-exterior trial both exceeded the turning limit at the flexed hand. The r03 display uses the authored fetal field as its acquisition reference. [Calvarium geometry and earlier full-exterior trial](calvarium-geometry.json)
 
 ## Full fetal exterior replay
 

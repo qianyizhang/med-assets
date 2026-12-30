@@ -2,21 +2,25 @@
 description: Find open med-assets work and the decisions that govern it.
 scope: backlog
 status: stable
-last_update: 2026-12-27
+last_update: 2026-12-28
 document_class: coordination
 ---
 
 # Backlog
 
-Use the [work items](items/) for status, dependencies and acceptance. New items follow the [repo-kit format](https://github.com/qianyizhang/repo-kit/blob/main/template/docs/rules/doc.md#work-item-records). Follow the [campaign workflow](../../docs/WORKFLOW.md#contribution-and-delivery) when closing a slice.
+Use the [work items](items/) for status, dependencies and acceptance. New items follow the [repo-kit format](https://github.com/qianyizhang/repo-kit/blob/main/template/docs/rules/doc.md#work-item-records). Keep the existing `TAQ-*` and `US-GUIDES-001` IDs and paths for review links even though the shared checker expects an `AB-` prefix. Follow the [campaign workflow](../../docs/WORKFLOW.md#contribution-and-delivery) when closing a slice.
 
-## Ready
+## Active work
 
-The [six form investigations](../campaigns/teaching-exemption-recheck.md#approved-queue) cover FDI31 root seating, lymph node clefts, the nasal cast margin, the distal glans rim, parathyroid form and the UFF open channel. Check the [current scorecard](../campaigns/teaching-asset-review/current-coverage.md) before selecting an export.
+No active work items as of 2026-12-28. This query lists any that have since become active.
 
 ```sh
 rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 ```
+
+## Deferred research
+
+[TAQ-020 through TAQ-025](../campaigns/teaching-exemption-recheck.md#remaining-form-exceptions) retain their [form exceptions](../campaigns/teaching-asset-review/current-coverage.md). All six teaching tasks passed. Reopen an individual investigation when its stated teaching need or source evidence warrants another comparison.
 
 ## Completed work
 

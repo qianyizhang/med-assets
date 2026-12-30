@@ -1993,7 +1993,7 @@
     }
   },
   "anatomy:authored:pregnancy-late/source:gestation:late-fetus-r01": {
-    "sha256": "2a3d4841a94aa4a48641eea8f3c3442b7b6f2f11410a3063f66af4877e3d4e03",
+    "sha256": "2c362713e35c7cf77cc51ee2a1621a1b27f8768324329e11b45c0b8617a4d996",
     "issued": {
       "sourceId": "source:gestation:late-fetus-r01",
       "title": "Exact r01 packed fetal exterior used as the correction baseline",
