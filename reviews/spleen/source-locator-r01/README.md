@@ -25,15 +25,7 @@ Kristen Browne; Heidi Schlehlein. HRA Female v1.10: https://doi.org/10.48539/HBM
 These names/identifiers are embedded in exact source nodes. Chinese labels are display translations. No internal red/white pulp, vessels, anatomical correspondence, population representation or clinical claim is added. Open source annotation patches remain open; no holes filled or shapes reshaped.
 
 ## Replay
-Requires Blender4.3.2, Python3 with NumPy/Pillow/SciPy, Inkscape1.4, DejaVu Sans and Noto Sans CJK SC. All inputs must already be authorized and local. No network or package installation is performed by these scripts.
-
-```sh
-blender -b -t 4 --python-exit-code 3 --python render.py -- --source /exact/source.glb --output /new/render-directory
-python compose.py --render-dir /new/render-directory
-python check.py --render-dir /new/render-directory
-```
-
-Wrong source SHA, source labels/ontology or camera hash fail before output creation. Existing render/comparison outputs are refused. Optimized Python (`-O`) is refused. Keep originals and failed drafts distinct.
+For this closed review use the [original scripts and commands](https://github.com/qianyizhang/med-assets/tree/e1694f9af9acf74a3390f66da7f955a021acaf86/reviews/spleen/source-locator-r01#replay) in that checkout with the authorized source GLB and pinned camera. All four scripts match that revision. The original checks rejected wrong source bytes, labels and camera identity, existing outputs and optimized Python.
 
 ## Evidence boundaries
 - Technical: source/camera and render-byte pins; 5 unchanged geometry/transform records; source materials restored; 15 visibility/anchor decisions; 6 bilingual matched panels; exact crop mapping; refusal tests.

@@ -18,33 +18,7 @@ The matched plates use a standard neutral studio light or declared illustrative 
 
 ## Replay
 
-Run from the repository root with Blender 5.2.3 build fab76e95306d, Python 3.12, and Pillow. Use fresh scratch directories. The native Blender identity is the reviewed saved file. Replays compare exact retained geometry and frame measurements because Blender save metadata can vary.
-
-```sh
-review=reviews/teaching-assessments/target-risk
-scratch=.artifacts/taq-017-replay
-mkdir "$scratch"
-uv run python tools/rebuild_asset.py heart/Cardiac_Atlas_Animated/recipes/wall-motion-r01.json "$scratch/heart"
-python3.12 assemblies/hra-female-pelvis/build.py "$scratch/pelvis"
-eye=models/eye_anterior_segment/recipes/teaching
-baseline=models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb
-candidate=models/eye_anterior_segment/exports/eye-order-r01/eye-order-study.glb
-python3.12 "$eye/build.py" --source "$baseline" --output "$scratch/eye"
-cmp "$candidate" "$scratch/eye/eye-order-study.glb"
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python "$eye/review_blender.py" -- --baseline "$baseline" --candidate "$candidate" --output "$scratch/eye-qa"
-for family in heart breath bladder stomach gallbladder; do
-  blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-    --python "$review/review_blender.py" -- "$family" "$scratch/$family-qa"
-done
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python "$review/review_blender.py" -- parathyroid "$scratch/parathyroid-verified"
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python "$review/review_blender.py" -- lymph "$scratch/lymph-bounded"
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python "$review/review_blender.py" -- lymph "$scratch/lymph-fine" --fine
-python3.12 "$review/plates.py" "$scratch" "$scratch/views"
-```
+Use the [historical comparison scripts and commands](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/reviews/teaching-assessments/target-risk#replay) in that checkout for the closed matched renders, candidate trials and plate composition. Native Blender save metadata can vary. Compare the retained geometry and frame measurements. Current rebuilds remain with each package, including the [breathing dome](../../../body/breathing/exports/dome-motion-r01/README.md) and [eye selection](../../../models/eye_anterior_segment/exports/eye-order-r01/README.md).
 
 The two GLB selections are exact repacks with embedded resources. Their readback checks compare every retained buffer view, and their fresh imports compare transforms and evaluated positions. Use the retained provenance and licenses with each export. The parathyroid companion keeps its independently reviewed original identity.
 

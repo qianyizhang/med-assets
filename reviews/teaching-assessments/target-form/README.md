@@ -17,26 +17,7 @@ The r15 change is limited to the authored schematic at the first fork. OpenStax 
 
 ## Replay and verify
 
-Use exact hydrated control files, Blender 5.2.3 LTS Release Candidate `fab76e95306d` and Python 3.12. The fairing replay used NumPy 2.5.4. The plates used Pillow 13.0.0. Recover outputs into new paths from the repository root.
-
-```sh
-pack=reviews/teaching-assessments/target-form
-scratch=.artifacts/taq-016-replay
-mkdir "$scratch"
-python3.12 models/bronchial_tree/recipes/first-fork-fairing-r15/build.py "$scratch/airway"
-python3.12 models/vagina_hra/recipes/teaching-context-r03/build.py "$scratch/vagina.glb"
-python3.12 "$pack/ovary-matte-trial.py" "$scratch/ovary-matte.glb"
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/render.py" -- "$scratch/matched" \
-  --bronchial "$scratch/airway/bronchial-first-fork.glb" --ovary "$scratch/ovary-matte.glb" \
-  --check-contacts
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/economy.py" -- "$scratch/economy" "$scratch/vagina.glb"
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/economy.py" -- "$scratch/conservative" "$scratch/vagina.glb" \
-  --settings "$pack/economy-conservative.json"
-python3.12 "$pack/plates.py" "$scratch/matched" "$scratch/economy" "$scratch/conservative" "$scratch/plates"
-```
+Rebuild the [airway](../../../models/bronchial_tree/recipes/first-fork-fairing-r15/build.py) and [pelvic context](../../../models/vagina_hra/recipes/teaching-context-r03/build.py) from their owner recipes. For the closed ovary material and economy trials, use the [historical comparison commands](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/reviews/teaching-assessments/target-form#replay-and-verify) in that checkout with its exact hydrated control files.
 
 [Fairing and movement receipt](bronchial-build.json) · [Camera, geometry and local contact receipts](render.json) · [Economy bounds and matched frames](economy-trials.json)
 
