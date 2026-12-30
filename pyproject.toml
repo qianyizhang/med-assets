@@ -100,9 +100,14 @@ include = [
 
 # These modules use the separate scientific replay environment.
 [[tool.ty.overrides]]
+include = ["src/assetkit/occupancy.py", "src/assetkit/solids.py"]
+[tool.ty.overrides.analysis]
+allowed-unresolved-imports = ["scipy.**", "manifold3d"]
+
+[[tool.ty.overrides]]
 include = ["experiments/ultrasound-sweep/volumetric"]
 [tool.ty.overrides.analysis]
-allowed-unresolved-imports = ["numpy", "PIL", "scipy.**", "skimage.measure", "trimesh.**"]
+allowed-unresolved-imports = ["numpy", "PIL", "scipy.**", "skimage.measure", "trimesh.**", "manifold3d"]
 
 # Blender and the scientific recipe runtimes provide these external libraries.
 [[tool.ty.overrides]]
