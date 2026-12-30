@@ -76,8 +76,19 @@ FrameConvention = Literal[
     "blender-z-up-m",
     "blender-z-up-bu",
     "tool-probe-m",
+    "molecular-local",
+    "illustrative-local",
+    "anatomy-local-mm",
     "unverified-frame",
 ]
+
+# File encodings (for example integer tenths of an angstrom) are documented by
+# the linked recipe. These frames describe decoded points, never a patient fit.
+LOCAL_UNITS = {
+    "molecular-local": {"angstrom", "nm", "per-part"},
+    "illustrative-local": {"scene-unit"},
+    "anatomy-local-mm": {"mm"},
+}
 
 AUTHORED_SWEEP_AXES = ("right-handed", "+X right", "+Y anterior", "+Z superior")
 
@@ -87,6 +98,17 @@ class BlenderToGlb(AssetModel):
 
     metres_per_unit: float = Field(gt=0, allow_inf_nan=False, strict=True)
     axes: tuple[Literal["+X"], Literal["+Z"], Literal["-Y"]]
+
+
+def _directed_axes(axes: tuple[str, ...]) -> bool:
+    return (
+        len(axes) == 4
+        and axes[0] in {"right-handed", "left-handed"}
+        and all(
+            axis.startswith(f"+{name} ") and axis[3:].strip()
+            for axis, name in zip(axes[1:], "XYZ", strict=True)
+        )
+    )
 
 
 class CoordinateFrame(AssetModel):
@@ -106,6 +128,12 @@ class CoordinateFrame(AssetModel):
 
     @model_validator(mode="after")
     def _check_convention(self) -> CoordinateFrame:
+        if self.convention in LOCAL_UNITS and (
+            self.units not in LOCAL_UNITS[self.convention]
+            or not (self.evidence and self.evidence.strip())
+            or not _directed_axes(self.axes)
+        ):
+            raise ValueError("Local geometry needs units, three directed axes and frame evidence")
         if self.convention == "blender-z-up-bu":
             if self.units != "BU" or self.blender_to_glb is None:
                 raise ValueError(
@@ -114,13 +142,7 @@ class CoordinateFrame(AssetModel):
         elif self.blender_to_glb is not None:
             raise ValueError("The Blender-to-GLB transform belongs to a blender-z-up-bu frame")
         if self.convention == "packed-mesh-mm" and (
-            self.units != "mm"
-            or len(self.axes) != 4
-            or self.axes[0] not in {"right-handed", "left-handed"}
-            or any(
-                not axis.startswith(f"+{name} ") or not axis[3:].strip()
-                for axis, name in zip(self.axes[1:], "XYZ", strict=True)
-            )
+            self.units != "mm" or not _directed_axes(self.axes)
         ):
             raise ValueError(
                 "A packed millimetre mesh needs a handedness and three positive axis directions"

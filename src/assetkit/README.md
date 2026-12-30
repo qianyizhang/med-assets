@@ -63,6 +63,23 @@ Use [`compare_relationship`](anatomy/relationships.py) to compare a single expec
 
 The caller owns expectations, tolerated seams, case membership and interpretation. Keep source, grid and visible evidence distinct. A change to a shared input can affect other uses even when a particular cut misses the original intersection.
 
+## Propose an assembly fit
+
+Use the experimental [calibration library](calibration/__init__.py) for a finite, reversible search on registered copies. The [small examples](tests/test_calibration.py) run without asset downloads. NumPy suffices for points, distances and transforms. Closed-solid rules need Manifold3D. Adding an independently sampled grid also needs SciPy. Use the [scientific setup](../../experiments/ultrasound-sweep/volumetric/README.md#inspect-the-current-study) and run `run_occupancy -m pytest src/assetkit/tests/test_calibration.py` for the full suite.
+
+1. Verify each input with `Source(id, BytePin(sha256, size), raw)`. Decode it once into a shared `Frame(id, subject, coordinates)` with an evidenced `CoordinateFrame` in millimetres. The caller owns the transform from native axes. Give each [Part](calibration/model.py) its name, vertices, triangles and affected uses.
+2. Supply a separate `State` for each case or pose. Declare the relationships and protected neighbors explicitly. `Pair` checks separation, containment or an attachment inside a fixed box. Its optional grid sampler must return an independent [Occupancy](occupancy.py) for each current part. `Site` tests distance to each named triangle surface. A point can still lie on a cap that slid sideways. Protect the center or ring with `Fixed`, `Dimension` or a caller-measured `Metric` as well.
+3. Call `report = calibrate((state,), (motion,))`. Each [Motion](calibration/motion.py) links its members across states. Declare offsets in mm, rotations in degrees or axis factors about an explicit pivot. Each changed scale axis needs positive bounds and supporting evidence. Scale and local cubic tapers require stretch limits. Test important dimensions separately.
+
+Choose the measurement that could actually disprove the fit.
+
+- For an open surface, use [`surface_contacts(first, second)`](calibration/surfaces.py) to get intersecting or touching triangle index pairs, including coplanar contact. A `Metric` can count them. Check closed interiors separately. A contained object can have zero surface crossings.
+- For separate parts on one grid, `first_mask.neighbors(second_mask)` counts distinct cell pairs that meet at a face, edge or corner. `first_face` gives flat indices into the original ZYX grid. A lumen can have zero shared centers and still look connected to its neighbor. Set `Pair("channels", "artery", "vein", require_face_gap=True)` where a face connection would be misleading. Other separation checks report adjacency without enforcing a gap. Check the composited labels again after material assignment.
+
+Read `report.trials[0]` for the original. A passing original returns `unchanged` immediately. For `proposed`, inspect `report.trials[report.selected]` and the fitted copies in `report.result`. Every enforced rule must pass in every state. Among passing options the order is fewest affected uses, fewest parts, least peak movement, least peak stretch deviation, then declaration order. If use IDs are omitted the containing state counts as one use.
+
+A bad declaration raises `ValueError`. Missing evidence yields `unverified`. A `contradiction` includes a distance witness against the declared translation bound. `no-proposal` describes only the tested choices. Review flags and residuals remain in each trial. Original files stay untouched. Recheck the actual export, neighboring sites and all affected uses before adoption.
+
 ## Inspect a teaching review
 
 Use the export key to see the task, scores and evidence attached to the exact file.

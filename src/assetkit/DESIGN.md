@@ -31,6 +31,9 @@ Keep source identity, frame, units, laterality, derivation, and reuse rights wit
 | `blender-z-up-m` | Use for metre-valued Blender authoring coordinates. |
 | `blender-z-up-bu` | Stored coordinates are Blender units (`BU`). Record the conversion to GLB world metres in `blenderToGlb`. For the standard export, its three axes give GLB X, Y and Z as `(+X, +Z, −Y)` of the scene, multiplied once by `metresPerUnit`. The resulting GLB declares its own `glb-y-up-m` frame. |
 | `tool-probe-m` | A probe's owner defines its footprint origin, beam and marker axes, dimensions, and placement transform. |
+| `anatomy-local-mm` | Decoded millimetre coordinates of a teaching assembly. Identify handedness, axes, subject and the native-to-display transform. |
+| `molecular-local` | Preserve the deposited or derived local axes. State decoded units in angstroms or nm. Use `per-part` only for a documented mixed-unit set with an explicit decoder per part. |
+| `illustrative-local` | A schematic surface or generator in scene units with declared axes. No physical registration follows from its appearance. |
 | `unverified-frame` | Name the missing frame evidence in `unresolved`. Provisional registration may proceed. Consumers requiring spatial placement must reject the handoff. |
 
 ## Safeguards for package changes
