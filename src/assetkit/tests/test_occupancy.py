@@ -35,6 +35,41 @@ def test_shared_indices_match_full_boolean_operation():
             np.testing.assert_array_equal(shared.indices(), np.flatnonzero(a & b))
 
 
+def test_contact_counts_do_not_wrap_across_rows_or_relabel_overlap():
+    a = np.zeros(GRID.dims[::-1], bool)
+    b = np.zeros_like(a)
+    a[0, 0, 6] = True
+    b[0, 1, 0] = True  # Consecutive flat indices, six cells apart on X.
+    b[0, 0, 6] = b[0, 0, 5] = b[1, 1, 6] = b[1, 1, 5] = True
+    x, y = (Occupancy.from_mask(GRID, name, mask) for name, mask in [("x", a), ("y", b)])
+    seen = x.neighbors(y)
+    assert (seen.faces, seen.edges, seen.corners) == (1, 1, 1)
+    assert seen.first_face == (6, 5)
+    assert y.neighbors(x).first_face == (5, 6)
+    assert x.shared(y).cells == 1
+    with pytest.raises(ValueError):
+        x.neighbors(x)
+
+
+def test_cropped_neighbor_pairs_match_coordinate_differences():
+    rng = np.random.default_rng(78)
+    for density in (0, 0.025, 0.25):
+        a, b = rng.random((2, *GRID.dims[::-1])) < density
+        x = Occupancy.from_mask(GRID, "x", a)
+        y = Occupancy.from_mask(GRID, "y", b)
+        offsets = abs(np.argwhere(a)[:, None] - np.argwhere(b)[None])
+        ranks = offsets.sum(axis=2)[np.all(offsets <= 1, axis=2)]
+        seen = x.neighbors(y)
+        assert (seen.faces, seen.edges, seen.corners) == tuple(np.bincount(ranks, minlength=4)[1:])
+        if seen.first_face is not None:
+            i, j = seen.first_face
+            assert a.flat[i] and b.flat[j]
+            p, q = np.array(np.unravel_index([i, j], a.shape)).T
+            assert abs(p - q).sum() == 1
+        else:
+            assert seen.faces == 0
+
+
 def test_reject_misalignment_and_implicit_conversion():
     mask = np.ones((11, 9, 7), bool)
     with pytest.raises(ValueError, match="ZYX"):

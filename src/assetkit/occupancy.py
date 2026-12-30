@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 from typing import Literal, Self
 
 import numpy as np
@@ -90,6 +90,16 @@ def components(mask: Mask) -> Counts:
     return Counts(count, faces, faces if len(faces) == 1 else sizes(3))
 
 
+@dataclass(frozen=True)
+class Neighbors:
+    """Counts of pairs at distinct grid centers, with one flat-index face witness."""
+
+    faces: int
+    edges: int
+    corners: int
+    first_face: tuple[int, int] | None
+
+
 @dataclass(frozen=True, eq=False)
 class Occupancy:
     """A named part on one grid. Sparse extents keep large assemblies practical."""
@@ -162,29 +172,55 @@ class Occupancy:
             Occupancy(other.grid, other.name, (start[0], start[1], start[2]), touching)
         )
 
-    def shared(self, other: Occupancy) -> Occupancy:
+    def _alignment(self, other: Occupancy, shift: Index) -> tuple[Index, Mask]:
+        """Intersect in the first mask's coordinates. Shift is the offset to the second in ZYX."""
         if self.grid != other.grid:
             raise ValueError("Different frames or sampling grids")
         if self.name == other.name:
             raise ValueError("Two distinct part names are required")
         both = [
-            (max(a.start, b.start), min(a.stop, b.stop))
-            for a, b in zip(self.slices, other.slices, strict=True)
+            (max(a.start, b.start - d), min(a.stop, b.stop - d))
+            for a, b, d in zip(self.slices, other.slices, shift, strict=True)
         ]
-        name = f"{self.name} & {other.name}"
         if any(lo >= hi for lo, hi in both):
-            return Occupancy(self.grid, name, (0, 0, 0), self.mask[:0, :0, :0])
+            return (0, 0, 0), self.mask[:0, :0, :0]
 
-        def local(part: Occupancy) -> Mask:
+        def local(part: Occupancy, delta: Index) -> Mask:
             return part.mask[
                 tuple(
-                    slice(lo - i, hi - i)
-                    for (lo, hi), i in zip(both, part.start[::-1], strict=True)
+                    slice(lo - i + d, hi - i + d)
+                    for (lo, hi), i, d in zip(both, part.start[::-1], delta, strict=True)
                 )
             ]
 
         z, y, x = (lo for lo, _ in both)
-        return Occupancy(self.grid, name, (x, y, z), local(self) & local(other))
+        return (x, y, z), local(self, (0, 0, 0)) & local(other, shift)
+
+    def shared(self, other: Occupancy) -> Occupancy:
+        start, mask = self._alignment(other, (0, 0, 0))
+        return Occupancy(self.grid, f"{self.name} & {other.name}", start, mask)
+
+    def neighbors(self, other: Occupancy) -> Neighbors:
+        """Find adjacent pairs, even when the two parts share no occupied center.
+
+        Each pair starts in this mask and ends in the other. Coincident centers
+        are measured by shared(). Check independent and composited masks separately.
+        """
+        counts = [0, 0, 0]
+        witness = None
+        nx, ny, _ = self.grid.dims
+        for dz, dy, dx in product((-1, 0, 1), repeat=3):
+            rank = abs(dz) + abs(dy) + abs(dx)
+            if not rank:
+                continue
+            (x, y, z), hit = self._alignment(other, (dz, dy, dx))
+            count = int(np.count_nonzero(hit))
+            counts[rank - 1] += count
+            if rank == 1 and count and witness is None:
+                i, j, k = np.unravel_index(hit.argmax(), hit.shape)
+                first = int(x + k + nx * (y + j + ny * (z + i)))
+                witness = (first, first + dx + nx * (dy + ny * dz))
+        return Neighbors(counts[0], counts[1], counts[2], witness)
 
 
 @dataclass(frozen=True)
