@@ -1,7 +1,7 @@
 import { $, $$, esc, link, option, keys, label, attachCopy, details, path } from './widgets.js'
 import { exceptions } from './maintenance.js'
 import { dashboard } from './dashboard.js'
-import { searchIndex, products, kinds, stageName, quantity } from './catalog.js'
+import { searchIndex, products, kinds, stageName, quantity, select } from './catalog.js'
 import { guideFor } from './inspection.js'
 
 const main = $('#main'),
@@ -358,15 +358,9 @@ function inspect(a, e, presentation) {
     '<div class="work"><section class="desk"><div class="tools">' +
     dropdown(a, e, 'primary') +
     '<button id="compare">Compare</button></div><div id="views"></div><div id="hint"></div><div id="rail">' +
-    items
-      .filter(
-        (x) =>
-          x === a ||
-          (x.kind === a.kind &&
-            x.anatomy.some((t) => a.anatomy.includes(t)) &&
-            x.status === e.status),
-      )
-      .map((x) => tile(x, x === a ? e : x.exports[0]))
+    select(items, { kind: a.kind, state: e.status })
+      .filter((x) => x.id === a.id || x.anatomy.some((t) => a.anatomy.includes(t)))
+      .map((x) => tile(x, x.id === a.id ? e : x.exports[0]))
       .join('') +
     '</div></section><aside class="info">' +
     info(a, e) +

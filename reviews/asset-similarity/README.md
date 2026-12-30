@@ -41,7 +41,7 @@ The [comparison](../../src/assetkit/comparison.py) fits one positive uniform sca
 
 ## Source and variant checks
 
-The December 2026 audit at `6aeeca34` identified 108 additions to the 36 existing commitments. The plan covers 144 pairs on 146 export keys in 61 lineages. One pair can share an export with several others. These counts describe maintenance scope, not independent editable files.
+The December 2026 audit at local pre-PR checkpoint `6aeeca34` identified 108 additions to the 36 existing commitments. The plan covers 144 pairs on 146 export keys in 61 lineages. One pair can share an export with several others. These counts describe maintenance scope, not independent editable files.
 
 | Group | What to check after a change |
 | --- | --- |

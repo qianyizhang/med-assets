@@ -48,7 +48,15 @@ export const galleryRoles = {
   'listed-revision': 'Listed revision',
   'family-media': 'Family media',
 }
-export const kinds = { model: 'Model', assembly: 'Assembly', diagram: 'Diagram', lesson: 'Lesson' }
+export const kinds = {
+  model: 'Model',
+  assembly: 'Assembly',
+  generator: 'Generator',
+  rig: 'Rig',
+  detail: 'Detail',
+  diagram: 'Diagram',
+  lesson: 'Lesson',
+}
 export const lifecycle = {
   maintained: 'Maintained',
   draft: 'Draft',
@@ -69,7 +77,8 @@ export function revisionsOf(exports) {
   return Map.groupBy(exports, (e) => e.key.slice(0, e.key.lastIndexOf(':')))
 }
 export const extra = (a, e) => e.status === 'maintained' && e.revision !== a.default
-export const quantity = (n, word) => n.toLocaleString('en') + ' ' + word + (n === 1 ? '' : 's')
+export const quantity = (n, word) =>
+  n.toLocaleString('en') + ' ' + (n === 1 ? word : word === 'assembly' ? 'assemblies' : word + 's')
 export function inventory(items) {
   const assets = items.filter(declared)
   const exports = assets.flatMap((a) => a.exports)
@@ -295,7 +304,9 @@ export function reviewRows(data) {
     a.findings.map((f) => ({
       ...f,
       a,
-      e: a.exports.find((e) => e.key === f.key || e.path === f.evidence) || a.exports[0],
+      e: f.key
+        ? a.exports.find((e) => e.key === f.key)
+        : a.exports.find((e) => e.path === f.evidence) || a.exports[0],
     })),
   )
   for (const p of data.plan.issues)

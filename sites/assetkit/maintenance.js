@@ -31,6 +31,9 @@ import {
   mark,
   labels,
 } from './widgets.js'
+
+const missing = (key) => '<span class="caution">Missing export' + path(key) + '</span>'
+
 export function sources({ main, data, byKey, observe, screen }, id) {
   const list = data.plan.sources
   const filtered = new URLSearchParams(location.hash.split('?')[1]).get('q') || ''
@@ -57,7 +60,7 @@ export function sources({ main, data, byKey, observe, screen }, id) {
   const fit = group.some((p) => p.fitted)
   const card = (k) => {
     const obj = byKey.get(k)
-    if (!obj) return '<span>Missing export</span>'
+    if (!obj) return missing(k)
     const { a, e } = obj
     return (
       '<a class="member" href="' +
@@ -72,7 +75,9 @@ export function sources({ main, data, byKey, observe, screen }, id) {
     )
   }
   const cell = (k) => {
-    const { a, e } = byKey.get(k)
+    const obj = byKey.get(k)
+    if (!obj) return missing(k)
+    const { a, e } = obj
     return esc(a.title) + '<small>' + esc(e.revision + ' / ' + e.id) + '</small>'
   }
   const lookup = searchBox('sourceFilter', 'Find a source or export', filtered)
@@ -179,7 +184,9 @@ export function sources({ main, data, byKey, observe, screen }, id) {
             ? '<small class="caution">' + esc(p.problems.join(' · ')) + '</small>'
             : '') +
           '</td><td>' +
-          go(link('similar', p.left, p.right), 'Compare') +
+          (byKey.has(p.left) && byKey.has(p.right)
+            ? go(link('similar', p.left, p.right), 'Compare')
+            : '') +
           '</td></tr>',
       ),
       'evidence-table',
@@ -224,18 +231,23 @@ export function reviewPage(
   const pairRow = (p) => {
     const a = byKey.get(p.left),
       b = byKey.get(p.right)
+    const preferred = byKey.get(p.preferred)
     const text =
       '<strong>' +
-      esc(a?.a.title || p.left) +
+      esc(a?.a.title || 'Missing export') +
       ' ↔ ' +
-      esc(b?.a.title || p.right) +
+      esc(b?.a.title || 'Missing export') +
       '</strong>' +
       '<small>' +
-      esc(a && keys(a.e)) +
+      esc(a ? keys(a.e) : p.left) +
       ' · ' +
-      esc(b && keys(b.e)) +
+      esc(b ? keys(b.e) : p.right) +
       '</small>' +
-      (p.preferred ? '<p><b>Preferred</b> · ' + esc(keys(byKey.get(p.preferred).e)) + '</p>' : '')
+      (p.preferred
+        ? '<p><b>Preferred</b> · ' +
+          (preferred ? esc(keys(preferred.e)) : missing(p.preferred)) +
+          '</p>'
+        : '')
     return (
       '<article class="case-row"><div>' +
       text +
@@ -246,8 +258,10 @@ export function reviewPage(
       '</article>'
     )
   }
-  const itemRow = (e, inner) => {
-    const a = byKey.get(e.key).a
+  const itemRow = (e, inner, key = e?.key) => {
+    const a = byKey.get(key)?.a
+    if (!a || !e)
+      return '<article class="case-row"><div>' + missing(key) + inner + '</div></article>'
     return (
       '<article class="case-row"><div><a class="member" href="' +
       link('inspect', a.id, e.key) +
@@ -430,6 +444,7 @@ export function reviewPage(
             : itemRow(
                 f.e,
                 '<p><b>' + esc(f.kind) + '</b> · ' + esc(f.message) + '</p>' + path(f.evidence),
+                f.key,
               ),
         )
         .join('')

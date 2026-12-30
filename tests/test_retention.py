@@ -13,6 +13,9 @@ class RetentionTest(unittest.TestCase):
                               cwd=ROOT, capture_output=True, text=True)
 
     def test_report_follows_named_owners_and_keeps_unknown_paths_unresolved(self):
+        item = 'records/work-items/items/TAQ-024-parathyroid-native-form.md'
+        status = (ROOT / item).read_text(encoding='utf-8').split('work_status: ', 1)[1].splitlines()[0]
+        self.assertIn(status, ('ready', 'wip', 'blocked', 'deferred'))
         result = self.query(
             'models/liver_s1233/exports/r02/liver.mesh',
             'heart/Cardiac_Atlas_Animated/exports/shared-source-r01/cardiac-static-ed.glb',
@@ -58,7 +61,8 @@ class RetentionTest(unittest.TestCase):
                      'Maintained selection · Bronchial tree',
                      'Candidate Gallery read declaration /assets/',
                      'Maintained recipe entry point',
-                     'Open work item (ready)',
+                     'reviews/teaching-assessments/reopen-source/parathyroid-extents.webp\n'
+                     f'  Open work item ({status}) ({item})',
                      'Declared recovery member · teaching-media',
                      'License or attribution record',
                      'Cardiac recovery backing path · heart/Cardiac_Atlas/exports/anatomy_details.json.gz',

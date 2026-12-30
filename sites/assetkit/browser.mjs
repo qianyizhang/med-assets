@@ -39,7 +39,8 @@ try {
   const inventory = await (await page.request.get(new URL('/library.json', base).href)).json()
   const models = inventory.items.filter((a) => a.status)
   const maintained = models.flatMap((a) => a.exports).filter((e) => e.status === 'maintained')
-  const assetCount = models.filter((a) => a.exports.some((e) => e.status === 'maintained')).length
+  const active = models.filter((a) => a.exports.some((e) => e.status === 'maintained'))
+  const assetCount = active.length
   const revs = (es) => new Set(es.map((e) => e.key.slice(0, e.key.lastIndexOf(':')))).size
   const localFiles = new Set(
     maintained
@@ -77,15 +78,35 @@ try {
     (await page.locator('.totals strong').allTextContents()).slice(0, 3).map(Number),
     [assetCount, revs(maintained), maintained.length],
   )
+  const breakdown = await choices.first().locator('small').textContent()
+  for (const [kind, items] of Object.entries(Object.groupBy(active, (a) => a.kind))) {
+    const plural = kind === 'assembly' ? 'assemblies' : kind + 's'
+    assert.ok(
+      breakdown.split(', ').includes(items.length + ' ' + (items.length === 1 ? kind : plural)),
+    )
+  }
+  const sourceSummary = page
+    .locator('.notebook section')
+    .filter({ hasText: 'Shared sources' })
+    .locator('p')
+  const sourceCount = new Set(
+    inventory.plan.sources
+      .flatMap((g) => g.pairs.flatMap((p) => [p.left, p.right]))
+      .map((k) => k.split('@')[0]),
+  ).size
+  assert.match(await sourceSummary.textContent(), new RegExp('across ' + sourceCount + ' assets'))
   assert.match(
     await page.locator('.quality-line small').innerText(),
     new RegExp(localFiles.size + ' distinct local files'),
   )
   const guide = page.locator('.products tbody tr').filter({ hasText: 'Ultrasound Guides' })
   assert.equal(Number(await guide.locator('.col-draft').innerText()), guideInputs.length)
+  // The kind breakdown can wrap and put the last lazy preview below the fold.
+  await page.locator('.products img').last().scrollIntoViewIfNeeded()
   await page.waitForFunction(() =>
     [...document.querySelectorAll('.products img')].every((i) => i.naturalWidth || i.hidden),
   )
+  await page.locator('.page').evaluate((el) => (el.scrollTop = 0))
   await fits()
   await shot('overview')
   await page.setViewportSize({ width: 1050, height: 760 })
@@ -179,6 +200,24 @@ try {
     await page.locator('#results').innerText(),
     new RegExp(maintained.length + ' exports'),
   )
+  for (const kind of ['assembly', 'model']) {
+    await page.locator('#kind').selectOption(kind)
+    const expected = active
+      .filter((a) => a.kind === kind)
+      .map((a) => a.id)
+      .sort()
+    assert.ok(expected.length)
+    assert.deepEqual(
+      await page
+        .locator('#cards .tile img')
+        .evaluateAll((imgs) => imgs.map((i) => i.dataset.id).sort()),
+      expected,
+    )
+    await page.reload()
+    assert.equal(await page.locator('#kind').inputValue(), kind)
+    await n('#cards .tile', expected.length)
+  }
+  await page.locator('#kind').selectOption('')
   await page.locator('#search').fill('anatomy:authored:pregnancy-mid')
   const mid = models.find((a) => a.id === 'anatomy:authored:pregnancy-mid')
   assert.equal(await page.locator('#state').inputValue(), 'maintained')
@@ -186,6 +225,27 @@ try {
     await page.locator('#cards .caption').innerText(),
     new RegExp(mid.exports.filter((e) => e.status === 'draft').length + ' draft exports'),
   )
+  const draft = mid.exports.findLast((e) => e.status === 'draft')
+  await page.goto(
+    base + '#inspect/' + encodeURIComponent(mid.id) + '/' + encodeURIComponent(draft.key),
+  )
+  await page.waitForSelector('#rail [aria-current]')
+  const peers = models.filter(
+    (a) => a.kind === mid.kind && a.anatomy.some((t) => mid.anatomy.includes(t)),
+  )
+  const expectedRail = peers
+    .map((a) => (a === mid ? draft : a.exports.find((e) => e.status === 'draft'))?.key)
+    .filter(Boolean)
+  assert.ok(
+    peers.some(
+      (a) => a !== mid && a.status === 'maintained' && a.exports.some((e) => e.status === 'draft'),
+    ),
+  )
+  const rail = await page
+    .locator('#rail img')
+    .evaluateAll((imgs) => imgs.map((img) => img.dataset.key))
+  assert.deepEqual(rail.sort(), expectedRail.sort())
+  await page.goBack()
   await page.locator('#search').fill('')
   await page.locator('#state').selectOption('all')
   const total = await page.locator('#results').innerText()
@@ -304,12 +364,34 @@ try {
   })
   const pair = changed.plan.sources[0].pairs[0]
   changed.plan.issues.push({ ...pair, problems: ['Reopened for fixture'] })
+  const missing = 'fixture:missing@r01:unknown'
+  const stale = { ...pair, left: missing, problems: ['Missing export'] }
+  changed.plan.sources[0].pairs.push(stale)
+  changed.plan.registered++
+  changed.plan.consolidations.push({ ...stale, preferred: missing, reason: 'Stale preference' })
+  model.findings.push({ kind: 'Storage', key: missing, message: 'Stale finding' })
+  delete changed.regions[0].coverage
   await page.route('**/refresh.json', (r) => r.fulfill({ json: changed }), { times: 1 })
   await page.locator('#refresh').click()
   await page.waitForSelector('#refresh:enabled')
+  await nav('overview')
+  assert.match(await sourceSummary.textContent(), new RegExp('across ' + sourceCount + ' assets'))
+  await nav('products')
+  await page.locator('.products-view tbody tr').first().getByText('—').first().waitFor()
+  await nav('relationships')
+  const missingPair = page.locator('.evidence-table tr').filter({ hasText: missing })
+  await missingPair.locator('td').first().getByText(missing).waitFor()
+  assert.equal(await missingPair.getByRole('link').count(), 0)
+  await page.goto(base + '#maintenance/consolidations')
+  const staleRow = page.locator('.case-row').filter({ hasText: 'Stale preference' })
+  await staleRow.locator('p').filter({ hasText: 'Preferred' }).getByText(missing).waitFor()
+  assert.equal(await staleRow.getByRole('link').count(), 0)
   await nav('maintenance')
   await page.locator('#kind').selectOption('Storage')
   await page.getByText(/Bad checksum for fixture/).waitFor()
+  const finding = page.locator('.case-row').filter({ hasText: 'Stale finding' })
+  await finding.getByText(missing).waitFor()
+  assert.equal(await finding.getByRole('link').count(), 0)
   await page.locator('#kind').selectOption('Source plan')
   await page.getByText('Reopened for fixture').waitFor()
   await page.route('**/refresh.json', (r) => r.fulfill({ status: 503, body: 'Temporary error' }), {

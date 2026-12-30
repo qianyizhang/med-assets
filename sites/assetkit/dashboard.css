@@ -294,6 +294,9 @@ input::placeholder {
   color: var(--muted);
   font-size: 0.94rem;
 }
+.totals > a:first-child small {
+  text-wrap: balance;
+}
 .good {
   color: var(--teal);
 }

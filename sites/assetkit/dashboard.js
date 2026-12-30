@@ -7,6 +7,7 @@ import {
   galleryRoles,
   guideDraft,
   inventory,
+  kinds,
   lifecycle,
   local,
   products,
@@ -48,6 +49,12 @@ export function dashboard(ui) {
   const registerAssets = select(catalog, { review: 'selected' }).length
   const drafts = all.filter(guideDraft)
   const pairs = data.plan.sources.flatMap((g) => g.pairs)
+  const sourceAssets = unique(
+    pairs
+      .flatMap((p) => [p.left, p.right])
+      .map((k) => byKey.get(k)?.a.id)
+      .filter(Boolean),
+  )
   const verified = exports.filter(local).length
   const files = unique(exports.filter(local).map((e) => e.checkoutPath || e.path)).length
   const to = (f, body, title = '') =>
@@ -127,7 +134,11 @@ export function dashboard(ui) {
   function overview() {
     const multi = assets.filter((a) => new Set(a.exports.map((e) => e.revision)).size > 1).length
     const extraCount = assets.reduce((n, a) => n + a.exports.filter((e) => extra(a, e)).length, 0)
-    const modelCount = assets.filter((a) => a.kind === 'model').length
+    const byKind = Object.groupBy(assets, (a) => a.kind)
+    const breakdown = Object.keys(kinds)
+      .filter((kind) => byKind[kind])
+      .map((kind) => quantity(byKind[kind].length, kind))
+      .join(', ')
     const tileStat = (filters, n, title, detail) =>
       to(
         filters,
@@ -147,12 +158,7 @@ export function dashboard(ui) {
           '<button aria-label="Run search">↵</button></form>',
       ) +
         '<div class="totals">' +
-        tileStat(
-          {},
-          assets.length,
-          '3D assets',
-          quantity(modelCount, 'model') + ' · ' + (assets.length - modelCount) + ' assemblies',
-        ) +
+        tileStat({}, assets.length, '3D assets', breakdown) +
         tileStat(
           { view: 'revisions' },
           revisions,
@@ -251,8 +257,8 @@ export function dashboard(ui) {
         '<p>' +
         num(data.plan.registered) +
         ' maintenance pairs across ' +
-        num(unique(pairs.flatMap((p) => [p.left, p.right]).map((k) => byKey.get(k)?.a.id)).length) +
-        ' assets.</p>' +
+        quantity(sourceAssets.length, 'asset') +
+        '.</p>' +
         button('#similar/maintenance', 'Compare exports') +
         '</section></div></div>',
     )
@@ -327,7 +333,7 @@ export function dashboard(ui) {
             ['Region', 'Presets', 'Sources', 'Display', 'Contact'],
             data.regions.map((r) => {
               const cell = (role) => {
-                const c = r.coverage[role]
+                const c = r.coverage?.[role]
                 return !c
                   ? '—'
                   : c.matched
