@@ -44,9 +44,20 @@ from different planes. The records also keep the failed trial, negative
 control, grazing-section exception and replay limits. Each `originalRecord`
 identifies the full diagnostics by revision, byte count and SHA-256.
 
-The 249 remaining review images are bound to 37 packages. A local archive
-rehearsal resolved all 183 review uses with those images absent from the
-test checkout and restored all 249 identities into a fresh stage. Keep
-the current images in Git LFS until the separate
-[collection recovery checks](../../../transport/README.md#artifact-backups)
-succeed. An image match does not confer teaching approval.
+## Restore the reviewed figures
+
+The [collection manifest](../../../transport/collection-members/ultrasound-review-figures.json)
+pins 249 figures across 37 packages. The review records and their original
+paths remain here. From the repository root, restore the figures into
+AssetKit's local preview cache.
+
+```sh
+uv run python transport/tools/restore_collection.py ultrasound-review-figures \
+  --output .artifacts/ultrasound-review-cache
+uv run python -m assetkit.ultrasound.gallery
+```
+
+The Library check verifies the bindings even when images are absent.
+[AssetKit](../../../sites/assetkit/README.md) shows a preview only after
+checking the local bytes against the recorded figure. A matching image
+does not confer teaching approval.

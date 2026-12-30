@@ -106,6 +106,20 @@
     "payloadBytes": 25409936,
     "key": "library/med-assets/collections/d1c91172a7ec3be1e0631c6e3f9f2e2aa93a8e4f3068c35d023dd4a67ab0c7af--historical-reviews-2026-01.zip"
   },
+  "ultrasound-review-figures": {
+    "file": "ultrasound-review-figures.zip",
+    "bytes": 10585915,
+    "sha256": "4d1d540721d407640c7b34bc6b8204d3a6bf2620bd9379421fa280b5ca8836de",
+    "payloads": 249,
+    "payloadBytes": 10349850,
+    "key": "library/med-assets/collections/4d1d540721d407640c7b34bc6b8204d3a6bf2620bd9379421fa280b5ca8836de--ultrasound-review-figures.zip",
+    "role": "ultrasound-review",
+    "membersManifest": {
+      "path": "transport/collection-members/ultrasound-review-figures.json",
+      "sha256": "60972ccc91240ead8763b0737847635cbe8b074b16f35522d12cf753ec5c227e",
+      "bytes": 166629
+    }
+  },
   "ultrasound-development-originals-trials": {
     "file": "ultrasound-development-originals-trials.zip",
     "bytes": 31487,
