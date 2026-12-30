@@ -26,7 +26,7 @@ The [AssetKit readers](../../../src/assetkit/README.md#check-a-registered-assemb
 
 ### Inspect adult heart connections
 
-For the adult heart investigation, run these after the setup above. This report reads the selected study and leaves the relationship gate unchanged.
+For the [adult heart investigation](../../../records/campaigns/ultrasound-heart-rebuild/baseline.md#what-the-source-connects), run these after the setup above. This report reads the selected study and leaves the relationship gate unchanged.
 
 ```sh
 run_occupancy "$V/test_inspect_heart_paths.py"

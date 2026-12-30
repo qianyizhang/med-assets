@@ -68,6 +68,8 @@ Use the [regional replay commands](../../experiments/ultrasound-sweep/volumetric
 
 **The new report retained all nine direct detections and four useful warnings. Likely false alarms fell from 38 to 14 among the other 98 presets.** One unresolved spleen view also left the queue. Keep the checks report-only.
 
+The [follow-up appearance screen](ultrasound-guides-calibration/results.md#appearance-screen) adds independent boundary, competitor and continuity measurements. Its larger referral list is a research comparison. Keep this report as the routed baseline and judge new readings against the actual lesson prompt.
+
 ### Paired results
 
 The [first study](#what-counted) assessed the 18 known issues. The next review compared the other 98 presets with the lesson cues, saved images and prior review notes. We kept both sets of judgments fixed before rerunning the measurements. The same cases informed the refinements. This is a retrospective workload estimate. Prospective sensitivity and specificity remain unknown.

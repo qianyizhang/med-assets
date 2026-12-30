@@ -12,7 +12,7 @@ This experimental library proposes fits for offline evaluation. The standard stu
 
 **Can a caller find a smaller, defensible change without losing a required connection?** Return a reviewable proposal and its limits. The consumer owns the anatomy and decides whether to bake it. No automatic write to an export, package, teaching assessment or selection.
 
-[Implementation and limits](../../src/assetkit/README.md#propose-an-assembly-fit) · Measured results · [Existing evidence readers](../../src/assetkit/README.md#check-a-registered-assembly) · [Frame contracts](../../src/assetkit/DESIGN.md#record-contract) · First consumer · Trial procedure
+[Implementation and limits](../../src/assetkit/README.md#propose-an-assembly-fit) · [Measured results](ultrasound-guides-calibration/results.md#registered-assemblies) · [Existing evidence readers](../../src/assetkit/README.md#check-a-registered-assembly) · [Frame contracts](../../src/assetkit/DESIGN.md#record-contract) · [First consumer](ultrasound-guides-calibration/sources.md#phase-2) · [Trial procedure](ultrasound-guides-calibration.md#operator-contract)
 
 ## Boundary to test
 
@@ -51,4 +51,4 @@ The transformation belongs to the assembly recipe. Keep the source, transform ch
 
 **Decision** · The [existing independent checker](../../assemblies/urinary-junctions/r01/check.py) expects both surfaces at each anchor within 0.00005 m (0.05 mm). Require the perturbed control to fail, all ten restored joins to pass, the contradictory request to remain unsatisfied and the source hash to stay fixed. A rigid inverse supplied as the answer is insufficient. This establishes reusable placement behavior only.
 
-The Guides transfer tests are G1, G3, G6, G2 and the linked head. Compare the search to the earlier hand fits. Retain the simpler manual solution if the calibrator loses evidence, increases collateral change or cannot express that movement. A registered study audit consumes baked data. Use the source readers before baking and rerun the independent audit after baking.
+The Guides transfer tests are [G1, G3, G6, G2 and the linked head](ultrasound-guides-calibration/sources.md#phase-2). Compare the search to the earlier hand fits. Retain the simpler manual solution if the calibrator loses evidence, increases collateral change or cannot express that movement. A registered study audit consumes baked data. Use the source readers before baking and rerun the independent audit after baking.
