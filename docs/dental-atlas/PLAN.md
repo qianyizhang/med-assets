@@ -1,7 +1,7 @@
 # Dental teaching plan
 
 - **Status** · Deferred as of 2026-11-06. Resume one bounded outcome on request. [#217](https://github.com/qianyizhang/med-assets/issues/217) · [#228](https://github.com/qianyizhang/med-assets/issues/228).
-- **Asset work** · Preserve the [prepared-specimen layer controls](../../lessons/dental-layer-controls/README.md) and [arch identification](../../lessons/arch-identification/README.md). The [FDI36 experiment](../../experiments/dental/fdi36-surface-cleanup/README.md) remains outside the accepted intact baseline.
+- **Asset work** · Preserve the [prepared-specimen comparison sheet](../../lessons/dental-layer-controls/README.md) and [arch identification](../../lessons/arch-identification/README.md). The [FDI36 experiment](../../experiments/dental/fdi36-surface-cleanup/README.md) remains outside the accepted intact baseline.
 - **Whole-mouth checkpoint** · 28 BP3D exteriors and two shared gingiva surfaces in the native frame, with source → FDI mapping and contact review. Missing adult slots, primary teeth and other families need separate evidence.
 
 | Outcome | Smallest deliverable | Prerequisite |
