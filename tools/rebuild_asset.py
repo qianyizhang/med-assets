@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from med_assets import glb_material, glb_projection, glb_repack
+from med_assets import glb_projection, glb_repack
 from med_assets.artifacts import verify_bytes
 from med_assets.gallery_recovery import replay_input
 from med_assets.glb import decode
@@ -26,13 +26,6 @@ def build(recipe):
     parameters = recipe.get("parameters", {})
     operation = recipe["operation"]
 
-    if operation == "material-presentation":
-        from assetkit.portable import check_recipe_pin
-        from assetkit.registry import AssetRegistry, ExportRef
-
-        material = recipe["material"]
-        check_recipe_pin(AssetRegistry.discover(ROOT), ExportRef.model_validate(material["ref"]), material)
-        return glb_material.present(data, payload(material), **parameters)
     if operation == "scene-selection":
         return select(data, {**parameters, "source": source["path"],
                              "sha256": source["sha256"], "file": Path(output["path"]).name})

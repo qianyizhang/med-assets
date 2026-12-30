@@ -10,6 +10,9 @@ Blender 4.3.2, Python3 with Pillow and NumPy (available in build environment). E
 5. author_clean_sections
 6. bake_and_export
 7. final_visibility
-8. render_release
 
-Run render_normal_proof in a fresh Blender process. Scripts preserve intermediate revision steps so source changes and replaced sections are inspectable. Some intermediate scripts generate obsolete previews; only final 07/08 and release09 onward belong to the approved gallery. Rebuild overwrites output files. The delivered frozen blend/GLBs are the reviewed revision; regenerated images can differ across Blender versions. Manifest editorial release notes are in the root manifest.
+For historical release rendering and normal-map proof, use the
+[original production scripts](https://github.com/qianyizhang/med-assets/tree/3ab8a616/body/anatomy-workshop-r1/body-3d-assets)
+in that checkout. The reviewed scene, mesh construction, material bake and
+[compact replay](README.md#rebuild) remain available. Run rebuilds in a
+separate checkout because they overwrite outputs.

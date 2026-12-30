@@ -1,8 +1,9 @@
-import json,struct,os,glob,hashlib
+import json,struct,os,hashlib
 import numpy as np
 R=os.path.dirname(os.path.abspath(__file__))
 report={}
-for path in glob.glob(R+'/*.glb'):
+for name in ('Heart_Clinical_Animated.glb', 'Heart_Cutaway_Animated.glb'):
+ path=os.path.join(R,name)
  raw=open(path,'rb').read();size,typ=struct.unpack_from('<II',raw,12);d=json.loads(raw[20:20+size]);off=20+size;ln,typ=struct.unpack_from('<II',raw,off);binary=raw[off+8:off+8+ln]
  # Standard glTF scene-root scale in metres, preserving all animated data.
  if not d.get('asset',{}).get('extras',{}).get('native_BU_mm'):

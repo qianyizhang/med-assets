@@ -52,8 +52,6 @@ def unregistered(repo: Path, owned: set[str]) -> list[dict[str, str]]:
             role = "Delivery only"
         elif entry := dispositions.get(path, {}).get("disposition"):
             role = entry["kind"].capitalize()
-        elif path.startswith("heart/Cardiac_Atlas/exports/STL_RAS_mm/"):
-            role = "Atlas input"
         else:
             role = "Review ownership"
         file = repo / path

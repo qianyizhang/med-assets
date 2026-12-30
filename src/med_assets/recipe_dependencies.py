@@ -174,8 +174,6 @@ def verify_graph(root, entries):
 
 def portable_inputs(recipe):
     yield recipe["source"]
-    if recipe["operation"] == "material-presentation":
-        yield recipe["material"]
 
 
 def portable_recipes(root, package):

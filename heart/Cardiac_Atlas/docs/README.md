@@ -49,7 +49,7 @@ Blender coordinates: +X patient left, +Y posterior, +Z superior. One Blender uni
 
 RAS millimetres = **(-25X, -25Y, +25Z)**. The origin is an arbitrary model origin near the ventricular base, not a patient reference. The affine and label definitions are in `geometry_spec.json`. Exact chamber occupancy and reference-surface functions are in `heart_geometry.py`; lumen centerline samples are in `vessel_geometry.json`.
 
-Run `python3 geometry_inputs.py` from the atlas package to restore both original JSON files from their compressed copies. The STL and packaging commands do this automatically and check the original SHA-256 values. The standalone ZIP contains the uncompressed files.
+Run `python3 geometry_inputs.py` from the atlas package to restore both original JSON files from their compressed copies. The reader verifies the original SHA-256 values. The issued STLs follow the same reference geometry.
 
 `exports/anatomy_meshes.json` holds closed reference ED chamber wall/pool meshes and septa. `exports/anatomy_details.json` holds static ED detail meshes without duplicate main wall/pool objects. Detail objects with label 0 are not resolved in the synthetic imaging volume. Do not imply that every chord or trabecula is visible in the illustrative images.
 
@@ -67,12 +67,28 @@ Then run the supplied finalization/render and export scripts as needed. The gene
 These sources inform the organization and teaching relationships. They do not validate the generated geometry.
 
 ### Actual UV and baked texture deliverables
-From the hydrated repository root, run `python3.12 tools/restore_textures.py cardiac` before opening the atlas with loose baked textures. The wall PBR GLB supplies the exact base-color and normal PNGs; the restore checks their original import hashes. The teaching-plate, normal diagnostic and model-packaging scripts restore missing maps when run in the checkout. For the texture plate or model ZIP, [restore the static scene and redraw its UV layout](../../../transport/README.md#uv-layouts). Run `python3.12 heart/Cardiac_Atlas/package_deliverables.py --model-only` to build the self-contained model ZIP. The default full release also requires the separately rendered movie.
+From the hydrated repository root, run `python3.12 tools/restore_textures.py cardiac` before opening the atlas with loose baked textures. The wall PBR GLB supplies the exact base-color and normal PNGs; the restore checks their original import hashes. Use the [UV recovery steps](../../../transport/README.md#uv-layouts) to inspect the optional layout.
 
 The four major chamber walls have an additional shared **Baked tissue atlas** UV layer. A real Blender Cycles bake supplies 2048×2048 base-color, roughness and tangent-space normal PNGs in `textures/`. The normal map uses the OpenGL +Y convention; use Non-Color/linear data for normal and roughness, sRGB for color. The normal detail is subtle surface microrelief, not a geometry displacement map. The atlas also includes the inner endocardial surfaces. `textures/UV_QA.json` verifies zero UV-coordinate transfer error between the atlas mesh and the original four separate wall meshes.
 
-The optional **11 TEXTURE PIPELINE STUDY** collection and `Cardiac_Walls_Baked_PBR_ED.glb` demonstrate the actual textures on a standard PBR mesh. That study mesh coincides with the original chamber walls: hide the original walls before displaying it. The complete animated model retains its self-contained procedural shader network so all three presets and cutaway surfaces remain available. Fine structures are not baked into the wall atlas. `renders/09_texture_pipeline.png` shows the actual UV layout and map files.
+The optional **11 TEXTURE PIPELINE STUDY** collection and `Cardiac_Walls_Baked_PBR_ED.glb` demonstrate the actual textures on a standard PBR mesh. That study mesh coincides with the original chamber walls: hide the original walls before displaying it. The complete animated model retains its self-contained procedural shader network so all three presets and cutaway surfaces remain available. Fine structures are not baked into the wall atlas.
 
-To reproduce the expanded deliverable, run `build_heart.py`, then `finalize_and_render.py`, `bake_tissue_atlas.py`, `post_bake_finalize.py`, `export_details.py`, `export_meshes.py`, and `prepare_portable_exports.py` in that order. The last script adds explicit metre conversion to GLB scene roots and writes RAS-mm STLs. Run `fix_continuous_controls.py` to verify continuous floating-point control tracks, then `render_animation.py` and `compose_animation.py` to render all 24 native frames per 0.8-second cycle and create the 30 fps movie. Each Blender postprocessing script should be invoked with `blender -b Cardiac_Atlas.blend --python SCRIPT.py`. Run `prepare_portable_exports.py` and `compose_animation.py` with ordinary Python 3 (NumPy/Pillow; FFmpeg for video). Scripts resolve their data root from their own location. Blender baking/plate scripts also use Pillow.
+## Current exports and historical deliveries
 
-The delivered file opens without running any script. Regeneration was tested on Linux with Blender 4.3.2, Python 3, NumPy, Pillow and FFmpeg. Image-plate scripts use system DejaVu Sans fonts; adjust their font-file constants on platforms where those paths differ. The atlas is 8-bit PNG with subtle microrelief; `renders/11_normal_map_verification.png` and `textures/Normal_QA.json` show the measured map variation and same-light normal-on/off check.
+Keep the native rig, clinical GLBs, ED geometry and baked wall maps together.
+The portable export step adds the metre transform. The original STL
+convention remains in the export contract for the ten issued files.
+
+All ten RAS-millimetre files reproduced byte for byte from the ED mesh
+record before retirement. To recover one into a fresh cache, run from the
+repository root and substitute the exact registered filename as needed.
+
+```sh
+uv run python transport/tools/fetch_asset.py heart/Cardiac_Atlas/exports/STL_RAS_mm/wall_LV.stl \
+  --commit 3ab8a616db66e4bb0cc4754dec8d2dfca5bbd350 --cache-dir .artifacts/cardiac-downloads
+```
+
+The [original production checkout](https://github.com/qianyizhang/med-assets/tree/3ab8a616/heart/Cardiac_Atlas)
+owns STL production, media plates, movie rendering, normal-map diagnostics
+and ZIP packaging. The anatomical geometry and continuous motion controls
+remain independent of those deliverables.

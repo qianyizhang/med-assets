@@ -61,7 +61,7 @@ for o in meshes:
    clinical[old.name]=m
   slot.link='OBJECT';slot.material=clinical[old.name]
 s.frame_set(1)
-for cut,name in [(False,'Heart_Clinical_Animated.glb'),(True,'Heart_Cutaway_Animated.glb'),(False,'Heart_Tissue_Animated.glb')]:
+for cut,name in [(False,'Heart_Clinical_Animated.glb'),(True,'Heart_Cutaway_Animated.glb')]:
  bpy.ops.object.select_all(action='DESELECT')
  for o in meshes:
   cols={co.name[:2] for co in o.users_collection};include=True
@@ -71,8 +71,6 @@ for cut,name in [(False,'Heart_Clinical_Animated.glb'),(True,'Heart_Cutaway_Anim
    elif 'appendage' in o.name:include=not cut
   if cut and cols&{'05','06'}:include=False
   if include:o.select_set(True)
-  if name=='Heart_Tissue_Animated.glb' and 'complete wall' in o.name:
-   for slot in o.material_slots:slot.material=bpy.data.materials['BAKED TISSUE • shared 2K PBR atlas']
  bpy.ops.export_scene.gltf(filepath=R+'/'+name,export_format='GLB',use_selection=True,export_animations=True,export_animation_mode='SCENE',export_anim_scene_split_object=False,export_nla_strips_merged_animation_name='CardiacCycle_75BPM',export_frame_range=True,export_force_sampling=True,export_skins=False,export_morph=True,export_morph_normal=True,export_apply=False,export_yup=True,export_extras=True,export_anim_slide_to_zero=True)
  print('EXPORTED',name,flush=True)
 print('DONE',flush=True)

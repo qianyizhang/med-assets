@@ -2,7 +2,7 @@ import bpy,json,os
 from mathutils import Vector
 R=os.path.dirname(os.path.abspath(__file__))
 checks={}
-for file in ['Heart_Clinical_Animated.glb','Heart_Cutaway_Animated.glb','Heart_Tissue_Animated.glb']:
+for file in ['Heart_Clinical_Animated.glb','Heart_Cutaway_Animated.glb']:
  bpy.ops.wm.read_factory_settings(use_empty=True)
  bpy.ops.import_scene.gltf(filepath=R+'/'+file)
  s=bpy.context.scene;s.render.fps=30
