@@ -1,6 +1,33 @@
 # Ultrasound reference studies
 
-Use the acquired image for each reference keyframe to judge the shape of the lumen, brightness and definition of the wall, surrounding tissue, and depth. The acquisition lead-in and intermediate rotations are modeled transitions. The control names the closest endpoint when a reference stays on screen during a transition.
+Case `referenceIds` resolve against the source records here and the
+[cardiac](../cardiac/reference/sources.json), [duplex](../carotid-survey/sources.json)
+and [case](../cases/acquired/README.md) inventories. Retain the credited subject,
+view, license, transformation and scale for each source. An acquired example
+and a modeled case have independent measurements.
+
+## Historical playback media
+
+The standalone interfaces have retired. On December 30 a fresh LFS fetch
+matched all 73 retired payloads at [e1a025ab](https://github.com/qianyizhang/med-assets/tree/e1a025ab/experiments/ultrasound-sweep).
+These include 51 sweep references, six duplex images, one comparison and 15 cardiac files.
+The checkout keeps sources selected by Guides, evidence for active reviews,
+the gallbladder derivative used to enforce upload restrictions and all
+[case comparisons](../cases/acquired/README.md). The historical notes below
+describe the original screens and methods.
+
+For a recorded comparison, use a separate full clone and hydrate only the
+needed file at that revision. For example:
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git switch --detach e1a025ab8534e97a2350877a251b9b10c1a751b5
+git lfs pull --include='experiments/ultrasound-sweep/cardiac/reference/plax.webp'
+```
+
+Check the bytes against the original pointer. Follow the source-specific
+terms before reuse. Keep the BSE archive, acquired images and any restricted
+derivatives outside public uploads. The [archived launcher](../../../sites/workbench/README.md#historical-playback)
+owns playback instructions. Replaying the model math does not require this media.
 
 ## Abdomen reference inventory
 
@@ -98,4 +125,4 @@ The anatomy builders check fluid space after accounting for the fetus and other 
 
 ## Adult cardiac echo
 
-The [apical four-chamber record](../cardiac/acquisition.json) and [additional cardiac reference records](../cardiac/reference/sources.json) bind nine acquired cines and 88 published teaching panels to their files and reuse terms. Eight cines follow visually matched landmarks. The suprasternal cine plays on its original clock. Published Doppler spectra, calipers and strain images retain their source cases and markings. [Comparisons and replay](../cardiac/README.md)
+The [apical four-chamber record](../cardiac/acquisition.json) and [additional cardiac reference records](../cardiac/reference/sources.json) bind nine acquired cines and 88 published teaching panels to their files and reuse terms. Eight cines followed visually matched landmarks. The archived suprasternal cine played on its original clock. Published Doppler spectra, calipers and strain images retain their source cases and markings. [Comparisons and replay](../cardiac/README.md)

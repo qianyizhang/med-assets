@@ -1,6 +1,6 @@
 # Probe placement on the adult torso
 
-In **Torso pose**, orbit around the transducer and follow the colored sector from its footprint into the chest. The bright marker sits on the image-right side of the phased-array head. A dashed line identifies the aimed central beam. The closer view centers the exact footprint. Hiding the internal landmarks shows the contact against intact skin. [Observed placements](placement.webp)
+In the [archived player](../README.md#local-replay) under **Torso pose**, orbit around the transducer and follow the colored sector from its footprint into the chest. The bright marker sits on the image-right side of the phased-array head. A dashed line identifies the aimed central beam. The closer view centers the exact footprint. Hiding the internal landmarks shows the contact against intact skin. [Observed placements](placement.webp)
 
 | Window | Body landmarks |
 | --- | --- |
@@ -21,7 +21,7 @@ The [contact check](verify-contact.mjs) intersects actual packed skin triangles 
 
 BodyParts3D © The Database Center for Life Science (DBCLS). The adult male [skin envelope](../../../../models/skin/exports/bp3d-envelope-r01/README.md) and [skeletal atlas](../../../../models/skeleton/exports/teaching-economy-r01/README.md) share native coordinates. The packed derivative keeps the upper body's original skin triangles, clusters thoracic bone and cartilage vertices, and uses authored display colors. The strip on the transducer, its cable and the couch are original geometry. [Publisher rights](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Input and packed identities](geometry.json)
 
-From the repository root with the [ultrasound Python environment](../../README.md#replay) and both [pinned source GLBs](../../exterior-atlas.json) hydrated, regenerate into a fresh directory. The assembler verifies the three [governed mesh exports](../../../../models/cardiac_echo_chest/README.md) and writes the same bytes under `cardiac/torso/*.raw` in each player. The normal cardiac delivery reads them with its shared local Three.js dependency.
+From the repository root with the [ultrasound Python environment](../../README.md#replay) and both [pinned source GLBs](../../exterior-atlas.json) hydrated, regenerate into a fresh directory. The historical assembler verified the three [governed mesh exports](../../../../models/cardiac_echo_chest/README.md) and wrote the same bytes under `cardiac/torso/*.raw` in each player. The retired player read them with its shared local Three.js dependency.
 
 ```sh
 python experiments/ultrasound-sweep/cardiac/torso/build_torso.py "$TORSO_OUTPUT"

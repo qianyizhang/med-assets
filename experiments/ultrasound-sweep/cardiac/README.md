@@ -1,6 +1,9 @@
 # Adult transthoracic echocardiography
 
-In [frozen Development](../../../sites/workbench/README.md#historical-playback), open **Study → Heart → Adult echocardiography**. Use the view picker or arrows to walk through the exam. The default **Torso pose** shows where the lens meets the body. **Close-up** keeps the selected contact centered, and **Chest landmarks** reveals the ribs, heart and beam beneath the skin. The teal probe marker corresponds to screen right. **Heart section** opens the tissue cutaway. [Torso placement review](torso/placement.webp) · [Captured beat](review/beat.webp)
+Use the [echo cases](../cases/echo/cases.json) for the baseline, two-window
+and incomplete-envelope examples. The [case adapter](../cases/echo/playable.js)
+uses the moving surfaces, calibrated scan planes and spectral calculations here.
+The standalone study and its reference browser are retired.
 
 | Window | Views | What to inspect or measure |
 | --- | --- | --- |
@@ -9,17 +12,24 @@ In [frozen Development](../../../sites/workbench/README.md#historical-playback),
 | Subcostal | Four chamber, IVC, short-axis RV outflow and abdominal aorta | Septum, venous entry into the right atrium, respiratory IVC example and distinction from the aorta |
 | Suprasternal | Aortic arch | Arch course, branch origins and descending aortic flow |
 
-The same moving chamber, vessel and leaflet surfaces supply the grayscale section and its overlay. Scrub to freeze a phase, then rotate the plane. Orbiting moves only the observer. The [torso recipe](torso/README.md) binds the registered probe positions to BodyParts3D skin, ribs, cartilage, sternum and clavicles. The central ray clears the thoracic cage at each nominal window. The atlas and teaching heart come from independent sources. Compression, full-sector shadowing and patient-specific registration are outside the fit. [Window review](review/windows.webp) · [Default view](review/study.webp)
+The [heart geometry](heart-geometry.js), [section renderer](heart-echo.js)
+and [torso registration](torso/README.md) share a phase and scan plane.
+The torso and heart come from independent sources. See the
+[contact view](torso/placement.webp) for probe positioning.
 
 ## Measurements and Doppler
 
-Open **Doppler & measurements** and choose a check for this window. Place two calipers on a frozen modeled section, compare neutral biplane LV contours at end diastole and end systole, or follow lateral tricuspid annular motion. The workbench also supports atrial size, RV fractional area change, model longitudinal strain, tissue Doppler, color flow, pulsed-wave and continuous-wave spectral exercises. A saved modeled LVOT diameter feeds the outflow calculation. [Methods, assumptions and replay](measure/README.md) · [Measurement captures](measure/review.webp)
+The [measurement routines](measure/README.md) support chamber contours,
+calipers, strain, flow and spectral sampling. Keep units and gate settings
+with the saved plane and phase.
 
 The motion, grayscale scattering and flow are illustrative. Color velocity is the beam projection of an authored local flow field. The spectral exercises have independently prescribed waveforms and adjustable beam or gate settings. Respiratory IVC change is a separate exercise. A derived number describes the selected exercise. The geometry does not impose equal stroke volumes across circuits. Source spectra, calipers and patient-specific results remain confined to their original images. [ASE adult TTE examination](https://www.asecho.org/wp-content/uploads/2019/01/2019_Comprehensive-TTE.pdf) · [BSE adult minimum dataset](https://doi.org/10.1530/ERP-20-0026)
 
 ## Acquired reference review
 
-**Acquired examples** offers the related recording or the original published panels for the selected view. At eight windows the learner can inspect an independent cine at approximate end diastole, end systole and early filling. The ninth recording, the suprasternal arch, retains its native playback controls because ventricular event timing is poorly resolved in that view. The gallery keeps the recorded orientation while the modeled plane rotates.
+The archived study aligned eight independent cines at three approximate
+landmarks. The suprasternal arch kept native timing. The [reference
+inventory](../research/README.md) describes recovery and reuse limits.
 
 | Cine | Source frames at the three model landmarks, zero-based | Review cue |
 | --- | --- | --- |
@@ -32,11 +42,11 @@ The motion, grayscale scattering and flow are illustrative. Color velocity is th
 | Apical three chamber | 4 / 22 / 32 | Inspect inlet and outflow in the same beat, allowing for different angulation. |
 | Subcostal four chamber | 1 / 17 / 25 | Follow the oblique AV plane between the atria and ventricles. |
 
-These matches use visible changes in shape and leaflet motion across independent cases. They are approximate visual landmarks. The model has cleaner borders and simpler valve and outflow joins. The subcostal acquisition includes a liver window that the heart-only tissue renderer omits. The age of each acquired subject is unspecified. Clinical sonographer acceptance, disease grading and a validated diagnostic examination remain open. [A4C matched-landmark plate](review/landmarks.webp)
+These matches use visible changes in shape and leaflet motion across independent cases. They are approximate visual landmarks. The model has cleaner borders and simpler valve and outflow joins. The subcostal acquisition includes a liver window that the heart-only tissue renderer omits. The age of each acquired subject is unspecified. Clinical sonographer acceptance, disease grading and a validated diagnostic examination remain open.
 
 **Cine rights.** I.A.C. van der Bilt, MD (Vdbilt), Department of Echocardiography, AMC, via CardioNetworks / ECHOpedia. The eight phase-matched sheets are complete frames resized and tiled under CC BY-SA 3.0. The arch WebM is the original. [A4C source, transform and landmark indices](acquisition.json) · [Additional source identities, frame selections and URLs](reference/sources.json) · [License](CC-BY-SA-3.0.txt)
 
-**Published example rights.** Robinson et al., [© 2021 The British Society of Echocardiography](https://eprints.whiterose.ac.uk/id/eprint/201179/). The BSE table images are included for noncommercial teaching under [CC BY-NC-ND 4.0](reference/CC-BY-NC-ND-4.0.txt). Use this credit for new reviews. The [historical inventory](reference/sources.json) credits the authors as rights holders. The [Worked receipt](../gallery-worked/receipt.json) pins those bytes for replay.
+**Published example rights.** Robinson et al., [© 2021 The British Society of Echocardiography](https://eprints.whiterose.ac.uk/id/eprint/201179/). The historical BSE table images were included for noncommercial teaching under [CC BY-NC-ND 4.0](reference/CC-BY-NC-ND-4.0.txt). Use this credit for new reviews. The [historical inventory](reference/sources.json) credits the authors as rights holders. The [Worked receipt](../gallery-worked/receipt.json) pins those bytes for replay.
 
 The historical assembler verifies the original archive hash and extracts all 88 JPEGs byte-for-byte. The filenames identify the actual image pixels. File 52 displays an MR continuous-wave spectrum and file 88 displays mitral annular tissue velocities. The interface classifies them by the visible acquisition, since the numbering and XML row context do not always agree. Some cases demonstrate findings beyond normal anatomy. See the [original publication](https://doi.org/10.1530/ERP-20-0026).
 
@@ -44,16 +54,17 @@ The [earlier idealized heart package](../../../heart/synthetic-imaging/beating-h
 
 ## Local replay
 
-Start [frozen Development](../../../sites/workbench/README.md#historical-playback) for playback. The [original assembly procedure](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/cardiac/README.md#local-replay) applies only to that checkout.
-
-Open [the first protocol view](http://127.0.0.1:8874/cardiac/?view=plax) or [the original A4C entry](http://127.0.0.1:8874/cardiac/). The short-axis views use the parasternal contact, the apical set shares its chest window, and the separate projection bases determine the modeled plane. The probe, section, color map and calipers share the same fan calibration.
-
-Seven additional sheets reproduce from the pinned original WebM with FFmpeg 8.1 and Pillow 11.3.0. For example, run `python reference/rebuild_cine.py plax PLAXnormal.webm plax.webp` in this directory. For the original A4C sheet, decode all 50 frames with `ffmpeg -i a4c-normal.webm -vf 'scale=520:400:flags=lanczos,tile=10x5' -frames:v 1 sheet.png`, then use Pillow to save the sheet as WebP at quality 90, method 6.
-
-From this directory with Node 24 and hydrated cardiac inputs, check the moving surfaces, torso contacts and measurements independently of playback.
+With Node 24, run from the repository root:
 
 ```sh
-node verify-cycle.mjs
-node torso/verify-contact.mjs
-node measure/verify-measure.mjs
+study=experiments/ultrasound-sweep
+node "$study/cardiac/verify-cycle.mjs"
+node "$study/cardiac/measure/verify-measure.mjs"
+node "$study/cardiac/torso/verify-contact.mjs"
+node "$study/cases/echo/verify-playable.mjs"
 ```
+
+The [historical study](https://github.com/qianyizhang/med-assets/tree/e1a025ab/experiments/ultrasound-sweep/cardiac)
+retains the former UI instructions, measurements and cine-sheet recipe.
+Use the [archived launcher](../../../sites/workbench/README.md#historical-playback)
+only for playback at the original revision.

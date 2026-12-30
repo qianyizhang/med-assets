@@ -60,6 +60,7 @@ class WorkedSimulationTests(unittest.TestCase):
         for script in (
             "cardiac/verify-cycle.mjs",
             "cardiac/measure/verify-measure.mjs",
+            "carotid-survey/verify-duplex.mjs",
             "carotid-survey/verify-gate.mjs",
             "carotid-survey/verify-volume.mjs",
             "cases/echo/verify-playable.mjs",

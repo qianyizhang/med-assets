@@ -30,8 +30,10 @@ class LfsPolicyTests(unittest.TestCase):
     def test_repository_lfs_pointers_satisfy_policy(self):
         pointers = verify.index_pointers(ROOT)
         zips, large = verify.validate_lfs_policy(ROOT, pointers)
-        self.assertGreaterEqual(zips, 1)
+        self.assertEqual(zips, 0)
         self.assertGreaterEqual(large, 1)
+        with self.assertRaisesRegex(ValueError, "Disallowed LFS archive"):
+            verify.validate_lfs_policy(ROOT, {**pointers, "example.zip": ("a" * 64, 500)})
 
     def test_rejects_unexempted_zip_in_lfs(self):
         with TemporaryDirectory() as tmp:
@@ -95,6 +97,10 @@ class LfsPolicyTests(unittest.TestCase):
                     "exemptZipPaths": {"retired/old.zip": "Retired archive."},
                     "exemptLargePaths": {},
                 },
+            )
+            self.assertEqual(
+                verify.validate_lfs_policy(root, {"retired/old.zip": ("a" * 64, 500)}),
+                (1, 0),
             )
             with self.assertRaisesRegex(ValueError, "Stale exemptZipPaths"):
                 verify.validate_lfs_policy(root, {})
