@@ -286,13 +286,39 @@ tar -xf "$BACKUP_ARCHIVE" -C "$VERIFIED_BACKUP"
 node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
 ```
 
+For Gallery 0.4.1 (build 20), first restore `guidesV10Publication.backupArchive`
+as above using the build 18 manifest hash. Keep that directory intact. Download
+`livePublication.deltaArchive` with the same download and SHA-256 checks.
+It contains the new manifest and 13 new Guides packs. Set `DELTA_ARCHIVE` to
+the verified patch file, `PATCHED_RELEASE` to a fresh directory and
+`RELEASE_SHA256` to `livePublication.manifestSha256`.
+
+```sh
+mkdir "$PATCHED_RELEASE"
+tar -xf "$DELTA_ARCHIVE" -C "$PATCHED_RELEASE"
+python3.12 - "$VERIFIED_BACKUP" "$PATCHED_RELEASE" "$RELEASE_SHA256" <<'PY'
+import hashlib, json, shutil, sys
+from pathlib import Path
+
+base, target = map(Path, sys.argv[1:3])
+raw = (target / "manifest.json").read_bytes()
+if hashlib.sha256(raw).hexdigest() != sys.argv[3]:
+    raise SystemExit("Unexpected patch manifest")
+for digest in json.loads(raw)["packs"]:
+    path = Path("packs/assets/sha256") / digest
+    if not (target / path).exists():
+        shutil.copyfile(base / path, target / path)
+PY
+node transport/tools/gallery_release.mjs verify "$PATCHED_RELEASE" --manifest-sha256 "$RELEASE_SHA256"
+```
+
 For a documentation build with a `recoveryBase` in the
 [publication record](../sites/anatomy-gallery/snapshot-reference.json), use the
 base publication's `backupArchive` and verify the extracted release against
 the base `manifestSha256` first. Set `CHANGELOG_PATH` to the Markdown from the
-target build and `RELEASE_SHA256` to the target manifest hash. The current build
-uses `sites/anatomy-gallery/changelog.md`. For Site build 15, recover that file
-from repository commit `c6ac3af`.
+target build and `RELEASE_SHA256` to the target manifest hash. Recover
+`sites/anatomy-gallery/changelog.md` from repository commit `56dcc049` for
+Site build 16 or `c6ac3af` for Site build 15.
 
 ```sh
 node --input-type=module - "$VERIFIED_BACKUP/manifest.json" "$CHANGELOG_PATH" "$RELEASE_SHA256" <<'JS'

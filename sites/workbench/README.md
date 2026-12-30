@@ -1,6 +1,6 @@
 # Ultrasound Workbench
 
-[Guides](guides/README.md) teaches the selected study. Scanner opens the same scans with additional probe, console and anatomy controls. [Development](#development) reopens an earlier local snapshot on demand. See the [v1.0 release, review method and limits](../../docs/ultrasound/README.md).
+[Guides](guides/README.md) teaches the selected study. Scanner opens the same scans with additional probe, console and anatomy controls. [Development](#development) reopens an earlier local snapshot on demand. See the [v1.0.1 release, review method and limits](../../docs/ultrasound/README.md).
 
 ## Open a prepared Workbench on macOS
 

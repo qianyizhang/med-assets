@@ -1,6 +1,6 @@
 # Ultrasound Anatomy v1.0.1
 
-**Six visibility issues retire and 12 remain open.** All 44 guides, 123 stops and 116 presets retain their routes and learning objectives. This incremental [promotion](../adr/0008-promote-ultrasound-guides-by-pr.md) changes the Pages selection on merge. Gallery and the local installation require separate delivery. The [v1.1 target](README.md#known-issues-and-the-v11-target) remains on hold.
+**Six visibility issues retire and 12 remain open.** All 44 guides, 123 stops and 116 presets retain their routes and learning objectives. This incremental [promotion](../adr/0008-promote-ultrasound-guides-by-pr.md) shipped on [GitHub Pages](https://qianyizhang.github.io/med-assets/) with [PR #337](https://github.com/qianyizhang/med-assets/pull/337) and separately in [Gallery 0.4.1](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery). Local installations require a separate update. The [v1.1 target](README.md#known-issues-and-the-v11-target) remains on hold.
 
 ## Teaching decisions
 
@@ -26,6 +26,18 @@ Fresh captures from the restored candidate reproduced all 363 saved and adjacent
 - **Next control.** The [v1.0.1 relationship ledger](../../records/campaigns/ultrasound-relationship-v1.0.1.json) preserves all 67 checks and both remaining groups. It is the control for subsequent comparisons. The report-only screen covered 116 presets and referred 34 for local review. Referrals do not count as teaching issues.
 
 A reusable lesson from this release is to compare ordered image and map hashes before carrying forward a reading. Identical stop names can point at different anatomy.
+
+## Published copies
+
+The [Pages deployment](https://github.com/qianyizhang/med-assets/actions/runs/52688591376) and Gallery build 20 use the same 58 Guides files from `ed09ba49`. Pages also includes Echo Atlas. Gallery adds the standalone inventory. The hosting layer inserts a script into the HTML response. The other 58 Gallery responses match their stored hashes.
+
+The [Gallery receipt](../../sites/anatomy-gallery/snapshot-reference.json) pins the deployed Worker and recovery inputs. The release keeps build 18’s Library, teaching evidence, presentation, snapshot and stored Gallery HTML. Only the Guides files and changelog changed. The 13 new objects (16,568,793 bytes) passed readback. The temporary upload route returned 404 with the staging credential after deployment.
+
+Chrome matched the opening scans, tissue maps and cues at nine sampled stops and all 12 issue summaries in both languages on both sites. Entry and return worked from Gallery Use Cases. The Gallery preview also passed the missing-pack retry. These checks cover delivery and preserve the [known limitations](README.md#known-issues-and-the-v11-target).
+
+Fresh downloads of both recovery archives reproduced the complete release byte for byte. Use those pins for exact replay. A fresh Gallery build from `ed09ba49` also picks up seven unrelated review documents. The published patch kept the earlier versions of those documents and compiled the existing `src/content/gallery-worker.mjs` from the Site source against the updated route tables.
+
+To roll back Gallery alone, redeploy the saved build 18 in `guidesV10Publication`. Skip staging build 19. To recover build 20 offline, [combine the verified build 18 archive with the patch](../../transport/README.md#gallery-release-recovery).
 
 ## Replay and rollback
 
