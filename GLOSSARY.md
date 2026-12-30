@@ -20,7 +20,6 @@ For offline comparisons and private triage, use the [review deck glossary](.agen
 | Maintained teaching collection | A collection whose learner activities, asset bindings and supporting evidence have ongoing maintenance. |
 | Teaching | The learner’s view of a use case, such as a system assembly, diagram or ultrasound sweep presented for a particular question. |
 | Development | The author’s view of the same use case. It connects a stop or keyframe to the exact assets and parts involved, open questions and evidence for decisions. |
-| Experiments & Archive | Collection within Use Cases for retained public experiments and historical teaching material. An entry identifies its purpose, status and limitations. |
 | Compare | Gallery tool for inspecting differences. A **comparison session** explores a question. A **saved review** records a dated finding with its exact inputs, decisive evidence and limits. |
 | 3D Stage | Gallery tool for composing, inspecting, saving and exporting a 3D scene. |
 | Asset lineage | The source and revision history of one asset. |
@@ -62,7 +61,7 @@ Use [AssetKit’s similarity definitions](src/assetkit/GLOSSARY.md#similarity) t
 | Release backup archive | A multipart archive in Object Library under `library/med-assets/gallery/` containing a Gallery release’s exact manifest, all release packs and offline HTML for independent recovery. |
 | Delivery index | The public write-admitted asset catalog (`delivery-index.json`) declaring `/assets/<sha256>/<name>` routes served from Gallery Site R2 as single-member packs. |
 | Delivery-only artifact | A retained public Gallery file with no remaining tracked source path in Git, recovered by exact digest from Gallery Site R2 or `.local/recovery/delivery/<sha256>`. |
-| Local-only media | Restricted or non-public media (such as Image 2.6 films) served only in local loopback preview from verified local files and excluded from Gallery Site R2, Object Library and portable exports. |
+| Local-only media | Restricted or non-public media (such as Image 2.6 films) kept in private recovery storage and excluded from Gallery Site R2, Object Library and portable exports. |
 | Portable player export | An on-demand static directory materialized from a [historical Gallery release containing the player](sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) so standalone ultrasound sweeps and worked exams run on a plain HTTP server. |
 
 ## Anatomy and spatial alignment

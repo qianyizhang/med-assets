@@ -17,10 +17,9 @@ import { isSweepFamily, SweepFamilyLinks, SweepRevision } from './UltrasoundLibr
 import { Compare } from './Compare.jsx';
 import { BodyPartsReview } from './BodyPartsReview.jsx';
 import { SalivaryLesson, SalivaryReview } from './Salivary.jsx';
-import { Archive, Image26Films, image26ArchivePath } from './Archive.jsx';
 import {
-  DentalLayers, DentalShotStudies, HeartSlice, OneBreath,
-  dentalLayersPath, dentalShotsPath, heartSlicePath, oneBreathPath,
+  DentalLayers, HeartSlice, OneBreath,
+  dentalLayersPath, heartSlicePath, oneBreathPath,
 } from './SpecialistStills.jsx';
 import { DentalArch } from './DentalArch.jsx';
 import { PathwayLesson } from './Pathways.jsx';
@@ -97,7 +96,7 @@ function Header({ surface }) {
         </Link>
         <Link
           to="use-cases"
-          aria-current={['use-cases', 'archive'].includes(surface) ? 'page' : undefined}
+          aria-current={surface === 'use-cases' ? 'page' : undefined}
         >
           Use Cases
         </Link>
@@ -210,9 +209,6 @@ export function Gallery() {
       page = <Compare detail={!!id} query={query} />;
     else if (surface === 'stage' && !revision) page = <Stage key={raw} id={id} query={query} />;
     else if (surface === 'rubric' && !id) page = <Rubric />;
-    else if (surface === 'archive' && !id) page = <Archive />;
-    else if (path === '/' + dentalShotsPath) page = <DentalShotStudies />;
-    else if (surface + '/' + id === image26ArchivePath) page = <Image26Films id={revision} />;
   }
   return (
     <article className="report-content ga-gallery">

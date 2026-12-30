@@ -1,9 +1,10 @@
 import { assetRoute, assetsByRoute, HASH } from './asset-index.mjs';
 
-export function compileResources({ publicIndex, localDelivery, archive, reviews }) {
+export function compileResources({ publicIndex, localDelivery, reviews }) {
   const published = assetsByRoute(publicIndex);
   const resources = new Map();
   function add(file, options = {}) {
+    if (file.localOnly) throw Error('Private resource in Gallery release: ' + file.path);
     const { name = file.path.split('/').at(-1), sha256, bytes, mediaType } = file;
     const url = options.url ?? assetRoute({ sha256, name });
     if (!HASH.test(sha256) || !Number.isSafeInteger(bytes) || bytes < 1 || !mediaType) {
@@ -15,7 +16,7 @@ export function compileResources({ publicIndex, localDelivery, archive, reviews 
       throw Error('Invalid release resource address: ' + url);
     }
     const previous = resources.get(url) ?? published.get(url);
-    if (previous && (Boolean(previous.localOnly) !== Boolean(options.localOnly) || previous.sha256 !== sha256 || previous.bytes !== bytes || previous.mediaType !== mediaType)) {
+    if (previous && (previous.sha256 !== sha256 || previous.bytes !== bytes || previous.mediaType !== mediaType)) {
       throw Error('Conflicting resource identities at ' + url);
     }
     // A candidate read must never shadow a published write admission.
@@ -26,7 +27,6 @@ export function compileResources({ publicIndex, localDelivery, archive, reviews 
     const mediaType = ({ glb: 'model/gltf-binary', blend: 'application/octet-stream' })[file.path.split('.').at(-1)];
     add({ ...file, mediaType });
   }
-  for (const file of archive) add(file, { localOnly: true });
   for (const file of localDelivery.assets) add(file);
   for (const file of localDelivery.receipts) add(file, { url: '/' + file.path, immutable: false, inline: true, sandbox: true });
   for (const file of localDelivery.retainedReviewEvidence ?? []) {

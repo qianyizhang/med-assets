@@ -46,8 +46,8 @@ function splitFiles(entries) {
 }
 
 function routeMetadata(claim) {
-  const { sha256, bytes, mediaType, name, immutable, inline, sandbox, indexed, localOnly } = claim;
-  return { sha256, bytes, mediaType, name, immutable, inline, sandbox, indexed, localOnly };
+  const { sha256, bytes, mediaType, name, immutable, inline, sandbox, indexed } = claim;
+  return { sha256, bytes, mediaType, name, immutable, inline, sandbox, indexed };
 }
 
 function packLayout(group) {
@@ -91,7 +91,7 @@ async function rememberPack(cache, key, digest, file) {
 }
 
 export async function sealRelease(directory, { publicIndex, release, recovery, cache }, readPayload) {
-  const routes = new Map(), inputs = new Map(), optional = new Set();
+  const routes = new Map(), inputs = new Map();
   const independent = new Set([...publicIndex.assets, ...release.resources]
     .filter(independentlyVersioned).map(claim => claim.sha256));
   function add(url, claim) {
@@ -107,10 +107,7 @@ export async function sealRelease(directory, { publicIndex, release, recovery, c
       throw Error('Conflicting Gallery routes: ' + url);
     }
     routes.set(url, routeMetadata(claim));
-    if (claim.localOnly) {
-      optional.add(claim.sha256);
-      return;
-    }
+    if (claim.localOnly) throw Error('Private resource in Gallery release: ' + url);
     let entry = inputs.get(claim.sha256);
     if (!entry) {
       entry = { ...classify(url, claim, independent), url, sha256: claim.sha256, bytes: claim.bytes, sources: [] };
@@ -124,10 +121,6 @@ export async function sealRelease(directory, { publicIndex, release, recovery, c
     add(url, { ...claim, indexed: true });
   }
   for (const claim of [...release.resources].sort((a, b) => compare(a.url, b.url))) add(claim.url, claim);
-  for (const digest of optional) {
-    if (inputs.has(digest)) throw Error('Conflicting public and local-only members: ' + digest);
-  }
-
   const packs = new Map(), members = new Map();
   const groups = Map.groupBy(inputs.values(), entry => entry.owner);
   // Resolve every pin before sealing. Aggregate missing sources so they can be restored in one pass.

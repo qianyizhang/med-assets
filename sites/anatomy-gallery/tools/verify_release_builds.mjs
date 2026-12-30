@@ -125,15 +125,8 @@ async function checkWorker(project, origin, expected, candidate) {
     assert.equal((await request(url)).status, 404);
   }
 
-  const archive = JSON.parse(await readFile(resolve(project, 'src/content/gallery/teaching-inputs/image26-media.json')));
-  const localOnly = release.resources.filter(file => file.localOnly);
-  const identity = ({ path, sha256, bytes, mediaType }) => [path, sha256, bytes, mediaType];
-  assert.ok(archive.length > 0, 'Expected the Image 2.6 archive manifest');
-  assert.deepEqual(localOnly.map(identity).sort(), archive.map(identity).sort());
-  for (const file of localOnly) {
-    assert.equal((await request(file.url)).status, 503);
-    assert.equal((await request(file.url, 'PUT')).status, 405);
-  }
+  assert.ok(!release.resources.some(file => file.localOnly));
+  assert.ok(!Object.values(packed.routes).some(file => file.localOnly));
   assert.equal(release.resources.filter(file => file.immutable === false).length, 4);
   const index = await (await request('/assets/index.json')).json();
   assert.equal(index.assets.some(file => file.sha256 === model.sha256), false);
@@ -402,32 +395,12 @@ async function checkRelease(browser, origin, upstream, candidate, candidateStage
     const trachea = await browseAsset(page, address({ ...cutaway, name: cutaway.file }));
     assert.deepEqual(trachea, { status: 200, bytes: cutaway.bytes, sha256: cutaway.sha256 });
 
-    await visit('archive/dental-image26/combined');
-    const fallback = page.getByText('The retained video is unavailable. The narration and study record are still available.');
-    const video = page.locator('video');
-    if (candidate) {
-      const playable = () => page.waitForFunction(() => document.querySelector('video')?.readyState >= 1);
-      await playable();
-      const videoPath = await video.getAttribute('src');
-      await page.route(origin + videoPath, route => route.fulfill({ status: 503 }));
-      await page.reload();
-      await fallback.waitFor();
-      await page.unroute(origin + videoPath);
-      await page.getByRole('button', { name: 'Retry video' }).click();
-      await playable();
-    } else {
-      await fallback.waitFor();
-      assert.equal(await video.count(), 0);
-    }
-    await page.getByText('Narration transcript', { exact: true }).click();
-    assert.ok(await page.locator('.ga-film-transcript p').count() > 0);
-
     await visit('library/swirendo-pilot/fdi31-prepared-r03');
     await page.getByText('Historical r03 GLB unavailable locally.', { exact: false }).waitFor();
     assert.equal(await page.getByRole('link', { name: /A_1_31_T2_SEG_na__layered.glb ↓/ }).count(), 0);
     assert.deepEqual(errors, []);
     return { studies, assets: index.assets.length, fork: candidate ? firstFork : sourceFork, score, evidence: checked,
-      download: file, elbow, trachea, stage: stageLink, archive: candidate ? 'playback and retry' : 'transcript fallback' };
+      download: file, elbow, trachea, stage: stageLink };
   } finally {
     await context.unrouteAll({ behavior: "wait" });
     await context.close();
@@ -459,7 +432,7 @@ try {
     for (const origin of origins) {
       const observed = await checkRelease(browser, origin, upstream, name === 'candidate', releases.candidate?.stage);
       results.push(observed);
-      console.log('PASS', name, origin, observed.score, observed.archive);
+      console.log('PASS', name, origin, observed.score);
     }
     assert.deepEqual(results[0], results[1], name + ' release changed by browser origin');
     const { studies, ...observed } = results[0];

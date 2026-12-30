@@ -39,25 +39,23 @@ const port = Number(process.argv[3] || 8858);
 const readPayload = await createPayloadReader(repo, packed ? undefined : release.previewSnapshotSha256);
 
 const indexed = new Map();
-const optional = new Map();
 for (const asset of [...manifest.assets, ...release.resources]) {
-  const map = asset.localOnly ? optional : indexed;
-  if (!map.has(asset.sha256)) map.set(asset.sha256, []);
-  map.get(asset.sha256).push(asset);
+  if (asset.localOnly) continue;
+  if (!indexed.has(asset.sha256)) indexed.set(asset.sha256, []);
+  indexed.get(asset.sha256).push(asset);
 }
 
-async function payload(key, index) {
-  const hash = key.split('/').at(-1);
-  const entries = index.get(hash);
+async function payload(key) {
+  const entries = indexed.get(key.split('/').at(-1));
   if (!entries) return null;
-  return readPayload(entries, { allowLfs: release.selection === 'published', allowCache: index === indexed });
+  return readPayload(entries, { allowLfs: release.selection === 'published', allowCache: true });
 }
 
 // Reuse verified bytes only within one request so HEAD and range reads agree.
-function readOnlyBucket(index) {
+function readOnlyBucket() {
   const reads = new Map();
   function read(key) {
-    if (!reads.has(key)) reads.set(key, payload(key, index));
+    if (!reads.has(key)) reads.set(key, payload(key));
     return reads.get(key);
   }
   return {
@@ -81,7 +79,7 @@ const server = http.createServer(async (req, res) => {
     });
     const pathname = new URL(request.url).pathname;
     let response = await serve(request, {
-      BUCKET: packed?.bucket ?? readOnlyBucket(indexed), LOCAL_GALLERY_FILES: readOnlyBucket(optional),
+      BUCKET: packed?.bucket ?? readOnlyBucket(),
     });
     if (!response) {
       const home = ['/', '/index.html'].includes(pathname);

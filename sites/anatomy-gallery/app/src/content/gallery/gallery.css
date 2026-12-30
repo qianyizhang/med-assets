@@ -68,18 +68,6 @@
 .ga-content:focus {
   outline: none;
 }
-.ga-archive-video {
-  display: block;
-  width: 100%;
-  max-height: 66vh;
-  background: #15151a;
-}
-.ga-film-transcript {
-  margin-block: 14px 25px;
-}
-.ga-film-transcript summary {
-  cursor: pointer;
-}
 .ga-retained-lesson {
   margin: 18px 0;
 }

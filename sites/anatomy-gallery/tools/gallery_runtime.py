@@ -35,7 +35,6 @@ from med_assets.teaching import (
     locked_store,
     validate_teaching_axes,
 )
-from med_assets.teaching_archive import checksum_members
 
 SITE = Path(__file__).resolve().parents[1]
 
@@ -335,10 +334,6 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
     shutil.copyfile(repo / 'docs/dental-atlas/set-coverage.json', teaching / 'arch-identification/set-coverage.json')
     dental_stills = {
         'lessons/dental-layer-controls/media/control-review-sheet.jpg': 'control-review-sheet.jpg',
-        'lessons/dental-animation/fdi31-layer-reveal/source-pose.jpg': 'source-pose.jpg',
-        'lessons/dental-animation/fdi31-layer-reveal/editorial-reveal.jpg': 'editorial-reveal.jpg',
-        'lessons/dental-animation/caries-restoration/poster.svg': 'caries-poster.svg',
-        'lessons/dental-animation/periodontal-cleaning/poster.svg': 'periodontal-poster.svg',
     }
     for original, name in dental_stills.items():
         shutil.copyfile(repo / original, teaching / name)
@@ -389,7 +384,6 @@ def prepare_library_inputs(repo, index, teaching, *, planning=False):
     bindings['reviewBindingSha256'] = digest.hexdigest()
     (teaching / 'assetkit-exports.json').write_text(
         json.dumps(bindings, sort_keys=True, indent=2) + '\n', encoding='utf-8')
-    prepare_image26_films(repo, teaching)
 
 
 def prepare_teaching_assessments(repo, index, teaching):
@@ -566,23 +560,6 @@ def prepare_retained_lesson(repo, teaching, name, modules):
         shutil.copyfile(owner / file, target / file)
     # Read the original stylesheet as text and install it only within the lesson's shadow root.
     shutil.copyfile(owner / 'style.css', target / 'style.css.txt')
-
-
-def prepare_image26_films(repo, teaching):
-    image26 = repo / 'experiments/dental-image26'
-    story_file = image26 / 'stories.json'
-    stories = json.loads(story_file.read_text())['stories']
-    results = 'experiments/dental-image26/results/'
-    paths = [results + 'dental-condition-to-treatment.mp4']
-    paths.extend(results + 'films/' + story['id'] + '.mp4' for story in stories)
-    collection = json.loads((repo / 'transport/collection-archives.json').read_text())['teaching-media']
-    members = checksum_members(repo, collection)
-    (teaching / 'image26-media.json').write_text(json.dumps([
-        {'path': path, 'name': Path(path).name, 'sha256': members[path]['sha256'],
-         'bytes': members[path]['bytes'], 'mediaType': 'video/mp4'} for path in paths
-    ], indent=2) + '\n')
-    shutil.copyfile(story_file, teaching / 'image26-stories.json')
-    shutil.copyfile(image26 / 'audio/narration.srt', teaching / 'image26-narration.srt')
 
 
 if __name__ == '__main__':

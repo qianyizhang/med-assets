@@ -64,6 +64,7 @@ class RetentionTest(unittest.TestCase):
                      'reviews/teaching-assessments/reopen-source/parathyroid-extents.webp\n'
                      f'  Open work item ({status}) ({item})',
                      'Declared recovery member · teaching-media',
+                     'Private film recovery',
                      'License or attribution record',
                      'Cardiac recovery backing path · heart/Cardiac_Atlas/exports/anatomy_details.json.gz',
                      'Cardiac recovery backing for heart/Cardiac_Atlas/exports/anatomy_details.json',

@@ -31,9 +31,13 @@ For [lymph](../../../models/lymph-collecting-routes/source-context-refined-r01/R
 
 Check the [selector](../../../lessons/arch-identification/README.md) in both languages. A learner can identify the crown, FDI number, arch and patient’s side. Arrow keys follow screen order. Home and End reach the endpoints. Preserve each arch’s selection across switches and keep covered numbers, credits and limits available if the image fails.
 
-### Experiments and archive
+### Historical studies
 
-Identify the question, sources and limits for each [retained trial](../../../sites/anatomy-gallery/app/src/content/gallery/Archive.jsx). Image 2.6 films require [local recovery](../../../sites/anatomy-gallery/README.md#archive-media). Preserve captions and transcripts. The [kidney trial](../../../reviews/kidney_left/2026-10-30-location-prototype/README.md) closed. Use [AssetKit](../../../src/assetkit/README.md#quickstart) for inventory and the [v10 rehearsal](../../../sites/anatomy-gallery/README.md#replay-frozen-v10) for the dated Model Survey.
+The [dental archive](https://github.com/qianyizhang/med-assets/tree/27612d5e/sites/anatomy-gallery/app/src/content/gallery/Archive.jsx)
+combined film experiments with specimen shot studies. Keep the [dental layer controls](../../../lessons/dental-layer-controls/README.md)
+and arch exercise available directly in Lessons. Retain films and subtitles for private recovery only.
+
+The [kidney trial](../../../reviews/kidney_left/2026-10-30-location-prototype/README.md) closed. Use [AssetKit](../../../src/assetkit/README.md#quickstart) for inventory and the [v10 rehearsal](../../../sites/anatomy-gallery/README.md#replay-frozen-v10) for the dated Model Survey.
 
 ## Shared lesson requirements
 

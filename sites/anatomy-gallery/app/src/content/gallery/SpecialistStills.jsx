@@ -9,21 +9,15 @@ import { cutawayTrachea } from './local-models.js';
 import { localView } from './presets.js';
 import { Scene } from './Scene.jsx';
 import controlSheet from './teaching-inputs/control-review-sheet.jpg';
-import sourcePose from './teaching-inputs/source-pose.jpg';
-import editorialReveal from './teaching-inputs/editorial-reveal.jpg';
-import cariesPoster from './teaching-inputs/caries-poster.svg';
-import periodontalPoster from './teaching-inputs/periodontal-poster.svg';
 
 export const heartSlicePath = 'use-cases/' + heartSlice.id;
 export { oneBreathPath };
 export const dentalLayersPath = 'use-cases/' + dentalLayerSheet.id;
-export const dentalShotsPath = 'archive/dental-shot-studies';
 
 const source = REPO_BLOB_ROOT;
 const heart = 'heart/synthetic-imaging/beating-heart/imaging/';
 const breath = 'lessons/one-breath/';
 const controls = 'lessons/dental-layer-controls/';
-const shots = 'lessons/dental-animation/';
 
 function Plate({ path, displayUrl, title, alt, width, height }) {
   const sourceUrl = source + path;
@@ -110,61 +104,7 @@ export function DentalLayers() {
       <div className="ga-related">
         <a href={source + controls + 'README.md'}>Original controls, credits and replay ↗</a>
         <Link to="library/swirendo_fdi31/balanced-20261028">Find the Balanced specimen download →</Link>
-        <Link to={dentalShotsPath}>Compare the authored shot studies →</Link>
       </div>
-    </>
-  );
-}
-
-export function DentalShotStudies() {
-  return (
-    <>
-      <Link to="archive">← Experiments &amp; Archive</Link>
-      <Heading title="Dental shot studies">Original specimen stills and schematic posters from three authored prototypes.</Heading>
-      <section>
-        <h2>One specimen, four source-labelled layers</h2>
-        <div className="ga-pair ga-source-evidence">
-          <Plate path={shots + 'fdi31-layer-reveal/source-pose.jpg'} displayUrl={sourcePose}
-            title="Source pose" alt="Prepared FDI 31 incisor with its labelled layers in source position"
-            width={960} height={540} />
-          <Plate path={shots + 'fdi31-layer-reveal/editorial-reveal.jpg'} displayUrl={editorialReveal}
-            title="Editorial reveal" alt="The specimen's enamel and bone displaced to expose the interior layers"
-            width={960} height={540} />
-        </div>
-        <p>The two states show editorial transforms and illustrative colors on the prepared SWIRendo specimen. They preserve the source geometry. Buccolingual orientation remains unresolved.</p>
-        <div className="ga-related">
-          <a href={source + shots + 'fdi31-layer-reveal/README.md'}>Original shot and geometry check ↗</a>
-          <Link to={dentalLayersPath}>See the separate layer controls review →</Link>
-        </div>
-      </section>
-      <section>
-        <h2>A cavity changes tooth structure</h2>
-        <div className="ga-pair ga-source-evidence ga-source-evidence-stacked">
-          <Plate path={shots + 'caries-restoration/poster.svg'} displayUrl={cariesPoster}
-            title="Original caries storyboard poster"
-            alt="Authored molar cross-section with a brown lesion at the chewing surface"
-            width={960} height={540} />
-        </div>
-        <p>The opening poster shows localized decay. The source storyboard uses later shots for assessment, preparation and restoration. Its tooth geometry and preparation design remain clinically unvalidated.</p>
-        <div className="ga-related">
-          <a href={source + shots + 'caries-restoration/README.md'}>Original storyboard and scope ↗</a>
-          <Link to="archive/dental-image26/02-cavity-filling">Related Image 2.6 cavity filling film →</Link>
-        </div>
-      </section>
-      <section>
-        <h2>Why professional cleaning reaches deeper</h2>
-        <div className="ga-pair ga-source-evidence ga-source-evidence-stacked">
-          <Plate path={shots + 'periodontal-cleaning/poster.svg'} displayUrl={periodontalPoster}
-            title="Original periodontal cleaning poster"
-            alt="Authored cross-section showing a conceptual gum pocket and deposits alongside the tooth root"
-            width={960} height={540} />
-        </div>
-        <p>The poster shows the conceptual pocket and deposits. The source shot plan uses a marker to illustrate a cleaning region along the root. Instrument technique remains outside the study.</p>
-        <div className="ga-related">
-          <a href={source + shots + 'periodontal-cleaning/README.md'}>Original shot and scope ↗</a>
-          <Link to="archive/dental-image26/04-gum-disease">Related Image 2.6 gum disease film →</Link>
-        </div>
-      </section>
     </>
   );
 }

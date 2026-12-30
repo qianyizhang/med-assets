@@ -44,8 +44,7 @@ export function createGalleryDelivery(publicIndex, ownerCanEdit, release, packed
     if (url.search && !(entry && url.search === '?from=gallery')) {
       return Response.json({ error: 'Asset query parameters are not supported.' }, { status: 400, headers });
     }
-    return resource.localOnly
-      ? readAsset(request, env.LOCAL_GALLERY_FILES, resource)
-      : readPublic(request, env.BUCKET, resource);
+    if (resource.localOnly) return new Response(null, { status: 404 });
+    return readPublic(request, env.BUCKET, resource);
   };
 }
