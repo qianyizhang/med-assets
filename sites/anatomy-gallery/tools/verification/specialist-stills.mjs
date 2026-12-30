@@ -5,7 +5,6 @@ import { readFile } from 'node:fs/promises';
 const repo = new URL('../../../../', import.meta.url);
 const heart = 'heart/synthetic-imaging/beating-heart/imaging/start_here_same_slice.png';
 const breath = 'lessons/one-breath/review/offline-storyboard.png';
-const shot = 'lessons/dental-animation/';
 
 export async function checkSharedAirway(page, base, dir) {
   const manifest = JSON.parse(await readFile(new URL('lessons/one-breath/assets.json', repo)));
@@ -100,10 +99,6 @@ export async function checkSpecialistStills(page, base, dir) {
     ['use-cases/lessons', 'use-cases/dental-layers',
       'Reveal the layers of a prepared incisor', 'Lessons',
       ['lessons/dental-layer-controls/media/control-review-sheet.jpg']],
-    ['archive', 'archive/dental-shot-studies',
-      'Dental shot studies', 'Experiments & Archive',
-      ['fdi31-layer-reveal/source-pose.jpg', 'fdi31-layer-reveal/editorial-reveal.jpg',
-        'caries-restoration/poster.svg', 'periodontal-cleaning/poster.svg'].map((file) => shot + file)],
   ];
   const linkTo = (route) => page.locator('.ga-content').locator('a[href="#/' + route + '"]').filter({ visible: true }).first();
   const catalogue = await (await page.request.get(base + '/api/gallery/v1/studies')).json();
@@ -164,12 +159,6 @@ export async function checkSpecialistStills(page, base, dir) {
   await linkTo('use-cases/dental-layers').click();
   await page.getByRole('link', { name: /Balanced specimen download/ }).click();
   await page.getByRole('button', { name: /Balanced/ }).waitFor();
-  for (const id of ['02-cavity-filling', '04-gum-disease']) {
-    await page.goto(place('archive/dental-shot-studies'));
-    await linkTo('archive/dental-image26/' + id).click();
-    await heading('Dental Image 2.6 stories').waitFor();
-    assert.equal(new URL(page.url()).hash, '#/archive/dental-image26/' + id);
-  }
   await page.setViewportSize({ width: 1280, height: 900 });
   await checkSharedAirway(page, base, dir);
   await checkAirwayAtAnotherOrigin(page.context(), base);

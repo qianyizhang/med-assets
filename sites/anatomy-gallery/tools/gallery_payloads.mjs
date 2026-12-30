@@ -1,4 +1,4 @@
-// Resolve exact source bytes for assembly, local-only media and frozen rehearsals.
+// Resolve exact source bytes for assembly and frozen rehearsals.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFile, realpath } from 'node:fs/promises';

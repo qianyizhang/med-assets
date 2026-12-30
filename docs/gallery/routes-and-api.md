@@ -15,7 +15,7 @@ Open fragments on the Site root. The hosting shell can add `?view=1` before the 
 | `/#/use-cases/<lesson>/<stop>` | Use the catalog’s stop ID when provided. Preserve language and the originating detail when supported. [Body Systems](use-cases/body-systems.md) uses `detail` and `view=development` to reopen a teaching check. |
 | `/#/compare/<review>` | Open the [authored evidence](../../sites/anatomy-gallery/app/src/content/gallery/static-reviews.json) or dedicated comparison. A blind adrenal link preserves finish and side order. |
 | `/#/stage/<version>?view=<encoded JSON>` | Reopen the versioned preset. Preserve a supported encoded `from` destination. Bare Stage accepts a local GLB. |
-| `/#/archive` | Keep [trial limits and recovery](use-cases/README.md#experiments-and-archive) visible. Local films may be unavailable. |
+| `/#/archive` | The retired archive and its dental bookmarks open **View unavailable**. |
 | `/guides/?from=gallery` | Include the [selected Guides package](../../sites/anatomy-gallery/README.md#include-ultrasound-guides) to enable the learner entry. Redirect `/guides` with 308 and preserve query and fragment. Old ultrasound, sweep and teaching-board bookmarks explain retirement when Guides is present. |
 
 ### Legacy page handoffs

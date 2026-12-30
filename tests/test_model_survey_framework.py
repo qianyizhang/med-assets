@@ -146,7 +146,6 @@ class FrameworkTests(unittest.TestCase):
         for file, data in (
             (assets / 'delivery-index.json', {'assets': []}),
             (assets / 'local-delivery.json', {'assets': [], 'receipts': []}),
-            (teaching / 'image26-media.json', []),
             (teaching / 'ultrasound-library.json', {'assets': {}, 'workedAssets': {}}),
         ):
             file.write_text(json.dumps(data))

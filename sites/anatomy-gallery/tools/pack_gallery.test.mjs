@@ -70,7 +70,7 @@ test('shared cache reuses exact packs without sharing mutable files between buil
   assert.deepEqual(await readFile(cached), await readFile(packFile(cold.directory, digest)));
 });
 
-test('route hazards, unresolved bytes and mixed access declarations prevent sealing', async t => {
+test('route hazards, unresolved bytes and private declarations prevent sealing', async t => {
   const bytes = Buffer.from('fixture');
   const url = frameUrl(0);
   const file = declaration(bytes, 'fixture.webp');
@@ -78,7 +78,7 @@ test('route hazards, unresolved bytes and mixed access declarations prevent seal
   await assert.rejects(build(t, [], { release: {resources:[{ ...file, url }], studies:{}} }), /Unresolved public Gallery members/);
   await assert.rejects(build(t, [[url, bytes]], {
     release: { resources: [{ ...file, url }, { ...file, url: '/private.webp', localOnly: true }], studies: {} },
-  }), /Conflicting public and local-only/);
+  }), /Private resource/);
   const { release } = await build(t, [[url, bytes]]);
   release.members[file.sha256].offset = 1;
   assert.throws(() => checkManifest(release), /Invalid member slice/);

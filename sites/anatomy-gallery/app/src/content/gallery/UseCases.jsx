@@ -44,7 +44,6 @@ export function UseCases() {
       </section>
       <div className="ga-related">
         <Link to="use-cases/lessons">Lessons →</Link>
-        <Link to="archive">Experiments &amp; Archive →</Link>
       </div>
       <details>
         <summary>Teaching checks · {checks.filter((c) => c.status === 'passed').length} passed · {checks.filter((c) => c.status === 'blocked').length} blocked</summary>

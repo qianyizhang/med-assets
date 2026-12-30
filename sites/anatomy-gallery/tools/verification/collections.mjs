@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { adrenalComparison, adrenalLesson, adrenalLibrary } from '../../app/src/content/gallery/adrenal-study.js';
 import { assetUrl, comparePath, lessonPath, libraryPath, portrait, revisions, salivary } from '../../app/src/content/gallery/catalog.js';
 import { balanced, checkBalancedDownload } from '../verify_survey_bookmarks.mjs';
-import { checkArchive } from './archive.mjs';
 import { checkSpecialistStills } from './specialist-stills.mjs';
 import { checkDentalArch, checkLymph, checkPathways, checkSkeletal } from './retained-lessons.mjs';
 import { checkOvaryLesson } from './ovary.mjs';
@@ -507,7 +506,15 @@ async function checkCollections(p, dest, repo, dir) {
   await checkLymph(p, dest, dir);
   await checkSkeletal(p, dest, dir, delivery);
   await checkDentalArch(p, dest, dir, delivery);
-  await checkArchive(p, dest, dir);
+  await p.goto(dest + '/#/use-cases');
+  await p.getByRole('heading', { name: 'Use Cases', exact: true }).waitFor();
+  assert.equal(await p.locator('a[href*="#/archive"]').count(), 0);
+  for (const route of ['archive', 'archive/dental-shot-studies', 'archive/dental-image26/combined']) {
+    await p.goto(dest + '/#/' + route);
+    await p.reload();
+    await p.getByRole('heading', { name: 'View unavailable' }).waitFor();
+    assert.equal(await p.locator('video').count(), 0);
+  }
   await checkSpecialistStills(p, dest, dir);
   await p.goto(dest + '/#/use-cases/systems/endocrine?detail=absent');
   await p.getByRole('heading', { name: 'View unavailable' }).waitFor();
@@ -621,7 +628,7 @@ export async function checkGalleryCollections({ browser, base, repo, directory }
   const page = await context.newPage();
   await checkCollections(page, base, repo, directory);
   console.log(
-    'PASS all eleven systems, BodyParts3D adrenal review, Head & Neck, Airway, exact evidence, bookmarks, rubric, FDI31 exact and failed downloads, archive and invalid or local presets.',
+    'PASS all eleven systems, BodyParts3D adrenal review, Head & Neck, Airway, exact evidence, bookmarks, rubric, FDI31 exact and failed downloads, retired routes and invalid or local presets.',
   );
 }
 

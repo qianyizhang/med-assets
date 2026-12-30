@@ -172,7 +172,7 @@ async function build(project, previewSnapshotSha256, mode = '--offline', planInp
   const localDelivery = await read('../assets/local-delivery.json');
   const rows = libraryRows(review, { assetkitExports });
   const resources = compileResources({
-    publicIndex, reviews: review, localDelivery, archive: await readTeaching('image26-media.json'),
+    publicIndex, reviews: review, localDelivery,
   });
   const discovery = await readTeaching('ultrasound-library.json');
   const { addSweepRevisions, meshUrl } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));

@@ -10,18 +10,16 @@ const make = (path, mediaType) => ({ path, mediaType, sha256, bytes: expected.le
 const model = make('models/current.glb', 'model/gltf-binary');
 const evidence = { ...make('reviews/witness.webp', 'image/webp'), url: '/review-evidence/' + sha256 + '/witness.webp' };
 const receipt = make('reviews/receipt.json', 'application/json');
-const archive = make('experiments/film.mp4', 'video/mp4');
 const older = { ...make('models/older.glb', 'model/gltf-binary'), name: 'older.glb' };
 const publicIndex = { assets: [older] };
 const inputs = { publicIndex, localDelivery: { assets: [model], receipts: [receipt] },
-  archive: [archive], reviews: { campaign: [{ sources: [], views: [evidence] }] } };
+  reviews: { campaign: [{ sources: [], views: [evidence] }] } };
 
 test('a selected release combines pin-verified reads while leaving public listing and write admission independent', async () => {
   const resources = compileResources({ ...inputs });
   const studies = { version: 1, lessons: [{ id: 'fixture' }] };
   const handle = createGalleryDelivery(publicIndex, () => true, { resources, studies });
-  const instances = resources.filter(resource => !resource.localOnly);
-  assert.equal(instances.length, 3);
+  assert.equal(resources.length, 3);
   let available = false;
   const bucket = {
     head: async () => available && { size: expected.length, customMetadata: { sha256 } },
@@ -31,7 +29,7 @@ test('a selected release combines pin-verified reads while leaving public listin
   };
   const request = (path, options) => new Request('https://fixture.test' + path, options);
   const fetch = (path, options, env = { BUCKET: bucket }) => handle(request(path, options), env);
-  for (const entry of instances) {
+  for (const entry of resources) {
     assert.equal((await fetch(entry.url)).status, 503);
     available = true;
     assert.deepEqual(Buffer.from(await (await fetch(entry.url)).arrayBuffer()), expected);
@@ -44,10 +42,12 @@ test('a selected release combines pin-verified reads while leaving public listin
     assert.equal((await fetch(entry.url, { method: 'PUT' })).status, 405);
     available = false;
   }
-  const film = resources.find(resource => resource.localOnly);
+  const privateFile = { ...model, url: '/private', localOnly: true };
+  assert.throws(() => compileResources({ ...inputs,
+    localDelivery: { assets: [privateFile], receipts: [] } }), /Private resource/);
+  const historical = createGalleryDelivery(publicIndex, () => false, { resources: [privateFile] });
   available = true;
-  assert.equal((await fetch(film.url)).status, 503);
-  assert.equal((await fetch(film.url, undefined, { LOCAL_GALLERY_FILES: bucket })).status, 200);
+  assert.equal((await historical(request('/private'), { BUCKET: bucket })).status, 404);
   assert.equal((await fetch('/assets/' + sha256 + '/excluded.glb')).status, 404);
   assert.deepEqual(await (await fetch('/assets/index.json')).json(), publicIndex);
   assert.deepEqual(await (await fetch('/api/gallery/v1/studies')).json(), studies);

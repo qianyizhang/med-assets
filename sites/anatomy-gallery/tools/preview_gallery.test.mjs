@@ -12,7 +12,7 @@ import delivery from '../app/src/content/assets/delivery-index.json' with { type
 import { compileResources } from '../app/src/content/shared/release-resources.js';
 import localDelivery from '../app/src/content/assets/local-delivery.json' with { type: 'json' };
 
-const repo = fileURLToPath(new URL('../../../', import.meta.url));
+const repo = path.resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const site = fileURLToPath(new URL('../', import.meta.url));
 const trachea = 'reviews/trachea/2026-10-29-open-airway-r06';
 
@@ -44,9 +44,9 @@ async function prepareProject(project) {
   await writeFile(path.join(project, 'package.json'), JSON.stringify({ type: 'module' }));
 }
 
-async function release(project, { archive = [], reviews = {} } = {}) {
+async function release(project, { reviews = {} } = {}) {
   const resources = compileResources({ publicIndex: delivery,
-    localDelivery, archive, reviews });
+    localDelivery, reviews });
   await writeFile(path.join(project, 'src/content/assets/gallery-release.json'),
     JSON.stringify({ selection: 'candidate', resources, studies: {} }));
 }
@@ -101,41 +101,6 @@ test('a disconnect during verification cancels the unread response body', async 
     await assert.rejects(waiting, { name: 'AbortError' });
     const response = await fetch(origin + '/release', { signal: AbortSignal.timeout(5000) });
     assert.equal(await response.text(), 'cancelled');
-  });
-});
-
-test('a restored film becomes available without restarting or publishing its local route', async (t) => {
-  const scratch = path.join(repo, '.artifacts');
-  await mkdir(scratch, { recursive: true });
-  const project = await mkdtemp(path.join(scratch, 'preview-restore-test-'));
-  t.after(() => rm(project, { recursive: true, force: true }));
-
-  await prepareProject(project);
-  const bytes = Buffer.from('retained film fixture');
-  const sha256 = createHash('sha256').update(bytes).digest('hex');
-  const name = 'film.mp4';
-  const file = path.join(project, name);
-  const inputs = path.join(project, 'src/content/gallery/teaching-inputs');
-  await mkdir(inputs, { recursive: true });
-  await release(project, { archive: [
-    { path: path.relative(repo, file), name, sha256, bytes: bytes.length, mediaType: 'video/mp4' },
-  ] });
-  await mkdir(path.join(project, 'dist'));
-  await writeFile(path.join(project, 'dist/index.html'), 'fixture');
-
-  await withPreview(path.join(site, 'tools/preview_gallery.mjs'), project, async (origin) => {
-    const url = origin + '/assets/' + sha256 + '/' + name;
-    assert.equal((await fetch(url)).status, 503);
-    await writeFile(file, bytes);
-    const range = await fetch(url, { headers: { range: 'bytes=0-3' } });
-    assert.equal(range.status, 206);
-    assert.deepEqual(Buffer.from(await range.arrayBuffer()), bytes.subarray(0, 4));
-    await writeFile(file, Buffer.alloc(bytes.length));
-    assert.equal((await fetch(url)).status, 503);
-    await writeFile(file, bytes);
-    assert.deepEqual(Buffer.from(await (await fetch(url)).arrayBuffer()), bytes);
-    const index = await (await fetch(origin + '/assets/index.json')).json();
-    assert.ok(!index.assets.some((asset) => asset.sha256 === sha256));
   });
 });
 

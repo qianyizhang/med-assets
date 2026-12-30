@@ -235,7 +235,7 @@ def explain(root, paths, *, archive_catalog=None):
             for path in checksum_members(root, record):
                 add(path, f"Declared recovery member · {archive}", checksums)
             for path in record.get("mediaBytes", {}):
-                add(path, "Optional local Gallery film", ARCHIVES)
+                add(path, "Private film recovery", ARCHIVES)
         elif is_review_archive(record):
             claims = review_archive_members(root, archive, record)
             manifest = member_manifest_pin(record)["path"]

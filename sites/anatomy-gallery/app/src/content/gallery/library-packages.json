@@ -3125,57 +3125,6 @@
       "revisions": []
     },
     {
-      "id": "lesson-fdi31-layer-reveal",
-      "label": "Prepared FDI31 layer-reveal preview",
-      "system": "Oral & dental",
-      "purpose": "2D & lessons",
-      "state": "Schematic / preview",
-      "use": "Bounded dental animation or script",
-      "limit": "Nine-second working preview; not intact healthy anatomy",
-      "evidence": {
-        "path": "lessons/dental-animation/fdi31-layer-reveal/README.md"
-      },
-      "product": true,
-      "image": "/assets/2e2292e2f905b1485ffa40c1d4f92eb7346c78ab82912172f1747341d8e44fea/preview.webp",
-      "detailImage": "/assets/c349527b42372fc6f295e2eaef78fb174c4ebcb97eb17051748b09dafe15e9a3/preview.webp",
-      "media": [],
-      "revisions": []
-    },
-    {
-      "id": "lesson-periodontal-cleaning",
-      "label": "Schematic cleaning preview",
-      "system": "Oral & dental",
-      "purpose": "2D & lessons",
-      "state": "Schematic / preview",
-      "use": "Bounded dental animation or script",
-      "limit": "Accepted schematic demo; realistic gingival-margin/subgingival baseline unsuitable",
-      "evidence": {
-        "path": "lessons/dental-animation/periodontal-cleaning/README.md"
-      },
-      "product": true,
-      "image": "/assets/42b90f5bdc1bb9ee6e5df1cf15b33560218449a89f138e31a5299f5c2eca6ab5/preview.webp",
-      "detailImage": "/assets/3f974d9c311e14b7e2e46af2b63d2445b8c33a3851edbabed13bafe9440edaff/preview.webp",
-      "media": [],
-      "revisions": []
-    },
-    {
-      "id": "lesson-caries-restoration",
-      "label": "Caries / restoration script",
-      "system": "Oral & dental",
-      "purpose": "2D & lessons",
-      "state": "Schematic / preview",
-      "use": "Bounded dental animation or script",
-      "limit": "Script and vector comparison preview; realistic modular tooth sequence deferred",
-      "evidence": {
-        "path": "lessons/dental-animation/caries-restoration/README.md"
-      },
-      "product": true,
-      "image": "/assets/5f524ff2ae27739ee9c10341d793b66d8208dd49c590ef473a86fcf2f0022706/preview.webp",
-      "detailImage": "/assets/04477929b5bef3017066b8d2e96210e177232a5ac568b7eb53f8e0a45ffe13c9/preview.webp",
-      "media": [],
-      "revisions": []
-    },
-    {
       "id": "diagram-biliary_pathway",
       "label": "Biliary / pancreatic pathways",
       "system": "Digestive",

@@ -192,7 +192,7 @@ the `ultrasound-review` role in the plan and catalog. Workbench uses that
 role to locate images named by current reviews. An archive member alone
 never creates a Workbench route. General recovery files stay in separate chunks.
 
-AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction.
+AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the private film restriction after Gallery playback retirement.
 
 A resumable failure leaves the tracked sources in place. Reuse the same reviewed plan after the reported
 provider wait or after resolving the failure. Retirement is a separate change
@@ -245,7 +245,8 @@ retry the same approved plan once the failure is resolved.
 
 ```sh
 uv run python transport/tools/restore_collection.py hra-replay-sources
-uv run python transport/tools/restore_collection.py teaching-media --subset dental-image26
+uv run python transport/tools/restore_collection.py teaching-media --subset dental-image26 \
+  --from-zip .artifacts/recovery-cache/med-assets-teaching-c803735.zip --output "$FRESH_PRIVATE_DIRECTORY"
 ```
 
 Use `--from-zip PATH` for an offline restore and `--output DIRECTORY` for a

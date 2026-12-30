@@ -180,14 +180,9 @@ same copies supply historical image routes in an offline source build.
 For a historical render audit, use the PNG identity and original path in the
 display binding to materialize a verified copy into that review's scratch tree.
 
-A hydrated checkout supplies the retained kidney contact WebP. The separate [dental video-treatment experiment](../../experiments/dental-video-treatments/README.md) is available from its local reuse archive. The six Image 2.6 films use the existing [teaching backup](../../lessons/body-systems/README.md#restore-the-media). To restore only this study, from the repository root:
-
-```sh
-uv run python transport/tools/restore_collection.py teaching-media --subset dental-image26 \
-  --from-zip .artifacts/recovery-cache/med-assets-teaching-c803735.zip
-```
-
-After restoring a film, select **Retry video** in the running preview. The preview serves those six MP4s only when local content matches the member digests. The Gallery uses its existing public delivery index for other media. Image 2.6 playback has a separate public delivery decision.
+A hydrated checkout supplies the retained kidney contact WebP. The retired
+dental films and captions remain in [private recovery](../../transport/README.md#restore-an-archived-collection).
+Gallery builds and previews exclude that media.
 
 ### FDI31 comparison download
 
@@ -263,7 +258,7 @@ Use the [promotion workflow](../../docs/guides/teaching-assessments.md) and
 Preview verifies file and image identities. A `teachingView` selects a learner image.
 Each export retains its own scores and tasks even when files share a Library route.
 
-Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. Archive playback requires the restored teaching-media selection. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for the restored v10 preview to check what is included there. The packaged family bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
+Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for the restored v10 preview to check what is included there. The packaged family bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
 
 ```sh
 python3.12 -m unittest discover -s tests -p 'test_model_survey_*.py' -v
