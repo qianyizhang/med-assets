@@ -1,6 +1,8 @@
 # Worked ultrasound cases
 
-[Browse tours](http://127.0.0.1:8874/tours/index.html) or [open the casebook](http://127.0.0.1:8874/cases/index.html) from the local ultrasound study. Select an exam family and a referral. The player follows a single modeled visit through its ordered chapters. Play the whole exam, select a chapter, scrub with the exam position slider or select a measurement or observation to restore its evidence frame. **Tissue overlay** labels the sampled tissue in the B-mode frame. **Orbit** rotates the modeled anatomy, probe and field together while preserving the scan. The casebook collects the corresponding labeled plates and source images. Use **Views in this case** to jump to a particular acquisition and **Acquired comparisons** to inspect independently sourced clinical images. A limited visit shows what the repeat attempt resolved and what the report must leave open.
+The four families below preserve modeled visits, evidence and limits for future Exams.
+Use the headless checks below for new work. The [archived launcher](../../../sites/workbench/README.md#historical-playback)
+is needed only to reproduce the old UI.
 
 | Package | Material |
 | --- | --- |
@@ -22,7 +24,7 @@ uv run python -m unittest discover -s tests -p test_worked_simulation.py
 uv run python experiments/ultrasound-sweep/cases/verify_cases.py
 ```
 
-The [frozen Workbench](../../../sites/workbench/README.md#build-and-serve) owns playback. Its original asset review frames and registered playback frames can differ for the same chapter. Use the saved route and frame together. For a restored snapshot, set `WORKED` to its absolute `portable/ultrasound-player/worked` directory. These checks read the archived meshes, viewer dependencies and scan poses without running the old UI.
+The [frozen Workbench](../../../sites/workbench/README.md#historical-playback) owns playback. Its original asset review frames and registered playback frames can differ for the same chapter. Use the saved route and frame together. For a restored snapshot, set `WORKED` to its absolute `portable/ultrasound-player/worked` directory. These checks read the archived meshes, viewer dependencies and scan poses without running the old UI.
 
 ```sh
 cases=experiments/ultrasound-sweep/cases

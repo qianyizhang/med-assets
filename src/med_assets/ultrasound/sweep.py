@@ -1,12 +1,13 @@
 """Validate authored sweep poses, mesh payloads and sampled images."""
 
+import json
 import math
 import struct
 from array import array
 from pathlib import Path
 from sys import byteorder
 
-from .player import read_player_declaration
+from ..artifacts import unique_keys
 
 KEYFRAMES = (12, 48)
 FRAME_COUNT = KEYFRAMES[-1] + 1
@@ -14,7 +15,11 @@ RASTER_SIZE = (500, 350)
 
 
 def read_poses(path: Path):
-    frames = read_player_declaration(path, "sweep")
+    declaration = path.read_text(encoding="utf-8").strip()
+    prefix = "const sweep = "
+    if not declaration.startswith(prefix) or not declaration.endswith(";"):
+        raise ValueError(f"Invalid sweep declaration: {path}")
+    frames = json.loads(declaration[len(prefix) : -1], object_pairs_hook=unique_keys)
     if not isinstance(frames, list) or len(frames) != FRAME_COUNT:
         raise ValueError(f"Expected {FRAME_COUNT} poses: {path}")
     for index, frame in enumerate(frames):

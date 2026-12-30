@@ -1,6 +1,6 @@
 # Adult transthoracic echocardiography
 
-In [frozen Development](../../../sites/workbench/README.md#build-and-serve), open **Study → Heart → Adult echocardiography**. Use the view picker or arrows to walk through the exam. The default **Torso pose** shows where the lens meets the body. **Close-up** keeps the selected contact centered, and **Chest landmarks** reveals the ribs, heart and beam beneath the skin. The teal probe marker corresponds to screen right. **Heart section** opens the tissue cutaway. [Torso placement review](torso/placement.webp) · [Captured beat](review/beat.webp)
+In [frozen Development](../../../sites/workbench/README.md#historical-playback), open **Study → Heart → Adult echocardiography**. Use the view picker or arrows to walk through the exam. The default **Torso pose** shows where the lens meets the body. **Close-up** keeps the selected contact centered, and **Chest landmarks** reveals the ribs, heart and beam beneath the skin. The teal probe marker corresponds to screen right. **Heart section** opens the tissue cutaway. [Torso placement review](torso/placement.webp) · [Captured beat](review/beat.webp)
 
 | Window | Views | What to inspect or measure |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The [earlier idealized heart package](../../../heart/synthetic-imaging/beating-h
 
 ## Local replay
 
-Start [frozen Development](../../../sites/workbench/README.md#build-and-serve) for playback. The [original assembly procedure](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/cardiac/README.md#local-replay) applies only to that checkout.
+Start [frozen Development](../../../sites/workbench/README.md#historical-playback) for playback. The [original assembly procedure](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/cardiac/README.md#local-replay) applies only to that checkout.
 
 Open [the first protocol view](http://127.0.0.1:8874/cardiac/?view=plax) or [the original A4C entry](http://127.0.0.1:8874/cardiac/). The short-axis views use the parasternal contact, the apical set shares its chest window, and the separate projection bases determine the modeled plane. The probe, section, color map and calipers share the same fan calibration.
 
