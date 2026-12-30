@@ -65,6 +65,18 @@ class ReviewArchivesTests(unittest.TestCase):
     def read_review(self):
         return validate_reviews(self.review, archives=ReviewArchives.read(self.repo))
 
+    def test_library_figure_preserves_identity_without_hiding_local_changes(self):
+        archives = ReviewArchives.read(self.repo)
+        identity = self.sha, len(self.raw)
+        self.assertEqual(archives.figure_identity(self.path, self.sha), identity)
+        with self.assertRaisesRegex(ValueError, "unpinned archived review witness"):
+            archives.figure_identity(self.path, "0" * 64)
+        self.witness.write_bytes(self.raw)
+        self.assertEqual(archives.figure_identity(self.path, self.sha), identity)
+        self.witness.write_bytes(b"corrupt")
+        with self.assertRaisesRegex(ValueError, "Changed Library figure"):
+            archives.figure_identity(self.path, self.sha)
+
     def test_absent_witness_keeps_review_and_cache_recovers_same_route(self):
         archives = ReviewArchives.read(self.repo)
         self.assertEqual(self.read_review(), self.document)

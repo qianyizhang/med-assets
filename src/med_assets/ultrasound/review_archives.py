@@ -6,6 +6,7 @@ from pathlib import Path
 
 from ..artifacts import (
     POINTER_PREFIX,
+    declared_identity,
     install_verified_bytes,
     repo_file,
     unique_keys,
@@ -73,6 +74,18 @@ class ReviewArchives:
         ):
             raise ValueError(f"Missing or unpinned archived review witness: {path}")
         return member[1]["sha256"]
+
+    def figure_identity(self, name, expected):
+        """Use the pinned size for an absent figure. Local bytes still have to match."""
+        path = repo_file(self.repo, name, exists=False)
+        if not path.exists():
+            return self.digest(path, expected), self.members[path][1]["bytes"]
+        digest, size = declared_identity(self.repo, name)
+        if digest != expected:
+            raise ValueError(f"Changed Library figure: {name}")
+        if path in self.members:
+            self.digest(path, digest, size)
+        return digest, size
 
     def materialize(self, folder, stage, evidence):
         """Only current package bindings may request bytes from an immutable archive."""

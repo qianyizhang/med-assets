@@ -5,9 +5,9 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote
 
-from med_assets.artifacts import declared_identity, repo_file, unique_keys
+from med_assets.artifacts import repo_file, unique_keys
 from med_assets.ultrasound import RUBRIC_PATH, validate_reviews
-from med_assets.ultrasound.review_archives import REVIEW_ROOT
+from med_assets.ultrasound.review_archives import REVIEW_ROOT, ReviewArchives
 
 from ..gallery import read_library_admission
 from ..package_records import record_assets
@@ -17,7 +17,7 @@ SELECTION = "reviews/ultrasound/library.json"
 EARLY_TORSO = "anatomy:authored:pregnancy-early@r02:torso"
 
 
-def reviewed_uses(repo, binding, key, ref, package):
+def reviewed_uses(archives, binding, key, ref, package):
     scores = {(r["case"], r["chapter"], r["revision"]): r for r in package["records"]}
     if len(scores) != len(package["records"]):
         raise ValueError(f"Duplicate Library assessment: {key}")
@@ -41,9 +41,7 @@ def reviewed_uses(repo, binding, key, ref, package):
         comparison = review["comparison"]
         name = Path(comparison["candidate"]).name
         path = f"{REVIEW_ROOT}/{binding['reviewSlug']}/{name}"
-        digest, size = declared_identity(repo, path)
-        if digest != package["evidenceSha256"][name]:
-            raise ValueError(f"Changed Library figure: {path}")
+        digest, size = archives.figure_identity(path, package["evidenceSha256"][name])
         use["review"]["figure"] = dict(
             file=name,
             label=comparison["label"],
@@ -72,6 +70,7 @@ def library_metadata(repo, registry, admission):
         exports[ref.key] = (ref, path, row)
 
     rubric = sha256(repo_file(repo, RUBRIC_PATH).read_bytes()).hexdigest()
+    archives = ReviewArchives.read(repo)
     packages = {}
     result = {"assets": {}, "workedAssets": {}, "families": families}
     for group in ("assets", "workedAssets"):
@@ -121,11 +120,12 @@ def library_metadata(repo, registry, admission):
                     package = validate_reviews(
                         repo_file(repo, f"{REVIEW_ROOT}/{slug}/reviews.json"),
                         allow_lfs_pointers=True,
+                        archives=archives,
                     )
                     if package["rubricHash"] != rubric:
                         raise ValueError(f"Outdated Library rubric: {slug}")
                     packages[slug] = package
-                uses = reviewed_uses(repo, binding, key, ref, packages[slug])
+                uses = reviewed_uses(archives, binding, key, ref, packages[slug])
                 entry.update(
                     label=uses[0]["label"], workedUses=uses, reviewSlug=slug, group=uses[0]["group"]
                 )

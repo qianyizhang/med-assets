@@ -32,3 +32,21 @@ Check the recovered image against its `evidenceSha256` entry. Keep source
 terms with each comparison. Independent acquired subjects have their own
 scale and rights. The [earlier PR comparisons](https://github.com/qianyizhang/med-assets/pull/263/artifacts)
 are supporting copies. The asset and transport checks still use the retained records.
+
+## Retained comparisons
+
+The [trachea](asset-reviews/trachea-wave-2b/measurements.json) and
+[vessel context](asset-reviews/vessel-context-wave-5a/measurements.json)
+summaries keep the worst maximum and 95th percentile for each direction,
+including the plane or frame and offset that produced each extreme. The
+samples and coordinates belong to the maximum. The two extremes can come
+from different planes. The records also keep the failed trial, negative
+control, grazing-section exception and replay limits. Each `originalRecord`
+identifies the full diagnostics by revision, byte count and SHA-256.
+
+The 249 remaining review images are bound to 37 packages. A local archive
+rehearsal resolved all 183 review uses with those images absent from the
+test checkout and restored all 249 identities into a fresh stage. Keep
+the current images in Git LFS until the separate
+[collection recovery checks](../../../transport/README.md#artifact-backups)
+succeed. An image match does not confer teaching approval.

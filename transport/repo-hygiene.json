@@ -29,14 +29,6 @@
       "maxBytes": 250000,
       "maxLines": 7188
     },
-    "experiments/ultrasound-sweep/development/asset-reviews/trachea-wave-2b/measurements.json": {
-      "maxBytes": 250000,
-      "maxLines": 4575
-    },
-    "experiments/ultrasound-sweep/development/asset-reviews/vessel-context-wave-5a/measurements.json": {
-      "maxBytes": 250000,
-      "maxLines": 2965
-    },
     "heart/Cardiac_Atlas/anatomy_manifest.json": {
       "maxBytes": 250000,
       "maxLines": 2788
