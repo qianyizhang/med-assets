@@ -21,20 +21,6 @@ The prior contractions moved the ventricular margin, inferior diaphragm rim and 
 
 ## Replay
 
-The starting revision is `0bc388a5b48d65ddb53060840470164ff1c6ce6a`. The comparison uses Python 3.12, Pillow 11.3.0, NumPy 2.2.6, SciPy 1.16.1, nibabel 5.4.2, scikit-image 0.25.2, Zstandard CLI 1.5.7 and Blender 5.2.3 LTS Release Candidate `fab76e95306d`. Run at repository root with hydrated historical payloads. The build runs the asset-owned recipes and checks their output against the [recorded editions and measurements](build.json). Supply the external source directory for case s1233 with `ct.nii.gz` and `segmentations/`, and the hash-verified Z-Anatomy `Startup.blend`. The recipes do not download the source archive or execute its scripts.
-
-```sh
-pack=reviews/teaching-assessments/reopen-paired
-scratch=.artifacts/paired-replay
-mkdir "$scratch"
-python3.12 "$pack/build.py" "$scratch/editions"
-cmp "$scratch/editions/build.json" "$pack/build.json"
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/render.py" -- "$scratch/editions" "$scratch/matched"
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/atlas.py" -- "$atlas_blend" "$scratch/atlas"
-python3.12 "$pack/sections.py" "$s1233_directory/segmentations" "$scratch/atlas" "$scratch/matched" "$scratch/sections"
-python3.12 "$pack/plates.py" "$scratch/matched" "$scratch/sections" "$scratch/plates"
-```
+The linked packages own the five recipes. Compare a rebuild with the [recorded editions and measurements](build.json). For the closed comparison, use the [historical batch and section replay](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/reviews/teaching-assessments/reopen-paired#replay) in that checkout with its hydrated files, the external s1233 CT and masks, and the hash-verified Z-Anatomy source.
 
 Two fresh builds produced the same five encoded editions. Independently repeating the clean imports, registered sections and plate composition reproduced the ten encoded WebPs. A changed heart input, a mismatched mask and an existing output path each failed their guard. The matched export renders use the same original-to-edition orthographic cameras, selected meshes and broad studio light. All 14 alpha masks match. The eight Workshop, heart and lymph-node views match in every decoded channel. The other six views differ by at most one 8-bit channel level. Historical comparison plates bind their own control or rejected trial. The new comparison plates bind the current editions. The ordinary Gallery check belongs to the parent campaign. [Export identities](build.json) · [Imports, cameras and triangle counts](render.json) · [Pixels](pixels.json) · [Registration and sections](sections.json) · [Decisions](decisions.json) · [Assessments](campaign-assessments.json)

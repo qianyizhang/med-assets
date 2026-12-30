@@ -26,8 +26,9 @@ The plates incorporate existing source-derived evidence under its owning terms. 
 
 The [original replay](https://github.com/qianyizhang/med-assets/tree/3ab8a616/reviews/teaching-assessments/refinement-form)
 contains the trial builds, matched camera runner, plate layouts and composition
-commands. Use that checkout for the closed TAQ-011 comparison. The shared
-selection renderer and surface fairing routines remain available to later studies.
+commands. Use that checkout for the closed TAQ-011 comparison. The selection
+renderer used by the [later paired trials](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/reviews/teaching-assessments/reopen-paired) also lives in the historical checkout.
+The surface fairing routines remain with the active recipes.
 
 [Selection receipt](selection-render.json) · [Surface edits and output identities](trial-build.json) · [Clean-import cameras and views](trial-render.json) · [Independent thyroid integrity check](thyroid-integrity.json)
 

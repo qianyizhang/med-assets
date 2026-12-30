@@ -33,13 +33,12 @@ Start at the repository root. The maintained GLBs are under the `path` entries i
 
    ```sh
    uv run --with Pillow==13.0.0 python tools/rebuild_asset.py models/lung_left/recipes/teaching-economy-r01.json .artifacts/taq-015-lung-replay
-   blender --background --factory-startup --disable-autoexec --threads 6 --python-exit-code 1 \
-     --python reviews/teaching-assessments/target-economy/sweep.py -- \
-     --out .artifacts/taq-015-lung-render --only lung_left --repacked-lung .artifacts/taq-015-lung-replay
    ```
+
+   For the closed lung render and additional reduction trials, use the [historical sweep and commands](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/reviews/teaching-assessments/target-economy#recover-the-exact-editions) in that checkout.
 
 ## Tested alternatives and retained controls
 
-The [follow-up trials](followup-measurements.json) retain per-part measurements and reported failures. The [settings](sweep-settings.json) use shorter edge limits and named protected bands from the original target. These additional trials test what can be gained before reducing the scene scope or leaving an exception. Run them from `sweep.py` in a fresh directory under `.artifacts`. The spinal cord trial returns a byte-size failure after writing its receipt, without emitting a replacement.
+The [follow-up trials](followup-measurements.json) retain per-part measurements and reported failures. The [settings](sweep-settings.json) use shorter edge limits and named protected bands from the original target. These additional trials test what can be gained before reducing the scene scope or leaving an exception. The spinal cord trial returns a byte-size failure after writing its receipt, without emitting a replacement.
 
 For liver, muscle atlas, brain, spinal cord and trachea, [the task decisions](decisions.json) record the economy exception, allowable teaching action and exact reopening condition. The original scores and approved assessment digests stay attached to the source files. For the liver, the protected-band follow-up rejected a 2.60-pixel change from the capsule before reducing below the useful saving threshold. For muscle, the earlier equivalent trial preserved the inspected groups but saved only 0.7% in encoded bytes with the existing buffer layout. The finer-edge brain trial saved 4.7% and did not expand the tested fold views. The spinal cord guard rejected the combined cord and descending-root trial's byte count. The gentler trachea band trial did not reach a useful reduction while protecting the thin band tips and preserving the exact shell.

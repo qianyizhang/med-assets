@@ -19,18 +19,7 @@ The [pixel comparisons](views/pixels.json) use native 640 × 640 RGBA captures b
 
 ## Rebuild and compare
 
-Use the repository root, the hydrated source exports pinned in [measurements.json](measurements.json), Python 3.12 with Pillow 13.0.0, and Blender 5.2.3 LTS Release Candidate `fab76e95306d`. Each output path must be new. The source revision was `0bc388a5b48d65ddb53060840470164ff1c6ce6a`. The comparison runs the asset-owned recipes and checks their output against the recorded editions and measurements.
-
-```sh
-python3.12 reviews/teaching-assessments/reopen-economy/repack.py .artifacts/economy-rebuild
-cmp .artifacts/economy-rebuild/measurements.json reviews/teaching-assessments/reopen-economy/measurements.json
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python reviews/teaching-assessments/reopen-economy/render.py -- \
-  .artifacts/economy-rebuild .artifacts/economy-frames
-python3.12 reviews/teaching-assessments/reopen-economy/plates.py \
-  .artifacts/economy-frames .artifacts/economy-plates
-cmp .artifacts/economy-plates/pixels.json reviews/teaching-assessments/reopen-economy/views/pixels.json
-```
+Use the [owner recipes](../../../tools/rebuild_asset.py) for individual exports. Each model under `models/<name>/` has a `recipes/teaching-economy-r02.json` recipe. Compare its output with the [reviewed measurements](measurements.json). For the closed six-way comparison, use the [original batch, renderer and plate instructions](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/reviews/teaching-assessments/reopen-economy#rebuild-and-compare) with that checkout and its hydrated source exports.
 
 Two fresh conversion runs produced byte-identical models and measurement receipts. Replay verifies source hashes before conversion and checks each clean import against the original scene inventory for the packed-normal models. The stomach capture uses the earlier exclusive selection definitions for both exact exports. The local Gallery is the acceptance surface for the selected files and presets. Source attribution, source-specific limits and the unchanged canonical files are linked in each edition's README.
 

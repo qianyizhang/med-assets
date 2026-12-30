@@ -24,14 +24,9 @@ blender --background --factory-startup --disable-autoexec --threads 6 --python-e
   --out .artifacts/taq-012-recovered --only large-intestine --no-render
 ```
 
-Use the output `.artifacts/taq-012-recovered/large-intestine/candidate.glb` after checking its SHA-256 and byte count against the accepted decision. Add repeated `--only NAME` arguments to build a short list. Omit `--no-render` to produce the matched clean-import frames and camera bindings. A rejected preview writes `rejected-preview.glb`. It is evidence of the failed reduction. A run with only the left lung or lung pair writes a control render and a measured failure receipt. The plate builder pairs each receipt with its protected original detail. Python 3.12 and Pillow 13.0.0 build the comparison plates in a fresh directory:
+Use the output `.artifacts/taq-012-recovered/large-intestine/candidate.glb` after checking its SHA-256 and byte count against the accepted decision. Add repeated `--only NAME` arguments to build a short list. Omit `--no-render` to produce the matched clean-import frames and camera bindings. A rejected preview writes `rejected-preview.glb`. It is evidence of the failed reduction. A run with only the left lung or lung pair writes a control render and a measured failure receipt.
 
-```sh
-python3.12 reviews/teaching-assessments/refinement-economy/plates.py \
-  .artifacts/taq-012-recovered .artifacts/taq-012-recovered-plates/views
-```
-
-This command requires a run with renders. The receipts bind the output and view bytes. Blender PNG metadata can vary between runs.
+The [historical plate builder](https://github.com/qianyizhang/med-assets/tree/fa07ad78f5f572aad01d5f9379ae8dbac4b2b67c/reviews/teaching-assessments/refinement-economy#build-or-recover-a-local-option) paired each receipt with its protected original detail. Use that checkout for the closed comparison. Frame receipts bind the output and view bytes. Blender PNG metadata can vary between runs.
 
 The [skin owner recipe](../../../models/skin/recipes/navigation-trial/README.md#replay) builds `build/skin_navigation_trial.glb` in its chosen directory, and the [marrow owner recipe](../../../models/bone_marrow/recipes/lattice-economy-trial/README.md) builds `strong.glb` there. Each owner's review contains the matching digest and its own preservation and recovery checks. To include those already recovered files in a batch comparison, pass `--recovered skin=.artifacts/<owner-run>/build/skin_navigation_trial.glb` or `--recovered bone_marrow=.artifacts/<owner-run>/strong.glb`. The batch independently checks their expected bytes and clean-import shape.
 
