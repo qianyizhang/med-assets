@@ -1,6 +1,9 @@
 # Bilateral carotid duplex exam
 
-Start [frozen Development](../../../sites/workbench/README.md#historical-playback) and open the [combined exam in the Wave 5C overlay](http://127.0.0.1:8874/carotid-survey/). **Play exam** follows the transverse stack and the named grayscale, color and spectral views on the right, then the left. Pause to move the probe through the stack, inspect an acquired comparison, place calipers or adjust the sample gate. The measurement record persists in this browser tab for the current dataset.
+Use the [vascular cases](../cases/vascular/cases.json) for future Exams.
+The former standalone viewer is archived. This package retains the
+calibrated sampling, reconstruction and measurement routines. The original
+display interactions below describe the [historical exam](https://github.com/qianyizhang/med-assets/tree/e1a025ab/experiments/ultrasound-sweep/carotid-survey).
 
 Each side has nine stations covering proximal and distal common carotid artery (CCA), bulb and bifurcation, proximal/mid/distal internal carotid artery (ICA), external carotid artery (ECA), vertebral artery and subclavian artery. The atlas shows a normal-anatomy teaching example. This exam demonstrates acquisition and documentation. Independent clinical and sonographer review remains open. [Study specification](../../../docs/gallery/use-cases/ultrasound-anatomy.md#bilateral-carotid-duplex-exam) · [IAC extracranial cerebrovascular documentation, §1.7B](https://intersocietal.org/wp-content/uploads/2026/08/IACVascularTestingStandardsAug2026.pdf#page=24)
 
@@ -16,17 +19,17 @@ The archived `review/stitched-carotid.webp` plate shows three tracked model sect
 
 ## Anatomy and comparisons
 
-The atlas contributes named arteries, jugular veins, cervical tissues, bones and regional skin patches in one frame. The probe view draws the original exterior faces with consistent outward winding. The acquisition uses the sealed atlas skin for contact calculations. Across 279 scan-center rays and 18 Doppler rays, the displayed exterior and the acquisition surface gave the same first intersection to numerical precision. The archived matched views are in `review/neck-exterior.webp`.
+The atlas contributes named arteries, jugular veins, cervical tissues, bones and regional skin patches in one frame. The probe view draws the original exterior faces with consistent outward winding. The acquisition uses the sealed atlas skin for contact calculations. Across 279 scan-center rays and 18 Doppler rays, the displayed exterior and the acquisition surface gave the same first intersection to numerical precision. See the [archived matched views](https://github.com/qianyizhang/med-assets/blob/5b2a9b059cdcd08811261164f9ef1f6de51a4b00/experiments/ultrasound-sweep/carotid-survey/review/neck-exterior.webp).
 
 The two source branches start at the CCA endpoint but their beveled surfaces overlap for several centimetres. A bounded [branch correction](branch_geometry.py) separates the daughter tubes along the native interbranch direction and preserves their cross-sectional sizes, shared origin and superior courses. Its maximum displacement is about 3.4 mm per daughter. The reconstructed lumen is evaluated against this disclosed teaching geometry. The bilateral atlas uses largely mirrored distal courses. Velocity profiles, scatter and near-field tissue texture are authored.
 
 Over the acquired length, an independent 3D comparison of the exported surfaces measured 0.975 right and 0.977 left intersection-over-union with the teaching geometry. Against the original atlas these values are 0.825 and 0.831. In the uppermost millimetre of each stack, about 59–60% of the teaching-model lumen is recovered. **Compare lumen** in the volume viewer overlays the stitched lumen and teaching-model boundary at the selected slice. [Original atlas and teaching-model comparison](review/source-vs-stitch.webp) · [Bilateral metrics and mesh hashes](review/source-vs-stitch.json)
 
-The earlier [right](http://127.0.0.1:8874/index.html?sweep=carotid-right) and [left](http://127.0.0.1:8874/index.html?sweep=carotid-left) CT orientation sweeps remain separate cases.
+The right and left CT orientation sweeps remain separate cases.
 
 Model credit is **Z-Anatomy – The libre 3D atlas of anatomy** and **BodyParts3D – The Database Center for Life Science**. The exported anatomy, derived scans and reconstructions carry CC BY-SA 4.0. The original BodyParts3D attribution is CC BY-SA 2.1 Japan. The source manifest pins the atlas archive, Blender member and extracted objects. The acquired image records identify their respective source, laterality, view, attribution, license and transformations. [Pinned atlas](source-manifest.json) · [Original license and credits](../../../sources/datasets/z-anatomy/salivary-region/License.txt) · [Duplex references](sources.json) · [Original CCA references](../research/carotid.json)
 
-The [distal CCA measurement comparison](review/distal-cca-measurements.webp) pairs the right model station with an independent right distal CCA acquisition. Its scanner reports 103/21.4 cm/s PSV/EDV at 60°. The model produces 71.0/16.0 cm/s. The acquired lumen estimate (about 6.1 mm) uses visible grayscale inner walls outside the color overlay and the source depth ruler. [Review of velocities, spans and comparison limits](review/acquired-measurements.md)
+The archived distal CCA measurement comparison paired the right model station with an independent right distal CCA acquisition. Its scanner reports 103/21.4 cm/s PSV/EDV at 60°. The model produces 71.0/16.0 cm/s. The acquired lumen estimate (about 6.1 mm) uses visible grayscale inner walls outside the color overlay and the source depth ruler. [Review of velocities, spans and comparison limits](review/acquired-measurements.md)
 
 ## Restore the two documentation plates
 
@@ -34,7 +37,12 @@ From the repository root, run `uv run python transport/tools/restore_collection.
 
 ## Replay
 
-Use the [ultrasound study environment and staging tree](../README.md#replay), including the two s1127 orientation sweeps. Hydrate the acquired WebPs in Git LFS. Obtain the pinned Z-Anatomy archive from the [source manifest](source-manifest.json). Extract its original member and run from the repository root, using fresh paths for the extraction, generated data and comparison results.
+Run `node verify-duplex.mjs`, `node verify-gate.mjs` and `node verify-volume.mjs`
+here to check the authored profiles, gates and volume math without the old UI.
+The [historical reference inventory](../research/README.md) retains credits,
+source IDs and recovery paths for the independent clinical images.
+
+Use the [ultrasound study environment and staging tree](../README.md#replay), including the two s1127 orientation sweeps. Obtain the pinned Z-Anatomy archive from the [source manifest](source-manifest.json). Extract its original member and run from the repository root, using fresh paths for the extraction, generated data and comparison results.
 
 ```sh
 unzip -p "$Z_ANATOMY_ZIP" Z-Anatomy/Startup.blend > "$Z_ANATOMY_BLEND"

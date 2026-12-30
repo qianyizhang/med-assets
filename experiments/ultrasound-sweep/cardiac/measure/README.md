@@ -1,6 +1,8 @@
 # Doppler and measurements
 
-Open **Doppler & measurements** in a cardiac window and choose a check. The workbench pairs physical measurements from the beating heart with separately prescribed Doppler examples. The acquired reference panel remains available for comparison. [Browser captures](review.webp)
+Use [the echo examples](../../cases/echo/cases.json) with the calculation
+and section modules below. The retired panel paired geometric measurements
+with separately prescribed Doppler examples.
 
 | Check | Inputs and calculation |
 | --- | --- |

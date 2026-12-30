@@ -22,9 +22,20 @@ for (const side of ['left', 'right']) {
 }
 for (const [id, source] of Object.entries(sources)) {
   assert.equal(source.path, `carotid-survey/media/${id}.webp`);
-  const raw = readFileSync(new URL(`../${source.path}`, import.meta.url));
-  assert.equal(raw.subarray(8, 12).toString(), 'WEBP');
-  assert.equal(createHash('sha256').update(raw).digest('hex'), source.sha256);
+  assert.match(source.sha256, /^[a-f0-9]{64}$/);
+  assert.ok(source.credit && source.license && source.url);
+  if (id === 'carotid-bifurcation') {
+    const raw = readFileSync(new URL(`../${source.path}`, import.meta.url));
+    // Offline checkouts carry the pointer. The hydrated gate also checks the bytes.
+    const pointer = /^version https:\/\/git-lfs\.github\.com\/spec\/v1\noid sha256:([a-f0-9]{64})\nsize [1-9]\d*\n$/u;
+    const match = raw.length < 256 && pointer.exec(raw.toString());
+    if (match) {
+      assert.equal(match[1], source.sha256);
+      continue;
+    }
+    assert.equal(raw.subarray(8, 12).toString(), 'WEBP');
+    assert.equal(createHash('sha256').update(raw).digest('hex'), source.sha256);
+  }
 }
 for (const waveform of Object.values(protocol.waveformProfiles)) {
   assert.equal(waveform[0][0], 0);

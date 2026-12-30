@@ -4,9 +4,7 @@
   "disallowedExtensions": [
     ".zip"
   ],
-  "exemptZipPaths": {
-    "experiments/ultrasound-sweep/cardiac/reference/bse-table1.zip": "Noncommercial BSE reference replay archive; barred from public R2 Object Library."
-  },
+  "exemptZipPaths": {},
   "exemptLargePaths": {
     "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb": {
       "maxBytes": 32567624,
