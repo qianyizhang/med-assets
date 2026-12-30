@@ -9,30 +9,28 @@ Deposited states supply no rates, trajectories or clinical predictions.
 
 ## Replay
 
-From the repository root with hydrated Git LFS, Node 24, uv and Python 3.12,
-run the following into a fresh directory. The command checks the deposits,
-recipe evidence, generated content and authored groups. Use `--offline`
-once both pinned Python environments are cached.
+Bio OS reads [2DN1](source/2DN1.pdb) directly. Hydrate this file and the
+selected exports to check the handoff with `uv run python tests/biological/test_payloads.py`.
+The other 34 deposits are needed only when rebuilding the molecular models.
+
+For a rebuild, [restore both collections](../../transport/README.md#restore-an-archived-collection)
+into the same fresh directory. Run from the repository root with Git LFS,
+Node 24, uv and Python 3.12.
 
 ```sh
-uv run python models/molecular/rebuild.py --output .artifacts/molecular-replay
-uv run python tests/biological/test_payloads.py
+RESTORED=$(mktemp -d)
+for collection in molecular-replay-01 molecular-replay-02; do
+  uv run python transport/tools/restore_collection.py "$collection" --output "$RESTORED" || exit 1
+done
+uv run python models/molecular/rebuild.py \
+  --deposits "$RESTORED/models/molecular/source" --output "$RESTORED/rebuilt"
 ```
 
+Both Node and Python use the restored files. A missing, modified or
+unhydrated deposit stops replay before the output directory is created.
 The [cell](recipes/cell.txt) and [metabolism](recipes/metabolism.txt)
-environments reproduce their original numerical pipelines. The 35 pinned deposits remain under
-[source](source/) until external recovery is approved and verified.
-Bio OS reads `source/2DN1.pdb` directly. Keep that file with the checkout.
-
-To test the other 34 inputs from a fresh local restore, point `--deposits`
-at the restored directory containing the deposit files. Both Node and
-Python read that directory. A missing, modified or unhydrated input stops
-the rebuild before it creates the output directory.
-
-```sh
-uv run python models/molecular/rebuild.py --offline \
-  --deposits "$RESTORED/models/molecular/source" --output .artifacts/molecular-restored
-```
+environments preserve the original numerical pipelines. Add `--offline`
+to the rebuild when both environments are cached.
 
 The 29 structural outputs and
 [one authored map](exports/r01/synthase.json) have distinct entry IDs.

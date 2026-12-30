@@ -11,6 +11,7 @@
           "title": "PDB 6ZPO",
           "url": "https://www.rcsb.org/structure/6ZPO",
           "path": "source/6ZPO.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6ZPO.cif.gz"},
           "sha256": "43dfcc64dcdeeb82aede5356fd1cd0222f1090bf3b561bd1e2d5ee5db3b734e7",
           "bytes": 1733944,
           "license": "PDB CC0"
@@ -74,6 +75,7 @@
           "title": "PDB 6FKF",
           "url": "https://www.rcsb.org/structure/6FKF",
           "path": "source/6FKF.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6FKF.cif.gz"},
           "sha256": "b089bf214306302121a58a1a47b77bb53d961eca613f1e6c62f2a8258ba25c7a",
           "bytes": 876817,
           "license": "PDB CC0"
@@ -137,6 +139,7 @@
           "title": "PDB 5GUP",
           "url": "https://www.rcsb.org/structure/5GUP",
           "path": "source/5GUP.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/5GUP.cif.gz"},
           "sha256": "c7c27ceb8f94a1f408de7854174fd3901e97373f314aa93e4d2d13b95a020655",
           "bytes": 2660860,
           "license": "PDB CC0"
@@ -200,6 +203,7 @@
           "title": "PDB 1HRC",
           "url": "https://www.rcsb.org/structure/1HRC",
           "path": "source/1HRC.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1HRC.cif.gz"},
           "sha256": "ed598e84371eef6fdec767396b53196e5b1505845b821f755bbb53a3c6f37ca9",
           "bytes": 39298,
           "license": "PDB CC0"
@@ -263,6 +267,7 @@
           "title": "PDB 3JBT",
           "url": "https://www.rcsb.org/structure/3JBT",
           "path": "source/3JBT.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/3JBT.cif.gz"},
           "sha256": "1de465fa9c87c75987a50593b431436414875d9c37bbd950fc0088104f3eb575",
           "bytes": 1553226,
           "license": "PDB CC0"
@@ -326,6 +331,7 @@
           "title": "PDB 3J9M",
           "url": "https://www.rcsb.org/structure/3J9M",
           "path": "source/3J9M.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/3J9M.cif.gz"},
           "sha256": "67b0d336a366625d5cccaaf05472671b2c6779784e62bdbd151a4e9ac978bba9",
           "bytes": 4071209,
           "license": "PDB CC0"
@@ -389,6 +395,7 @@
           "title": "PDB 1BNA",
           "url": "https://www.rcsb.org/structure/1BNA",
           "path": "source/1BNA.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1BNA.cif.gz"},
           "sha256": "cebd6519f305e2c33203d095eb89b0943329a9ffac5fa47a7e410d3002d2df31",
           "bytes": 24717,
           "license": "PDB CC0"
@@ -452,6 +459,7 @@
           "title": "PDB 1TF7",
           "url": "https://www.rcsb.org/structure/1TF7",
           "path": "source/1TF7.pdb",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1TF7.pdb"},
           "sha256": "3da254840cd4027245ae51154573b828fe31ffe8edc6639920698b4a19f9fc1b",
           "bytes": 2025567,
           "license": "PDB CC0"
@@ -596,6 +604,7 @@
           "title": "PDB 1HNY",
           "url": "https://www.rcsb.org/structure/1HNY",
           "path": "source/1HNY.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1HNY.cif.gz"},
           "sha256": "b7fbaa28092627c7a51663cd86b670295de5fcbb765e3805d7a64ac8d16749fd",
           "bytes": 122120,
           "license": "PDB CC0"
@@ -663,6 +672,7 @@
           "title": "PDB 7WMV",
           "url": "https://www.rcsb.org/structure/7WMV",
           "path": "source/7WMV.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-02", "member": "models/molecular/source/7WMV.cif.gz"},
           "sha256": "e7c2e57b6719f1c7ffa26fa211c380dbd4c7091f36476da7f34f86747e7740dd",
           "bytes": 139013,
           "license": "PDB CC0"
@@ -730,6 +740,7 @@
           "title": "PDB 1V4S",
           "url": "https://www.rcsb.org/structure/1V4S",
           "path": "source/1V4S.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1V4S.cif.gz"},
           "sha256": "2b4e85244acc048a6c2a6fe947dc2fae2bef2faf21acdecac78b1550a10023ab",
           "bytes": 108870,
           "license": "PDB CC0"
@@ -797,6 +808,7 @@
           "title": "PDB 1TRZ",
           "url": "https://www.rcsb.org/structure/1TRZ",
           "path": "source/1TRZ.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1TRZ.cif.gz"},
           "sha256": "be30c16807f07a5d95b23c746be0f36f414f6727f3adedcc34869dac2ae73fc3",
           "bytes": 38890,
           "license": "PDB CC0"
@@ -864,6 +876,7 @@
           "title": "PDB 6C3P",
           "url": "https://www.rcsb.org/structure/6C3P",
           "path": "source/6C3P.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6C3P.cif.gz"},
           "sha256": "40321a3bc21d685b148c3c9819d53f93f7d088309c9cd418c012aaac0c9500f6",
           "bytes": 1169519,
           "license": "PDB CC0"
@@ -931,6 +944,7 @@
           "title": "PDB 4PYP",
           "url": "https://www.rcsb.org/structure/4PYP",
           "path": "source/4PYP.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/4PYP.cif.gz"},
           "sha256": "6bca483c5b9bd5a711d2862ade386f3b9f2f7994a3a120faff975df8f74004d5",
           "bytes": 195333,
           "license": "PDB CC0"
@@ -998,6 +1012,7 @@
           "title": "PDB 6PXV",
           "url": "https://www.rcsb.org/structure/6PXV",
           "path": "source/6PXV.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6PXV.cif.gz"},
           "sha256": "c0d75967391941cce87a2662d1c419e6bb58cd658342f224bc15030d7258537a",
           "bytes": 463701,
           "license": "PDB CC0"
@@ -1065,6 +1080,7 @@
           "title": "PDB 7WSN",
           "url": "https://www.rcsb.org/structure/7WSN",
           "path": "source/7WSN.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-02", "member": "models/molecular/source/7WSN.cif.gz"},
           "sha256": "954f591ede4adea2cde21139bcc904d6457dd94a91a71eec78c4e108f7e6518b",
           "bytes": 96296,
           "license": "PDB CC0"
@@ -1132,6 +1148,7 @@
           "title": "PDB 6X18",
           "url": "https://www.rcsb.org/structure/6X18",
           "path": "source/6X18.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6X18.cif.gz"},
           "sha256": "e99c54dd178230ffc444cd53a4fd59b8f0109357e009981f2c658c6af6ec9386",
           "bytes": 268014,
           "license": "PDB CC0"
@@ -1199,6 +1216,7 @@
           "title": "PDB 7KI0",
           "url": "https://www.rcsb.org/structure/7KI0",
           "path": "source/7KI0.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/7KI0.cif.gz"},
           "sha256": "0576aeab446c2fb697312f458b5ce96f115fd9f07a0902b80c10d1a76e455da9",
           "bytes": 230056,
           "license": "PDB CC0"
@@ -1208,6 +1226,7 @@
           "title": "PDB 6X18",
           "url": "https://www.rcsb.org/structure/6X18",
           "path": "source/6X18.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6X18.cif.gz"},
           "sha256": "e99c54dd178230ffc444cd53a4fd59b8f0109357e009981f2c658c6af6ec9386",
           "bytes": 268014,
           "license": "PDB CC0"
@@ -1275,6 +1294,7 @@
           "title": "PDB 1NU8",
           "url": "https://www.rcsb.org/structure/1NU8",
           "path": "source/1NU8.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1NU8.cif.gz"},
           "sha256": "8c52406e6c791f067b5aecbff339bdb295a68a6e87d29b7127f64a8aa2bbd832",
           "bytes": 316394,
           "license": "PDB CC0"
@@ -1342,6 +1362,7 @@
           "title": "PDB 1E7H",
           "url": "https://www.rcsb.org/structure/1E7H",
           "path": "source/1E7H.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1E7H.cif.gz"},
           "sha256": "37b37926da542becd1c94b76442e24d410f7768aa9addbf2d8f8029e817d9a62",
           "bytes": 129326,
           "license": "PDB CC0"
@@ -1409,6 +1430,7 @@
           "title": "PDB 2CV5",
           "url": "https://www.rcsb.org/structure/2CV5",
           "path": "source/2CV5.pdb.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/2CV5.pdb.gz"},
           "sha256": "e4bc673585344ba9acfd76cea8e669b9020de5b156a8b754d8b500a892d32f6d",
           "bytes": 255751,
           "license": "PDB CC0"
@@ -1472,6 +1494,7 @@
           "title": "PDB 2HHB",
           "url": "https://www.rcsb.org/structure/2HHB",
           "path": "source/2hhb.pdb",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/2hhb.pdb"},
           "sha256": "d04b447c1177616e37d39e5af23b44d6aa85b5de74ed7ead84e1f0f5ff1fd40d",
           "bytes": 453438,
           "license": "PDB CC0"
@@ -1611,6 +1634,7 @@
           "title": "PDB 2HHB",
           "url": "https://www.rcsb.org/structure/2HHB",
           "path": "source/2hhb.pdb",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/2hhb.pdb"},
           "sha256": "d04b447c1177616e37d39e5af23b44d6aa85b5de74ed7ead84e1f0f5ff1fd40d",
           "bytes": 453438,
           "license": "PDB CC0"
@@ -1685,6 +1709,7 @@
           "title": "PDB 3V83",
           "url": "https://www.rcsb.org/structure/3V83",
           "path": "source/3V83.pdb.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/3V83.pdb.gz"},
           "sha256": "f0f52d9cdac522e6a3a5f2bd4915f1e5876be6b4662e0fde52280ce89711190e",
           "bytes": 1356540,
           "license": "PDB CC0"
@@ -1751,6 +1776,7 @@
           "title": "PDB 6TA4",
           "url": "https://www.rcsb.org/structure/6TA4",
           "path": "source/6TA4.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6TA4.cif.gz"},
           "sha256": "f7a61552fefdd7fc1ef2731e2a02f94edda9c4bf0358f9436c4df504479a92d9",
           "bytes": 240338,
           "license": "PDB CC0"
@@ -1818,6 +1844,7 @@
           "title": "PDB 7PFO",
           "url": "https://www.rcsb.org/structure/7PFO",
           "path": "source/7PFO.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/7PFO.cif.gz"},
           "sha256": "e4ad31a40cc5095575a09e91822a17604c12552bebb7a18e525c685a3b0ecc7e",
           "bytes": 3027829,
           "license": "PDB CC0"
@@ -1827,6 +1854,7 @@
           "title": "PDB 9B8T",
           "url": "https://www.rcsb.org/structure/9B8T",
           "path": "source/9B8T.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-02", "member": "models/molecular/source/9B8T.cif.gz"},
           "sha256": "effc9154f47b141076b661d48da0eccf29c932f17e3a85cdc12567e01a83e5b5",
           "bytes": 456103,
           "license": "PDB CC0"
@@ -1836,6 +1864,7 @@
           "title": "PDB 6TNY",
           "url": "https://www.rcsb.org/structure/6TNY",
           "path": "source/6TNY.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6TNY.cif.gz"},
           "sha256": "b8bcf90412faa2cf185d2bc7c22678983d325baaca90b649e1ee3b13124b7e51",
           "bytes": 478132,
           "license": "PDB CC0"
@@ -1845,6 +1874,7 @@
           "title": "PDB 1X9N",
           "url": "https://www.rcsb.org/structure/1X9N",
           "path": "source/1X9N.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1X9N.cif.gz"},
           "sha256": "6f9464f0c1247e4b3dec2eb8d536e3acfa581eb190f2ab0173dd3057872a3141",
           "bytes": 164678,
           "license": "PDB CC0"
@@ -1912,6 +1942,7 @@
           "title": "PDB 7TBJ",
           "url": "https://www.rcsb.org/structure/7TBJ",
           "path": "source/7TBJ.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-02", "member": "models/molecular/source/7TBJ.cif.gz"},
           "sha256": "9e170af5854e14b6cea3e99f979be97ab1fd2ac2dd84b7e5e7ee4aec1b374f11",
           "bytes": 8742887,
           "license": "PDB CC0"
@@ -1921,6 +1952,7 @@
           "title": "PDB 6QZP",
           "url": "https://www.rcsb.org/structure/6QZP",
           "path": "source/6QZP.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6QZP.cif.gz"},
           "sha256": "e3491949e1566f2a12320c9b68707840695423a2d2fdea9af699a5eb052aac67",
           "bytes": 5018926,
           "license": "PDB CC0"
@@ -1930,6 +1962,7 @@
           "title": "PDB 1DT9",
           "url": "https://www.rcsb.org/structure/1DT9",
           "path": "source/1DT9.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1DT9.cif.gz"},
           "sha256": "2a7c27d78e86ab5b9792a07c802562b8ba9596e7e958311942fc3a9a2abbec7e",
           "bytes": 94267,
           "license": "PDB CC0"
@@ -1939,6 +1972,7 @@
           "title": "PDB 1N52",
           "url": "https://www.rcsb.org/structure/1N52",
           "path": "source/1N52.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1N52.cif.gz"},
           "sha256": "f8aef6b6d2a81745e78622bbe8ed683ebdd68ee37aa6cf53ac69aebdcff7326a",
           "bytes": 208820,
           "license": "PDB CC0"
@@ -1948,6 +1982,7 @@
           "title": "PDB 2CV5",
           "url": "https://www.rcsb.org/structure/2CV5",
           "path": "source/2CV5.pdb.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/2CV5.pdb.gz"},
           "sha256": "e4bc673585344ba9acfd76cea8e669b9020de5b156a8b754d8b500a892d32f6d",
           "bytes": 255751,
           "license": "PDB CC0"
@@ -1957,6 +1992,7 @@
           "title": "PDB 8XRJ",
           "url": "https://www.rcsb.org/structure/8XRJ",
           "path": "source/8XRJ.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-02", "member": "models/molecular/source/8XRJ.cif.gz"},
           "sha256": "95343c553b596401b802661bc7c3034dc8720110e1b6d74330fd9ecadddefa9a",
           "bytes": 1009009,
           "license": "PDB CC0"
@@ -1966,6 +2002,7 @@
           "title": "PDB 1EHZ",
           "url": "https://www.rcsb.org/structure/1EHZ",
           "path": "source/1EHZ.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/1EHZ.cif.gz"},
           "sha256": "0ad5fc52452739f3d09726915314453a0d3de84d9a0f9a866da8da6fecd3e293",
           "bytes": 59064,
           "license": "PDB CC0"
@@ -2032,6 +2069,7 @@
           "title": "PDB 7TBJ",
           "url": "https://www.rcsb.org/structure/7TBJ",
           "path": "source/7TBJ.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-02", "member": "models/molecular/source/7TBJ.cif.gz"},
           "sha256": "9e170af5854e14b6cea3e99f979be97ab1fd2ac2dd84b7e5e7ee4aec1b374f11",
           "bytes": 8742887,
           "license": "PDB CC0"
@@ -2041,6 +2079,7 @@
           "title": "PDB 6QZP",
           "url": "https://www.rcsb.org/structure/6QZP",
           "path": "source/6QZP.cif.gz",
+          "recovery": {"kind": "collection", "collection": "molecular-replay-01", "member": "models/molecular/source/6QZP.cif.gz"},
           "sha256": "e3491949e1566f2a12320c9b68707840695423a2d2fdea9af699a5eb052aac67",
           "bytes": 5018926,
           "license": "PDB CC0"
