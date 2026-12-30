@@ -1,0 +1,2143 @@
+{
+  "acquisitions": {
+    "abdomen-s1233": {
+      "aneurysm": {
+        "aaa-positive--right-iliac-long": 25,
+        "aaa-positive--sac-long-axis": 25,
+        "aaa-positive-sac": 25
+      },
+      "base": {
+        "aaa-indeterminate--anterior-distal-attempt": 25,
+        "aaa-negative--mid-aorta": 25,
+        "aaa-negative--right-iliac-short": 25,
+        "abdomen-limited-pancreas--abd-pancreas-limited": 25,
+        "abdomen-liver-baked-vs-live": 25,
+        "abdomen-survey--abd-gb": 25,
+        "abdomen-survey--abd-gb-short": 25,
+        "abdomen-survey--abd-left-kidney": 25,
+        "abdomen-survey--abd-left-kidney-trans": 25,
+        "abdomen-survey--abd-pancreas": 25,
+        "abdomen-survey--abd-right-kidney": 25,
+        "abdomen-survey--abd-right-kidney-trans": 25,
+        "abdomen-survey--abd-spleen": 25,
+        "abdomen-survey--abd-tail": 25,
+        "abdomen-survey--abd-vessels": 25,
+        "abdomen-survey--aorta-long": 25,
+        "abdomen-survey--ivc-long": 25,
+        "abdomen-survey--liver-trans": 25,
+        "abdomen-survey--pancreatic-head": 25,
+        "abdomen-survey--spleen-trans": 25
+      },
+      "bladder": {
+        "abdomen-renal-obstruction--renal-bladder": 25,
+        "abdomen-renal-obstruction--renal-bladder-sagittal": 25
+      },
+      "calculus-decubitus": {
+        "abdomen-gallstones": 25
+      },
+      "calculus-supine": {
+        "abdomen-biliary-stone--biliary-stone-transverse": 25
+      },
+      "obstruction": {
+        "abdomen-renal-obstruction--renal-right-hydro": 25,
+        "abdomen-renal-obstruction--renal-right-hydro-trans": 25
+      }
+    },
+    "breast-left-hra": {
+      "axillary-node-abnormal": {
+        "breast-axillary-node--axillary-node-long": 25,
+        "breast-axillary-node--axillary-node-short": 25
+      },
+      "axillary-node-normal": {
+        "breast-axillary-node--axillary-node-opposite": 25
+      },
+      "base": {
+        "breast-limited--breast-retro-limited": 25,
+        "breast-limited--breast-retro-limited-repeat": 25,
+        "breast-supplemental-screening--breast-screen-right-0": 25,
+        "breast-supplemental-screening--breast-screen-right-1": 25,
+        "breast-supplemental-screening--breast-screen-right-2": 25
+      },
+      "breast-cyst": {
+        "breast-cyst-radial": 25,
+        "breast-retroareolar-cyst--breast-cyst-anti": 25
+      }
+    },
+    "carotid-neck": {
+      "base": {
+        "carotid-normal--right-bifurcation-gray": 25,
+        "carotid-normal--right-cca-gray": 25,
+        "carotid-normal--right-ica-gray": 25,
+        "carotid-normal--right-transverse": 25
+      },
+      "carotid-plaque": {
+        "carotid-plaque--right-bifurcation-gray": 25,
+        "carotid-plaque--right-transverse": 25
+      }
+    },
+    "echo-thorax": {
+      "aortic-stenosis-0-2": {
+        "echo-aortic-stenosis--psax-av-section": 25
+      },
+      "aortic-stenosis-0-35": {
+        "echo-aortic-stenosis--plax-section": 25
+      },
+      "base": {
+        "echo-normal--a3c-section": 25,
+        "echo-normal--a5c-section": 25,
+        "echo-normal--plax-section": 25,
+        "echo-normal--psax-apical-section": 25,
+        "echo-normal--psax-mv-section": 25,
+        "echo-normal--psax-papillary-section": 25,
+        "echo-normal--rv-focused-section": 25,
+        "echo-normal--rv-inflow-section": 25,
+        "echo-normal--rv-outflow-section": 25,
+        "echo-normal--subcostal-aorta-section": 25,
+        "echo-normal--subcostal-sax-section": 25,
+        "echo-normal--suprasternal-arch-section": 25,
+        "echo-normal-a4c": 25
+      },
+      "normal-0-2": {
+        "echo-normal--psax-av-section": 25
+      },
+      "normal-0-5": {
+        "echo-normal--subcostal-ivc-section": 25
+      }
+    },
+    "pregnancy-early": {
+      "base": {
+        "pregnancy-early-normal--ta-orientation": 25
+      }
+    },
+    "pregnancy-first": {
+      "abnormal-nt": {
+        "pregnancy-first-abnormal--nt": 25
+      },
+      "base": {
+        "pregnancy-first-normal--axial-head": 25,
+        "pregnancy-first-normal--crl": 25,
+        "pregnancy-first-normal--first-abdomen": 25,
+        "pregnancy-first-normal--first-bladder": 25,
+        "pregnancy-first-normal--first-cord": 25,
+        "pregnancy-first-normal--first-placenta": 25,
+        "pregnancy-first-normal--first-profile": 25,
+        "pregnancy-first-normal--first-spine": 25,
+        "pregnancy-first-normal--limb-0": 25,
+        "pregnancy-first-normal--nt": 25,
+        "pregnancy-first-normal--plurality": 25
+      }
+    },
+    "pregnancy-late": {
+      "base": {
+        "pregnancy-late-normal--biometry-abdomen": 25,
+        "pregnancy-late-normal--biometry-femur": 25,
+        "pregnancy-late-normal--biometry-head": 25,
+        "pregnancy-late-normal--fluid": 25,
+        "pregnancy-late-normal--late-placenta": 25,
+        "pregnancy-late-normal--presentation": 25
+      }
+    },
+    "pregnancy-mid": {
+      "base": {
+        "#pregnancy/1/2": 1,
+        "pregnancy-mid-normal--3vt": 49,
+        "pregnancy-mid-normal--3vv": 25,
+        "pregnancy-mid-normal--axial-spine": 25,
+        "pregnancy-mid-normal--biometry-abdomen": 25,
+        "pregnancy-mid-normal--biometry-femur": 25,
+        "pregnancy-mid-normal--biometry-head": 25,
+        "pregnancy-mid-normal--bladder": 41,
+        "pregnancy-mid-normal--chest-diaphragm": 25,
+        "pregnancy-mid-normal--fluid": 25,
+        "pregnancy-mid-normal--four-chamber": 25,
+        "pregnancy-mid-normal--insertion": 25,
+        "pregnancy-mid-normal--kidneys": 25,
+        "pregnancy-mid-normal--limb-0": 25,
+        "pregnancy-mid-normal--long-spine": 25,
+        "pregnancy-mid-normal--lvot": 25,
+        "pregnancy-mid-normal--mid-cervix": 25,
+        "pregnancy-mid-normal--mid-overview": 25,
+        "pregnancy-mid-normal--mid-placenta": 25,
+        "pregnancy-mid-normal--orbits": 25,
+        "pregnancy-mid-normal--placental-insertion": 25,
+        "pregnancy-mid-normal--posterior-fossa": 25,
+        "pregnancy-mid-normal--profile": 25,
+        "pregnancy-mid-normal--right-foot": 25,
+        "pregnancy-mid-normal--right-hand": 25,
+        "pregnancy-mid-normal--rvot": 25,
+        "pregnancy-mid-normal--transventricular": 25,
+        "pregnancy-mid-normal--upper-lip": 25
+      },
+      "filling": {
+        "filling/#pregnancy/1/2": 1,
+        "filling/pregnancy-mid-normal--3vt": 49,
+        "filling/pregnancy-mid-normal--3vv": 25,
+        "filling/pregnancy-mid-normal--axial-spine": 25,
+        "filling/pregnancy-mid-normal--biometry-abdomen": 25,
+        "filling/pregnancy-mid-normal--biometry-femur": 25,
+        "filling/pregnancy-mid-normal--biometry-head": 25,
+        "filling/pregnancy-mid-normal--bladder": 41,
+        "filling/pregnancy-mid-normal--chest-diaphragm": 25,
+        "filling/pregnancy-mid-normal--fluid": 25,
+        "filling/pregnancy-mid-normal--four-chamber": 25,
+        "filling/pregnancy-mid-normal--insertion": 25,
+        "filling/pregnancy-mid-normal--kidneys": 25,
+        "filling/pregnancy-mid-normal--limb-0": 25,
+        "filling/pregnancy-mid-normal--long-spine": 25,
+        "filling/pregnancy-mid-normal--lvot": 25,
+        "filling/pregnancy-mid-normal--mid-cervix": 25,
+        "filling/pregnancy-mid-normal--mid-overview": 25,
+        "filling/pregnancy-mid-normal--mid-placenta": 25,
+        "filling/pregnancy-mid-normal--orbits": 25,
+        "filling/pregnancy-mid-normal--placental-insertion": 25,
+        "filling/pregnancy-mid-normal--posterior-fossa": 25,
+        "filling/pregnancy-mid-normal--profile": 25,
+        "filling/pregnancy-mid-normal--right-foot": 25,
+        "filling/pregnancy-mid-normal--right-hand": 25,
+        "filling/pregnancy-mid-normal--rvot": 25,
+        "filling/pregnancy-mid-normal--transventricular": 25,
+        "filling/pregnancy-mid-normal--upper-lip": 25
+      },
+      "omphalocele": {
+        "pregnancy-mid-abnormal--omphalocele-sagittal": 25
+      }
+    },
+    "thyroid-neck": {
+      "base": {
+        "thyroid-normal--thyroid-axial": 25,
+        "thyroid-normal--thyroid-left-long": 25,
+        "thyroid-normal--thyroid-node-central": 25,
+        "thyroid-normal--thyroid-right-long": 25
+      },
+      "lateral-node": {
+        "thyroid-normal--thyroid-node": 25
+      },
+      "thyroid-nodule": {
+        "thyroid-nodule--thyroid-nodule-long": 25,
+        "thyroid-nodule-trans": 25
+      }
+    }
+  },
+  "audit": "36c8757c0e0910349277ac6134b439c1685bb5803672f1d2a4fe6f6a0e377e48",
+  "catalog": "5efc592f8cc715dc36dea72bcaaed11babeb30e9ac64e344a1cf5824fe64240d",
+  "checks": {
+    "aorta-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 3863,
+        "exposure": "732fabc6e69664ef514839fec7e18fe06943248a09fbc8476b378b4ee2530204",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "9a0b837f1595d0176025d941ca40a1928c6fd213106ee81a45076a80ad920618",
+        "mm3": 7113.307416,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 7113.307416,
+      "positions": 132,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aorta-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 3863,
+      "work": "great-vessels"
+    },
+    "aorta-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 3863,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "9a0b837f1595d0176025d941ca40a1928c6fd213106ee81a45076a80ad920618",
+        "mm3": 7113.307416,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 7113.307416,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aorta-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 3863,
+      "work": "great-vessels"
+    },
+    "aorta-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 3863,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "9a0b837f1595d0176025d941ca40a1928c6fd213106ee81a45076a80ad920618",
+        "mm3": 7113.307416,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 7113.307416,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aorta-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 3863,
+      "work": "great-vessels"
+    },
+    "aorta-right-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 52,
+        "exposure": "cad0cfc1d2b1036a2d3391afec1252ad4f22b33d5c7a8633dfaaf636a1642efd",
+        "faces": 7,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "13a042803390ae012f41ee08feb5a0a4c180ebbe107f2c49fcb209dd0618bd15",
+        "mm3": 97.849133,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 97.849133,
+      "positions": 69,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aorta-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 52,
+      "work": "great-vessels"
+    },
+    "aorta-right-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 52,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 7,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "13a042803390ae012f41ee08feb5a0a4c180ebbe107f2c49fcb209dd0618bd15",
+        "mm3": 97.849133,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 97.849133,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aorta-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 52,
+      "work": "great-vessels"
+    },
+    "aorta-right-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 52,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 7,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "13a042803390ae012f41ee08feb5a0a4c180ebbe107f2c49fcb209dd0618bd15",
+        "mm3": 97.849133,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 97.849133,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aorta-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 52,
+      "work": "great-vessels"
+    },
+    "aortic-arch-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 412,
+        "exposure": "2b862a0aaf30491160b092db852f9f5b0d816e91c87bb354a6d6f723bb177841",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "e5701ebdcef69e85e78f1793b9c6942a650e856166d4d43071fa2a883741b8c9",
+        "mm3": 741.937462,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 741.937462,
+      "positions": 74,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aortic-arch-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 412,
+      "work": "great-vessels"
+    },
+    "aortic-arch-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 412,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "e5701ebdcef69e85e78f1793b9c6942a650e856166d4d43071fa2a883741b8c9",
+        "mm3": 741.937462,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 741.937462,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aortic-arch-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 412,
+      "work": "great-vessels"
+    },
+    "aortic-arch-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 412,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "e5701ebdcef69e85e78f1793b9c6942a650e856166d4d43071fa2a883741b8c9",
+        "mm3": 741.937462,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 741.937462,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aortic-arch-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 412,
+      "work": "great-vessels"
+    },
+    "aortic-arch-right-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "083d8dc93c071e4060a1f59402218831865b7fd706df4e33fa8afc8205d7d764",
+        "mm3": 0.005488,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0.005488,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aortic-arch-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "aortic-arch-right-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "083d8dc93c071e4060a1f59402218831865b7fd706df4e33fa8afc8205d7d764",
+        "mm3": 0.005488,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 0.005488,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aortic-arch-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "aortic-arch-right-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "083d8dc93c071e4060a1f59402218831865b7fd706df4e33fa8afc8205d7d764",
+        "mm3": 0.005488,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 0.005488,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "aortic-arch-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "arm-cord@base": {
+      "baseline": {
+        "available": true,
+        "cells": 25,
+        "exposure": "671d7353ab3b1372847d052effc16ee08752f41d7af598a4479434af7042c0c3",
+        "faces": 1,
+        "grid": "30c4bda4ccfea50fadc63188b568a9ef7af7d37cdd4707982953572597598e71",
+        "groups": 1,
+        "location": "6d68a79fe043d091af4fe327d32c2103337a8ffc0b3c11d059832f9456a6e500",
+        "mm3": 35.773619,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 35.773619,
+      "positions": 19,
+      "protectedSite": null,
+      "region": "pregnancy-first",
+      "roles": [
+        "right-arm",
+        "umbilical-cord"
+      ],
+      "rule": "separate",
+      "sharedCells": 25,
+      "work": "arm"
+    },
+    "cca-jugular@base": {
+      "baseline": {
+        "available": true,
+        "cells": 11,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 2,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 1,
+        "location": "2a30e929c8e6911e0c09a94142510bef499eb80078567597f643c495ac893f15",
+        "mm3": 2.95133,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 2.95133,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "carotid-neck",
+      "roles": [
+        "right-cca",
+        "right-jugular"
+      ],
+      "rule": "separate",
+      "sharedCells": 11,
+      "work": "carotid"
+    },
+    "cca-jugular@carotid-plaque": {
+      "baseline": {
+        "available": true,
+        "cells": 11,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 2,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 1,
+        "location": "2a30e929c8e6911e0c09a94142510bef499eb80078567597f643c495ac893f15",
+        "mm3": 2.95133,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "carotid-plaque",
+      "pairMm3": 2.95133,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "carotid-neck",
+      "roles": [
+        "right-cca",
+        "right-jugular"
+      ],
+      "rule": "separate",
+      "sharedCells": 11,
+      "work": "carotid"
+    },
+    "eca-jugular@base": {
+      "baseline": {
+        "available": true,
+        "cells": 986,
+        "exposure": "097639418a206860336f2cb865783f48b109fba05fe9931234c2d1c7f983086f",
+        "faces": 1,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 1,
+        "location": "513016da76fabe83c8540c1136eef4677986739d36508de87dbd877b85a9744b",
+        "mm3": 225.67642,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 225.67642,
+      "positions": 52,
+      "protectedSite": null,
+      "region": "carotid-neck",
+      "roles": [
+        "right-eca",
+        "right-jugular"
+      ],
+      "rule": "separate",
+      "sharedCells": 986,
+      "work": "carotid"
+    },
+    "eca-jugular@carotid-plaque": {
+      "baseline": {
+        "available": true,
+        "cells": 986,
+        "exposure": "90bc7388eff1ea4286797086764103d26747e16a5d32215234ce42cc0693d7e1",
+        "faces": 1,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 1,
+        "location": "513016da76fabe83c8540c1136eef4677986739d36508de87dbd877b85a9744b",
+        "mm3": 225.67642,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "carotid-plaque",
+      "pairMm3": 225.67642,
+      "positions": 45,
+      "protectedSite": null,
+      "region": "carotid-neck",
+      "roles": [
+        "right-eca",
+        "right-jugular"
+      ],
+      "rule": "separate",
+      "sharedCells": 986,
+      "work": "carotid"
+    },
+    "embryo@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "912507ce074757140e62df738c081861dc2dc4300baec073ef66028cf2bdd98f",
+        "faces": 0,
+        "grid": "d111697f1118d73cfc22749d63865f3541e5b965b7439f5f23facb50490681c5",
+        "groups": 0,
+        "location": "48c7a63427b166fd1aa3b90f365a8fa348de7b3849f7c28001827439c0a9de27",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 129.108087,
+      "positions": 16,
+      "protectedSite": null,
+      "region": "pregnancy-early",
+      "roles": [
+        "embryo",
+        "gestational-sac"
+      ],
+      "rule": "contain",
+      "sharedCells": 169,
+      "work": "containment"
+    },
+    "first-insertion@base": {
+      "baseline": {
+        "available": true,
+        "cells": 25,
+        "exposure": "ceb123cacd5420dad4fb5e7af9f1ec1e71a6ba98504c8fb31a8c84fe566599b0",
+        "faces": 1,
+        "grid": "30c4bda4ccfea50fadc63188b568a9ef7af7d37cdd4707982953572597598e71",
+        "groups": 1,
+        "location": "7b89d1759abdca95455e0ced295a635fc5594da2449be842afb081d89a1d275c",
+        "mm3": 35.196801,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 48.882469,
+      "positions": 157,
+      "protectedSite": {
+        "boundsMm": [
+          -1.86563,
+          8.282188,
+          0.074522,
+          1.731641,
+          11.184903,
+          3.554418
+        ],
+        "cells": 10,
+        "sha256": "8e294f7e751c8e49ad124f4736a406e7c5991e0a16d22b2283925f54730d45da"
+      },
+      "region": "pregnancy-first",
+      "roles": [
+        "umbilical-cord",
+        "fetus"
+      ],
+      "rule": "attachment",
+      "sharedCells": 35,
+      "work": "arm"
+    },
+    "first-placenta@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "06e1ab4b4ed7fa45dcb888326591ed19544074be39a9828eb937cf51670dd38c",
+        "faces": 0,
+        "grid": "30c4bda4ccfea50fadc63188b568a9ef7af7d37cdd4707982953572597598e71",
+        "groups": 0,
+        "location": "bd6945487378c6972701db98a440dae69de1ba60accca8cfafeaf359cf4dc9fb",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 57.739988,
+      "positions": 31,
+      "protectedSite": {
+        "boundsMm": [
+          11.262404,
+          -19.745014,
+          7.12576,
+          16.954707,
+          -10.950962,
+          10.742531
+        ],
+        "cells": 45,
+        "sha256": "18bf9bc7b23bfc6855b6f78cad3d94f870fbd83483e83c471a1c1c444bb8b1ac"
+      },
+      "region": "pregnancy-first",
+      "roles": [
+        "umbilical-cord",
+        "placenta"
+      ],
+      "rule": "attachment",
+      "sharedCells": 45,
+      "work": "arm"
+    },
+    "ica-jugular@base": {
+      "baseline": {
+        "available": true,
+        "cells": 401,
+        "exposure": "8b6e47a3ab71851b1a66109805e0c2f2c5fc81668c6d43d8882b6600643fe57a",
+        "faces": 1,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 1,
+        "location": "ea12914f0f109040872c77db7a7c2f17f2059cfe999238cc9bf184a9210aaf24",
+        "mm3": 91.445401,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 91.445401,
+      "positions": 2,
+      "protectedSite": null,
+      "region": "carotid-neck",
+      "roles": [
+        "right-ica",
+        "right-jugular"
+      ],
+      "rule": "separate",
+      "sharedCells": 401,
+      "work": "carotid"
+    },
+    "ica-jugular@carotid-plaque": {
+      "baseline": {
+        "available": true,
+        "cells": 401,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 1,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 1,
+        "location": "ea12914f0f109040872c77db7a7c2f17f2059cfe999238cc9bf184a9210aaf24",
+        "mm3": 91.445401,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "carotid-plaque",
+      "pairMm3": 91.445401,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "carotid-neck",
+      "roles": [
+        "right-ica",
+        "right-jugular"
+      ],
+      "rule": "separate",
+      "sharedCells": 401,
+      "work": "carotid"
+    },
+    "ivc-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "ivc-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "ivc-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "ivc-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "ivc-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "ivc-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "ivc-right-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "ivc-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "ivc-right-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "ivc-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "ivc-right-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "ivc-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "late-insertion@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "fe3808afe244b6a80aaea4a41dbe3e7d89e4fbda0c16f00d11e1ede285f598b3",
+        "faces": 0,
+        "grid": "c9f8ca56434c6373d3bc04f993fea326afa234c67222d80732b377240581366d",
+        "groups": 0,
+        "location": "41949cdb993e02b2aeddcee74a81bec4d199bf7685dc0ed31ab9054949697698",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 693.108009,
+      "positions": 32,
+      "protectedSite": {
+        "boundsMm": [
+          6.901799,
+          72.577191,
+          108.816353,
+          31.292898,
+          86.651477,
+          127.329475
+        ],
+        "cells": 203,
+        "sha256": "602f0fc306961d45492e557f189ead6f52119593f437c1fe677601d7e9f55076"
+      },
+      "region": "pregnancy-late",
+      "roles": [
+        "cord",
+        "fetus"
+      ],
+      "rule": "attachment",
+      "sharedCells": 203,
+      "work": "late-attachment"
+    },
+    "late-placenta@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "a9f958b6e3c6227d7a6be388ad73195d620e63d508da891e2e454521fb15ef84",
+        "faces": 0,
+        "grid": "c9f8ca56434c6373d3bc04f993fea326afa234c67222d80732b377240581366d",
+        "groups": 0,
+        "location": "41949cdb993e02b2aeddcee74a81bec4d199bf7685dc0ed31ab9054949697698",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 3695.812702,
+      "positions": 25,
+      "protectedSite": {
+        "boundsMm": [
+          -3.579376,
+          74.680934,
+          140.366095,
+          37.023245,
+          92.772575,
+          177.386902
+        ],
+        "cells": 1086,
+        "sha256": "2c2b259e641e9d06e71a7fef2a5a000fdc2bc12ba6e4ba0ffd0331d5efdbc132"
+      },
+      "region": "pregnancy-late",
+      "roles": [
+        "cord",
+        "placenta"
+      ],
+      "rule": "attachment",
+      "sharedCells": 1086,
+      "work": "late-attachment"
+    },
+    "mid-aortic-outflow-left-pulmonary-branch@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "aortic-outflow",
+        "left-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-aortic-outflow-left-pulmonary-branch@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "aortic-outflow",
+        "left-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-aortic-outflow-pulmonary-outflow@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "aortic-outflow",
+        "pulmonary-outflow"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-aortic-outflow-pulmonary-outflow@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "aortic-outflow",
+        "pulmonary-outflow"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-aortic-outflow-right-pulmonary-branch@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "aortic-outflow",
+        "right-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-aortic-outflow-right-pulmonary-branch@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "aortic-outflow",
+        "right-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-insertion@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "b2dfdaf7a6c2de8ff8ff115903fa07bf88575c5aec954ec6960240b40ea4f543",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "9c593be82c6271111658087d69feeabd9187282521dffb8bb07c95fc9612d1b4",
+        "mm3": 0.008247,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 178.048916,
+      "positions": 100,
+      "protectedSite": {
+        "boundsMm": [
+          -23.559668,
+          55.146957,
+          92.70201,
+          -13.97012,
+          60.359699,
+          101.044769
+        ],
+        "cells": 71,
+        "sha256": "6ea1a4614ec70a872328459dac0a4217ce9d9a27afdee72edda4d630fca1dc14"
+      },
+      "region": "pregnancy-mid",
+      "roles": [
+        "wall-native-cord",
+        "bio-fetus"
+      ],
+      "rule": "attachment",
+      "sharedCells": 71,
+      "work": "mid-attachment"
+    },
+    "mid-insertion@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "b2dfdaf7a6c2de8ff8ff115903fa07bf88575c5aec954ec6960240b40ea4f543",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "9c593be82c6271111658087d69feeabd9187282521dffb8bb07c95fc9612d1b4",
+        "mm3": 0.008247,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 178.048916,
+      "positions": 100,
+      "protectedSite": {
+        "boundsMm": [
+          -23.559668,
+          55.146957,
+          92.70201,
+          -13.97012,
+          60.359699,
+          101.044769
+        ],
+        "cells": 71,
+        "sha256": "6ea1a4614ec70a872328459dac0a4217ce9d9a27afdee72edda4d630fca1dc14"
+      },
+      "region": "pregnancy-mid",
+      "roles": [
+        "wall-native-cord",
+        "bio-fetus"
+      ],
+      "rule": "attachment",
+      "sharedCells": 71,
+      "work": "mid-attachment"
+    },
+    "mid-placenta@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "5f599b6248c37afed2770c31532c24074434f610361029f3be5aef876bce51ac",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 483.691303,
+      "positions": 140,
+      "protectedSite": {
+        "boundsMm": [
+          -4.816146,
+          3.817777,
+          105.288555,
+          7.55266,
+          13.739724,
+          124.470718
+        ],
+        "cells": 174,
+        "sha256": "29e64445f8aed826f7819cde3cc3015e22194149d9300afeb08d7e72b5425734"
+      },
+      "region": "pregnancy-mid",
+      "roles": [
+        "wall-native-cord",
+        "wall-placenta"
+      ],
+      "rule": "attachment",
+      "sharedCells": 174,
+      "work": "mid-attachment"
+    },
+    "mid-placenta@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "5f599b6248c37afed2770c31532c24074434f610361029f3be5aef876bce51ac",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 483.691303,
+      "positions": 140,
+      "protectedSite": {
+        "boundsMm": [
+          -4.816146,
+          3.817777,
+          105.288555,
+          7.55266,
+          13.739724,
+          124.470718
+        ],
+        "cells": 174,
+        "sha256": "29e64445f8aed826f7819cde3cc3015e22194149d9300afeb08d7e72b5425734"
+      },
+      "region": "pregnancy-mid",
+      "roles": [
+        "wall-native-cord",
+        "wall-placenta"
+      ],
+      "rule": "attachment",
+      "sharedCells": 174,
+      "work": "mid-attachment"
+    },
+    "mid-superior-vena-cava-left-pulmonary-branch@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "superior-vena-cava",
+        "left-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-superior-vena-cava-left-pulmonary-branch@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "superior-vena-cava",
+        "left-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-superior-vena-cava-pulmonary-outflow@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "superior-vena-cava",
+        "pulmonary-outflow"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-superior-vena-cava-pulmonary-outflow@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "superior-vena-cava",
+        "pulmonary-outflow"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-superior-vena-cava-right-pulmonary-branch@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "superior-vena-cava",
+        "right-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "mid-superior-vena-cava-right-pulmonary-branch@filling": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "8c1fb1b1688754774a3c016cf81df6eb704332e2334c2640d49ccf96a621dc1f",
+        "groups": 0,
+        "location": "dc5f98cd8d0e295f6c4c8e542888bab95029f064cb92055fe5553deb4df3b0d3",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "filling",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "pregnancy-mid",
+      "roles": [
+        "superior-vena-cava",
+        "right-pulmonary-branch"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "fetal-vessels"
+    },
+    "node-core@lateral-node": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "5f3a6012dcdedad23eb585d04ea5a8fcb2d64c14312b8d9831fc6934e36cc2f8",
+        "faces": 0,
+        "grid": "21073c4ff24194e5428ea91af1685e2572481c2c7e97990944e6a36a6f9ac48f",
+        "groups": 0,
+        "location": "6fa15acbb96ac80aa40b41e9d34382226e26af64e77e929aa73ce80580ae6c0a",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "lateral-node",
+      "pairMm3": 64.833285,
+      "positions": 25,
+      "protectedSite": null,
+      "region": "thyroid-neck",
+      "roles": [
+        "right-fatty-hilum",
+        "right-cortex"
+      ],
+      "rule": "contain",
+      "sharedCells": 264,
+      "work": "containment"
+    },
+    "node-normal@axillary-node-normal": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "96497ee7294ad1f157d445f9a5e8e707c33049620d3dcdca0a319202eb91805d",
+        "faces": 0,
+        "grid": "9a194ea9c730d36dc2d1e9f91bbdd86689cf67e50da0cb5fe7e53155fcd15154",
+        "groups": 0,
+        "location": "96a12deebdc8a3421e923d2fc00a649326f0b5167b48ffd231941a415777308c",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "axillary-node-normal",
+      "pairMm3": 198.247488,
+      "positions": 25,
+      "protectedSite": null,
+      "region": "breast-left-hra",
+      "roles": [
+        "left-hilum",
+        "left-capsule"
+      ],
+      "rule": "contain",
+      "sharedCells": 506,
+      "work": "containment"
+    },
+    "node-variant@axillary-node-abnormal": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "017ab278fa90aecd25c7534a5b14c899969ab15866dfa3a5686e01e644f5942d",
+        "faces": 0,
+        "grid": "9a194ea9c730d36dc2d1e9f91bbdd86689cf67e50da0cb5fe7e53155fcd15154",
+        "groups": 0,
+        "location": "96a12deebdc8a3421e923d2fc00a649326f0b5167b48ffd231941a415777308c",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "axillary-node-abnormal",
+      "pairMm3": 83.244088,
+      "positions": 50,
+      "protectedSite": null,
+      "region": "breast-left-hra",
+      "roles": [
+        "left-abnormal-hilum",
+        "left-abnormal-capsule"
+      ],
+      "rule": "contain",
+      "sharedCells": 215,
+      "work": "containment"
+    },
+    "nodule@thyroid-nodule": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "d3cebc01cc84f3c01855c5f9102cbe24198370ac02825cc0859c3ab228f86e2f",
+        "faces": 0,
+        "grid": "21073c4ff24194e5428ea91af1685e2572481c2c7e97990944e6a36a6f9ac48f",
+        "groups": 0,
+        "location": "6fa15acbb96ac80aa40b41e9d34382226e26af64e77e929aa73ce80580ae6c0a",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "thyroid-nodule",
+      "pairMm3": 640.480587,
+      "positions": 50,
+      "protectedSite": null,
+      "region": "thyroid-neck",
+      "roles": [
+        "worked-nodule",
+        "thyroid"
+      ],
+      "rule": "contain",
+      "sharedCells": 2608,
+      "work": "containment"
+    },
+    "origin-eca@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 0,
+        "location": "5fc8e2cacbf4f405ca51c655a7739650185120871eed1a64732e9dd30d60f16d",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0.006272,
+      "positions": 0,
+      "protectedSite": {
+        "boundsMm": [
+          27.794782,
+          -3.578724,
+          1485.705566,
+          34.545413,
+          3.328602,
+          1486.519704
+        ],
+        "cells": 111,
+        "sha256": "923a7c8f4d3dd4f898e7676513e6962396d7e4147b0dd36d494c7ae1b753ca3a"
+      },
+      "region": "carotid-neck",
+      "roles": [
+        "right-cca",
+        "right-eca"
+      ],
+      "rule": "origin",
+      "sharedCells": 0,
+      "work": "carotid"
+    },
+    "origin-eca@carotid-plaque": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 0,
+        "location": "5fc8e2cacbf4f405ca51c655a7739650185120871eed1a64732e9dd30d60f16d",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "carotid-plaque",
+      "pairMm3": 0.006272,
+      "positions": 0,
+      "protectedSite": {
+        "boundsMm": [
+          27.794782,
+          -3.578724,
+          1485.705566,
+          34.545413,
+          3.328602,
+          1486.519704
+        ],
+        "cells": 111,
+        "sha256": "923a7c8f4d3dd4f898e7676513e6962396d7e4147b0dd36d494c7ae1b753ca3a"
+      },
+      "region": "carotid-neck",
+      "roles": [
+        "right-cca",
+        "right-eca"
+      ],
+      "rule": "origin",
+      "sharedCells": 0,
+      "work": "carotid"
+    },
+    "origin-ica@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 0,
+        "location": "5fc8e2cacbf4f405ca51c655a7739650185120871eed1a64732e9dd30d60f16d",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 2.8e-05,
+      "positions": 0,
+      "protectedSite": {
+        "boundsMm": [
+          31.260782,
+          -3.856724,
+          1486.0079,
+          33.452178,
+          -0.156573,
+          1486.131065
+        ],
+        "cells": 143,
+        "sha256": "185d58fd0b993da3a4d689482d4e424d615a26eeea86dd63d42caff215266727"
+      },
+      "region": "carotid-neck",
+      "roles": [
+        "right-cca",
+        "right-ica"
+      ],
+      "rule": "origin",
+      "sharedCells": 0,
+      "work": "carotid"
+    },
+    "origin-ica@carotid-plaque": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 0,
+        "location": "5fc8e2cacbf4f405ca51c655a7739650185120871eed1a64732e9dd30d60f16d",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "carotid-plaque",
+      "pairMm3": 2.8e-05,
+      "positions": 0,
+      "protectedSite": {
+        "boundsMm": [
+          31.260782,
+          -3.856724,
+          1486.0079,
+          33.452178,
+          -0.156573,
+          1486.131065
+        ],
+        "cells": 143,
+        "sha256": "185d58fd0b993da3a4d689482d4e424d615a26eeea86dd63d42caff215266727"
+      },
+      "region": "carotid-neck",
+      "roles": [
+        "right-cca",
+        "right-ica"
+      ],
+      "rule": "origin",
+      "sharedCells": 0,
+      "work": "carotid"
+    },
+    "plaque@carotid-plaque": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "cb4c7a0c7ad4ce67f2dd3d2ec6ff3edb5e8f1d74be84977c12cbc9565b778e76",
+        "faces": 0,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 0,
+        "location": "6f12a14f8953544678e99b4e556c995e41451b699d679bcef1bcfe0d12b62ab9",
+        "mm3": 0.000124,
+        "pieces": 60,
+        "site": "intact"
+      },
+      "case": "carotid-plaque",
+      "pairMm3": 82.876251,
+      "positions": 44,
+      "protectedSite": null,
+      "region": "carotid-neck",
+      "roles": [
+        "posterior-plaque",
+        "right-ica"
+      ],
+      "rule": "contain",
+      "sharedCells": 362,
+      "work": "plaque"
+    },
+    "sac-vein@aneurysm": {
+      "baseline": {
+        "available": true,
+        "cells": 137,
+        "exposure": "ac4febde7506a5b2b811e464ae1bd917e5e811cc6d509f176790c2a45ca7b7d1",
+        "faces": 5,
+        "grid": "b262b02d5dc61317319daad9d841ca359a2c569b0853a98f7648fdba209a05b5",
+        "groups": 1,
+        "location": "f5fdb235c114da35a0800bf8bbb86ce70db1910393262d14bb1cede3833064b1",
+        "mm3": 685.775201,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "aneurysm",
+      "pairMm3": 685.775201,
+      "positions": 12,
+      "protectedSite": null,
+      "region": "abdomen-s1233",
+      "roles": [
+        "aaa-lumen",
+        "ivc"
+      ],
+      "rule": "separate",
+      "sharedCells": 137,
+      "work": "aneurysm"
+    },
+    "shared-bulb@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "8f92765ca3b60f34ac9580ed87d7e41f313e7ec09da75331200b3abbd053898b",
+        "faces": 0,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 0,
+        "location": "5fc8e2cacbf4f405ca51c655a7739650185120871eed1a64732e9dd30d60f16d",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 144.418584,
+      "positions": 56,
+      "protectedSite": {
+        "boundsMm": [
+          27.709878,
+          -3.578524,
+          1485.705658,
+          34.690926,
+          3.632484,
+          1493.383271
+        ],
+        "cells": 796,
+        "sha256": "e3ff59ab3c7ea05bc1d94d4b658c42b6ec9449eed747e68a037ec4139ea73deb"
+      },
+      "region": "carotid-neck",
+      "roles": [
+        "right-ica",
+        "right-eca"
+      ],
+      "rule": "origin",
+      "sharedCells": 637,
+      "work": "carotid"
+    },
+    "shared-bulb@carotid-plaque": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "fcf5aab464b364e76085aa99ee3edde9838059f32ba5923cbb5e8515bd7cb803",
+        "faces": 0,
+        "grid": "ef079fe27e5fa2110509d92f0b35731e55d10879651255d60b3553d0b0409727",
+        "groups": 0,
+        "location": "5fc8e2cacbf4f405ca51c655a7739650185120871eed1a64732e9dd30d60f16d",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "carotid-plaque",
+      "pairMm3": 144.418584,
+      "positions": 39,
+      "protectedSite": {
+        "boundsMm": [
+          27.709878,
+          -3.578524,
+          1485.705658,
+          34.690926,
+          3.632484,
+          1493.383271
+        ],
+        "cells": 796,
+        "sha256": "e3ff59ab3c7ea05bc1d94d4b658c42b6ec9449eed747e68a037ec4139ea73deb"
+      },
+      "region": "carotid-neck",
+      "roles": [
+        "right-ica",
+        "right-eca"
+      ],
+      "rule": "origin",
+      "sharedCells": 637,
+      "work": "carotid"
+    },
+    "stomach-bladder@base": {
+      "baseline": {
+        "available": true,
+        "cells": 5,
+        "exposure": "fcaa110c72fd8226d687d733af6c5be18b2f1879a5f8079d67b24f7b0f7cbb4e",
+        "faces": 1,
+        "grid": "30c4bda4ccfea50fadc63188b568a9ef7af7d37cdd4707982953572597598e71",
+        "groups": 1,
+        "location": "818cd82e3964666c7c9b0ea1f7579a6f67d21e7b14c48347cc5d2ac47a59a40c",
+        "mm3": 7.518607,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 7.518607,
+      "positions": 75,
+      "protectedSite": null,
+      "region": "pregnancy-first",
+      "roles": [
+        "stomach",
+        "fetal-bladder"
+      ],
+      "rule": "separate",
+      "sharedCells": 5,
+      "work": "abdominal-organs"
+    },
+    "stone-decubitus@calculus-decubitus": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "cb3a43b2c7933ad3a5064cfaab81f670a76a9eb99caceeb5f95a5f58805a814e",
+        "faces": 0,
+        "grid": "b262b02d5dc61317319daad9d841ca359a2c569b0853a98f7648fdba209a05b5",
+        "groups": 0,
+        "location": "b6954b99353ec3cbdfb054f20a146aea350baf44f18c315c8a151079e5328276",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "calculus-decubitus",
+      "pairMm3": 296.191732,
+      "positions": 25,
+      "protectedSite": null,
+      "region": "abdomen-s1233",
+      "roles": [
+        "calculus-decubitus",
+        "biliary-lumen"
+      ],
+      "rule": "contain",
+      "sharedCells": 56,
+      "work": "containment"
+    },
+    "stone-supine@calculus-supine": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "052569590b313757b40cad50d9372efa60f25864c95f0ec7cbb3b509e54dfdc9",
+        "faces": 0,
+        "grid": "b262b02d5dc61317319daad9d841ca359a2c569b0853a98f7648fdba209a05b5",
+        "groups": 0,
+        "location": "b6954b99353ec3cbdfb054f20a146aea350baf44f18c315c8a151079e5328276",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "calculus-supine",
+      "pairMm3": 296.19186,
+      "positions": 25,
+      "protectedSite": null,
+      "region": "abdomen-s1233",
+      "roles": [
+        "calculus-supine",
+        "biliary-lumen"
+      ],
+      "rule": "contain",
+      "sharedCells": 55,
+      "work": "containment"
+    },
+    "svc-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "svc-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "svc-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "svc-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "svc-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 0,
+        "exposure": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 0,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 0,
+        "location": "d28f58716d3dbe4505e57870786b91c268879382b48e56420c9b1e6557383598",
+        "mm3": 0.0,
+        "pieces": 0,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 0,
+      "positions": 0,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "svc-lumen",
+        "pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 0,
+      "work": "great-vessels"
+    },
+    "svc-right-pulmonary-artery@base": {
+      "baseline": {
+        "available": true,
+        "cells": 1237,
+        "exposure": "ebd1ca902b4eaf00864458ce03d07022d8ae0903b69e5628729c7cd283598fbf",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "a53a3ae8554a87c83413a11f4e089d9a151707856dad1ddf69141f3627594dd0",
+        "mm3": 2259.174615,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "base",
+      "pairMm3": 2259.174615,
+      "positions": 67,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "svc-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 1237,
+      "work": "great-vessels"
+    },
+    "svc-right-pulmonary-artery@normal-0-2": {
+      "baseline": {
+        "available": true,
+        "cells": 1237,
+        "exposure": "3032d840487f0084643e8cffa115ca9b013142cec3aefe0c92668261d4c633c3",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "a53a3ae8554a87c83413a11f4e089d9a151707856dad1ddf69141f3627594dd0",
+        "mm3": 2259.174615,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-2",
+      "pairMm3": 2259.174615,
+      "positions": 16,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "svc-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 1237,
+      "work": "great-vessels"
+    },
+    "svc-right-pulmonary-artery@normal-0-5": {
+      "baseline": {
+        "available": true,
+        "cells": 1237,
+        "exposure": "6996ff467c6d6c67c4758af07f912170307c58362424cab1045066aee27473d2",
+        "faces": 1,
+        "grid": "390c207e82568ccc2e87564230c9a9c488a9d29ac9bce24dab011c5b055b0709",
+        "groups": 1,
+        "location": "a53a3ae8554a87c83413a11f4e089d9a151707856dad1ddf69141f3627594dd0",
+        "mm3": 2259.174615,
+        "pieces": 1,
+        "site": "intact"
+      },
+      "case": "normal-0-5",
+      "pairMm3": 2259.174615,
+      "positions": 20,
+      "protectedSite": null,
+      "region": "echo-thorax",
+      "roles": [
+        "svc-lumen",
+        "right-pulmonary-artery-lumen"
+      ],
+      "rule": "separate",
+      "sharedCells": 1237,
+      "work": "great-vessels"
+    }
+  },
+  "contactDigest": "470783a6b3648b478fde37538454228c353ffabbf1b29e3b1dba6488e908aca4",
+  "filling": "ef7433274e2fbe4eefae7e2d6a6ee0d685b4a00ca872e44f0a4a2c316a8f0fb5",
+  "sampling": {
+    "absent": 3,
+    "adjacency": 29,
+    "equal": 185,
+    "fewer": 8,
+    "more": 58,
+    "unavailable": 3
+  },
+  "samplingDigest": "a67ebf5edb45830a817fd181e0db008e1fb44b90b3b6697d673e3afd1d384e75",
+  "study": "e3269372dba428793c547c4c1f7358c51d0d65b0e516e0fc1eeaf204c374ed09",
+  "uses": {
+    "attachment": 8,
+    "bounded": 118,
+    "contain": 8,
+    "origin": 6,
+    "pending": 879,
+    "review": 641,
+    "separate": 24
+  },
+  "version": 1
+}

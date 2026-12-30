@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occupancy &amp; connectivity · AssetKit</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#122b3c;background:#f5f7f8;font-size:16px;line-height:1.46;--line:#d5dfe4;--sub:#435d6e;--key:#006c67;--dark:#0d1e2b;--lime:#58dae1;--gold:#ffc672;--heat:#ff7886;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,figure{margin:0}button,select,input{font:inherit;color:inherit}a,summary,button,select{cursor:pointer}a{color:#056662;text-underline-offset:.2em}header{border-bottom:1px solid var(--line);background:white}a:hover{text-decoration-thickness:2px}
+header>div,.rail,.bottom,.picker,.legend,.sectiontop,.toolbar,.meter,.preview,.subnav,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div,main,footer{width:min(1300px,94vw);margin:auto}header>div{min-height:60px;font-size:14px}header b{font-size:17px;letter-spacing:-.025em}header span{color:var(--sub)}nav{margin-left:auto;gap:18px}
+main{padding-top:24px}h1,h2,h3{letter-spacing:-.028em;line-height:1.15;font-weight:630}h1{font-size:clamp(28px,2.5vw,38px)}h2{font-size:26px}h3{font-size:19px}p,small{color:var(--sub)}p{line-height:1.5}
+.kicker{color:var(--key);font-weight:650;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.lede{font-size:16px;margin-top:9px;max-width:105ch}.rail,.bottom,.sectiontop{justify-content:space-between}.rail{margin:19px 0 13px}.rail p,.bottom p{font-size:14px}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tile{display:flex;align-items:stretch;background:#fff;border-radius:12px;border:1px solid var(--line);text-decoration:none;overflow:hidden;color:inherit;min-height:162px}
+.tile:hover{border-color:#378580;box-shadow:0 2px 12px #00393411}.mini{display:flex;align-items:center;justify-content:center;flex:0 0 35%;background:var(--dark)}
+.mini svg{width:100%;max-height:165px}.tile .text{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:14px 12px 11px 15px;position:relative;gap:7px}.tile b{font-size:17px;line-height:1.22;letter-spacing:-.018em}.tileNames{color:#50616c;font-size:13px;line-height:1.22;font-weight:570}.tileNames span:first-child{color:#066e7d}.tileNames span:last-child{color:#905716}.tile .fact{font-size:14px;line-height:1.32;color:#304d5c}.tile .tag{margin-top:auto}
+.tag{font-size:11.5px;line-height:1.3;letter-spacing:.03em;text-transform:uppercase;font-weight:650;padding:4px 7px;display:inline-block;border-radius:4px;background:#e5eff2;color:#365c72}.tag.first{background:#ffeaec;color:#993844}.tag.sampling{background:#fff0d9;color:#8b5112}
+.legend{font-size:13px;gap:8px 15px}.legend span{display:flex;gap:6px;align-items:center}.chip{display:inline-block;width:13px;height:13px;border-radius:3px;box-shadow:inset 0 0 0 1px #3452}.a{background:var(--lime)}.b{background:var(--gold)}.both{background:repeating-linear-gradient(50deg,#f25b6e 0 4px,#ffb7bd 4px 6px)}
+.bottom{margin-top:14px}.bottom p{max-width:84ch}
+.block{margin:30px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}.block h2{margin-bottom:12px}
+.hscroll{overflow:auto}table{font-size:14px;background:white;border-spacing:0;border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:10px;border-bottom:1px solid var(--line);line-height:1.35;vertical-align:middle}
+th{background:#e9eef1;font-weight:600;font-size:13px;color:#385364}#stats td:not(:first-child),#stats th:not(:first-child){text-align:right}
+tr:last-child td{border-bottom:0}tr.active{background:#e4f1f1}td small{font-size:12px;display:block;overflow-wrap:anywhere}details{padding:14px 0;border-bottom:1px solid var(--line)}details summary{font-weight:580;color:#194858}details p,details ul{margin:11px 0;font-size:15px;max-width:104ch}li{margin-bottom:6px}code{overflow-wrap:anywhere}
+select,input,button,.button{font-size:14px;background:white;padding:8px 11px;border:1px solid #a1b5c1;border-radius:7px;min-height:36px}
+:focus-visible{outline:3px solid #087f79;outline-offset:3px}button:hover,.button:hover{background:#e7f1f3}
+button:disabled{opacity:.5;cursor:default}button[aria-pressed="true"]{background:#144653;color:white;border-color:#144653}
+.button{text-decoration:none;color:#174655;font-weight:580}.picker{margin-bottom:19px;gap:12px}.picker select{font-weight:560}.picker .subnav{margin-left:auto}.picker a{font-size:14px}
+#caseTitle{font-size:clamp(24px,2.05vw,34px);letter-spacing:-.029em}#excerpt{max-width:112ch;margin-top:10px}
+#article{scroll-margin:15px}.stage{background:var(--dark);border-radius:14px;overflow:hidden;color:#eff7ff;margin-top:18px}.stage .legend{padding:14px 19px;border-bottom:1px solid #294050;font-size:14px}.stage .legend small{margin-left:auto;color:#c1d1dd;font-size:13px}
+.figures{display:grid;grid-template-columns:1fr 1fr 1fr;min-width:0}.figures.twice{grid-template-columns:1fr 1fr}
+figure{display:flex;align-items:stretch;flex-direction:column;min-width:0;border-right:1px solid #2b4253;padding:14px 15px 15px}figure:last-child{border-right:0}
+figure header{font-weight:600;line-height:1.38;border:none;background:none;margin:0 0 12px;font-size:15px}figure small{float:right;color:#b8cfdd;font-size:13px;font-weight:440}
+.figures .image{display:flex;justify-content:center;align-items:center;height:clamp(222px,28vh,324px);position:relative}
+.image svg,.image img{display:block;width:100%;height:100%;object-fit:contain}.image svg{overflow:visible}
+figcaption{color:#ccdeeb;margin-top:10px;font-size:14px;line-height:1.35}figcaption strong{color:white}
+.gridlegend{padding:8px 19px 12px;color:#bed0dc;font-size:13px}
+.score{margin:15px 0 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.score>div{border-left:2px solid #80b6b3;padding:2px 13px;min-width:0}.score b{display:block;line-height:1.2;font-size:24px;letter-spacing:-.035em;overflow-wrap:anywhere}.score span{font-size:13px;color:var(--sub)}
+.callout{background:#e5eff2;color:#21485d;border-radius:10px;padding:13px 17px;font-size:15px;line-height:1.5;margin-top:18px}
+#sweep{max-width:100%;padding:15px 18px;border:1px solid var(--line);background:white;border-radius:11px;margin-top:18px}
+#sweep h3{font-size:16px}#sweep p{font-size:14px}#sweep .meter{margin:12px 0 5px;flex-wrap:nowrap;gap:12px}.ticklines{display:grid;gap:3px;flex:1}.ticklines span{display:block;height:17px;background:#eaf0f3;border:1px solid #dfe8ed;border-radius:2px}.ticklines .on{background:#147a75;border-color:#147a75}.ticklines .side{background:repeating-linear-gradient(55deg,#c9782e 0 4px,#ffe1b8 4px 6px);border-color:#cb975d}.ticklines .at{outline:2px solid #223652;outline-offset:1px}.meter b{width:147px;font-size:13px}
+#inventory{scroll-margin:12px}.toolbar{margin:13px 0}.toolbar input{flex:1;min-width:180px}.toolbar select{max-width:245px}.toolbar button{min-width:82px}.toolbar span{font-size:14px}#list button{font-size:13px;min-height:0;padding:6px 12px}#list td{overflow-wrap:anywhere;max-width:400px}
+#list td:last-child{text-align:right}.subnav{font-size:14px;justify-content:flex-end;gap:8px}.muted{font-size:14px;color:var(--sub)}
+#methods{margin-top:24px}.proof{display:flex;gap:18px;align-items:start;flex-wrap:wrap}.proof>div{flex:1 1 300px;min-width:0}
+footer{font-size:13px;color:var(--sub);padding:25px 0 50px}.hash{font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:1110px){.tile .text{padding:11px;gap:7px}.tile b{font-size:16px}.tileNames{color:#50616c;font-size:13px;line-height:1.22;font-weight:570}.tileNames span:first-child{color:#066e7d}.tileNames span:last-child{color:#905716}.tile .fact{font-size:13px}.mini{flex:0 0 33%}.stage .legend small{margin-left:0}.gridlegend{line-height:1.5}figure small{display:block;float:none}.score b{font-size:21px}.figures .image{height:222px}}
+@media(max-width:950px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.figures{grid-template-columns:1fr 1fr}.figures figure:last-child:nth-child(3){grid-column:1/3;border-top:1px solid #2b4253}.mini{flex-basis:38%}header>div{gap:8px}header span{display:none}.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){#tiles,.figures,.figures.twice{grid-template-columns:1fr}.figures figure:last-child:nth-child(3){grid-column:auto}.tile{min-height:126px}.mini{flex-basis:32%}.meter b{width:90px}.ticklines{gap:1px}nav{font-size:13px;gap:10px}.picker .subnav{margin:0}.picker select{max-width:100%}.picker{align-items:stretch}.score>div{padding-left:9px}.score b{font-size:18px}}
+@media print{header,.toolbar,.picker,.subnav{display:none}#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile,.stage{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div><b>AssetKit</b><span> / Ultrasound Anatomy</span><nav><a href="#overview">Nine regions</a><a href="exposure.csv">Retest CSV</a><a href="audit.json">Measurements</a></nav></div></header>
+<main>
+<div id="home">
+<div id="summary">
+<div class="kicker">Report only · Registered study</div>
+<h1>Where the models share space</h1>
+<p class="lede" id="lede"></p>
+<div class="rail"><p>Select a region to compare the source geometry with the sampled scan volume.</p>
+<div class="legend"><span><i class="chip a"></i>First part</span><span><i class="chip b"></i>Second part</span><span><i class="chip both"></i>Overlap</span></div></div>
+<div id="tiles"></div>
+<div class="bottom"><p>Each tile shows a diagnostic section through one contact. A shared volume can be intentional, as with an insertion or a structure inside another. These priorities are provisional.</p><a href="#coverage">See coverage ↓</a></div>
+</div>
+<section id="coverage" class="block">
+<h2>Coverage of the registered study</h2>
+<div id="stats" class="hscroll"></div>
+<p class="muted" id="limits"></p>
+</section>
+</div>
+<div id="inspector" hidden>
+<div class="picker">
+<a href="#overview">← Overview</a>
+<label for="choose">Region</label><select id="choose"></select>
+<a href="#inventory" id="browse">Browse all contacts and parts ↓</a>
+<div class="subnav"><button id="lead">Main example</button><button id="next">Next region →</button></div>
+</div>
+<article id="article" tabindex="-1">
+<div id="head"></div><div id="diagram"></div>
+<div id="scores" class="score"></div>
+<div id="sweep" hidden></div><div id="finding"></div><div id="use"></div>
+</article>
+<section id="inventory" class="block" tabindex="-1">
+<h2 id="indexTitle">Inspect the assembly</h2>
+<p class="muted">Choose any pair with measured overlap or inspect a single part. Matching meshes shared between cases appear once.</p>
+<div class="toolbar">
+<button id="pairs" aria-pressed="true">Contacts</button><button id="parts" aria-pressed="false">Parts</button>
+<input id="filter" type="search" aria-label="Filter parts by name" placeholder="Filter by part name">
+<select id="state" aria-label="Configuration"></select>
+<select id="sort" aria-label="Sort"></select>
+</div>
+<div class="hscroll" id="list"></div>
+<div class="subnav"><span id="count" aria-live="polite"></span><button id="prevPage">Previous</button><button id="nextPage">Next</button></div>
+</section>
+</div>
+<details id="methods"><summary>How to read this audit</summary>
+<p>The study supplies 116 presets used by 123 Guide stops. The scan screen includes 2,940 stored sweep positions and the extra pulmonary-fork plane. The alternate fetal filling control is measured separately on another 716 positions. Exploratory Scanner controls, unsaved freehand motion and unused lesions are outside the preset counts.</p>
+<p><b>Volume.</b> Pair measurements are intersections of closed, co-registered triangle surfaces in millimetres. A named part can have many shells, including internal voids. A contact means positive volume reported at six decimal places or at least one shared grid cell. Small seams and numerical slivers need context. Inputs are checked for closure and orientation. This does not certify absence of self-intersection or anatomical accuracy.</p>
+<p><b>Geometry and grid.</b> The sample volume uses the study’s native grid. Each role is sampled independently before material assignment. The drawings use the same local XY window. The slice with the most shared cell centers is shown. When there are none, the source uses the largest of seven interior cuts through the largest positive component and the grid shows the nearest plane. Cropping can truncate outlines. The hatch marks common space. Small seams can be hard to see at the full crop size.</p>
+<p><b>Connections.</b> Face adjacency has six neighbors. Including edges and corners gives 26. A disagreement is sensitive to sampling. An empty mask cannot establish separation. The material readout samples registered base, detail and lesion labels at native centers in mounting order. Fine layers can preserve detail between these centers. Role masks do not identify which tissue won in the final volume.</p>
+<p><b>Exposure.</b> Each position is checked for center and off-center ray hits within the displayed window, using seating, aperture support, loaded tissue depth and the active acquisition grid. A hit means a ray reaches a non-air cell occupied by the source masks. Effects from shading, attenuation, signal processing and visual perception are outside this screen. The separate zero-thickness calculations clip the two example surfaces to the field and window in source coordinates. Grayscale images are the original saved simulator captures. Diagnostic sections are independent of the scan plane.</p>
+<p><b>Scope.</b> The study’s case and patch selectors determine which parts coexist. Exact payload aliases count once per region. External contact skins are used to seat the probe and excluded from interior collision counts. Open non-skin parts remain listed without solid metrics. Each per-case record lists active uses and exact hashes. AssetKit links are shown only for matched display exports. No patient images, clinical approval or model updates are included.</p>
+<p>Carotid and jugular geometry incorporates Z-Anatomy, The libre 3D atlas of anatomy, CC BY-SA 4.0, and BodyParts3D, DBCLS, CC BY-SA 2.1 Japan. The registered teaching surfaces include capped and repositioned branches. Other inputs retain their package terms. Keep this study review local.</p>
+</details>
+</main>
+<footer>Local geometry audit · Advisory only · <a href="audit.json">JSON</a> · <a href="exposure.csv">CSV</a><p class="hash">Report SHA-256 &nbsp;<!-- DIGEST --></p></footer>
+<script id="captures" type="application/json"><!-- IMAGES --></script>
+<script id="data" type="application/json"><!-- REPORT --></script>
+<script type="module"><!-- VIEWER --></script>
+</body></html>

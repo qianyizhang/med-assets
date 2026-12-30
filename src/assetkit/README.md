@@ -34,6 +34,35 @@ Run `uv run assetkit similar --maintenance` to check source bindings and decisio
 
 Use `uv run assetkit reuse <repository-relative-file>` with a GLB or packed mesh. Add `--base <asset>@<revision>:<export>` to include a known donor. Inspect [similarity evidence](../../reviews/asset-similarity/README.md) before deciding whether to reuse a named part or create a variant.
 
+## Check a registered assembly
+
+Use [occupancy](occupancy.py) with any set of coexisting, independently sampled parts. Use [solids](solids.py) for a separate check on closed triangle surfaces. These are optional scientific readers. The [regional audit](../../experiments/ultrasound-sweep/volumetric/README.md#inspect-the-current-study) includes environment setup, tests and a complete consumer. Neither reader changes a package, selection or assessment.
+
+Register the inputs to one [shared frame](../../GLOSSARY.md#anatomy-and-spatial-alignment) first. Keep each role separate before applying material precedence. In Python with NumPy and SciPy, two boolean masks from the same stack can be compared directly.
+
+```python
+import numpy as np
+from assetkit.occupancy import Grid, Occupancy, compare, components
+
+grid = Grid("demo", dims=(7, 5, 3), spacing=(0.5, 0.5, 1.0))
+left = np.zeros(grid.dims[::-1], dtype=bool)
+left[1, 2, 1:4] = True
+right = np.roll(left, 2, axis=2)
+a = Occupancy.from_mask(grid, "first", left)
+b = Occupancy.from_mask(grid, "second", right)
+assert components(a.mask).connected
+assert compare(a, b).check("separate") == "review"
+assert compare(a, b).shared.cells == 1
+```
+
+- **Grid.** Origin is the first cell center in XYZ millimetres. Arrays are ZYX. `contacts(grid, masks)` compares all pairs in a name-to-mask mapping. Use `a.interface(b)` to find cells of A sharing a cell or a face with B. An interface alone cannot establish penetration.
+- **Questions.** `inside` tests the first mask within the second. `intersect` and `separate` test shared centers. `single-join` expects one connected intersection. Empty inputs are unavailable. A single join that depends on including edge or corner neighbors is sensitive. Read both component lists for thin or multipart structures.
+- **Solids.** With Manifold3D, pass the same registered XYZ millimetre frame, vertex array and triangle indices to `Solid.from_mesh`. Use `measure(a.intersection(b)).mm3` for two solids. A net volume includes signed voids. Do not infer anatomical validity from closure, or fill open surfaces to make a test run.
+
+Use [`compare_relationship`](anatomy/relationships.py) to compare a single expectation in one registered case. Supply two `Measurement` records in the same frame and grid. Measure the prohibited portion only (intersection, escaped interior or contacts outside the protected site). Include source pieces, both adjacency counts, a location signature, exposure keys and the state of the join. A missing operand or incomparable grid leaves the check unverified. [Guides](../../records/campaigns/ultrasound-relationship-repairs.md) supplies one set of domain rules and evidence requirements.
+
+The caller owns expectations, tolerated seams, case membership and interpretation. Keep source, grid and visible evidence distinct. A change to a shared input can affect other uses even when a particular cut misses the original intersection.
+
 ## Inspect a teaching review
 
 Use the export key to see the task, scores and evidence attached to the exact file.
