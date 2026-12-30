@@ -44,7 +44,7 @@ pair as visibility-only; that metadata correction required no rerender.
 
 ## Binding and provenance
 
-- Model: [r03 GLB](../../../models/pharynx_larynx/exports/r03/pharynx_larynx.glb),
+- Model: [r03 GLB](https://med-assets-model-survey.landy123007.chatgpt.site/assets/d691a60f12d448b9b36d362270429c672c01c7fae0f10a8789ef188dd4c08530/pharynx_larynx.glb),
   SHA-256 `d691a60f12d448b9b36d362270429c672c01c7fae0f10a8789ef188dd4c08530`,
   5,050,088 bytes, 33 mesh nodes / 278,720 indexed triangles. All 33 source IDs,
   names and hashes matched the retained source map.

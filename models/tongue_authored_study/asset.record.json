@@ -37,7 +37,7 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "9d8af372c6b919690c1ba0b46d0e686003313d39e5f05c851c53550ca234535d"
+              "sha256": "48a479c6e0dc5750dca9d209396c35e770b641a7e0f10c975d996a87642e130d"
             },
             {
               "path": "source/ATTRIBUTION.md",
@@ -48,6 +48,7 @@
               "sha256": "d81242498686282225d44f13f0c3f95115dba16d18b620d4801f5e17a71279ea"
             }
           ],
+          "recovery": {"kind": "gallery", "route": "/assets/efabd58b235b72682f067113cf079e3f70fbaceac47062f2b937f09540c1ee1a/tongue-authored-hra-hybrid-p11.glb"},
           "path": "exports/authored-p11/tongue-authored-hra-hybrid-p11.glb",
           "sha256": "efabd58b235b72682f067113cf079e3f70fbaceac47062f2b937f09540c1ee1a",
           "bytes": 4983044
@@ -120,6 +121,7 @@
                 "authored-seam-transitions-and-small-closure-patches",
                 "authored-body-and-ventral-surface"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/efabd58b235b72682f067113cf079e3f70fbaceac47062f2b937f09540c1ee1a/tongue-authored-hra-hybrid-p11.glb"},
               "localPath": "exports/authored-p11/tongue-authored-hra-hybrid-p11.glb"
             }
           ],
@@ -137,7 +139,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "9d8af372c6b919690c1ba0b46d0e686003313d39e5f05c851c53550ca234535d"
+            "sha256": "48a479c6e0dc5750dca9d209396c35e770b641a7e0f10c975d996a87642e130d"
           },
           "sourceIds": [
             "source:tongue-authored-study:teaching-economy-r01"

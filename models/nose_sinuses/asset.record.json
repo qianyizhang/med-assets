@@ -43,7 +43,7 @@
           "evidence": [
             {
               "path": "exports/index-pack-r02/README.md",
-              "sha256": "9dcdf24cfdecec95551af61bfaa64f08b49353835241be8a26c43151b66981bb"
+              "sha256": "c0dbe07c08b90b09cb6e479d367413dcd5d7f24cba813c938fdbea3ab613f775"
             },
             {
               "path": {
@@ -60,6 +60,7 @@
               "sha256": "cafde3811a18f2a5db6049c7dafd11ff6fe9354f336b89fe888fbcf48dd6f698"
             }
           ],
+          "recovery": {"kind": "gallery", "route": "/assets/3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be/nasal_airspace.glb"},
           "path": "exports/nih3d-airspace-r01/nasal_airspace.glb",
           "sha256": "3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be",
           "bytes": 4758484
@@ -101,6 +102,7 @@
               "partIds": [
                 "nih3d-3dpx-002305-airspace-cast"
               ],
+              "recovery": {"kind": "gallery", "route": "/assets/3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be/nasal_airspace.glb"},
               "localPath": "exports/nih3d-airspace-r01/nasal_airspace.glb"
             }
           ],
@@ -115,7 +117,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/index-pack-r02/README.md",
-            "sha256": "9dcdf24cfdecec95551af61bfaa64f08b49353835241be8a26c43151b66981bb"
+            "sha256": "c0dbe07c08b90b09cb6e479d367413dcd5d7f24cba813c938fdbea3ab613f775"
           },
           "sourceIds": [
             "source:nose-sinuses:index-pack-r02"
