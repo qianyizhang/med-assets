@@ -4,6 +4,8 @@
 
 ## Open a prepared Workbench on macOS
 
+Use the [matching v1.0.1 package](../../docs/ultrasound/release-v1.0.1.md#replay-and-rollback) with this checkout. When the installed service still serves v1.0, set `WORKBENCH_DATA` to the separate parent of the restored candidate’s `v1/` directory. Keep the original installation for rollback.
+
 From the repository root use [Node 24 and the locked environment](../../README.md#local-checkout). If the installed service is stopped, run
 
 ```sh

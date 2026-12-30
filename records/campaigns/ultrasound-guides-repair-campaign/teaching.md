@@ -2,7 +2,7 @@
 
 **These are the frozen teaching questions.** The [results and reopening tests](results.md#teaching-decisions) supersede the provisional dispositions below. Saved severities refer to the issued views. See the [owner decisions](../ultrasound-guides-repair-campaign.md#nine-view-checkpoint) and [Phase 1A readings](phase-1a.md) for the starting evidence.
 
-Use the original [issue retests](../../../sites/workbench/guides/known-issues.json) and [route definitions](../../../sites/workbench/guides/guides.js). Each target originally opens on one-based cut 13. Keep every failed attempt as a control. Freeze new physically distinct challenges against the full history including 1A. Reuse matching controls by digest. Record a new hypothesis in a separate [trial sheet](../../../docs/ultrasound/experiment-template.md).
+Use the original [issue retests](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) and [route definitions](../../../sites/workbench/guides/guides.js). Each target originally opens on one-based cut 13. Keep every failed attempt as a control. Freeze new physically distinct challenges against the full history including 1A. Reuse matching controls by digest. Record a new hypothesis in a separate [trial sheet](../../../docs/ultrasound/experiment-template.md).
 
 ## 01 · Neck membranes
 
@@ -142,7 +142,7 @@ Use the original [issue retests](../../../sites/workbench/guides/known-issues.js
 
 **Test.** Both readers found the right iliac at cut 13. On separately presented cuts 17–21 both tentatively preferred the vena cava. At cut 19 the openings cover 170 and 641 registered pixels respectively. Compare the issued display against one fixed 92 mm window (top 81.8 mm, left −46 mm). Keep both openings in frame wherever present. Check direct entry without showing the central answer first. Separately trace from 13 through 21 and in reverse with no labels or feedback. Counterbalance the order of the conditions. Record first choice, uncertainty and any switch by cut.
 
-**Decision.** Require correct identification on direct entry and during both tracking directions. A correct opening, a hidden vein or no fork claim is insufficient. Preserve the actual one-vessel task. The [live cue](../../../sites/workbench/guides/guides.js) already asks for a cross section. The fork wording belongs to the [issue summary](../../../sites/workbench/guides/known-issues.json) and [Chinese equivalent](../../../sites/workbench/guides/lessons-zh.js). Reconcile both separately in proposed copy. Copy alone earns zero credit. Do not change the arterial origin or the vein to make this test easier.
+**Decision.** Require correct identification on direct entry and during both tracking directions. A correct opening, a hidden vein or no fork claim is insufficient. Preserve the actual one-vessel task. The [live cue](../../../sites/workbench/guides/guides.js) already asks for a cross section. The fork wording belongs to the [issue summary](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) and [Chinese equivalent](../../../sites/workbench/guides/lessons-zh.js). Reconcile both separately in proposed copy. Copy alone earns zero credit. Do not change the arterial origin or the vein to make this test easier.
 
 ## 15 · Long iliac
 

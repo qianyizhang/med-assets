@@ -1,6 +1,8 @@
-# Ultrasound Anatomy v1.0
+# Ultrasound Anatomy v1.0.1
 
-[中文版](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open Guides on GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Open Guides in Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Release and recovery](release-v1.md)
+[The patch](release-v1.0.1.md) retains all 123 stops and reduces the open visibility list from 18 to 12. The right-heart identification problem remains open. Use the selected release package with this checkout.
+
+[中文版](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open Guides on GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Open Guides in Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Release and recovery](release-v1.0.1.md#replay-and-rollback)
 
 Teach orientation, landmark identification and probe-to-plane practice with [Guides](../../sites/workbench/guides/README.md). For authoring, [Scanner](../../sites/workbench/README.md#regional-scanner) opens the same private study with four extra experimental controls. Both use regional format v2. See [probe controls](../../sites/workbench/guides/README.md#control-the-scene) and [acquisition terms](../../GLOSSARY.md#ultrasound-acquisition).
 
@@ -8,7 +10,7 @@ The [selection](../../packages/ultrasound-runtime/regional/guided-studies.json) 
 
 ## Delivery strategy
 
-Pages and Gallery share an approved study, renderer, guide catalog, teaching controls, comparisons and limits. Player builds and publication dates can differ. [Gallery](../../sites/anatomy-gallery/README.md#include-ultrasound-guides) serves the package from Gallery Site R2. Pages uses relative static files with no runtime dependency on Git LFS, Gallery, Object Library or Vercel Blob.
+The Pages selection advances to v1.0.1 on merge. Gallery keeps its previous selection until a separate publication. [Gallery](../../sites/anatomy-gallery/README.md#include-ultrasound-guides) serves the package from Gallery Site R2. Pages uses relative static files with no runtime dependency on Git LFS, Gallery, Object Library or Vercel Blob.
 
 [Pages CI](../../sites/workbench/delivery/README.md#github-pages-from-main) builds the player and Echo Atlas from source with the pinned public study. Review the PR build before merging. A push to `main` triggers publication. Gallery releases separately.
 
@@ -24,9 +26,9 @@ Before changing the selection, review all stops and sweep stations in the [priva
 
 ## Teaching freeze
 
-The study, rendering, paths and valve states match `811eb05f`. Three independent agent reviewers inspected all stops and available neighboring cuts. Ten unclear prompts exposed three known and seven additional limits. We narrowed those ten, clarified 39 and kept 74 unchanged. All 363 scan and tissue pairs matched the earlier capture. See [launch checks](release-v1.md#launch-checks) for delivery evidence.
+At the v1.0 freeze, the study, rendering, paths and valve states matched `811eb05f`. Three independent agent reviewers inspected all stops and available neighboring cuts. Ten unclear prompts exposed three known and seven additional limits. We narrowed those ten, clarified 39 and kept 74 unchanged. All 363 scan and tissue pairs matched the earlier capture. See [launch checks](release-v1.md#launch-checks) for delivery evidence.
 
-The [v1.0 reference list](v1-reference-selection.json) retains its original `candidate` label. The [release record](release-v1.md#original-release-identity) identifies what shipped. The list permits each image only for its route, preset, role and digest. Keep the tissue slice available as a fallback. Show credits, licenses, edits and conditioning sources in the expanded comparison. Identify generated images in both views and preserve the provider banner.
+The [reference list](v1-reference-selection.json) retains its original `candidate` label. The [release record](release-v1.md#original-release-identity) identifies what shipped. The list permits each image only for its route, preset, role and digest. Keep the tissue slice available as a fallback. Show credits, licenses, edits and conditioning sources in the expanded comparison. Identify generated images in both views and preserve the provider banner.
 
 | Released comparison | Files | Stops |
 | --- | ---: | ---: |
@@ -39,7 +41,7 @@ Four stops open on the illustration. The two with both options open on Clinical.
 
 ## Known issues and the v1.1 target
 
-The v1.0 baseline is **18 affected presets across 123 stops**. The independent pass added seven to the original 11. Keep the full teaching set. Select **Prototype** under Ultrasound to inspect the list in Guides. The [issue list](../../sites/workbench/guides/known-issues.json) also drives the private deck’s **Known issues** queue. Image exclusions and wording edits are separate from this count.
+The v1.0 baseline was **18 affected presets across 123 stops**. The v1.0.1 selection retains [12 open issues](../../sites/workbench/guides/known-issues.json) and preserves the [six retired retests](../../records/campaigns/ultrasound-guides-v1.0.1-retests.json). Keep the full teaching set. Select **Prototype** under Ultrasound to inspect the list in Guides. The [issue list](../../sites/workbench/guides/known-issues.json) also drives the private deck’s **Known issues** queue. Image exclusions and wording edits are separate from this count.
 
 **Require all three conditions for v1.1.** Keep all 123 stops and their learning objectives, resolve at least eight affected presets net of new issues (at most ten remain), and demonstrate zero [misleading interpretations](../../.agents/skills/build-review-deck/DESIGN.md#teaching-review) in independent review across the selection. Report new, resolved and remaining presets separately. Count a preset once even when several stops use it. Unreviewed risks keep the release on hold.
 
@@ -47,7 +49,7 @@ The v1.0 baseline is **18 affected presets across 123 stops**. The independent p
 
 **Reassess severity separately.** A teaching change can reduce severity only when independent review of the revised experience demonstrates that the plausible wrong answer is avoided. Record the specific error and how reviewers distinguished it. A warning alone is insufficient. Count no resolution for a downgrade, wording change, hidden stop, renamed stop or narrower objective.
 
-The [current repair handoff](../../records/campaigns/ultrasound-guides-v1-1.md#current-handoff) groups the 18 issues and links the four dated comparisons. Freeze a [trial record](experiment-template.md) before tuning. [Screen protected views](protocol-benchmark.md#screen-before-expanding) before expanding the test. Review [form and orientation](protocol-benchmark.md#review-form-and-orientation) separately from identification. An interim readiness decision requires the same combined-study evidence as the final one.
+The [repair handoff](../../records/campaigns/ultrasound-guides-v1-1.md#current-handoff) links the original 18 tasks and the four dated comparisons. Freeze a [trial record](experiment-template.md) before tuning. [Screen protected views](protocol-benchmark.md#screen-before-expanding) before expanding the test. Review [form and orientation](protocol-benchmark.md#review-form-and-orientation) separately from identification. An interim readiness decision requires the same combined-study evidence as the final one.
 
 ## Make a change
 
@@ -64,6 +66,6 @@ The [current repair handoff](../../records/campaigns/ultrasound-guides-v1-1.md#c
 | Motion and measurements | Authored probe paths and discrete valve states. Continuous cardiac motion, flow and measurement qualification remain outside scope. | A new task needs independent evidence and acceptance criteria. |
 | Reference media | 83 local clinical files cover 89 primary bindings. Three mismatches and four further stop-specific comparisons are withheld. The private installation adds 16 optional, stamped AI illustrations for breast, axilla and late pregnancy. | Recheck the exact files against the candidate list and attribution records before publication. |
 | Previous playback | [Frozen Development](../../sites/workbench/README.md#development) owns old scans, Worked visits and coverage. The prior combined study differed at 13 fetal images and two outflow paths. | Reopen only for a named task. Neither archive is needed for regional startup or recovery. |
-| Recovery | The verified installation and private recovery ZIP are on the same machine. | An independently verified second copy is needed for protection against loss of this machine. |
+| Recovery | The candidate and rollback archives are local to the same machine. The installed v1.0 package is unchanged. | An independently verified second copy is needed for protection against loss of this machine. |
 
 The [asset map](asset-map.md) and [decision ledger](../../records/campaigns/ultrasound-refinement/README.md) identify evidence retained for older acquisitions. Preserve the exact exports and assessments used by the [Library](../../reviews/ultrasound/README.md) independently of playback.

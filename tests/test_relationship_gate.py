@@ -225,6 +225,46 @@ class Relationships(unittest.TestCase):
                 compare_relationship(kind, BASE, replace(BASE, mm3=4)).result, "review"
             )
 
+    def test_patch_preserves_the_unrepaired_cases_and_original_tasks(self):
+        root = Path(__file__).resolve().parents[1]
+        records = root / "records/campaigns"
+
+        def read(path):
+            return json.loads(path.read_bytes())
+
+        base = read(records / "ultrasound-relationship-baseline.json")
+        current = read(records / "ultrasound-relationship-v1.0.1.json")
+        selection = read(root / "packages/ultrasound-runtime/regional/guided-studies.json")
+        for field, pin in (("study", "cardiac"), ("catalog", "guideCatalog"), ("filling", "filling")):
+            self.assertEqual(current[field], selection[pin])
+        self.assertEqual(current["acquisitions"], base["acquisitions"])
+        self.assertEqual(current["checks"].keys(), base["checks"].keys())
+        repaired = Counter()
+        for key, item in current["checks"].items():
+            original = base["checks"][key]
+            self.assertEqual(item["roles"], original["roles"])
+            self.assertEqual(item["rule"], original["rule"])
+            if item["work"] in {"great-vessels", "abdominal-organs"}:
+                self.assertEqual(item, original)
+                continue
+            measured = item["baseline"]
+            self.assertTrue(measured["available"], key)
+            self.assertEqual((measured["cells"], measured["mm3"]), (0, 0), key)
+            if original["baseline"]["cells"] or original["baseline"]["mm3"]:
+                repaired[item["work"]] += 1
+        self.assertEqual(repaired, {
+            "arm": 2, "mid-attachment": 2, "carotid": 6, "plaque": 1, "aneurysm": 1,
+        })
+
+        live = read(root / "sites/workbench/guides/known-issues.json")
+        closed = read(records / "ultrasound-guides-v1.0.1-retests.json")
+        self.assertEqual((len(live), len(closed)), (12, 6))
+        self.assertFalse(live.keys() & closed.keys())
+        self.assertTrue(all(question.strip() for question in closed.values()))
+        self.assertIn("echo-normal--rv-inflow-section", live)
+        self.assertIn("pregnancy-mid-normal--upper-lip", live)
+        self.assertNotIn("pregnancy-mid-normal--right-foot", closed)
+
     def test_frozen_inventory_and_review_boundaries(self):
         root = Path(__file__).resolve().parents[1]
         doc = json.loads(

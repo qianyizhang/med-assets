@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "study": "e3269372dba428793c547c4c1f7358c51d0d65b0e516e0fc1eeaf204c374ed09",
-  "learner": "3b5fc6b578c1572d4c773295494cd26b43c96298cd0f50e0b7b6911fd7ff8e8c",
+  "study": "01bb141c9ba8eff8f798da91a2504aac5e27de7068f4d5a8eacdd5a30b764bbd",
+  "learner": "4ad3d52a21e2ac46f604c2e000119c46ffeff27b3593fe8a531a99de282ef52c",
   "filling": "ef7433274e2fbe4eefae7e2d6a6ee0d685b4a00ca872e44f0a4a2c316a8f0fb5",
   "valves": [{"role":"display","part":"mitral-valve-open","sha256":"e3cbb37ec88bc86254166fca6166ec590d7253a56accb46bd552b9fa62eb0154","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"cardiac-parts-r02","export":"mitral-valve-open"}}, {"role":"display","part":"tricuspid-valve-open","sha256":"1ebfc68da81879f4639f4458398594dedb6a91ae8e98e8f748d7b0c0b9d7ca40","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"cardiac-parts-r02","export":"tricuspid-valve-open"}}, {"role":"display","part":"aortic-valve-closed","sha256":"4f88b9d54062e68f150bfa24d6b65c2de5561af472611c14a12a4bf2e2c7b14c","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"cardiac-parts-r02","export":"aortic-valve-closed"}}, {"role":"display","part":"pulmonary-valve-closed","sha256":"00ebffba210c05a322c77d4bc4b5bdd4a304d228697588f8c83dc8cea60e72f0","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"cardiac-parts-r02","export":"pulmonary-valve-closed"}}],
   "regions": {
@@ -69,7 +69,6 @@
             {"role":"regional-source","part":"biliary-wall","sha256":"8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10","ref":{"asset":"anatomy:authored:s1233-gallbladder-calculus","revision":"r01","export":"gallbladder-wall"}},
             {"role":"regional-source","part":"gallbladder-lumen","sha256":"24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7","ref":{"asset":"anatomy:authored:s1233-gallbladder-calculus","revision":"r01","export":"gallbladder-lumen"}},
             {"role":"regional-source","part":"gallbladder-wall","sha256":"8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10","ref":{"asset":"anatomy:authored:s1233-gallbladder-calculus","revision":"r01","export":"gallbladder-wall"}},
-            {"role":"regional-source","part":"iliac-right","sha256":"063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6","ref":{"asset":"anatomy:s1233:iliac-arteries","revision":"r01","export":"iliac-artery-right"}},
             {"role":"regional-source","part":"ivc","sha256":"0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0","ref":{"asset":"anatomy:s1233:ivc","revision":"r01","export":"abdominal"}},
             {"role":"regional-source","part":"kidney-left","sha256":"a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21","ref":{"asset":"anatomy:s1233:kidney-left","revision":"r01","export":"kidney-left"}},
             {"role":"regional-source","part":"kidney-right","sha256":"1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208","ref":{"asset":"anatomy:s1233:kidney-right","revision":"r01","export":"kidney-right"}},
@@ -109,20 +108,27 @@
           ]
         },
         {
+          "presets": ["aaa-indeterminate--anterior-distal-attempt","aaa-negative--mid-aorta","aaa-positive--sac-long-axis","aaa-positive-sac","abdomen-biliary-stone--biliary-stone-transverse","abdomen-gallstones","abdomen-limited-pancreas--abd-pancreas-limited","abdomen-liver-baked-vs-live","abdomen-renal-obstruction--renal-bladder","abdomen-renal-obstruction--renal-bladder-sagittal","abdomen-renal-obstruction--renal-right-hydro","abdomen-renal-obstruction--renal-right-hydro-trans","abdomen-survey--abd-gb","abdomen-survey--abd-gb-short","abdomen-survey--abd-left-kidney","abdomen-survey--abd-left-kidney-trans","abdomen-survey--abd-pancreas","abdomen-survey--abd-right-kidney","abdomen-survey--abd-right-kidney-trans","abdomen-survey--abd-spleen","abdomen-survey--abd-tail","abdomen-survey--abd-vessels","abdomen-survey--aorta-long","abdomen-survey--ivc-long","abdomen-survey--liver-trans","abdomen-survey--pancreatic-head","abdomen-survey--spleen-trans"],
+          "members": [
+            {"role":"regional-source","part":"iliac-right","sha256":"063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6","ref":{"asset":"anatomy:s1233:iliac-arteries","revision":"r01","export":"iliac-artery-right"}}
+          ]
+        },
+        {
           "presets": ["aaa-negative--right-iliac-short","aaa-positive--right-iliac-long"],
           "members": [
-            {"role":"acquisition","part":"iliac-right","sha256":"063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6","ref":{"asset":"anatomy:s1233:iliac-arteries","revision":"r01","export":"iliac-artery-right"}}
+            {"role":"acquisition","part":"iliac-right","sha256":"063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6","ref":{"asset":"anatomy:s1233:iliac-arteries","revision":"r01","export":"iliac-artery-right"}},
+            {"role":"regional-source","part":"iliac-right","sha256":"a86374a8a147864b976e68f4218f73c04f8dba97ad73ca9c44a1cf210e697825"}
           ]
         },
         {
           "presets": ["aaa-positive--right-iliac-long","aaa-positive--sac-long-axis","aaa-positive-sac"],
           "members": [
-            {"role":"display","part":"aaa-lumen","sha256":"52dc277dc7b65b44a75523a0a0f6341a85bd76224562f857223b1a97a2b3835d"},
-            {"role":"display","part":"aaa-outer-wall","sha256":"24f4b053e1dc1358cd2d31f818d5d71eb8b9e4d9e913e9a726434b31d53c111f"},
-            {"role":"display","part":"mural-thrombus","sha256":"4210322776371c6ca40742f6cd3d897597d7c0e5a21ef6e5fa20d28e377a3171"},
-            {"role":"regional-source","part":"aaa-lumen","sha256":"10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33","ref":{"asset":"anatomy:authored:s1233-aaa-thrombus","revision":"r01","export":"aaa-lumen"}},
-            {"role":"regional-source","part":"aaa-outer-wall","sha256":"7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1","ref":{"asset":"anatomy:authored:s1233-aaa-thrombus","revision":"r01","export":"aaa-outer-wall"}},
-            {"role":"regional-source","part":"mural-thrombus","sha256":"7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c","ref":{"asset":"anatomy:authored:s1233-aaa-thrombus","revision":"r01","export":"mural-thrombus"}}
+            {"role":"display","part":"aaa-lumen","sha256":"d92cb0817bd7762076715e93fcb969fb336baed44da0694d5fbbeeb75348f480"},
+            {"role":"display","part":"aaa-outer-wall","sha256":"05b26f5b4a4a76d3a6e53c37b20d2dfa9db639cd2c51bc34f93fda7881ecb26b"},
+            {"role":"display","part":"mural-thrombus","sha256":"1139683419e80be3dc81424199c018ae62e4fe3bce3561893f2195f47234711b"},
+            {"role":"regional-source","part":"aaa-lumen","sha256":"d92cb0817bd7762076715e93fcb969fb336baed44da0694d5fbbeeb75348f480"},
+            {"role":"regional-source","part":"aaa-outer-wall","sha256":"05b26f5b4a4a76d3a6e53c37b20d2dfa9db639cd2c51bc34f93fda7881ecb26b"},
+            {"role":"regional-source","part":"mural-thrombus","sha256":"1139683419e80be3dc81424199c018ae62e4fe3bce3561893f2195f47234711b"}
           ]
         },
         {
@@ -193,13 +199,24 @@
           ]
         },
         {
+          "presets": ["abdomen-renal-obstruction--renal-right-hydro"],
+          "members": [
+            {"role":"regional-source","part":"right-kidney","sha256":"9973056559c4e14cf6cb5c5d71deca0155d517479b10ae5275dd741dc212c4b2"}
+          ]
+        },
+        {
           "presets": ["abdomen-renal-obstruction--renal-right-hydro","abdomen-renal-obstruction--renal-right-hydro-trans"],
           "members": [
             {"role":"acquisition","part":"right-collecting","sha256":"33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf","ref":{"asset":"anatomy:authored:s1233-renal-obstruction","revision":"renal-r01","export":"dilated-collecting-system"}},
             {"role":"acquisition","part":"right-kidney","sha256":"1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208","ref":{"asset":"anatomy:s1233:kidney-right","revision":"r01","export":"kidney-right"}},
             {"role":"display","part":"right-collecting","sha256":"c9d526b0bed094e90a58c924250affa36578ad67825bd508b7e8c83d29326d95"},
             {"role":"display","part":"right-kidney","sha256":"9973056559c4e14cf6cb5c5d71deca0155d517479b10ae5275dd741dc212c4b2"},
-            {"role":"regional-source","part":"right-collecting","sha256":"33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf","ref":{"asset":"anatomy:authored:s1233-renal-obstruction","revision":"renal-r01","export":"dilated-collecting-system"}},
+            {"role":"regional-source","part":"right-collecting","sha256":"33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf","ref":{"asset":"anatomy:authored:s1233-renal-obstruction","revision":"renal-r01","export":"dilated-collecting-system"}}
+          ]
+        },
+        {
+          "presets": ["abdomen-renal-obstruction--renal-right-hydro-trans"],
+          "members": [
             {"role":"regional-source","part":"right-kidney","sha256":"1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208","ref":{"asset":"anatomy:s1233:kidney-right","revision":"r01","export":"kidney-right"}}
           ]
         },
@@ -359,19 +376,19 @@
             {"role":"contact","part":"skin","sha256":"7cc7d2a5788a24212e97defe119f88f5c2788f481c698a93715a8cf9d6f3c2f8","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"skin-contact"}},
             {"role":"contact","part":"skin","sha256":"9e49f67e9cfc534053181f71a65bc1b816c9158fdd568b3f4f5818ef477267f3","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"skin-display"}},
             {"role":"display","part":"posterior-plaque","sha256":"61557c5d4e3cb0a59551fb695fdb74f49a12ca2f06a9277c28bf68cc17e56d26","ref":{"asset":"anatomy:authored:z-anatomy-carotid-plaque","revision":"r01","export":"posterior-plaque"}},
-            {"role":"display","part":"right-cca","sha256":"858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe","ref":{"asset":"anatomy:z-anatomy:duplex-arteries","revision":"r01","export":"right-cca"}},
+            {"role":"display","part":"right-cca","sha256":"50141c01cffb5036428603975b171b1a269bdddda7a8cf5b60bd78ebf928971a"},
             {"role":"display","part":"right-eca","sha256":"1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db","ref":{"asset":"anatomy:authored:z-anatomy-carotid-fork","revision":"r01","export":"right-eca"}},
-            {"role":"display","part":"right-ica","sha256":"81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f","ref":{"asset":"anatomy:authored:z-anatomy-carotid-fork","revision":"r01","export":"right-ica"}},
-            {"role":"display","part":"right-jugular","sha256":"2c2c0bd037dc45d334a3f8431df3c72750e7ff19c773b3637ac07564be738573","ref":{"asset":"anatomy:authored:z-anatomy-right-jugular-volume","revision":"r02","export":"right-jugular"}},
+            {"role":"display","part":"right-ica","sha256":"5b4b567fad38888be0c2834cb3d38f87e64d22ca9302a9c875c047604275cc46"},
+            {"role":"display","part":"right-jugular","sha256":"8c037bef25142edd98254497859a30bad7815792b9a867eb1b8eba41bff4ae9f"},
             {"role":"display","part":"right-omohyoid","sha256":"6c69220d204f5eabfe49f35b68d19b3d89944454da50e7c8dff508ac8b49303f","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"right-omohyoid"}},
             {"role":"display","part":"right-scm","sha256":"d82d3a90df9b53d004aaffd5655bd30a3dffdd1a6949df9c058168a3db2cd5b6","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"right-scm"}},
             {"role":"display","part":"right-sternohyoid","sha256":"9b86cd1720564dcb9fb2e0dba5c225a9dd979c9c6b9dd7ff47515a4ee417f475","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"right-sternohyoid"}},
             {"role":"display","part":"torso","sha256":"7cc7d2a5788a24212e97defe119f88f5c2788f481c698a93715a8cf9d6f3c2f8","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"skin-contact"}},
             {"role":"display","part":"torso","sha256":"9e49f67e9cfc534053181f71a65bc1b816c9158fdd568b3f4f5818ef477267f3","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"skin-display"}},
-            {"role":"regional-source","part":"right-cca","sha256":"858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe","ref":{"asset":"anatomy:z-anatomy:duplex-arteries","revision":"r01","export":"right-cca"}},
+            {"role":"regional-source","part":"right-cca","sha256":"50141c01cffb5036428603975b171b1a269bdddda7a8cf5b60bd78ebf928971a"},
             {"role":"regional-source","part":"right-eca","sha256":"1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db","ref":{"asset":"anatomy:authored:z-anatomy-carotid-fork","revision":"r01","export":"right-eca"}},
-            {"role":"regional-source","part":"right-ica","sha256":"81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f","ref":{"asset":"anatomy:authored:z-anatomy-carotid-fork","revision":"r01","export":"right-ica"}},
-            {"role":"regional-source","part":"right-jugular","sha256":"2c2c0bd037dc45d334a3f8431df3c72750e7ff19c773b3637ac07564be738573","ref":{"asset":"anatomy:authored:z-anatomy-right-jugular-volume","revision":"r02","export":"right-jugular"}},
+            {"role":"regional-source","part":"right-ica","sha256":"5b4b567fad38888be0c2834cb3d38f87e64d22ca9302a9c875c047604275cc46"},
+            {"role":"regional-source","part":"right-jugular","sha256":"8c037bef25142edd98254497859a30bad7815792b9a867eb1b8eba41bff4ae9f"},
             {"role":"regional-source","part":"right-omohyoid","sha256":"6c69220d204f5eabfe49f35b68d19b3d89944454da50e7c8dff508ac8b49303f","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"right-omohyoid"}},
             {"role":"regional-source","part":"right-scm","sha256":"d82d3a90df9b53d004aaffd5655bd30a3dffdd1a6949df9c058168a3db2cd5b6","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"right-scm"}},
             {"role":"regional-source","part":"right-sternohyoid","sha256":"9b86cd1720564dcb9fb2e0dba5c225a9dd979c9c6b9dd7ff47515a4ee417f475","ref":{"asset":"anatomy:z-anatomy:duplex-neck","revision":"r01","export":"right-sternohyoid"}},
@@ -969,21 +986,26 @@
             {"role":"display","part":"right-arm","sha256":"a6d0a826605a7670502c6517e11fdde97f877f5f7fda1e4195ae096ef9be6231"},
             {"role":"display","part":"spinal-echoes","sha256":"a6b93476c9a0381a80b919ec5fb65e35813aebf60a3969a96b6a5e0de01a2da6"},
             {"role":"display","part":"stomach","sha256":"b4bbaae1558651bf2ec78c3bcd5a0515b24df34194e4572c29473ca82bbb5617"},
-            {"role":"display","part":"umbilical-cord","sha256":"545b0aca8d06bf7b47a7723ab82cdd3d95d2f89aeddec009bffbe915e433a811"},
+            {"role":"display","part":"umbilical-cord","sha256":"ee4cec57c1be6f259eae33e6c86b1c5b2f3e73313ed1afb0156197fa8e9bcfd8"},
             {"role":"regional-source","part":"amnion-window","sha256":"c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df","ref":{"asset":"anatomy:authored:nuchal-translucency","revision":"r01","export":"amnion-window"}},
             {"role":"regional-source","part":"calvarium","sha256":"cc1045f5ccf57cabe0d868b9951833b9db1563aebc8bcd8ba7ea309fb16b269d","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"calvarium"}},
             {"role":"regional-source","part":"cervical-canal","sha256":"43af54e204224a7f5630a81585f43787f812146ced81fa9c99148c202105a408","ref":{"asset":"anatomy:authored:pregnancy-first-limited","revision":"r01","export":"cervical-canal"}},
             {"role":"regional-source","part":"choroid-plexus","sha256":"92c09d8a5fe763a725068c8330fd200680f4ed4a2cc156ee7245c2f02397fb6f","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"choroid-plexus"}},
             {"role":"regional-source","part":"falx","sha256":"08f840e058044cbe4a3c667eff5f34f1832e94481d4921a3f0cf6d1373bde4c9","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"falx"}},
             {"role":"regional-source","part":"fetal-bladder","sha256":"eebaf3360d00e4636849cb4ad48180d454c7e3bdca5d6366721d0798bb461bfe","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"fetal-bladder"}},
-            {"role":"regional-source","part":"fetus","sha256":"f82736250693f8b382121468b322ad0716069b62926fd1458c26ba575599aa4e","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"fetus"}},
             {"role":"regional-source","part":"nasal-bone","sha256":"9112c7bce69c560d88696d8fedd3cfbe94c61436c35607c820e0d3e20d3be0bd","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"nasal-bone"}},
             {"role":"regional-source","part":"nt-fluid","sha256":"42eb0b564954c5154a5705edc37a68629aeba6743e0aeaaae4286a8e9ac1bdcf","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"nt-fluid"}},
             {"role":"regional-source","part":"posterior-skin","sha256":"6769d4553146403a7905aaed23dd3f013cdb498cd11bae5db9f7736c534903c8","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"posterior-skin"}},
             {"role":"regional-source","part":"right-arm","sha256":"025ebbfb5a2900b66e701e33aaa632048587e530b52b48a200898ad6f3b9c3e3","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"right-arm"}},
             {"role":"regional-source","part":"spinal-echoes","sha256":"25732a84eb3752ac3f4a750027c7ede35e7f1a24acd98dac03b6d9226220f909","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"spinal-echoes"}},
             {"role":"regional-source","part":"stomach","sha256":"785e6ea990a375dc8edc207cfa87a1c3af4ce6e0cebd8dc66750fcfe618fe46f","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"stomach"}},
-            {"role":"regional-source","part":"umbilical-cord","sha256":"570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a","ref":{"asset":"anatomy:authored:pregnancy-first","revision":"r02","export":"umbilical-cord"}}
+            {"role":"regional-source","part":"umbilical-cord","sha256":"ee4cec57c1be6f259eae33e6c86b1c5b2f3e73313ed1afb0156197fa8e9bcfd8"}
+          ]
+        },
+        {
+          "presets": ["pregnancy-first-normal--axial-head","pregnancy-first-normal--crl","pregnancy-first-normal--first-abdomen","pregnancy-first-normal--first-bladder","pregnancy-first-normal--first-cord","pregnancy-first-normal--first-placenta","pregnancy-first-normal--first-profile","pregnancy-first-normal--first-spine","pregnancy-first-normal--nt","pregnancy-first-normal--plurality"],
+          "members": [
+            {"role":"regional-source","part":"fetus","sha256":"f82736250693f8b382121468b322ad0716069b62926fd1458c26ba575599aa4e","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"fetus"}}
           ]
         },
         {
@@ -1037,7 +1059,8 @@
         {
           "presets": ["pregnancy-first-normal--limb-0"],
           "members": [
-            {"role":"acquisition","part":"right-arm","sha256":"025ebbfb5a2900b66e701e33aaa632048587e530b52b48a200898ad6f3b9c3e3","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"right-arm"}}
+            {"role":"acquisition","part":"right-arm","sha256":"025ebbfb5a2900b66e701e33aaa632048587e530b52b48a200898ad6f3b9c3e3","ref":{"asset":"anatomy:authored:pregnancy-first-normal-worked","revision":"r01","export":"right-arm"}},
+            {"role":"regional-source","part":"fetus","sha256":"5e82e873a8f8ea3244793fa4b6a2b88710cfeabf0195a63ed866c28d242852af"}
           ]
         },
         {
@@ -1195,7 +1218,7 @@
             {"role":"acquisition","part":"wall-open-fetus","sha256":"ea880b91b2dde9cb80451255980eb2ca35f079cc0570538aeec669506419bd74","ref":{"asset":"anatomy:authored:pregnancy-mid-wall","revision":"r01","export":"open-fetus"}},
             {"role":"acquisition","part":"wall-sac-fluid","sha256":"a8ad70ed79f6583f4958f006ee6e565aaf1761b42b7a0937de9b147169c0d322","ref":{"asset":"anatomy:authored:pregnancy-mid-wall","revision":"r01","export":"sac-fluid"}},
             {"role":"acquisition","part":"wall-wall-rim","sha256":"34feaa874325d24a17f25b9b4211167083d173c1f6fe588e355bcf7448f38a64","ref":{"asset":"anatomy:authored:pregnancy-mid-wall","revision":"r01","export":"wall-rim"}},
-            {"role":"display","part":"wall-altered-cord","sha256":"e3194030866280007344a2144370552fa417f84a5fdf89af4459d4842048569b"},
+            {"role":"display","part":"wall-altered-cord","sha256":"9fcfb5fe74a61b134b966b43357b9e00367843fe7595b86612f0b54000e96043"},
             {"role":"display","part":"wall-amniotic-cavity","sha256":"11f717edaf72b4ac2c07b1920fe56eeaf68a4dd6c393b1d6a5930befa82a6ce4"},
             {"role":"display","part":"wall-bowel","sha256":"7b5faa491549dc50b96b9b875409820ef9b1c0759011d439d6177a80f969e396"},
             {"role":"display","part":"wall-membrane","sha256":"5669fd2e3aa0c055788a8f194dea844b8d851105e6971955be71a497ae596277"},
@@ -1204,7 +1227,7 @@
             {"role":"display","part":"wall-sac-fluid","sha256":"55fd21363194bdc992bdf1ecf027dac4888226bd61293c05a2f56ab2d3fd721a"},
             {"role":"display","part":"wall-uterus","sha256":"03974aaf586ae359182785667d53c1a213627a650a5cdf9fb59501724ef5c495"},
             {"role":"display","part":"wall-wall-rim","sha256":"7bd3754f0e043d4fada9245f6cbd07793bea891d82076082fcb82ec23a5cc15e"},
-            {"role":"regional-source","part":"wall-altered-cord","sha256":"ae752bc5db171264ad61d122fd6727dc07de9fe0c2e7c26a4ca82284c78f2960","ref":{"asset":"anatomy:authored:pregnancy-mid-wall","revision":"r01","export":"altered-cord"}},
+            {"role":"regional-source","part":"wall-altered-cord","sha256":"9fcfb5fe74a61b134b966b43357b9e00367843fe7595b86612f0b54000e96043"},
             {"role":"regional-source","part":"wall-amniotic-cavity","sha256":"50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r06","export":"amniotic-cavity"}},
             {"role":"regional-source","part":"wall-bowel","sha256":"430305e2268375ced330d9ca10cd209d6c443acb0fc61fc508c532d683626435","ref":{"asset":"anatomy:authored:pregnancy-mid-wall","revision":"r01","export":"bowel"}},
             {"role":"regional-source","part":"wall-membrane","sha256":"5907cf1b5fd8b8a1fa73134dd55c1bad87d90a79bf5bcf4a21b49a71cdf127be","ref":{"asset":"anatomy:authored:pregnancy-mid-wall","revision":"r01","export":"membrane"}},
@@ -1312,7 +1335,7 @@
             {"role":"display","part":"wall-fetal-bladder","sha256":"bb621a566025c3a07cdeed3b7ed06bb2be75957cbe295e2b258345c402e3fd86"},
             {"role":"display","part":"wall-kidneys","sha256":"bae0f283fab70157d3e4e4cf5d30444f4f573f26d18f5aa5f9bf4cc364747d4a"},
             {"role":"display","part":"wall-maternal-bladder","sha256":"0dadf05091cc3678482d00c8f3c5340b13843cde4ef67669adae854c8c7a8762"},
-            {"role":"display","part":"wall-native-cord","sha256":"87f73ddde00211342fa155d8f269c1e23796755bf35f7b293f3407d9a2a855b9"},
+            {"role":"display","part":"wall-native-cord","sha256":"3e611ee2dcab21cbbae122ce4bbb3655f0b2aab8466f0a12129814eaa2004705"},
             {"role":"display","part":"wall-renal-pelves","sha256":"ea1e410a6242877174283b2f059ab44b7bf442c416dd600b134888c19c3c488b"},
             {"role":"display","part":"wall-stomach","sha256":"900b3a3f6f23bd05d91ddb9882e27de7a12e44645adb48c48e529c5c4e064167"},
             {"role":"display","part":"wall-umbilical-arteries","sha256":"e4d7f606639f3a1ff4398e9d47a81af8f693eeba7470c0e45a7a497626e96d89","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"pelvis-fit-r01","export":"umbilical-arteries"}},
@@ -1322,14 +1345,12 @@
             {"role":"regional-source","part":"bio-choroid","sha256":"125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"neuro-face-r01","export":"choroid"}},
             {"role":"regional-source","part":"bio-cisterna-magna","sha256":"049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"neuro-face-r01","export":"cisterna-magna"}},
             {"role":"regional-source","part":"bio-falx","sha256":"aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"neuro-face-r01","export":"falx"}},
-            {"role":"regional-source","part":"bio-fetus","sha256":"a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r01","export":"fetus"}},
             {"role":"regional-source","part":"bio-nares","sha256":"de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"neuro-face-r01","export":"nares"}},
             {"role":"regional-source","part":"bio-nasal-bone","sha256":"434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"neuro-face-r01","export":"nasal-bone"}},
             {"role":"regional-source","part":"bio-normal-cavum","sha256":"df6e00faf3dc4f0ed45c3e0ec99382f7ec134a1f80ccfe25e3960d648d84d7fa","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"normal-cavum"}},
             {"role":"regional-source","part":"bio-normal-femur","sha256":"c1d20ad4a54b5c5e43550c87c78e839d0b65c0001e6e5cc42768ce6a9a1d1b0b","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r02","export":"normal-femur"}},
             {"role":"regional-source","part":"bio-normal-thalami","sha256":"282666a71bc5b3aba5ae125b34c2fbce0dcffdde322192f545476d96c0619598","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"normal-thalami"}},
             {"role":"regional-source","part":"bio-orbits","sha256":"8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"neuro-face-r01","export":"orbits"}},
-            {"role":"regional-source","part":"bio-right-foot","sha256":"4eb13d11c2958ab15bd2004c5f2df30d91576014e8baf45fe3ecc74be0ac2990","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"right-foot"}},
             {"role":"regional-source","part":"bio-right-forearm","sha256":"8e41961af80aeded1c6c18a2d05497eb7a276da5e147923a90cae5bae656b1de","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"right-forearm"}},
             {"role":"regional-source","part":"bio-right-hand","sha256":"4c2772aa02a7ff040fa6839f31bb26b6588dd2ff7553d6addb461980d19db1cd","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"right-hand"}},
             {"role":"regional-source","part":"bio-spine","sha256":"0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r01","export":"spine"}},
@@ -1349,11 +1370,23 @@
             {"role":"regional-source","part":"wall-fetal-bladder","sha256":"3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"fetal-tail-r01","export":"fetal-bladder"}},
             {"role":"regional-source","part":"wall-kidneys","sha256":"e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r04","export":"kidneys"}},
             {"role":"regional-source","part":"wall-maternal-bladder","sha256":"8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r06","export":"maternal-bladder"}},
-            {"role":"regional-source","part":"wall-native-cord","sha256":"8478548ac5871c49b3ce91ee34fc85961c967b65dddf69a9fc084b0737b9919f","ref":{"asset":"anatomy:authored:pregnancy-mid-wall","revision":"r01","export":"native-cord"}},
+            {"role":"regional-source","part":"wall-native-cord","sha256":"3e611ee2dcab21cbbae122ce4bbb3655f0b2aab8466f0a12129814eaa2004705"},
             {"role":"regional-source","part":"wall-renal-pelves","sha256":"aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r04","export":"renal-pelves"}},
             {"role":"regional-source","part":"wall-stomach","sha256":"95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r04","export":"stomach"}},
             {"role":"regional-source","part":"wall-umbilical-arteries","sha256":"47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r04","export":"umbilical-arteries"}},
             {"role":"regional-source","part":"wall-umbilical-vein","sha256":"e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r04","export":"umbilical-vein"}}
+          ]
+        },
+        {
+          "presets": ["pregnancy-mid-normal--3vt","pregnancy-mid-normal--3vv","pregnancy-mid-normal--axial-spine","pregnancy-mid-normal--biometry-abdomen","pregnancy-mid-normal--biometry-femur","pregnancy-mid-normal--biometry-head","pregnancy-mid-normal--bladder","pregnancy-mid-normal--chest-diaphragm","pregnancy-mid-normal--fluid","pregnancy-mid-normal--four-chamber","pregnancy-mid-normal--insertion","pregnancy-mid-normal--kidneys","pregnancy-mid-normal--limb-0","pregnancy-mid-normal--long-spine","pregnancy-mid-normal--lvot","pregnancy-mid-normal--mid-cervix","pregnancy-mid-normal--mid-overview","pregnancy-mid-normal--mid-placenta","pregnancy-mid-normal--orbits","pregnancy-mid-normal--placental-insertion","pregnancy-mid-normal--posterior-fossa","pregnancy-mid-normal--profile","pregnancy-mid-normal--right-hand","pregnancy-mid-normal--rvot","pregnancy-mid-normal--transventricular","pregnancy-mid-normal--upper-lip"],
+          "members": [
+            {"role":"regional-source","part":"bio-right-foot","sha256":"4eb13d11c2958ab15bd2004c5f2df30d91576014e8baf45fe3ecc74be0ac2990","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"right-foot"}}
+          ]
+        },
+        {
+          "presets": ["pregnancy-mid-normal--3vt","pregnancy-mid-normal--3vv","pregnancy-mid-normal--biometry-abdomen","pregnancy-mid-normal--biometry-femur","pregnancy-mid-normal--biometry-head","pregnancy-mid-normal--bladder","pregnancy-mid-normal--chest-diaphragm","pregnancy-mid-normal--fluid","pregnancy-mid-normal--four-chamber","pregnancy-mid-normal--insertion","pregnancy-mid-normal--kidneys","pregnancy-mid-normal--limb-0","pregnancy-mid-normal--long-spine","pregnancy-mid-normal--lvot","pregnancy-mid-normal--mid-cervix","pregnancy-mid-normal--mid-overview","pregnancy-mid-normal--mid-placenta","pregnancy-mid-normal--orbits","pregnancy-mid-normal--placental-insertion","pregnancy-mid-normal--posterior-fossa","pregnancy-mid-normal--profile","pregnancy-mid-normal--right-hand","pregnancy-mid-normal--rvot","pregnancy-mid-normal--transventricular","pregnancy-mid-normal--upper-lip"],
+          "members": [
+            {"role":"regional-source","part":"bio-fetus","sha256":"a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r01","export":"fetus"}}
           ]
         },
         {
@@ -1384,6 +1417,12 @@
           "presets": ["pregnancy-mid-normal--axial-spine","pregnancy-mid-normal--long-spine"],
           "members": [
             {"role":"acquisition","part":"bio-spine","sha256":"0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"r01","export":"spine"}}
+          ]
+        },
+        {
+          "presets": ["pregnancy-mid-normal--axial-spine","pregnancy-mid-normal--right-foot"],
+          "members": [
+            {"role":"regional-source","part":"bio-fetus","sha256":"5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a","ref":{"asset":"anatomy:authored:pregnancy-mid","revision":"trunk-fit-r02","export":"fetus"}}
           ]
         },
         {
@@ -1520,7 +1559,8 @@
         {
           "presets": ["pregnancy-mid-normal--right-foot"],
           "members": [
-            {"role":"acquisition","part":"bio-right-foot","sha256":"4eb13d11c2958ab15bd2004c5f2df30d91576014e8baf45fe3ecc74be0ac2990","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"right-foot"}}
+            {"role":"acquisition","part":"bio-right-foot","sha256":"4eb13d11c2958ab15bd2004c5f2df30d91576014e8baf45fe3ecc74be0ac2990","ref":{"asset":"anatomy:authored:pregnancy-mid-biometry-worked","revision":"r01","export":"right-foot"}},
+            {"role":"regional-source","part":"bio-right-foot","sha256":"138d8cd3a03361a7dd37633d1da88cdcf18cfabe0845c1849025e79e91d537e4"}
           ]
         },
         {
@@ -1601,7 +1641,7 @@
         {
           "presets": ["thyroid-normal--thyroid-node"],
           "members": [
-            {"role":"regional-source","part":"right-cortex","sha256":"dc60650f88fa52da20382cf78f9b417bd3d9cd8e133f59d3922f3ac4a7b8c89c","ref":{"asset":"anatomy:s1127:cervical-nodes","revision":"r01","export":"right-cortex"}},
+            {"role":"regional-source","part":"right-cortex","sha256":"6db59a7f21d162a34931182009faf37afe778e0b611100aa0051d5c035a0894e"},
             {"role":"regional-source","part":"right-fatty-hilum","sha256":"16f73ee3049225e89770d4664b7a6bd138f4135f9eb66a646c1648e70c47d464","ref":{"asset":"anatomy:s1127:cervical-nodes","revision":"r01","export":"right-fatty-hilum"}}
           ]
         }

@@ -2,7 +2,7 @@
 description: Find open med-assets work and the decisions that govern it.
 scope: backlog
 status: stable
-last_update: 2026-12-29
+last_update: 2026-12-30
 document_class: coordination
 ---
 
@@ -20,7 +20,7 @@ rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 
 ## Ultrasound campaign
 
-[Ultrasound Guides v1.1](../campaigns/ultrasound-guides-v1-1.md#current-handoff) · The four private comparisons are complete. Review [#13 on the issued renal case](../campaigns/ultrasound-guides-v1-1.md#first-delivery-decision) first. Leave [G4 and #16](../campaigns/ultrasound-heart-rebuild/results.md#reopening-conditions) held for new evidence. [Release](../../docs/ultrasound/README.md#known-issues-and-the-v11-target) remains blocked.
+[Ultrasound Guides v1.0.1](../../docs/ultrasound/release-v1.0.1.md) retains 12 visibility issues. Keep [#16 and G4](../campaigns/ultrasound-heart-rebuild/results.md#reopening-conditions) separate from the remaining work. G5 needs independent registration. [v1.1](../../docs/ultrasound/README.md#known-issues-and-the-v11-target) remains held.
 
 ## Deferred research
 

@@ -6,7 +6,7 @@
 
 ## What the reader sees
 
-The issued [right inflow task](../../../sites/workbench/guides/known-issues.json) opens at `#heart/1/1`, `echo-normal--rv-inflow-section`, position 37 on the zero-based guide slider, local cut 13 of 25, normal phase 0.35. The original source record refers to frame 27. These indices are different. Keep the [clear-path replacement](../../../docs/ultrasound/README.md#decision-register) separate from the older obstructed acquisition. Its 85/85 ventricular and 16/16 valve rays established access only.
+The issued [right inflow task](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) opens at `#heart/1/1`, `echo-normal--rv-inflow-section`, position 37 on the zero-based guide slider, local cut 13 of 25, normal phase 0.35. The original source record refers to frame 27. These indices are different. Keep the [clear-path replacement](../../../docs/ultrasound/README.md#decision-register) separate from the older obstructed acquisition. Its 85/85 ventricular and 16/16 valve rays established access only.
 
 Two independent masked simulator readers placed the presumed ventricle at 58% across and 59% down the issued image. The registered center sample there belongs exclusively to the right atrium. The nearest unambiguous right ventricular sample is 22.12 mm away in the image, and the nearest registered tricuspid tissue is 23.85 mm away. The superior vena cava (SVC) and right pulmonary artery (RPA) conflict is 32.65 mm away. It is in the field on all 25 cuts, displaced from the mark.
 

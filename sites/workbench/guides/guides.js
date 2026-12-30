@@ -69,7 +69,7 @@ export const regions = {
         ['first-abdomen', 'Abdomen', 'Find the stomach inside the abdominal wall.'],
         ['first-bladder', 'Bladder', 'Locate the bladder within the lower abdomen.'],
         ['first-cord', 'Cord', 'Use Anatomy to find the short cord segment at the abdominal wall.'],
-        ['limb-0', 'Limb', 'Follow the narrow limb beside the body. The joint is hard to see.'],
+        ['limb-0', 'Limb', 'Find the elbow. Trace the arm toward the shoulder and wrist.'],
       ]),
     ],
   },
@@ -135,7 +135,7 @@ export const regions = {
       ]),
       collection('Facial planes', fetal, 'head', [
         ['orbits', 'Orbits', 'Tilt the plane to bring both orbits into view together.'],
-        ['upper-lip', 'Upper lip', 'Look below the nose for the upper lip. Its outline is incomplete.'],
+        ['upper-lip', 'Upper lip', 'Follow the upper lip below the nose. Its corners fade on nearby cuts.'],
         ['profile', 'Profile', 'Follow the short facial contour. The full profile is outside this view.'],
       ]),
       collection('Cord insertion', '', 'abdomen', [
@@ -144,7 +144,7 @@ export const regions = {
       ]),
       collection('Spine', fetal, 'survey', [
         ['long-spine', 'Long axis', 'Follow the bright spinal echoes beneath the skin along the back.'],
-        ['axial-spine', 'Axial', 'Compare this cross section with the long view. The spinal echoes blend together.'],
+        ['axial-spine', 'Axial', 'Trace the torso. Find one central and two posterior spinal echoes.'],
       ]),
       collection('Extremities', fetal, 'survey', [
         ['limb-0', 'Long bones', 'Sweep across the short limb segment and watch the bright spots change.'],
@@ -238,13 +238,13 @@ export const regions = {
         stop(
           'aaa-positive-sac',
           'Aneurysm',
-          'Compare the outer wall and the lumen in this variant.',
+          'Compare the sac wall, thrombus and open channel in cross section.',
           'vessels',
         ),
         stop(
           'aaa-positive--sac-long-axis',
           'Long axis',
-          'Inspect the sac lengthwise.',
+          'Follow both ends of the sac lengthwise. Check the open channel.',
           'vessels',
           null,
         ),
@@ -257,15 +257,15 @@ export const regions = {
       ]),
       collection('Splenic survey', belly, 'spleen', [['abd-spleen', 'Long axis', 'Trace the visible edge of the spleen and look for vessels along its inner border.']]),
       collection('Renal obstruction', 'abdomen-renal-obstruction--', 'renal', [
-        ['renal-right-hydro', 'Long axis', 'Find the short dark space in the kidney. Check its extent in Anatomy.'],
+        ['renal-right-hydro', 'Long axis', 'Follow the dark space into a lower branch. Check it in Anatomy.'],
         ['renal-right-hydro-trans', 'Transverse', 'Locate the small dark spaces in the kidney in cross section.'],
         ['renal-bladder', 'Bladder', 'Trace the bladder wall around the fluid space.'],
         ['renal-bladder-sagittal', 'Sagittal', 'Follow the bladder outline in the lengthwise plane.'],
       ]),
       collection('Distal vessels', '', 'vessels', [
         ['aaa-indeterminate--anterior-distal-attempt', 'Distal aorta', 'Look for the distal aorta. Gas obscures part of this plane.'],
-        ['aaa-negative--right-iliac-short', 'Iliac short', 'Use Anatomy to locate the iliac vessel in cross section.'],
-        ['aaa-positive--right-iliac-long', 'Iliac long', 'Compare this short lengthwise segment with the previous cross section.'],
+        ['aaa-negative--right-iliac-short', 'Iliac short', 'Case without aneurysm. Find the right iliac artery in cross section.'],
+        ['aaa-positive--right-iliac-long', 'Iliac long', 'Aneurysm case. Trace the right iliac artery. In Explore, rotate 90° in place.'],
       ]),
     ],
   },
@@ -285,7 +285,7 @@ export const regions = {
         stop(
           echo + 'rv-inflow-section',
           'RV inflow',
-          'Follow the right atrium toward the ventricle. The valve is hard to see.',
+          'Use Anatomy for orientation. The atrium and ventricle can look reversed here.',
           'heart',
         ),
         stop(
@@ -367,9 +367,9 @@ export const regions = {
     id: 'carotid-neck',
     guides: [
       collection('Right carotid', 'carotid-normal--right-', 'survey', [
-        ['transverse', 'Transverse', 'Compare the round vessel with the wider one beside it in cross section.'],
+        ['transverse', 'Transverse', 'Compare vessel widths. Sweep back to the common artery and follow the split.'],
         ['cca-gray', 'Common', 'Trace the upper and lower walls of the long dark channel.'],
-        ['bifurcation-gray', 'Carotid bulb', 'Trace the widening of the carotid bulb. Only one channel is clear here.'],
+        ['bifurcation-gray', 'Carotid bulb', 'Trace the bulb. Name a branch only if you can see what distinguishes it.'],
         ['ica-gray', 'Internal', 'Follow the bend of the internal carotid until it leaves the plane.'],
       ]),
       collection('Carotid plaque', 'carotid-plaque--right-', 'survey', [
@@ -393,7 +393,7 @@ export const regions = {
         ['thyroid-nodule--thyroid-nodule-long', 'Long axis', 'Trace the same nodule along its long axis.'],
       ]),
       collection('Cervical nodes', 'thyroid-normal--thyroid-', 'survey', [
-        ['node', 'Lateral', 'Use Anatomy to distinguish the small node from nearby vessels.'],
+        ['node', 'Lateral', 'Find the node above the vessels. Check the faint lower edge in Anatomy.'],
         ['node-central', 'Central', 'Use Anatomy to locate the thyroid above the dark arch in the central neck.'],
       ]),
     ],

@@ -33,7 +33,7 @@ from sites.workbench.guides.__main__ import filling_assets
 from sites.workbench.regional_player import REPO, SELECTION, selected_study
 from sites.workbench.volumetric import RegionalBundle
 
-FROZEN = REPO / "records/campaigns/ultrasound-relationship-baseline.json"
+FROZEN = REPO / "records/campaigns/ultrasound-relationship-v1.0.1.json"
 
 
 def read(path):

@@ -2,7 +2,7 @@
 
 Historical source checkpoint `2a541679` predates the PR rewrite. It identifies a local run against the issued study `e3269372`. Use the linked replay instructions and pinned inputs for new comparisons.
 
-**This is the issued seven-group baseline.** The [two-wave comparisons](ultrasound-guides-repair-campaign/results.md#model-decisions) and [calibration retests](ultrasound-guides-calibration/results.md#registered-assemblies) are private. They do not reset the issued measurements, failures or protected controls.
+**This is the historical v1.0 seven-group baseline.** Use the [v1.0.1 control](ultrasound-relationship-v1.0.1.json) for new comparisons. See the [promotion record](../../docs/ultrasound/release-v1.0.1.md) for the two remaining groups. The [two-wave comparisons](ultrasound-guides-repair-campaign/results.md#model-decisions) and [calibration retests](ultrasound-guides-calibration/results.md#registered-assemblies) are private. They do not reset the issued measurements, failures or protected controls.
 
 [Experiment protocols](ultrasound-guides-repair-campaign.md) · [Reproduce the checks](../../experiments/ultrasound-sweep/volumetric/README.md#compare-a-private-repair) · [Frozen cases and measurements](ultrasound-relationship-baseline.json) · [Nine-region evidence](ultrasound-occupancy.md) · [Trial scaffold](../../docs/ultrasound/experiment-template.md)
 
@@ -64,7 +64,7 @@ These are investigation baselines. Do not add them to the seven repair counts wi
 
 ## Original teaching issues
 
-The [two-wave outcomes](ultrasound-guides-repair-campaign/results.md#teaching-decisions) supersede the [first trials](ultrasound-guides-v1-1.md#closeout) and the starting routes below. The [18-case review](ultrasound-validation.md#what-counted) owns the diagnostic measurements, and the [issue register](../../sites/workbench/guides/known-issues.json) owns each original retest, keyed by preset. Use the trial numbers below, independent of file order.
+The [two-wave outcomes](ultrasound-guides-repair-campaign/results.md#teaching-decisions) supersede the [first trials](ultrasound-guides-v1-1.md#closeout) and the starting routes below. The [18-case review](ultrasound-validation.md#what-counted) owns the diagnostic measurements, and the [issue register](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) owns each original retest, keyed by preset. Use the trial numbers below, independent of file order.
 
 | Issue | Starting route | Original evidence needed |
 | --- | --- | --- |

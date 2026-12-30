@@ -12,7 +12,7 @@ Historical source checkpoints `184c690f`, `c5c74cfd` predate the PR rewrite. The
 
 **The right-heart lesson still blocks release.** [Results and remaining decisions](ultrasound-guides-calibration/results.md) cover all 18 issued issues, seven assembly problems and both architecture experiments. The owner reviewed the earlier [two waves](ultrasound-guides-repair-campaign/results.md) and authorized this private campaign on 29 December 2026. The installed study, ratings and release remain unchanged.
 
-[Decisions and alternatives](ultrasound-guides-calibration/decisions.md) · [Experiment scaffold](../../docs/ultrasound/experiment-template.md) · [Original retests](../../sites/workbench/guides/known-issues.json) · [Relationship baseline](ultrasound-relationship-repairs.md) · [Release requirements](../../docs/ultrasound/README.md#known-issues-and-the-v11-target)
+[Decisions and alternatives](ultrasound-guides-calibration/decisions.md) · [Experiment scaffold](../../docs/ultrasound/experiment-template.md) · [Original retests](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) · [Relationship baseline](ultrasound-relationship-repairs.md) · [Release requirements](../../docs/ultrasound/README.md#known-issues-and-the-v11-target)
 
 ## Minimum blast radius
 

@@ -12,7 +12,7 @@ document_class: coordination
 
 [Results and visual review](ultrasound-heart-rebuild/results.md) · [Baseline](ultrasound-heart-rebuild/baseline.md) · [Protocol](ultrasound-heart-rebuild/protocol.md) · [Experiments](ultrasound-heart-rebuild/trials.md) · [Decisions](ultrasound-heart-rebuild/decisions.md)
 
-**Execution checkpoint · 29 December 2026 UTC.** H0–H11 have dispositions. The owner’s visual review is pending. The live [issues](../../sites/workbench/guides/known-issues.json), [67 relationship checks](ultrasound-relationship-repairs.md), lesson selection and release requirements retain their authority.
+**Execution checkpoint · 29 December 2026 UTC.** H0–H11 have dispositions. The owner’s visual review is pending. The live [issues](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json), [67 relationship checks](ultrasound-relationship-repairs.md), lesson selection and release requirements retain their authority.
 
 ## Why the campaign started with the walls
 

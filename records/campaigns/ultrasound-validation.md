@@ -8,7 +8,7 @@ Historical source checkpoints `5a29d602`, `4213ad17` predate the PR rewrite. The
 
 **Nine of 18 known issues had a direct, reproducible failure mechanism.** Four more had a useful warning. Three escaped detection and two have disputed baselines. Sixteen presets raised at least one flag. Counting every flag as a successful detection would overstate coverage.
 
-This is a retrospective comparison with the [v1.1 trial outcomes](ultrasound-guides-v1-1.md#closeout) on the [original tasks](../../sites/workbench/guides/known-issues.json). The task definitions were informed by those trials. No independent clean cohort was rated, so precision, false-positive rate and prospective sensitivity are unknown. The checks are report-only. All 18 issues stay open.
+This is a retrospective comparison with the [v1.1 trial outcomes](ultrasound-guides-v1-1.md#closeout) on the [original tasks](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json). The task definitions were informed by those trials. No independent clean cohort was rated, so precision, false-positive rate and prospective sensitivity are unknown. The checks are report-only. All 18 issues stay open.
 
 ## What counted
 

@@ -127,6 +127,15 @@ test('each region and guide has a usable opening and the registered stops have s
   }
 })
 
+test('iliac views distinguish cases and keep the quarter-turn in the positive case', () => {
+  const short = stops.find(s => s.id === 'aaa-negative--right-iliac-short')
+  const long = stops.find(s => s.id === 'aaa-positive--right-iliac-long')
+  assert.match(short.cue, /without aneurysm/i)
+  assert.match(stepZh(short).cue, /无动脉瘤/)
+  assert.match(long.cue, /aneurysm case.*90° in place/i)
+  assert.match(stepZh(long).cue, /动脉瘤病例.*原地旋转 90°/)
+})
+
 test('each visibility issue identifies a reachable stop and a concrete retest', () => {
   for (const [id, issue] of Object.entries(issues)) {
     assert.ok(ids.has(id), id)

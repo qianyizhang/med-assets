@@ -6,7 +6,7 @@ Historical source checkpoint `184c690f` predates the PR rewrite. It identifies a
 
 **Propose keeping five changes privately** · #04, #09, #13, #14 and #15. Seven partial results (#01, #02, #03, #08, #11, #17 and #18) and four holds (#05, #07, #10 and #12) need the specific checks below. #06 is a separate severity decision with zero improvement credit. #16 blocks both builds. See the [current handoff](../ultrasound-guides-v1-1.md#current-handoff) for decisions after the heart comparison.
 
-[Campaign](../ultrasound-guides-calibration.md) · [Decisions and alternatives](decisions.md) · [Issued tasks](../../../sites/workbench/guides/known-issues.json) · [Frozen geometry](../ultrasound-relationship-repairs.md) · [Release decision](../../../docs/ultrasound/README.md#known-issues-and-the-v11-target)
+[Campaign](../ultrasound-guides-calibration.md) · [Decisions and alternatives](decisions.md) · [Issued tasks](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) · [Frozen geometry](../ultrasound-relationship-repairs.md) · [Release decision](../../../docs/ultrasound/README.md#known-issues-and-the-v11-target)
 
 Engineering evidence starts at `184c690f` with the working changes recorded in the private checkpoint. The issued control `e3269372` and prior private study `20e3a125` each replayed 3,657 scan, map and support records in order. Named readers were independent masked Codex readers. Their marks test simulation behavior. No clinical or owner approval is implied.
 

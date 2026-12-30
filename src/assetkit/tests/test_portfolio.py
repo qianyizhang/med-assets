@@ -156,7 +156,7 @@ def test_playback_matches_and_reviewed_holds(library):
             for u in e["uses"]
         )
     ]
-    assert len(direct) == 55
+    assert len(direct) == 54
     assert not any(
         f["kind"] in {"Lifecycle", "Usage"} for x in library["items"] for f in x["findings"]
     )

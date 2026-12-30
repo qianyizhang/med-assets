@@ -12,7 +12,11 @@ Historical source checkpoints `2663e716`, `8d4edfe8`, `58455f59`, `0be33679`, `b
 
 ## Current handoff
 
-**29 December 2026 UTC · Decide one repair at a time.** Across four campaigns, no repair has entered the installed study. Selection `e3269372` retains 116 presets, 123 stops, 18 [open teaching issues](../../sites/workbench/guides/known-issues.json) and seven [open assembly groups](ultrasound-relationship-repairs.md). The private comparisons await owner decisions.
+**30 December 2026 · [v1.0.1 selection](../../docs/ultrasound/release-v1.0.1.md).** Six tasks passed their original retests. Twelve issues remain. Keep #16 and G4 on the [separate cardiac track](ultrasound-heart-rebuild/results.md#reopening-conditions). G5 requires independent registration. The v1.1 threshold and all learning objectives stand.
+
+## Pre-promotion decisions
+
+**29 December 2026 UTC · Decide one repair at a time.** Across four campaigns, no repair has entered the installed study. Selection `e3269372` retains 116 presets, 123 stops, 18 [open teaching issues](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json) and seven [open assembly groups](ultrasound-relationship-repairs.md). The private comparisons await owner decisions.
 
 | Decision | Presets | What carries forward |
 | --- | --- | --- |
@@ -26,7 +30,7 @@ The [v1.1 conditions](../../docs/ultrasound/README.md#known-issues-and-the-v11-t
 
 ### First delivery decision
 
-**Start with #13, the lower renal branch.** The private comparison changes the longitudinal sweep, elevation setting and display window. Its obstruction anatomy and transverse control are unchanged. Both readers located the junction and branch tip on five central and offset sections. Other pockets can look detached. Keep the claim specific to the tested branch.
+**The first candidate was #13, the lower renal branch.** The private comparison changes the longitudinal sweep, elevation setting and display window. Its obstruction anatomy and transverse control are unchanged. Both readers located the junction and branch tip on five central and offset sections. Other pockets can look detached. Keep the claim specific to the tested branch.
 
 Isolate that acquisition on the issued study. Recheck the opening, both neighbors, both historical offsets, fresh sections, all 25 positions in each obstruction sweep and the non-obstruction control. Require a continuous grayscale trace into the branch before checking the map. Keep the adverse island example, both-player opening and return, and the [selection checks](../../docs/ultrasound/README.md#make-a-change). Stop at a scoped decision. Only an explicitly approved [promotion PR](../../docs/adr/0008-promote-ultrasound-guides-by-pr.md) changes teaching.
 
@@ -67,7 +71,7 @@ See the [outcomes and handoff](#closeout) for all 18 decisions.
 
 The [guide catalog](../../sites/workbench/guides/guides.js) chooses the displayed stop. The [study selection](../../packages/ultrasound-runtime/regional/guided-studies.json) pins anatomy inputs and rendering. Compare the source geometry, sampled tissue, beam path, grayscale output and final crop in that order when tracing a failure. Change the earliest layer shown to be wrong. Keep shared anatomy and rendering intact when a local viewing change suffices.
 
-Use the [original retest for each preset](../../sites/workbench/guides/known-issues.json), the [controlled comparison](../../docs/ultrasound/protocol-benchmark.md#run-a-controlled-comparison) and a fresh [trial record](../../docs/ultrasound/experiment-template.md). The [teaching review](../../.agents/skills/build-review-deck/DESIGN.md#teaching-review) owns severity. These ratings are provisional judgments about the saved task. They grant no clinical, asset or release approval.
+Use the [original retest for each preset](https://github.com/qianyizhang/med-assets/blob/0e3eb8fe6d728a3f43ac3ebba36c898b0ac8ea95/sites/workbench/guides/known-issues.json), the [controlled comparison](../../docs/ultrasound/protocol-benchmark.md#run-a-controlled-comparison) and a fresh [trial record](../../docs/ultrasound/experiment-template.md). The [teaching review](../../.agents/skills/build-review-deck/DESIGN.md#teaching-review) owns severity. These ratings are provisional judgments about the saved task. They grant no clinical, asset or release approval.
 
 ## Baseline evidence
 

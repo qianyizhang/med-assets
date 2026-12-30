@@ -22,7 +22,7 @@ jobs:
       - name: Get only the reviewed public study from the archived Pages release
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: 3aec8ea5b68b51819a3c87467f6757f3543f5389 # pages-public-v1-3aec8ea5
+          ref: 9edc65371d38f0b3d3a5fea5a2ec4fd2c39d9982 # pages-public-v1.0.1-9edc6537
           path: .public-data
           persist-credentials: false
           sparse-checkout-cone-mode: false

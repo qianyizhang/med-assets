@@ -332,11 +332,20 @@ def replay(study, campaign):
     return dict(inputs=receipt.hexdigest(), complete=complete, trials=trials), controls
 
 
+def historical_retests(issues, retired):
+    """Keep the original screen comparable as the live issue register shrinks."""
+    if issues.keys() & retired.keys() or retired.keys() != TASKS.keys() - issues.keys():
+        raise ValueError("Reconcile the historical task set against the selected issues")
+    if not all(isinstance(text, str) and text.strip() for text in retired.values()):
+        raise ValueError("Missing retired retest")
+    return {**retired, **{key: issue["retest"] for key, issue in issues.items()}}
+
+
 def run(root: Path, campaign: Path | None, presets: list[str] | None):
     study = selected_study(root)
     issues = get(REPO / "sites/workbench/guides/known-issues.json")
-    if not TASKS.keys() <= issues.keys():
-        raise ValueError("Reconcile the historical task set against the selected issues")
+    retired = get(REPO / "records/campaigns/ultrasound-guides-v1.0.1-retests.json")
+    retests = historical_retests(issues, retired)
     if TASKS.keys() & OTHER_TASKS.keys() or ALL_TASKS.keys() != study.presets.keys():
         raise ValueError("Reconcile screen definitions with selected study")
     regression, controls = replay(study, campaign) if campaign else (None, {})
@@ -344,7 +353,7 @@ def run(root: Path, campaign: Path | None, presets: list[str] | None):
     cases = {}
     for key in presets or TASKS:
         result = inspect(study, study.presets[key], ALL_TASKS[key], raster, controls.get(key))
-        cases[key] = dict(retest=issues.get(key, {}).get("retest"), **result)
+        cases[key] = result
 
     def alerts(field):
         return {
@@ -383,7 +392,10 @@ def run(root: Path, campaign: Path | None, presets: list[str] | None):
         study=study.digest,
         renderer=study.manifest["renderer"],
         issues=len(issues),
-        cases=cases,
+        cases={
+            key: dict(retest=retests.get(key), issueOpen=key in issues, **case)
+            for key, case in cases.items()
+        },
         unexamined=sorted(study.presets.keys() - cases.keys()),
         regression=regression,
         regressionStatus="archived captures"
