@@ -1,33 +1,27 @@
-# Refined source-route context and optional directional highlight
+# Lymph routes in regional context
 
-![Original / Updated — English](comparison-en.png)
-![Original / Updated — 中文](comparison-zh.png)
+![Original and revised contours in English](comparison-en.png)
+![原始与修订的人体轮廓](comparison-zh.png)
 
-[Open self-contained EN/中文 lesson](index.html)
+The English and Chinese plates compare revised body contours against the same seven source routes and 372 triangles. The head, neck, shoulders, limbs, hands and feet provide illustrative context. The source caps and routes have not moved. Contrast changes help the reader identify the thoracic duct.
 
-- **Change:** editorial head/neck, shoulder, limb and hand/foot contours; labeled external regional cues. Original7 source-route positions and cap anchors retained, with central selected-route hierarchy. Context contrast intentionally adjusted; this is not an all-pixel-color identity claim.
-- **Unchanged:** original source-context-r01 package, 7 route objects, 372 triangles. No new ducts, shifted caps or model-body registration. New contour is illustrative, not a measured adult template or clinical validation.
-- **Direction:** only the source-named thoracic route gets optional moving color dashes, along the actual projected5 ring centers. Other6 paths remain static. Four exclusion masks protect the source-cap markers; motion stops short of them and does not establish a vein connection or continuous lumen.
-- **Controls:** EN/中文, initial pause, persistent pause/resume and reduced-motion static fallback. Animation is educational direction only; no measured speed/pulse claim.
+The Gallery can highlight this route from its lower cap to its upper cap. The other six stay static. The highlight shows direction only. It cannot establish flow speed, a continuous lumen or a verified connection to a vein.
 
-## Reference and evidence
+## Check the retained plates
+
+Run these commands from this directory with the two LFS images hydrated.
+
+```sh
+python3 check_binding.py
+python3 test_binding.py
+```
+
+The check compares both PNGs to their accepted hashes and derives the five ring centers in each view from [the source projection](projection.json). It verifies both panel paths and camera anchors against [the binding](projection-binding.json). To regenerate the binding, run `python3 build.py`. The plate recipe in [plate.py](plate.py) uses the adjacent source-context-r01 package, Pillow, NumPy, SciPy and Noto Sans CJK Regular and Bold at its specified Linux paths. [Contour evidence](retention-proof.json) records the matched cameras and cap positions.
+
+## Historical review
+
+The [standalone lesson](https://github.com/qianyizhang/med-assets/tree/1a081e6c8bf46d869ad2780a2997f549f134c354/models/lymph-collecting-routes/source-context-refined-r01) and Inkscape phase renderer retired after the Gallery adopted the plates. Use that revision for offline HTML and controls. The original review covered both static plates and illustrative phases, with 19 simulated control assertions. The [November 21 Gallery review](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-016-integrate-retained-teaching.md#legacy-teaching-supplements) checked overlays, masks, language and reduced motion. That browser result applies to the reviewed version only.
+
+## References and limits
 
 [OpenStax §1.6/Fig1.12](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology) informs qualitative regional relationships, not population proportions. [§21.1/Fig21.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems) supports typical thoracic drainage toward the left venous angle and the right-upper-region exception. Source names/caps do not prove these anatomical endpoints. Original artwork; no source illustrations copied. Current reference notice CC BY-NC-SA4.0; no blanket license inferred for commissioned geometry.
-
-Actual static EN/中文 comparisons and Inkscape-rendered example highlight phases were independently inspected. Nineteen source-bound Node/DOM-double assertions test the controls. The original review stopped at static and simulated checks because its environment could not reach the browser preview.
-
-The 2026-11-21 [Gallery verification](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-016-integrate-retained-teaching.md#legacy-teaching-supplements) checked both rendered route overlays, cap masks, language controls, reduced motion and laptop layout in disposable Chrome. The regenerated standalone page also opened offline and passed a bilingual play/pause smoke check. Keep this self-contained HTML for offline use and replay.
-
-## Reproduce and check
-
-- `python3 plate.py`: regenerates comparisons from adjacent unchanged source-context-r01 package. Python/Pillow/NumPy/SciPy and NotoSansCJK Regular/Bold required.
-- `python3 build.py`: assembles HTML from comparisons and retained source projection; Python standard library only.
-- `python3 check_binding.py`: checks fixed accepted image hashes, five-ring paths, cap masks and19 simulated control assertions. Node required.
-- `python3 test_binding.py`: negative guard regressions.
-- `python3 render_phase.py`: optional static illustration of a highlight phase via Inkscape, not browser QA.
-
-`projection.json` retains only the selected source-object projection needed by the animation. `projection-binding.json` pins exact image hashes and path coordinates; `retention-proof.json` records matched camera/cap evidence and editorial contour controls.
-
-## Retention
-
-Two PNGs are reviewed bilingual comparison deliverables. HTML deliberately embeds the same images for a portable, offline single-file lesson, without dependencies or hosted assets. Recipes permit reproducibility. Source masters, rejected style trials, redundant earlier conceptual diagrams, private operational receipts and temporary phase/body images are excluded; original source-context-r01 remains intact.
