@@ -12,6 +12,7 @@ NAVIGATION_DOCS = (
     *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / 'docs').rglob('*.md'))),
     'src/assetkit/README.md', 'src/assetkit/DESIGN.md', 'src/assetkit/GLOSSARY.md',
     'sites/assetkit/README.md', 'sites/anatomy-gallery/README.md', 'sites/workbench/README.md',
+    'sites/workbench/validation/README.md', 'experiments/ultrasound-sweep/volumetric/README.md',
     'packages/contracts/README.md', 'packages/ultrasound-runtime/README.md', 'packages/review-deck/README.md',
     'lessons/body-systems/README.md', 'lessons/ultrasound-anatomy/README.md', 'lessons/bio-os/README.md',
     'reviews/README.md', 'reviews/ultrasound/README.md', 'records/work-items/backlog.md',

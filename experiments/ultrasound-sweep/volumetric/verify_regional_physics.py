@@ -7,13 +7,13 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
-from bake_regional_volumes import unpack
 from physics_controls import file_sha, labels, read, registered, sample_labels
 from physics_controls import verify as verify_controls
 from PIL import Image
 from scipy import ndimage
 from stage_checks import inspect as inspect_stages
 
+from sites.workbench.validation.bake_regional_volumes import unpack
 from sites.workbench.volumetric import RegionalBundle
 
 

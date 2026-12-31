@@ -49,7 +49,7 @@ GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/qianyizhang/med-assets.git
 cd med-assets
 npm ci --ignore-scripts
 uv sync --locked
-uv sync --script experiments/ultrasound-sweep/volumetric/test_raster.py
+uv sync --script sites/workbench/validation/test_raster.py
 uv run pre-commit install
 uv run python tools/verify.py offline
 uv run pytest src/assetkit/tests

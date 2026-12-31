@@ -1,6 +1,6 @@
 # Integration, cost and visual decision
 
-[Campaign contract](../ultrasound-guides-calibration.md#operator-contract) · [Measured previous combination](../ultrasound-guides-repair-campaign/results.md#evidence-and-limits) · [Private comparison](../../../experiments/ultrasound-sweep/volumetric/README.md#compare-a-private-repair)
+[Campaign contract](../ultrasound-guides-calibration.md#operator-contract) · [Measured previous combination](../ultrasound-guides-repair-campaign/results.md#evidence-and-limits) · [Private comparison](../../../sites/workbench/validation/README.md#compare-a-private-repair)
 
 ## Phase 6
 
@@ -38,7 +38,7 @@
 
 ## Runtime and compatibility
 
-The [current checker](../../../experiments/ultrasound-sweep/volumetric/relationship_gate.py) rejects differences in schema, renderer, fidelity, inventory and preset-to-region, case or patch identity. Exercise this rejection. Run the unchanged comparison on the compatible geometry and acquisition portion. For a different engine, format or case, bind an isolated compatible verifier to the actual private bytes, not an old name or digest. Require explicit old-to-new identity mapping, full current protections, test of failure paths and full application replay before claiming equivalence. A new subject is never a different pose of the old patient. Keep incompatible work as research if that evidence is missing.
+The [current checker](../../../sites/workbench/validation/relationship_gate.py) rejects differences in schema, renderer, fidelity, inventory and preset-to-region, case or patch identity. Exercise this rejection. Run the unchanged comparison on the compatible geometry and acquisition portion. For a different engine, format or case, bind an isolated compatible verifier to the actual private bytes, not an old name or digest. Require explicit old-to-new identity mapping, full current protections, test of failure paths and full application replay before claiming equivalence. A new subject is never a different pose of the old patient. Keep incompatible work as research if that evidence is missing.
 
 - Use matched case, pose, display, scene, phase, seed, hardware and browser. Interleave original and trial, including feature-off, cold load and warm drawing. Reuse the nine-path benchmark with three runs per arm per path and 40 warm draws per run, plus any newly affected task. State device and sample distribution. Separate GPU measurement from work outside the timer. Keep the **4 ms GPU p95** check in its original scope. Avoid concurrent timing workloads.
 - Measure end-to-end frame time including surface processing and uploads, cold start, payload, peak/transient and retained memory, decoded texture cost, switching and return. A private method with a cost or compatibility failure stays a research result. Prefer the simpler successful option if the new method adds no teaching benefit.

@@ -4,7 +4,7 @@ Historical source checkpoint `13c1208c` predates the PR rewrite. It identifies a
 
 **Report only · 2026-12-28.** The registered study reproduces the [arm and carotid findings](ultrasound-guides-v1-1.md#closeout). Review the heart and aneurysm channels too. These observations do not qualify anatomy, change a teaching disposition or add a release gate. The [relationship repair list](ultrasound-relationship-repairs.md) now sets the order and records the separate private candidate checks.
 
-[Run the audit](../../experiments/ultrasound-sweep/volumetric/README.md#inspect-the-current-study) · [AssetKit API](../../src/assetkit/README.md#check-a-registered-assembly) · [Study and catalog pins](../../packages/ultrasound-runtime/regional/guided-studies.json) · [Display bindings](../../reviews/ultrasound/guide-bindings.json)
+[Run the audit](../../sites/workbench/validation/README.md#inspect-the-current-study) · [AssetKit API](../../src/assetkit/README.md#check-a-registered-assembly) · [Study and catalog pins](../../packages/ultrasound-runtime/regional/guided-studies.json) · [Display bindings](../../reviews/ultrasound/guide-bindings.json)
 
 ## Findings
 
@@ -32,4 +32,4 @@ Historical source checkpoint `13c1208c` predates the PR rewrite. It identifies a
 
 ## Replay record
 
-Measured from the installed study at base revision `13c1208c`. The audit code, tests and this record travel together. Keep the generated JSON, CSV and interactive review private under the ignored audit directory. The reproducible measurement file `audit.json` is 10,661,475 bytes with SHA-256 `36c8757c0e0910349277ac6134b439c1685bb5803672f1d2a4fe6f6a0e377e48`. The report includes the input hashes. The [study proof](../../experiments/ultrasound-sweep/volumetric/test_assembly_audit.py) is a regression witness for this baseline only. No model, renderer, preset, package pin or installed selection changed.
+Measured from the installed study at base revision `13c1208c`. The audit code, tests and this record travel together. Keep the generated JSON, CSV and interactive review private under the ignored audit directory. The reproducible measurement file `audit.json` is 10,661,475 bytes with SHA-256 `36c8757c0e0910349277ac6134b439c1685bb5803672f1d2a4fe6f6a0e377e48`. The report includes the input hashes. The [study proof](../../sites/workbench/validation/test_assembly_audit.py) is a regression witness for this baseline only. No model, renderer, preset, package pin or installed selection changed.

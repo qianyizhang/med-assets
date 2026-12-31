@@ -8,15 +8,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from bake_regional_volumes import unpack
 from detail_grid import Grid
 from mid_pregnancy import MID, layer
-from raster import Raster
 from scipy import ndimage as nd
 
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.ultrasound.ledger import digest, encode
 from med_assets.ultrasound.slicer_topology import validate_closed_slicer_mesh
+from sites.workbench.validation.bake_regional_volumes import unpack
+from sites.workbench.validation.raster import Raster
 from sites.workbench.volumetric import RegionalBundle
 
 ROOT = Path(__file__).resolve().parents[3]

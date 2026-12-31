@@ -31,7 +31,7 @@ jobs:
       - name: Install locked Python environment
         run: uv sync --locked
       - name: Prepare isolated raster test dependencies
-        run: uv sync --script experiments/ultrasound-sweep/volumetric/test_raster.py
+        run: uv sync --script sites/workbench/validation/test_raster.py
       - name: Offline tests and metadata integrity (no media-byte claim)
         run: uv run --offline --no-sync python tools/verify.py offline
       - name: AssetKit contracts including Liver and Cardiac Atlas

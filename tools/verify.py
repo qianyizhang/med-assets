@@ -217,7 +217,7 @@ def check_workbench(root, *, verbose=False):
         'sites/workbench/tests/regional-scan.test.mjs')
     for script in ('workbench:check', 'workbench:build'):
         run('npm', '--offline', 'run', script)
-    raster = 'experiments/ultrasound-sweep/volumetric/test_raster.py'
+    raster = 'sites/workbench/validation/test_raster.py'
     run('uv', 'run', '--offline', '--script', raster)
 
 

@@ -10,7 +10,7 @@ Every trial inherits the [operator contract](../ultrasound-guides-calibration.md
 
 **Question** · Can both studies and the earlier adverse results be recovered with their original identities?
 
-**Test** · Restore the issued study separately. Compare it with an independent extraction of the prior combination. Verify both manifests, the six selection pins, recipes, fitted meshes, registration and prior attempt hashes. Run the [registered audit and private comparison](../../../experiments/ultrasound-sweep/volumetric/README.md#compare-a-private-repair). Recompute the affected field before any new source change.
+**Test** · Restore the issued study separately. Compare it with an independent extraction of the prior combination. Verify both manifests, the six selection pins, recipes, fitted meshes, registration and prior attempt hashes. Run the [registered audit and private comparison](../../../sites/workbench/validation/README.md#compare-a-private-repair). Recompute the affected field before any new source change.
 
 **Decision** · Recover 67 issued checks, 28 open and 39 clear, and the four blocked readings on the prior digest. Confirm the 557 changed positions and 395 map changes, 3,657 ordered returns and 123 routes. Use a mismatched image receipt and wrong case as rejection controls in disposable copies. Separate discrepancies in the prior evidence from changes under test.
 

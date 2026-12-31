@@ -12,11 +12,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from bake_regional_volumes import unpack
-from occupancy_fields import catalog, materials, trace
-from occupancy_review import render
-from occupancy_sections import scan_sections, witness
-from raster import Raster
 
 from assetkit.guides import read_guides
 from assetkit.occupancy import Grid, Occupancy, Relation, compare, components
@@ -24,6 +19,12 @@ from assetkit.solids import Solid, measure
 from sites.workbench.guides.__main__ import filling_assets
 from sites.workbench.regional_player import REPO, SELECTION, selected_study
 from sites.workbench.volumetric import RegionalBundle
+
+from .bake_regional_volumes import unpack
+from .occupancy_fields import catalog, materials, trace
+from .occupancy_review import render
+from .occupancy_sections import scan_sections, witness
+from .raster import Raster
 
 # Report material evidence separately from the continuous mesh and pre-paint masks.
 # Counts are exact. The volume reporting floor is numerical, not an anatomical tolerance.

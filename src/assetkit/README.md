@@ -38,7 +38,7 @@ Use `uv run assetkit reuse <repository-relative-file>` with a GLB or packed mesh
 
 ## Check a registered assembly
 
-Use [occupancy](occupancy.py) with any set of coexisting, independently sampled parts. Use [solids](solids.py) for a separate check on closed triangle surfaces. These are optional scientific readers. The [regional audit](../../experiments/ultrasound-sweep/volumetric/README.md#inspect-the-current-study) includes environment setup, tests and a complete consumer. Neither reader changes a package, selection or assessment.
+Use [occupancy](occupancy.py) with any set of coexisting, independently sampled parts. Use [solids](solids.py) for a separate check on closed triangle surfaces. These are optional scientific readers. The [regional audit](../../sites/workbench/validation/README.md#inspect-the-current-study) includes environment setup, tests and a complete consumer. Neither reader changes a package, selection or assessment.
 
 Register the inputs to one [shared frame](../../GLOSSARY.md#anatomy-and-spatial-alignment) first. Keep each role separate before applying material precedence. In Python with NumPy and SciPy, two boolean masks from the same stack can be compared directly.
 
@@ -67,7 +67,7 @@ The caller owns expectations, tolerated seams, case membership and interpretatio
 
 ## Propose an assembly fit
 
-Use the experimental [calibration library](calibration/__init__.py) for a finite, reversible search on registered copies. The [small examples](tests/test_calibration.py) run without asset downloads. NumPy suffices for points, distances and transforms. Closed-solid rules need Manifold3D. Adding an independently sampled grid also needs SciPy. Use the [scientific setup](../../experiments/ultrasound-sweep/volumetric/README.md#inspect-the-current-study) and run `run_occupancy -m pytest src/assetkit/tests/test_calibration.py` for the full suite.
+Use the experimental [calibration library](calibration/__init__.py) for a finite, reversible search on registered copies. The [small examples](tests/test_calibration.py) run without asset downloads. NumPy suffices for points, distances and transforms. Closed-solid rules need Manifold3D. Adding an independently sampled grid also needs SciPy. Use the [scientific setup](../../sites/workbench/validation/README.md#inspect-the-current-study) and run `run_occupancy pytest src/assetkit/tests/test_calibration.py` for the full suite.
 
 1. Verify each input with `Source(id, BytePin(sha256, size), raw)`. Decode it once into a shared `Frame(id, subject, coordinates)` with an evidenced `CoordinateFrame` in millimetres. The caller owns the transform from native axes. Give each [Part](calibration/model.py) its name, vertices, triangles and affected uses.
 2. Supply a separate `State` for each case or pose. Declare the relationships and protected neighbors explicitly. `Pair` checks separation, containment or an attachment inside a fixed box. Its optional grid sampler must return an independent [Occupancy](occupancy.py) for each current part. `Site` tests distance to each named triangle surface. A point can still lie on a cap that slid sideways. Protect the center or ring with `Fixed`, `Dimension` or a caller-measured `Metric` as well.

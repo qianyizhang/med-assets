@@ -28,17 +28,17 @@ Apply this record and the corresponding H card together under the [full scaffold
 
 ### Replay instructions
 
-Use fresh [private scratch](../../../docs/WORKFLOW.md#scratch-workspaces), the [study restore](../../../sites/workbench/README.md#prepare-a-guided-study) and the [scientific setup](../../../experiments/ultrasound-sweep/volumetric/README.md#inspect-the-current-study). That setup defines `V`, `AUDIT` and `run_occupancy`. Run on the verified selection. Keep the installed study read-only.
+Use fresh [private scratch](../../../docs/WORKFLOW.md#scratch-workspaces), the [study restore](../../../sites/workbench/README.md#prepare-a-guided-study) and the [scientific setup](../../../sites/workbench/validation/README.md#inspect-the-current-study). That setup defines `AUDIT` and `run_occupancy`. Run on the verified selection. Keep the installed study read-only.
 
 ```sh
 CONTROL="${WORKBENCH_DATA:-$PWD/.local/ultrasound}/v1"
-run_occupancy "$V/test_inspect_heart_paths.py"
-run_occupancy "$V/inspect_heart_paths.py" "$CONTROL/study" > "$AUDIT/paths.json"
+run_occupancy sites.workbench.validation.test_inspect_heart_paths
+run_occupancy sites.workbench.validation.inspect_heart_paths "$CONTROL/study" > "$AUDIT/paths.json"
 shasum -a 256 "$AUDIT/paths.json"
-run_occupancy "$V/relationship_gate.py" "$CONTROL" "$AUDIT/report/audit.json" "$AUDIT/baselines"
+run_occupancy sites.workbench.validation.relationship_gate "$CONTROL" "$AUDIT/report/audit.json" "$AUDIT/baselines"
 ```
 
-The [path report](../../../experiments/ultrasound-sweep/volumetric/inspect_heart_paths.py) was identical on the installed and isolated copies. It contains 402 pair–state rows, 53 face paths, 34 additional diagonal-only paths and no missing seeds. The full report is 197,267 bytes, SHA-256 `ab810b148c1df1f6c17e163c5d5a1646a9a73b2d536c87633ec5bca5fb323973`. It includes intended joins. No count is a failure total. The reader takes the selected study only. During execution use its pair calculation on **verified private** inputs separately from the [comparison gate](../../../experiments/ultrasound-sweep/volumetric/README.md#compare-a-private-repair).
+The [path report](../../../sites/workbench/validation/inspect_heart_paths.py) was identical on the installed and isolated copies. It contains 402 pair–state rows, 53 face paths, 34 additional diagonal-only paths and no missing seeds. The full report is 197,267 bytes, SHA-256 `ab810b148c1df1f6c17e163c5d5a1646a9a73b2d536c87633ec5bca5fb323973`. It includes intended joins. No count is a failure total. The reader takes the selected study only. During execution use its pair calculation on **verified private** inputs separately from the [comparison gate](../../../sites/workbench/validation/README.md#compare-a-private-repair).
 
 Private evidence lives under `.artifacts/heart-rebuild-plan.sy5gRkdL/`. Retain `index.html`, `SHA256SUMS`, the scripts and measurement records there alongside the [previous evidence](../ultrasound-guides-calibration/results.md#local-review-and-recovery). `beam.json` and `access.json` bind the earlier displayed images to fitted sections, `cycle.json` to the source clock, `composer.json` to field reproduction, `routes.json`, `matrix.json` and `ui.json` to the selectable presentations. The [evidence ledger](decisions.md#evidence-index) records the archive identity. These records leave the selection unchanged.
 

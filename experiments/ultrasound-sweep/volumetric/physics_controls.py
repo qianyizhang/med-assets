@@ -9,12 +9,12 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from bake_regional_volumes import unpack
 from PIL import Image
 
 from med_assets.artifacts import repo_file
 from med_assets.ultrasound.ledger import digest
 from med_assets.ultrasound.ledger import read as parse
+from sites.workbench.validation.bake_regional_volumes import unpack
 from sites.workbench.volumetric import RegionalBundle
 
 HERE = Path(__file__).resolve().parent

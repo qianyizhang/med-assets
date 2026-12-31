@@ -66,6 +66,8 @@ python-version = "3.12"
 root = ["./src"]
 extra-paths = [
   ".", "experiments/ultrasound-sweep/volumetric", "experiments/ultrasound-sweep",
+  # Bare imports in the standalone raster test and the digest-pinned registered fit.
+  "sites/workbench/validation",
   "models/pregnancy_mid_ultrasound", "models/pregnancy_mid_ultrasound/recipes/registered-fits",
 ]
 
@@ -105,7 +107,7 @@ include = ["src/assetkit/occupancy.py", "src/assetkit/solids.py"]
 allowed-unresolved-imports = ["scipy.**", "manifold3d"]
 
 [[tool.ty.overrides]]
-include = ["experiments/ultrasound-sweep/volumetric"]
+include = ["sites/workbench/validation", "experiments/ultrasound-sweep/volumetric"]
 [tool.ty.overrides.analysis]
 allowed-unresolved-imports = ["numpy", "PIL", "scipy.**", "skimage.measure", "trimesh.**", "manifold3d"]
 

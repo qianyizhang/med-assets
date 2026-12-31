@@ -12,14 +12,15 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-from occupancy_fields import registered_labels
-from raster import Raster
-from relationship_measurements import part
 from scipy import ndimage
 
 from assetkit.occupancy import Grid, Occupancy
 from assetkit.solids import measure
 from sites.workbench.regional_player import selected_study
+
+from .occupancy_fields import registered_labels
+from .raster import Raster
+from .relationship_measurements import part
 
 
 def xyz[T](values: Sequence[T]) -> tuple[T, T, T]:

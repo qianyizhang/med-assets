@@ -12,7 +12,7 @@ import {
 import { angle, cross, orient, scanOrigin } from '../../../packages/ultrasound-runtime/volumetric/geometry.js'
 import { parsePackedMesh } from '../../../packages/ultrasound-runtime/volumetric/mesh.js'
 import { breastGrid, grid } from '../../../packages/ultrasound-runtime/volumetric/us-engine.js'
-import { bindGuides, regions, target } from '../../../sites/workbench/guides/guides.js'
+import { bindGuides, regions, target } from '../guides/guides.js'
 
 const input = readFileSync(0)
 if (process.argv[2] === '--catalog') {

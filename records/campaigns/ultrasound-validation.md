@@ -62,7 +62,7 @@ Six trials changed 867 positions outside their targets. All 1,040 distinct contr
 
 ## Replay and retention
 
-Use the [regional replay commands](../../experiments/ultrasound-sweep/volumetric/README.md#screen-the-18-known-issues). The runner, synthetic failure tests and this record travel together on top of the [assembly audit](ultrasound-occupancy.md) at `5a29d602`. Two full runs produced identical private JSON, 170,259 bytes with SHA-256 `0d076daa2afeb31d500488d903bfa21a01ea5a1b9fa4b0da54a311e8f3137a7c`. The file records study identity, capture input digest and the original retests. Retain the original campaign captures under their existing private review plan. Regenerate detailed results locally. Keep decisions with the lesson owner.
+Use the [regional replay commands](../../sites/workbench/validation/README.md#screen-selected-presets). The runner, synthetic failure tests and this record travel together on top of the [assembly audit](ultrasound-occupancy.md) at `5a29d602`. Two full runs produced identical private JSON, 170,259 bytes with SHA-256 `0d076daa2afeb31d500488d903bfa21a01ea5a1b9fa4b0da54a311e8f3137a7c`. The file records study identity, capture input digest and the original retests. Retain the original campaign captures under their existing private review plan. Regenerate detailed results locally. Keep decisions with the lesson owner.
 
 ## Study-wide review of 116 presets
 
@@ -105,7 +105,7 @@ Five assembly reviews retain eight distinct pair findings across 15 presets. The
 
 ### Evidence and replay
 
-[Run the screen](../../experiments/ultrasound-sweep/volumetric/README.md#screen-the-18-known-issues) with the selected regional study. The comparison uses the unmodified study at baseline `4213ad17` and the implementation accompanying this record. It covers 347 saved and neighboring cuts, one station per preset. All 2,117 prior observations matched on status and the original measurement fields. The arches task also measures the ductus separately. All five added observations were clear. The study has 123 stops, so this result does not certify every cue or phase.
+[Run the screen](../../sites/workbench/validation/README.md#screen-selected-presets) with the selected regional study. The comparison uses the unmodified study at baseline `4213ad17` and the implementation accompanying this record. It covers 347 saved and neighboring cuts, one station per preset. All 2,117 prior observations matched on status and the original measurement fields. The arches task also measures the ductus separately. All five added observations were clear. The study has 123 stops, so this result does not certify every cue or phase.
 
 The separate regression comparison used eight archived field trials. Six have changes outside the intended target and all recorded returns match. These historical comparisons are not new renderings of all 116 sweeps. No trial changed the selected study.
 
