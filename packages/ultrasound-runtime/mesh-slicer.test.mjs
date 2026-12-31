@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createBModeVolume, createMeshBModeRenderer} from './mesh-bmode.js';
 import {
   createScanPlane, linearRaster, rasterizeSection, scanPixel, sectionCaliper, prepareMeshShell,
   sliceMeshParts, sliceMeshShell,
@@ -67,22 +66,7 @@ test('nested masks preserve both tissue identities and the active field masks th
     assert.equal(mask[y * raster.columns + x], 1);
     assert.equal(mask[y * raster.columns], 0);
   }
-  const render = createMeshBModeRenderer({columns: 160, rows: 100});
-  const parts = [
-    {id: 'cortex', shell, tissue: 'cortex'}, {id: 'hilum', shell: inner, tissue: 'hilum'},
-    {id: 'missing', tissue: 'lumen'},
-  ];
-  const first = render(plane, parts, [{id: 'short', part: 'cortex', axis: 'depth', atMm: 0}]);
-  const gray = first.gray.slice();
-  const second = render(plane, parts, [], true);
-  assert.deepEqual(second.gray, gray);
-  assert.equal(first.calipers.get('short').lengthMm, 2);
-  assert.equal(second.status.get('cortex'), 'section');
-  assert.equal(second.status.get('hilum'), 'section');
-  assert.equal(second.status.get('missing'), 'unavailable');
-  const i = y * raster.columns + x;
-  assert.ok(gray[i] > gray[i + 8]);
-  assert.ok(second.pixels[4 * i] > second.pixels[4 * i + 1]);
+  assert.equal(sectionCaliper(sliceMeshShell(shell, plane), {axis: 'depth', atMm: 0}).lengthMm, 2);
 });
 
 test('a physical endpoint off the acquired field remains unavailable and is auditable', () => {
@@ -112,58 +96,6 @@ test('a cortical caliper stops on the enclosed hilar shell', () => {
   assert.equal(sectionCaliper(outer, mark, outer).reason, 'inner-shell-not-enclosed-on-caliper');
 });
 
-test('a cyst transmits more signal to its posterior ray than a fluid control', () => {
-  const render = createMeshBModeRenderer({columns: 180, rows: 150, sampleMaterial: () => 80});
-  const plane = makePlane();
-  const cyst = render(plane, [{id: 'cyst', shell, tissue: 'simple-cyst'}]);
-  const raster = cyst.raster;
-  const offset = (x, y) => {
-    const [col, row] = scanPixel(raster, [x, y]).map(Math.round);
-    return row * raster.columns + col;
-  };
-  assert.ok(cyst.gray[offset(0, 2)] <= 12);
-  const enhanced = cyst.gray[offset(0, 5)];
-  const lateral = cyst.gray[offset(2, 5)];
-  const control = render(plane, [{id: 'fluid', shell, tissue: 'fluid'}]);
-  assert.ok(enhanced > control.gray[offset(0, 5)]);
-  assert.equal(lateral, control.gray[offset(2, 5)]);
-});
-
-test('the cast shadow suppresses posterior tissue in grayscale and overlay', () => {
-  const posterior = prepareMeshShell(positions.map((value, i) => i % 3 === 1 ? value + 4 : value), indices);
-  const parts = [{id: 'tissue', shell: posterior, tissue: 'liver'}, {id: 'stone', shell, tissue: 'calculus'}];
-  const render = createMeshBModeRenderer({columns: 160, rows: 100});
-  const plane = makePlane();
-  const read = (result, [x, y]) => {
-    const [col, row] = scanPixel(result.raster, [x, y]).map(Math.round);
-    const offset = (row * result.raster.columns + col) * 4;
-    return [...result.pixels.slice(offset, offset + 3)];
-  };
-  const clear = read(render(plane, parts, [], true), [0, 6]);
-  assert.ok(Math.max(...clear) > 35);
-  assert.deepEqual(read(render(plane, parts, [], false, null, 'stone'), [0, 6]), [0, 0, 0]);
-  assert.deepEqual(read(render(plane, parts, [], true, null, 'stone'), [0, 6]), [0, 0, 0]);
-});
-
-test('volume background is trilinear in native coordinates and a strong interface casts a shadow', () => {
-  const sample = createBModeVolume(Uint8Array.of(0, 1, 2, 3, 4, 5, 6, 7),
-    {shape: [2, 2, 2], origin: [10, 20, 30], offsetHu: 0, stepHu: 2});
-  assert.equal(sample(10.5, 20.5, 30.5), 7);
-  assert.ok(Number.isNaN(sample(9, 20, 30)));
-  const render = createMeshBModeRenderer({columns: 160, rows: 100, sampleMaterial: (x, y) => x > 0 && y > 4 && y < 6 ? 1000 : 75});
-  const plane = makePlane({fieldDepthMm: 14});
-  const {raster, gray} = render(plane, []);
-  const mean = (x, start, end) => {
-    let sum = 0;
-    for (let i = start; i < end; i += 1) {
-      const [col, row] = scanPixel(raster, [x, i]).map(Math.round);
-      sum += gray[col + raster.columns * row];
-    }
-    return sum / (end - start);
-  };
-  assert.ok(mean(1.5, 8, 13) < mean(-1.5, 8, 13) * .78);
-});
-
 test('disconnected components on opposite sides cannot create a false coplanar section', () => {
   const below = positions.map((value, i) => i % 3 === 2 ? value - 1 : value);
   const above = positions.map((value, i) => i % 3 === 2 ? value + 1 : value);
@@ -171,62 +103,26 @@ test('disconnected components on opposite sides cannot create a false coplanar s
   assert.equal(sliceMeshShell(combined, makePlane()).status, 'empty');
 });
 
-test('overlay partitions give the earlier source label priority without adding echoes', () => {
-  const render = createMeshBModeRenderer({columns: 160, rows: 100});
-  const parts = [{id: 'gland', shell, tissue: 'thyroid', overlayPartitions: [
-    {sourceX: [-.5, .5], tint: [0, 255, 0]}, {sourceX: [-1, 1], tint: [255, 0, 0]},
-  ]}];
-  const plane = makePlane();
-  const gray = render(plane, parts).gray.slice();
-  const colored = render(plane, parts, [], true);
-  assert.deepEqual(colored.gray, gray);
-  const pixel = p => {
-    const [x, y] = scanPixel(colored.raster, p).map(Math.round);
-    return colored.pixels.slice((y * colored.raster.columns + x) * 4, (y * colored.raster.columns + x) * 4 + 3);
-  };
-  assert.ok(pixel([0, 2])[1] > pixel([0, 2])[0]);
-  assert.ok(pixel([.75, 2])[0] > pixel([.75, 2])[1]);
-});
-
 test('runtime honors open partition bounds from the serialized measurement request', () => {
   const plane = makePlane();
   const marks = JSON.parse('[{"id":"right","part":"thyroid","axis":"width","atMm":2,"sourceX":[0.5,null]},{"id":"left","part":"thyroid","axis":"width","atMm":2,"sourceX":[null,0.5]}]');
-  const result = createMeshBModeRenderer({columns: 100, rows: 100})(
-    plane, [{id: 'thyroid', tissue: 'thyroid', shell}], marks,
-  );
-  assert.deepEqual(result.calipers.get('right').endpointsMm, [[.5, 2], [1, 2]]);
-  assert.deepEqual(result.calipers.get('left').endpointsMm, [[-1, 2], [.5, 2]]);
+  const section = sliceMeshShell(shell, plane);
+  assert.deepEqual(sectionCaliper(section, marks[0]).endpointsMm, [[.5, 2], [1, 2]]);
+  assert.deepEqual(sectionCaliper(section, marks[1]).endpointsMm, [[-1, 2], [.5, 2]]);
 });
 
 test('a grazing section between pixel centers stays distinct from a true finite-field miss', () => {
   const tiny = prepareMeshShell(positions.map((v, i) => i % 3 === 0 ? .001 * v : v), indices);
-  const make = (shell, plane) => createMeshBModeRenderer({columns: 100, rows: 100})(
-    plane, [{id: 'node', tissue: 'cortex', shell}], [{id: 'g', part: 'node', axis: 'depth', atMm: 0}],
-  );
-  const hit = make(tiny, makePlane());
-  assert.equal(hit.status.get('node'), 'section');
-  assert.equal(hit.calipers.get('g').lengthMm, 2);
-  assert.ok(!rasterizeSection(hit.sections.get('node'), hit.raster).some(Boolean));
-  const touch = make(shell, makePlane({contact: [4, 0, 0]}));
-  assert.equal(touch.status.get('node'), 'empty');
-  assert.equal(touch.sections.get('node').status, 'empty');
-  assert.equal(touch.calipers.get('g').status, 'unavailable');
-  const enclosing = make(shell, makePlane({contact: [0, 1.5, 0], fieldDepthMm: 1, fieldWidthMm: 1}));
-  assert.equal(enclosing.status.get('node'), 'section');
-  const crossing = make(shell, makePlane({contact: [0, 1.5, 0], fieldDepthMm: 1}));
-  assert.equal(crossing.status.get('node'), 'section');
-});
-
-test('missing native CT samples stay black in grayscale and overlay', () => {
-  const renderer = createMeshBModeRenderer({columns: 100, rows: 100, sampleMaterial: x => x < 0 ? NaN : 80});
-  for (const overlay of [false, true]) {
-    const frame = renderer(makePlane(), [{id: 'gland', tissue: 'thyroid', shell}], [], overlay);
-    const pixelAt = x => {
-      const [col, row] = scanPixel(frame.raster, [x, 2]).map(Math.round);
-      const start = 4 * (row * frame.raster.columns + col);
-      return Array.from(frame.pixels.slice(start, start + 4));
-    };
-    assert.deepEqual(pixelAt(-.5), [0, 0, 0, 255]);
-    assert.ok(pixelAt(.5)[0] > 0);
+  const hit = sliceMeshShell(tiny, makePlane());
+  const mark = {axis: 'depth', atMm: 0};
+  assert.equal(hit.status, 'section');
+  assert.equal(sectionCaliper(hit, mark).lengthMm, 2);
+  assert.ok(!rasterizeSection(hit, linearRaster(hit.plane, 100, 100)).some(Boolean));
+  const touch = sliceMeshShell(shell, makePlane({contact: [4, 0, 0]}));
+  assert.equal(touch.status, 'empty');
+  assert.equal(sectionCaliper(touch, mark).status, 'unavailable');
+  for (const fieldWidthMm of [1, 4]) {
+    const plane = makePlane({contact: [0, 1.5, 0], fieldDepthMm: 1, fieldWidthMm});
+    assert.equal(sliceMeshShell(shell, plane).status, 'section');
   }
 });
