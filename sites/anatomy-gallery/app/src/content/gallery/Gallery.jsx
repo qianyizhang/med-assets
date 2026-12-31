@@ -7,10 +7,10 @@ import {
 import { adrenalLesson, adrenalLibrary } from './adrenal-study.js';
 import { FDI31_ID } from '../shared/fdi31-download.js';
 import { Library, LibrarySearch, Revision, CollectionEntry } from './Library.jsx';
-import { libraryAliases, selectExactExport } from './library-view.js';
+import { libraryAliases, selectExactExport, isMaintainedFamily } from './library-view.js';
 import { firstForkPath } from './local-models.js';
 import guides from './guides.json';
-import { UseCases, LessonsIndex, Lesson, GuidesLink } from './UseCases.jsx';
+import { UseCases, LessonsIndex, Lesson, GuidesLink, Collections } from './UseCases.jsx';
 import { ArmLessons } from './ArmLessons.jsx';
 import { Systems } from './Systems.jsx';
 import { isSweepFamily, SweepFamilyLinks, SweepRevision } from './UltrasoundLibrary.jsx';
@@ -62,6 +62,8 @@ function useRoute() {
   return url;
 }
 
+const maintained = rows.filter(isMaintainedFamily);
+
 function GalleryHome() {
   return <>
     <LibrarySearch onSearch={(q) => {
@@ -72,22 +74,18 @@ function GalleryHome() {
         <img src={portrait('updated-iso')} alt="" />
         <div>
           <h2 id="ga-home-library">Asset Library</h2>
-          <p>Browse {rows.length} entries. Inspect a model, check its sources or download a specific version.</p>
+          <p>Browse {maintained.length} teaching and ultrasound model families. Inspect a model, check its sources or download a specific version.</p>
         </div>
       </Link>
       <Link to="use-cases" aria-labelledby="ga-home-use-cases">
         <img src={assetUrl(byPath.get('lessons/body-systems/display/digestive-s1233-assembly-iso.webp'))} alt="" />
         <div>
           <h2 id="ga-home-use-cases">Use Cases</h2>
-          <p>Follow a structure through the body or practice identifying it in a lesson.</p>
+          <p>Explore body systems or practice ultrasound anatomy.</p>
         </div>
       </Link>
     </nav>
-    <nav className="ga-shortcuts" aria-label="Start a lesson">
-      {guides.enabled && <a href="/guides/?from=gallery">Ultrasound Guides</a>}
-      <Link to="use-cases/systems">Body Systems</Link>
-      <Link to="use-cases/lessons">Lessons</Link>
-    </nav>
+    <Collections compact />
   </>;
 }
 
@@ -176,7 +174,7 @@ export function Gallery() {
       const file = selection.get('file');
       const exact = selectExactExport(record, file, selection.get('export'));
       if (file && !exact) page = <Missing />;
-      else if (!id) page = <Library rows={rows} query={query} />;
+      else if (!id) page = <Library rows={maintained} catalog={rows} query={query} />;
       else if (record?.sweepAsset) page = <SweepRevision row={row} record={record} digest={file} />;
       else if (row && !revision && !record && isSweepFamily(id)) page = <>
         <Link to="library">← Asset Library</Link><Heading title={row.label} /><SweepFamilyLinks id={id} row={row} />

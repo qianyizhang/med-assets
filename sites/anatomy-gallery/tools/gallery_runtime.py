@@ -307,7 +307,7 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
         if (check['detail'] not in {p['id'] for p in system['plates'] if p['kind'] == 'detail'}
                 or check['status'] not in ('passed', 'blocked')):
             raise ValueError(f"Unknown reviewed stop in {system['id']}")
-        system['check'] = check
+        system['check'] = {**check, 'date': stops['date'], 'reviewer': stops['reviewer']}
     deliveries = delivery_by_path(index)
     plate_paths = {frame['path'] for system in systems
                    for plate in system['plates'] for frame in plate['frames']}
@@ -320,7 +320,6 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
     teaching = target / 'teaching-inputs'
     prepare_library_inputs(repo, index, teaching)
     prepare_ovary_lesson(repo, teaching)
-    shutil.copyfile(repo / 'reviews/teaching-assessments/use-case-checks.json', teaching / 'use-case-checks.json')
     shutil.copyfile(repo / 'models/lymph-collecting-routes/source-context-refined-r01/projection-binding.json',
                     teaching / 'lymph-projection.json')
     readability = json.loads((repo / 'reviews/testis_pathway/2026-10-29-r02/readability.json').read_text())
