@@ -37,12 +37,12 @@ From the repository root, run `uv run python transport/tools/restore_collection.
 
 ## Replay
 
-Run `node verify-duplex.mjs`, `node verify-gate.mjs` and `node verify-volume.mjs`
-here to check the authored profiles, gates and volume math without the old UI.
+Run `node verify-duplex.mjs` here to check the authored profiles, spectral
+sampling, Doppler angle and velocity ratios. The [positive AAA visit](../../../lessons/ultrasound-anatomy/visits/aaa-positive/visit.json) pins the [duplex module](duplex.js).
 The [historical reference inventory](../research/README.md) retains credits,
 source IDs and recovery paths for the independent clinical images.
 
-Use the [ultrasound study environment and staging tree](../README.md#replay), including the two s1127 orientation sweeps. Obtain the pinned Z-Anatomy archive from the [source manifest](source-manifest.json). Extract its original member and run from the repository root, using fresh paths for the extraction, generated data and comparison results.
+Use the [ultrasound study environment and staging tree](../README.md#replay), including the two s1127 orientation sweeps. Obtain the pinned Z-Anatomy archive from the [source manifest](source-manifest.json). Extract its original member and run from the repository root, using fresh paths for the extraction, generated data.
 
 ```sh
 unzip -p "$Z_ANATOMY_ZIP" Z-Anatomy/Startup.blend > "$Z_ANATOMY_BLEND"
@@ -52,10 +52,6 @@ python "$survey/build_survey.py" "$CAROTID_ATLAS/atlas.json" "$STUDY_OUTPUT/caro
 python "$survey/verify_survey.py" "$CAROTID_ATLAS/atlas.json" "$STUDY_OUTPUT/carotid-survey/data"
 python "$survey/verify_volume.py" "$STUDY_OUTPUT/carotid-survey/data"
 node "$survey/verify-duplex.mjs"
-node "$survey/verify-gate.mjs"
-node "$survey/verify-volume.mjs"
 ```
 
-[Sampling geometry and gated color](gate.js), [spectral sampling](duplex.js), [calipers](caliper-record.js), [volume sections](volume.js) and [surface contours](volume-contours.js) run independently of the former viewer. The [original assembly instructions](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/carotid-survey/README.md#replay) belong to the frozen source revision.
-
-For the original-atlas comparison, run `python "$survey/compare_reconstruction.py" "$CAROTID_ATLAS/atlas.json" "$STUDY_OUTPUT/carotid-survey/data" "$COMPARISON_OUTPUT"`. It rasterizes the final surface, original atlas and teaching model on the same 0.35 mm grid, and writes the bilateral plate and measurements.
+The Python checks cover survey geometry and exported volume samples. For the old caliper records, color gates, section viewer and the 0.35 mm original-atlas comparison, use the [historical replay instructions](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/experiments/ultrasound-sweep/carotid-survey/README.md#replay) in that checkout. The matched plate and measurements above retain the limits of that reconstruction.
