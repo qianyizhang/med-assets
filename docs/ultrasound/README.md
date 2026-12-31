@@ -10,6 +10,8 @@ The [selection](../../packages/ultrasound-runtime/regional/guided-studies.json) 
 
 [Review a change](#make-a-change) · [Validate the assembly](../../sites/workbench/validation/README.md) · [Trace geometry](asset-map.md) · [Decisions](#decision-register)
 
+For a [fresh scan and pack rebuild](../../sites/workbench/README.md#rebuild-guides-from-source), start from the private authored inputs. For deployment from existing packs, follow the [Pages recipe](../../sites/workbench/delivery/README.md#github-pages-from-main).
+
 ## Delivery strategy
 
 GitHub Pages and Gallery both serve [Ultrasound Anatomy v1.0.1](release-v1.0.1.md#published-copies) in English and Simplified Chinese. [Gallery](../../sites/anatomy-gallery/README.md#include-ultrasound-guides) serves the package from Gallery Site R2. Pages uses relative static files with no runtime dependency on Git LFS, Gallery, Object Library or Vercel Blob.

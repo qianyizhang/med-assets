@@ -466,9 +466,12 @@ if __name__ == "__main__":
     parser.add_argument("bundle", type=Path)
     parser.add_argument("browser", type=Path)
     parser.add_argument("controls", type=Path)
+    parser.add_argument("--cardiac", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
-            verify(registered(args.bundle), args.browser, args.controls), indent=2, allow_nan=False
+            verify(registered(args.bundle, cardiac=args.cardiac), args.browser, args.controls),
+            indent=2,
+            allow_nan=False,
         )
     )

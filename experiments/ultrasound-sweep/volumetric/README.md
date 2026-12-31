@@ -1,6 +1,6 @@
 # Regional volume replay
 
-Use [Workbench validation](../../../sites/workbench/validation/README.md) for the selected study, relationship checks and guide screens. These recipes reproduce earlier fields and scanner controls with their original inputs.
+Use [Workbench validation](../../../sites/workbench/validation/README.md) for the selected study, relationship checks and guide screens. Use the [Guides source rebuild](../../../sites/workbench/README.md#rebuild-guides-from-source) to regenerate the current 116 captures and both players. The recipes below reproduce the earlier fields and scanner controls with their original inputs.
 
 ## Historical regional replay
 
@@ -53,7 +53,7 @@ The resulting volume has no new captures or assessments. It does not change the 
 
 ## Reproduce the registered scans
 
-Use the [read-only Workbench](../../../sites/workbench/README.md#regional-scanner) with the built viewer and the installed viewer inputs. In a second terminal, serve the pre-capture directory with the paths from the build.
+For the combined v0.3 or articulated cardiac study, use the [read-only Workbench](../../../sites/workbench/README.md#regional-scanner) with the built viewer and the installed viewer inputs. In a second terminal, serve the pre-capture directory with the paths from the build.
 
 ```sh
 sites/workbench/workbench scanner --no-open --study "$STUDY/volume"
@@ -153,9 +153,6 @@ the resulting v2 directory with `--study`.
 
 Use the [paired controls](#check-the-sealed-scanner-controls) and
 [complete physics report](#recompute-the-complete-physics-report) against
-the new sealed study. Append `--cardiac` to `physics-controls.mjs` and
-`verify_regional_physics.py`. The complete report includes the paired checks.
-Append the same flag to the [Workbench checks](../../../sites/workbench/README.md#regional-scanner).
-Run `probe-sweep.mjs` on the registered v2 study.
-Run `fidelity.mjs` on v2 only.
-The unflagged comparison commands keep their original pins.
+the new sealed study. Pass `--cardiac` to `physics-controls.mjs`, `physics_controls.py` and `verify_regional_physics.py`. Without the flag these three commands select the combined v0.3 study. The physics report includes the paired checks. A pair from a different study must fail.
+
+For [Workbench browser checks](../../../sites/workbench/README.md#check-both-launchers), pass the sealed cardiac directory as the positional argument to `prepared.mjs`. Its saved-scan check uses `probe-sweep.mjs --sealed`. The regular sweep and fidelity checks use the selected v2 study.

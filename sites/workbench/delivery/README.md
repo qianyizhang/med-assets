@@ -25,6 +25,8 @@ Use the [browser environment](../README.md#check-both-launchers) for the last co
 
 ## Local packaging
 
+To start without an installation or release packs, [rebuild from the private source inputs](../README.md#rebuild-guides-from-source). That command also creates the selected candidate.
+
 Build a static candidate from the [verified Guides installation](../guides/README.md#build-and-serve) with Node 24, Python 3.12 and the locked workspace. The [Pages and Gallery targets](../../../docs/ultrasound/README.md#delivery-strategy) share one set of relative files. The following commands only write local files. Use the reviewed selection for public builds.
 
 ## Build the release candidate

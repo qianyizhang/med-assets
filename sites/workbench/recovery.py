@@ -31,6 +31,12 @@ def members(data: Path, builds: Path | None = None):
         yield "study/" + name, repo_file(study, name)
     for path in (".bundle-sha256.json", *compiled_app(dist)):
         yield f"builds/{path}", repo_file(dist, path)
+    yield from supporting_files(data, volume.presets.values())
+
+
+def supporting_files(data: Path, presets):
+    """Only the declared viewer, filling control and licensed reference inputs."""
+    inputs = data / "inputs"
     for item in viewer_lock(REPO)["resources"]:
         file = repo_file(inputs / VIEWER, item["path"])
         verify_bytes(file.read_bytes(), item)
@@ -42,7 +48,7 @@ def members(data: Path, builds: Path | None = None):
     for item in (control["chest"], *control["valves"]):
         yield "filling/" + item["path"], repo_file(filling, item["path"])
     catalog = repo_file(inputs, CATALOG)
-    sources = selected_sources(volume.presets.values(), catalog, SELECTION["references"])
+    sources = selected_sources(presets, catalog, SELECTION["references"])
     if read(catalog.read_bytes()) != {"sources": sources}:
         raise ValueError("Recovery requires the selected reference subset only")
     yield "inputs/" + CATALOG, catalog

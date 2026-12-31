@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import guided from '../../../packages/ultrasound-runtime/regional/guided-studies.json' with {type:'json'};
+import cardiac from '../../../packages/ultrasound-runtime/regional/cardiac.json' with {type:'json'};
+import combined from '../../../packages/ultrasound-runtime/regional/consolidated.json' with {type:'json'};
 
-const [url, out] = process.argv.slice(2);
+const [url, out, ...flags] = process.argv.slice(2);
+assert.deepEqual(flags, flags.length ? ['--cardiac'] : []);
 assert.equal(new URL(url).protocol, 'http:');
 assert.equal(new URL(url).hostname, '127.0.0.1');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -17,7 +19,7 @@ async function get(path) {
 const session = JSON.parse(await get('/api/session'));
 const manifest = await get('/api/volumetric');
 assert.equal(session.writable,false);
-assert.equal(session.volumetric,guided.cardiac);
+assert.equal(session.volumetric, flags.length ? cardiac.bundle : combined.bundle);
 assert.equal(hash(manifest),session.volumetric);
 const volume = JSON.parse(manifest);
 assert.equal(volume.renderer,session.player);
