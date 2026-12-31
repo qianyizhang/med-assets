@@ -11,7 +11,7 @@ Completed 2D teaching issue #129 is unchanged.
 
 | Paired context | Posterior detail | Isolated side detail |
 | --- | --- | --- |
-| ![Current paired context](evidence/v2-pair.png) | ![Current posterior detail](evidence/v2-posterior-close.png) | ![Current isolated side detail](evidence/v2-side-close.png) |
+| ![Current paired context](evidence/v2-pair.png) | [Archived posterior detail](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/testes/2026-10-30-native-epididymis/evidence/v2-posterior-close.png) | ![Current isolated side detail](evidence/v2-side-close.png) |
 
 These are fresh imports of the current exact GLB. Close views isolate the same
 source-named right side without repositioning it. Tan identifies testis and rose

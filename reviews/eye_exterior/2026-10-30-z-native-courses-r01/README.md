@@ -13,7 +13,7 @@ baseline pixels and does not claim to have inspected them.
 
 - GLB SHA256 `39fd2cc18b2352b2ac73b46e76f486aa7eb7a8c0cc301a77a9b178a1cb8f70b9`;
   674,580 bytes, 20 surfaces, 35,884 triangles, two source-side scenes.
-- [Teaching SVG](presentation/teaching.svg) / [PNG](presentation/teaching.png)
+- [Teaching PNG](presentation/teaching.png) · [Earlier SVG](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching.svg)
   and [grayscale](https://github.com/user-attachments/assets/c4937808-7282-4d9b-9756-f544d6c4c011).
 - Matched source/evaluated-export reimport views: [source R oblique](https://github.com/user-attachments/assets/f16535b1-b32e-424e-a285-1b0ce9c0cb91),
   [source L oblique](https://github.com/user-attachments/assets/42c99971-5421-4865-9c35-f88932b3d205),
@@ -69,6 +69,8 @@ Anatomy/clinical approval and browser runtime remain
 unverified; source labels and source units are not independently calibrated anatomy.
 
 ## Replay
+
+The current compositor produces the PNG, grayscale sheet and matched views. The original composition receipt includes the retired SVG. Its inspection results apply to the original files.
 
 Use Blender 4.3.2 with auto-execution disabled, Python/Pillow and Noto Sans CJK.
 All output directories must be new. Supply the pinned original `Startup.blend`

@@ -6,11 +6,6 @@
       "bytes": 668554
     },
     {
-      "file": "reviews/testes/2026-10-30-native-epididymis/evidence/v2-posterior-close.png",
-      "sha256": "0f7cdc85b734dc7d545cb818f6c4cd22b4e9aca2524cee69a61ed66facbd6fd0",
-      "bytes": 681610
-    },
-    {
       "file": "reviews/testes/2026-10-30-native-epididymis/evidence/v2-side-close.png",
       "sha256": "d7b28c3703ad162a4661de4dc53421dbc78feac37da29931f66aec6f9755de38",
       "bytes": 721981
@@ -21,5 +16,5 @@
       "bytes": 220184
     }
   ],
-  "totalBytes": 2292329
+  "totalBytes": 1610719
 }

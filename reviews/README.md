@@ -19,6 +19,10 @@ scenes. It leaves hardware performance, native controls and the lymph key 7
 label conflict unresolved. Keep current teaching records, package inputs,
 licenses and Gallery plates with their owners.
 
+## Review images at the original revision
+
+For the [blood-cell and tongue studies, anterior eye, lymph node, respiratory motion and trial plates](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews), use the relative paths and hashes in the original receipts at `eed6ba36`. Hydrate those paths with Git LFS in that separate checkout. The same revision preserves the external-eye SVG, ovarian contact sheet and posterior testis view. Current teaching selections use their own retained views.
+
 ## Historical comparisons
 
 The [3ab8a616 review tree](https://github.com/qianyizhang/med-assets/tree/3ab8a616/reviews)

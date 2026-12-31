@@ -4,7 +4,7 @@
 
 The task is unchanged from r04. Locate the left and right adrenal relative to the kidney on the same side, then isolate the glands and inspect their gross exterior. The preceding version removed small segmentation tunnels and steps but gave the broad right gland an ochre face with a blunt lower edge. The new model takes the gland surfaces back to the retained s1233 label-derived geometry. The warm capsule and restrained gloss are illustrative. [Previous review](../adrenal-study-r04/README.md) · [Asset, source and replay](../../../assemblies/endocrine-locator/adrenal-study-r05/README.md)
 
-![Matched views of the regional assembly and a close-up of the right inferior rim.](comparison.jpg)
+[Matched views of the regional assembly and a close-up of the right inferior rim.](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/endocrine-locator/adrenal-study-r05/comparison.jpg)
 
 ## Independent assessment
 
@@ -17,7 +17,7 @@ The task is unchanged from r04. Locate the left and right adrenal relative to th
 
 **16/16 for the regional teaching task**, up from 12/16 under the same [scoring anchors](../../../docs/guides/asset-quality.md). The remaining aesthetic question is how polished a teaching gland should look. Its unbroken capsule still has a cleaner finish than the photographed specimen. The rubric rewards a discernible, reference-supported fold and finish at the teaching scale. Agreement with that art direction is what the blind pair lets you judge.
 
-Mikael Häggström’s photograph shows the left gland from the front and the right gland from behind. Its broad faces, bent margins and interrupted moist highlights informed the finish. The photographed subject is a different person. The s1233 geometry supplies this model’s contour and the five inherited tunnel closures remain editorial. Its color, surface gloss and static shape cannot establish this patient’s actual capsule appearance or mechanical softness. [Specimen and teaching model side by side](specimen-comparison.jpg) · [Original gross specimen and view labels](https://commons.wikimedia.org/wiki/File:Adrenal_glands.jpg)
+Mikael Häggström’s photograph shows the left gland from the front and the right gland from behind. Its broad faces, bent margins and interrupted moist highlights informed the finish. The photographed subject is a different person. The s1233 geometry supplies this model’s contour and the five inherited tunnel closures remain editorial. Its color, surface gloss and static shape cannot establish this patient’s actual capsule appearance or mechanical softness. [Specimen and teaching model side by side](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/endocrine-locator/adrenal-study-r05/specimen-comparison.jpg) · [Original gross specimen and view labels](https://commons.wikimedia.org/wiki/File:Adrenal_glands.jpg)
 
 ## Limits and measurements
 
