@@ -22,7 +22,7 @@ The `r03` and `early-torso-r02` revisions share `exports/r03/torso.mesh`. The [s
 
 Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay) and Blender 5.2.3 LTS Release Candidate `fab76e95306d`. Run from the repository root with `experiments/ultrasound-sweep` on `PYTHONPATH`. Use fresh scratch output and report paths.
 
-The [fetal-detail source record](recipes/fetal-detail-surfaces-r01/inputs.json) pins the [frozen scene witness](../../experiments/ultrasound-sweep/scene.js). Its comparison assembler is recorded at `8832851b`. The [runtime package](../../packages/ultrasound-runtime/) owns current playback.
+The [fetal-detail source record](recipes/fetal-detail-surfaces-r01/inputs.json) pins the geometry inputs. The [earlier scene](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep/scene.js) displayed the comparison. Its comparison assembler is recorded at `8832851b`. The [runtime package](../../packages/ultrasound-runtime/) owns current playback.
 
 ```sh
 python models/pregnancy_first_ultrasound/rebuild.py "$REPLAY" --blender "$BLENDER"

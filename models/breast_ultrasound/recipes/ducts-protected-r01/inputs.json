@@ -76,8 +76,8 @@
     },
     {
       "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-      "bytes": 5064
+      "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+      "bytes": 3794
     },
     {
       "path": "models/breast_ultrasound/rebuild.py",
@@ -86,7 +86,7 @@
     },
     {
       "path": "models/breast_ultrasound/reference.json",
-      "sha256": "090285a1bdfd69d6565978128311e588fb5ff334d292b259cafbdf7a27a39279",
+      "sha256": "75e26bfa105f3341e61541462e57a79362207c3e0375982e7154f39661cc5dac",
       "bytes": 4659
     },
     {

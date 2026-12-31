@@ -14,7 +14,7 @@
           "subject": "hra-right-axilla-teaching",
           "path": "reference.json",
           "bytes": 3499,
-          "sha256": "d2bf0199f31a6975c66485d3b0c1ddc9e07bb51b8c0d8ea16e708cc575aa0439",
+          "sha256": "1cbea942069a5eac43dd4e2c3a3f8a482dc5969193a311a69a46dbd4d03675c8",
           "license": "Repository-authored teaching geometry",
           "evidence": [
             {
@@ -71,7 +71,7 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             }
           ],
           "limitations": [
@@ -140,7 +140,7 @@
           "subject": "hra-right-axilla-teaching",
           "sourceType": "Authoring and placement recipe",
           "path": "atlas_reference.json",
-          "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
+          "sha256": "f97925d469e25d765a363bb029ef4386a25001b61edbfc1795e0b3ec88ed8210",
           "bytes": 3601,
           "license": "Repository-authored adaptation of HRA CC BY 4.0 source; attribution retained",
           "evidence": [
@@ -198,7 +198,7 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             }
           ],
           "limitations": [
@@ -268,8 +268,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {
@@ -293,7 +293,7 @@
           "subject": "hra-right-axilla-teaching",
           "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
           "path": "muscle_reference.json",
-          "sha256": "32723f0d107e1da320194b3a6f497b10abff67b8fcc6391a02b9e7acf878695a",
+          "sha256": "b6224b6280bdf13a5c5b550526129f3c237b23f78df4cf831cc5042472a98d54",
           "bytes": 2657,
           "evidence": [
             {
@@ -322,8 +322,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {
@@ -346,8 +346,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "build_study.py"
               },
-              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-              "bytes": 8947
+              "sha256": "443273be0dbb1522f775c7eee607770ea4e529e539a87846d354a1cae5688d0c",
+              "bytes": 8807
             },
             {
               "path": {
@@ -553,7 +553,7 @@
           "recipe": "rebuild_muscle.py",
           "recipeEvidence": {
             "path": "muscle_reference.json",
-            "sha256": "32723f0d107e1da320194b3a6f497b10abff67b8fcc6391a02b9e7acf878695a",
+            "sha256": "b6224b6280bdf13a5c5b550526129f3c237b23f78df4cf831cc5042472a98d54",
             "bytes": 2657
           },
           "frame": {

@@ -8,6 +8,6 @@ The [archived player](../../sites/workbench/README.md#development) supplies its 
 
 Run `npm --prefix packages/ultrasound-runtime test` from the repository root with Node 24. The suite tests the mesh slicer and B-mode renderer without hydrated media. The [Gallery browser gates](../../sites/anatomy-gallery/README.md#recipes-and-checks) verify Library delivery and retired routes.
 
-## Frozen geometry-stage witnesses
+## Geometry staging
 
-The [experiment](../../experiments/ultrasound-sweep/) retains four files at paths consumed by digest-pinned recipes. `build_study.py` copies the original `index.html`, `study.css` and `study.js` into its intermediate directory. `prepare_scenes.py` copies the original `scene.js`. The exact areola and fetal-detail recipes also verify that original scene file’s hash. Keep these witnesses at their `99df08d8` bytes. The historical assembler replaced the intermediate files when packing the player.
+The [sweep recipes](../../experiments/ultrasound-sweep/) produce geometry and acquisition data only. The [earlier checkout](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep) also staged an intermediate HTML viewer and Three.js files. Use it for historical player receipts. The current regional and volumetric modules own rendering.

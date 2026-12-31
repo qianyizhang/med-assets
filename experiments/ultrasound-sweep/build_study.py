@@ -3,7 +3,6 @@ import argparse
 import gzip
 import hashlib
 import json
-import shutil
 import struct
 from pathlib import Path
 
@@ -183,8 +182,6 @@ def main():
         im.seek(12)
         im.convert('RGB').save(media / 'acquired-short.webp', quality=94)
     render(args.case, args.output)
-    for filename in ('index.html', 'study.css', 'study.js'):
-        shutil.copyfile(HERE / filename, args.output / filename)
 
 
 if __name__ == '__main__':

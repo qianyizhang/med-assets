@@ -54,12 +54,8 @@
       "bytes": 1475
     },
     "experiments/ultrasound-sweep/prepare_scenes.py": {
-      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-      "bytes": 5064
-    },
-    "experiments/ultrasound-sweep/scene.js": {
-      "sha256": "8bafa2b0f59664911cb95b3fcc78b66acd39b7af779a1441d47dd776759888b8",
-      "bytes": 44222
+      "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+      "bytes": 3794
     },
     "models/breast_ultrasound/recipes/areola-adaptive/adaptive.py": {
       "sha256": "fc16b387846508590aa1e37c71c7f68d0b3f269b47aef4b1a8114c46dccae6bd",

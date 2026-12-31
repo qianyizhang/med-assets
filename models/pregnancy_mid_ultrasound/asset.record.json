@@ -42,8 +42,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             }
           ],
           "limitations": [
@@ -93,7 +93,7 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/shared-context-r03/inputs.json",
           "bytes": 2534,
-          "sha256": "79aa860532b1f5c410328041e969479c7be37aef18007626ffc247601cb76947",
+          "sha256": "b16ed3a3b87c92701bd628966d69d90dd7f4a61d23e7e36833cddc650bcf5e73",
           "evidence": [
             {
               "path": "recipes/shared-context-r03/rebuild.py",
@@ -129,8 +129,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "bytes": 5064,
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "bytes": 3794,
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -150,7 +150,7 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/abdomen-limbs-r04/inputs.json",
           "bytes": 7326,
-          "sha256": "a8452d408e03adbb0f55c8e99281e486c51eba479f589a7f1cefca6010039ea3",
+          "sha256": "81a50a3fe25aaf7f6b33fcc230b24c7586e6705e8ebc61aba501bfbe694f4fba",
           "evidence": [
             {
               "path": "recipes/abdomen-limbs-r04/rebuild.py",
@@ -186,8 +186,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "bytes": 5064,
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "bytes": 3794,
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -207,7 +207,7 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/cord-r05/inputs.json",
           "bytes": 4666,
-          "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e",
+          "sha256": "339111fb0712fffbb6688abb4d91aff905ac0462d130e5c940f2ed4cbb0d6e36",
           "evidence": [
             {
               "path": "recipes/cord-r05/rebuild.py",
@@ -243,8 +243,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "bytes": 5064,
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "bytes": 3794,
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -262,7 +262,7 @@
           "sourceType": "project-authored field recipe",
           "path": "recipes/containers-r06/inputs.json",
           "bytes": 6996,
-          "sha256": "3cae557997fbc530dda3498cd8d1886a28b5ba63b9e75b6961d82ca64921c606",
+          "sha256": "9377f494f641e6f3f7cba7d10086252cdfc422a2ef8aad5d3534e7a31f008c7d",
           "evidence": [
             {
               "path": "recipes/containers-r06/rebuild.py",
@@ -306,8 +306,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "bytes": 5064,
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "bytes": 3794,
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -337,7 +337,7 @@
           "subject": "authored-pregnancy-20-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/neuro-face-r01/inputs.json",
-          "sha256": "b7509aa46f7f051294ac3865c265f837eb46bbfb1129bf2db5511b329c3d84a8",
+          "sha256": "a2f155f435c9b1f74fb1982fa940099ccbcbbc465d5b9faf00cf6e579e3fa67f",
           "bytes": 8298,
           "evidence": [
             {
@@ -369,8 +369,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {
@@ -402,7 +402,7 @@
           "subject": "authored-pregnancy-20-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/thalami-r01/inputs.json",
-          "sha256": "5a55f1e902542e696412d89ddffef439fecee8a41227d197b37dabf782c0bbfe",
+          "sha256": "e80dbce41ac3c6e15d2f27727a853dc35cd9cb4b9608a1064ce509b1da24f7bf",
           "bytes": 2852,
           "evidence": [
             {
@@ -434,8 +434,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {
@@ -464,7 +464,7 @@
           "subject": "authored-pregnancy-20-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/fetal-tail-r01/inputs.json",
-          "sha256": "0d874b34b92c696372e7399e7d804905cfa7ba210dddebf567787aeaa518218d",
+          "sha256": "2c118bf1f42ef995435dde1785748994899cdbf286b2d2bf4ed01212379cf766",
           "bytes": 2301,
           "evidence": [
             {
@@ -496,8 +496,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {
@@ -529,7 +529,7 @@
           "sourceType": "project-authored field recipe",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/feet-q12-r01/inputs.json",
-          "sha256": "a9ab8d097d10674eee61e292776bb365e88a7705e004e98a7649d442bf8ce64b",
+          "sha256": "53224bb77e7875a8ba9eeaa41560a66f56c84617230a2459d719e2ae10dfd408",
           "bytes": 1430,
           "evidence": [
             {
@@ -554,7 +554,7 @@
             },
             {
               "path": "recipes/feet-q12-r01/q10/plan.json",
-              "sha256": "cd68fc279bc096b2d2be0b23d98334814044db9389a938f363e50154bc7c3550",
+              "sha256": "61f9f73a407da95a6b021323eb03a30eb4ca4b39bcf6b26bb5c50ddbbbf6533c",
               "bytes": 8801
             },
             {
@@ -1002,7 +1002,7 @@
           "recipe": "recipes/shared-context-r03/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/shared-context-r03/inputs.json",
-            "sha256": "79aa860532b1f5c410328041e969479c7be37aef18007626ffc247601cb76947",
+            "sha256": "b16ed3a3b87c92701bd628966d69d90dd7f4a61d23e7e36833cddc650bcf5e73",
             "bytes": 2534
           },
           "frame": {
@@ -1048,7 +1048,7 @@
           "recipeEvidence": {
             "path": "recipes/abdomen-limbs-r04/inputs.json",
             "bytes": 7326,
-            "sha256": "a8452d408e03adbb0f55c8e99281e486c51eba479f589a7f1cefca6010039ea3"
+            "sha256": "81a50a3fe25aaf7f6b33fcc230b24c7586e6705e8ebc61aba501bfbe694f4fba"
           },
           "frame": {
             "convention": "authored-sweep",
@@ -1153,7 +1153,7 @@
           "recipeEvidence": {
             "path": "recipes/cord-r05/inputs.json",
             "bytes": 4666,
-            "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e"
+            "sha256": "339111fb0712fffbb6688abb4d91aff905ac0462d130e5c940f2ed4cbb0d6e36"
           },
           "frame": {
             "convention": "authored-sweep",
@@ -1197,7 +1197,7 @@
           "recipe": "recipes/torso-fit-r01/reduce.py",
           "recipeEvidence": {
             "path": "recipes/torso-fit-r01/frozen-plan.json",
-            "sha256": "1e3b5b9a12ba87c97506f91c6d332377d1498647a1d22e20de57dc768d892463",
+            "sha256": "f031c536abbc5b1c2bffd55c1d68914dfaae18ad63bbdcadf5d692df73a1d14b",
             "bytes": 22536
           },
           "frame": {
@@ -1242,7 +1242,7 @@
           "recipeEvidence": {
             "path": "recipes/containers-r06/inputs.json",
             "bytes": 6996,
-            "sha256": "3cae557997fbc530dda3498cd8d1886a28b5ba63b9e75b6961d82ca64921c606"
+            "sha256": "9377f494f641e6f3f7cba7d10086252cdfc422a2ef8aad5d3534e7a31f008c7d"
           },
           "frame": {
             "convention": "authored-sweep",
@@ -1310,7 +1310,7 @@
           "recipe": "recipes/neuro-face-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/neuro-face-r01/inputs.json",
-            "sha256": "b7509aa46f7f051294ac3865c265f837eb46bbfb1129bf2db5511b329c3d84a8",
+            "sha256": "a2f155f435c9b1f74fb1982fa940099ccbcbbc465d5b9faf00cf6e579e3fa67f",
             "bytes": 8298
           },
           "frame": {
@@ -1463,7 +1463,7 @@
           "recipe": "recipes/thalami-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/thalami-r01/inputs.json",
-            "sha256": "5a55f1e902542e696412d89ddffef439fecee8a41227d197b37dabf782c0bbfe",
+            "sha256": "e80dbce41ac3c6e15d2f27727a853dc35cd9cb4b9608a1064ce509b1da24f7bf",
             "bytes": 2852
           },
           "frame": {
@@ -1508,7 +1508,7 @@
           "recipe": "recipes/cardiac-landmarks-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/cardiac-landmarks-r01/inputs.json",
-            "sha256": "1a7af84bdbb1e11d0c342ecbb878c2db109565de9dac90eccc8abdb10767b76c",
+            "sha256": "f7f28d5391b7b839696da4d8bfb4ed2f52645d59ce33e2c6abe4dc08ab92575a",
             "bytes": 8699
           },
           "frame": {
@@ -1661,7 +1661,7 @@
           "recipe": "recipes/fetal-tail-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/fetal-tail-r01/inputs.json",
-            "sha256": "0d874b34b92c696372e7399e7d804905cfa7ba210dddebf567787aeaa518218d",
+            "sha256": "2c118bf1f42ef995435dde1785748994899cdbf286b2d2bf4ed01212379cf766",
             "bytes": 2301
           },
           "frame": {
@@ -1707,7 +1707,7 @@
           "recipe": "recipes/feet-q12-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/feet-q12-r01/inputs.json",
-            "sha256": "a9ab8d097d10674eee61e292776bb365e88a7705e004e98a7649d442bf8ce64b",
+            "sha256": "53224bb77e7875a8ba9eeaa41560a66f56c84617230a2459d719e2ae10dfd408",
             "bytes": 1430
           },
           "frame": {

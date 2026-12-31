@@ -24,8 +24,8 @@
       "bytes": 1475
     },
     "experiments/ultrasound-sweep/prepare_scenes.py": {
-      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-      "bytes": 5064
+      "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+      "bytes": 3794
     },
     "experiments/ultrasound-sweep/gallery_reference_sources.py": {
       "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
@@ -36,8 +36,8 @@
       "bytes": 10089
     },
     "experiments/ultrasound-sweep/build_study.py": {
-      "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-      "bytes": 8947
+      "sha256": "443273be0dbb1522f775c7eee607770ea4e529e539a87846d354a1cae5688d0c",
+      "bytes": 8807
     },
     "experiments/ultrasound-sweep/display_body.py": {
       "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",

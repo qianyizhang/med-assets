@@ -2,7 +2,7 @@
   "qualificationBase": "1883ad43",
   "sources": {
     "models/breast_ultrasound/recipes/lobes-protected-r01/inputs.json": {
-      "sha256": "a92649f2ca806874a17ac197589a8c30d3ffd1047b96736d44d6096123e1aa13",
+      "sha256": "834293a10799109ac5f8793ded2fa35a9fe7e02ea6f7ea4f8d02556f25c44a38",
       "bytes": 6385
     },
     "models/breast_ultrasound/recipes/lobes-protected-r01/rebuild.py": {

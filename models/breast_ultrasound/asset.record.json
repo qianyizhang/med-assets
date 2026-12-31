@@ -52,7 +52,7 @@
           "sourceType": "Repository procedure",
           "subject": "hra-breast-right",
           "path": "reference.json",
-          "sha256": "090285a1bdfd69d6565978128311e588fb5ff334d292b259cafbdf7a27a39279",
+          "sha256": "75e26bfa105f3341e61541462e57a79362207c3e0375982e7154f39661cc5dac",
           "bytes": 4659,
           "license": "Authored display derivate of HRA assets, CC-BY-4.0 with their attribution retained",
           "evidence": [
@@ -103,7 +103,7 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -173,8 +173,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             }
           ],
           "limitations": [
@@ -189,7 +189,7 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with existing attribution retained",
           "path": "recipes/fat-envelope/inputs.json",
-          "sha256": "b76ade22d467253d473a01153efa308dc5974b758bed86888318374a5da9f214",
+          "sha256": "9097ac52b179e6fbce5ffdac767fa5a91d0634d550328bf15e3c5566fcb3d391",
           "bytes": 5432,
           "evidence": [
             {
@@ -238,8 +238,8 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
           "path": "recipes/areola-adaptive/inputs.json",
-          "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
-          "bytes": 4692,
+          "sha256": "e2b1efb517469ef0e96b4918e32423399a4b6fbc23dac9536f8dbcc6d83912a2",
+          "bytes": 4533,
           "evidence": [
             {
               "path": "recipes/areola-adaptive/rebuild.py",
@@ -260,7 +260,7 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
           "path": "recipes/lobes-protected-r01/inputs.json",
-          "sha256": "a92649f2ca806874a17ac197589a8c30d3ffd1047b96736d44d6096123e1aa13",
+          "sha256": "834293a10799109ac5f8793ded2fa35a9fe7e02ea6f7ea4f8d02556f25c44a38",
           "bytes": 6385,
           "evidence": [
             {
@@ -297,7 +297,7 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
           "path": "recipes/lobes-protected-r01/shared-inputs.json",
-          "sha256": "c60c668970c8cd8f18a23a0e087cefc7fcc700881b21fa567b669cf402703cf5",
+          "sha256": "2622b95350f0742ed853d64a46d1fa1a07cd23624dbff392b737eba13c051ebd",
           "bytes": 998,
           "evidence": [
             {
@@ -319,7 +319,7 @@
           "subject": "hra-breast-right",
           "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
           "path": "posterior_reference.json",
-          "sha256": "0409b1d5d0b2dca98c8cf14a03d3e9a6c3c0f145a5370a0e95cd8977db72f993",
+          "sha256": "4a158765c78a0b8f1af17a0c68f37f43d9d56606f07b560ceb788925b8031e01",
           "bytes": 2741,
           "evidence": [
             {
@@ -348,8 +348,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {
@@ -372,8 +372,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "build_study.py"
               },
-              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-              "bytes": 8947
+              "sha256": "443273be0dbb1522f775c7eee607770ea4e529e539a87846d354a1cae5688d0c",
+              "bytes": 8807
             },
             {
               "path": {
@@ -427,7 +427,7 @@
           "subject": "hra-breast-right",
           "license": "Repository-authored teaching geometry, with HRA CC BY 4.0 source credit retained.",
           "path": "pectoralis_reference.json",
-          "sha256": "524e7990da457489456cc12bf53ae4709c9e63539dd65e12238fc15175aa7cd0",
+          "sha256": "f8a2c13ab7b5e0d0d95a148729ace5062916e55f9535d4d902562d3d82855655",
           "bytes": 2744,
           "evidence": [
             {
@@ -456,8 +456,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {
@@ -480,8 +480,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "build_study.py"
               },
-              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-              "bytes": 8947
+              "sha256": "443273be0dbb1522f775c7eee607770ea4e529e539a87846d354a1cae5688d0c",
+              "bytes": 8807
             },
             {
               "path": {
@@ -553,7 +553,7 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
           "path": "recipes/ducts-protected-r01/inputs.json",
-          "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
+          "sha256": "e18101f160ae377505e8fa164c6d67d5e6fa2eac038e0eaccd2805a60f0bebaf",
           "bytes": 5565,
           "evidence": [
             {
@@ -779,8 +779,8 @@
           "recipe": "recipes/areola-adaptive/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/areola-adaptive/inputs.json",
-            "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
-            "bytes": 4692
+            "sha256": "e2b1efb517469ef0e96b4918e32423399a4b6fbc23dac9536f8dbcc6d83912a2",
+            "bytes": 4533
           },
           "frame": {
             "convention": "authored-sweep",
@@ -830,7 +830,7 @@
           "recipe": "recipes/lobes-protected-r01/rebuild_shared.py",
           "recipeEvidence": {
             "path": "recipes/lobes-protected-r01/shared-inputs.json",
-            "sha256": "c60c668970c8cd8f18a23a0e087cefc7fcc700881b21fa567b669cf402703cf5",
+            "sha256": "2622b95350f0742ed853d64a46d1fa1a07cd23624dbff392b737eba13c051ebd",
             "bytes": 998
           },
           "frame": {
@@ -881,7 +881,7 @@
           "recipe": "rebuild_posterior.py",
           "recipeEvidence": {
             "path": "posterior_reference.json",
-            "sha256": "0409b1d5d0b2dca98c8cf14a03d3e9a6c3c0f145a5370a0e95cd8977db72f993",
+            "sha256": "4a158765c78a0b8f1af17a0c68f37f43d9d56606f07b560ceb788925b8031e01",
             "bytes": 2741
           },
           "frame": {
@@ -926,7 +926,7 @@
           "recipe": "rebuild_pectoralis.py",
           "recipeEvidence": {
             "path": "pectoralis_reference.json",
-            "sha256": "524e7990da457489456cc12bf53ae4709c9e63539dd65e12238fc15175aa7cd0",
+            "sha256": "f8a2c13ab7b5e0d0d95a148729ace5062916e55f9535d4d902562d3d82855655",
             "bytes": 2744
           },
           "frame": {
@@ -1018,7 +1018,7 @@
           "recipe": "recipes/ducts-protected-r01/build_ducts.py",
           "recipeEvidence": {
             "path": "recipes/ducts-protected-r01/inputs.json",
-            "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
+            "sha256": "e18101f160ae377505e8fa164c6d67d5e6fa2eac038e0eaccd2805a60f0bebaf",
             "bytes": 5565
           },
           "frame": {
@@ -1066,7 +1066,7 @@
           "recipe": "recipes/ducts-protected-r01/build_ducts.py",
           "recipeEvidence": {
             "path": "recipes/ducts-protected-r01/inputs.json",
-            "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
+            "sha256": "e18101f160ae377505e8fa164c6d67d5e6fa2eac038e0eaccd2805a60f0bebaf",
             "bytes": 5565
           },
           "frame": {
