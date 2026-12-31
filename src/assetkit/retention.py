@@ -27,6 +27,7 @@ from med_assets.ultrasound.review_archives import (
     review_archive_members,
 )
 
+from .discovery import declarations
 from .workspace import Workspace
 
 GALLERY = "sites/anatomy-gallery"
@@ -56,12 +57,60 @@ def values(value):
             yield from values(child)
 
 
-def local_references(markdown, owner):
+def local_links(markdown, owner):
     for match in LINK.findall(markdown):
         link = urlsplit(match.strip("<>"))
         if not link.scheme and not link.netloc and link.path and not link.path.startswith("/"):
             yield posixpath.normpath(posixpath.join(owner.parent.as_posix(), unquote(link.path)))
+
+
+def local_references(markdown, owner):
+    yield from local_links(markdown, owner)
     yield from CODE_PATH.findall(markdown)
+
+
+def declared_files(root, registry, add):
+    """Trace checkout declarations even when the payload is an LFS pointer."""
+    for asset, revision, export in registry.iter_exports():
+        if export.path:
+            add(
+                export.path,
+                f"Registered {revision.status} export · {asset.id}@{revision.id}:{export.id}",
+                asset.source_manifest,
+            )
+
+    for record in sorted({a.source_manifest for a in registry.assets if a.source_manifest}):
+        for asset in read_json(root, record)["assets"]:
+            for item in asset.get("artifacts", []):
+                if item.get("role") == "inspection":
+                    path = PurePosixPath(record).parent / source_path(item["path"])
+                    add(
+                        str(path),
+                        f"Inspection pair · {asset['assetId']}@{item['revisionId']}:{item['exportId']}",
+                        record,
+                    )
+
+    for path in declarations(
+        root, "package-manifest.json", "projection-bindings.json", "README.md"
+    ):
+        owner = path.relative_to(root)
+        if path.name == "README.md":
+            body = repo_file(root, owner.as_posix()).read_text()
+            for link in local_links(body, owner):
+                add(link, "README reference", owner)
+        elif path.name == "package-manifest.json":
+            for item in read_json(root, owner):
+                add(str(owner.parent / source_path(item["file"])), "Package manifest member", owner)
+        elif path.with_name("restore-projections.mjs").is_file():
+            for item in read_json(root, owner)["files"]:
+                svg = owner.parent / source_path(item["file"])
+                add(f"{svg}.br", f"Compressed projection for {svg}", owner)
+
+    for path in (root / "lessons/ultrasound-anatomy/visits").glob("*/visit.json"):
+        owner = path.relative_to(root)
+        for name, module in read_json(root, owner).get("modules", {}).items():
+            if "source" in module:
+                add(source_path(module["source"]), f"Worked visit module · {name}", owner)
 
 
 def explain(root, paths, *, archive_catalog=None):
@@ -75,6 +124,7 @@ def explain(root, paths, *, archive_catalog=None):
             matches[path].add((reason, str(owner)))
 
     workspace = Workspace.load(root)
+    declared_files(root, workspace.registry, add)
     for path in wanted:
         impact = workspace.impact(path)
         if path not in impact.matched_export_paths:

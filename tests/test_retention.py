@@ -82,6 +82,30 @@ class RetentionTest(unittest.TestCase):
         self.assertIn('AssetKit 3D dependency · gallery:candidate:library/adipose-context/r01 '
                       '(sites/anatomy-gallery/library-admission.json)', result.stdout)
 
+    def test_indirect_bindings_and_registered_drafts(self):
+        targets = {
+            'models/molecular/inspection/r01/6ZPO.webp': 'Inspection pair',
+            'models/cell_forms/inspection/r01/mitochondrion.webp': 'Inspection pair',
+            'models/dental-root-support/v3/media/original-updated.png': 'Package manifest member',
+            'reviews/trachea/2026-10-29-open-airway-r06/comparison-whole.svg.br': 'Compressed projection',
+            'experiments/ultrasound-sweep/carotid-survey/duplex.js': 'Worked visit module',
+            'models/pregnancy_first_normal_worked/exports/spinal-fit-r01/spinal-echoes.mesh': 'Registered draft export',
+            'experiments/dental/fdi36-surface-cleanup/evidence/occlusal-detail.png': 'README reference',
+            'models/molecular/inspection/r01/missing.webp': 'No reference found',
+        }
+        result = self.query(*targets)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        reports = {}
+        current = []
+        for line in result.stdout.splitlines():
+            if line in targets:
+                current = reports[line] = []
+            elif line.startswith('  '):
+                current.append(line)
+        for path, reason in targets.items():
+            with self.subTest(path=path):
+                self.assertIn(reason, '\n'.join(reports[path]))
+
     def test_path_traversal_is_rejected(self):
         result = self.query('../outside')
         self.assertNotEqual(result.returncode, 0)

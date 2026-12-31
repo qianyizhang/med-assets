@@ -196,9 +196,12 @@ readers. Check live delivery before retiring an externally used address.
 
 Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
 to trace exact repository-relative paths. The report includes AssetKit's indexed
-3D dependencies and adoptions, accepted teaching and comparison evidence,
+3D dependencies and adoptions, registered exports, inspection pairs, package
+manifest members, compressed projection inputs, Worked module sources, README
+references, accepted teaching and comparison evidence,
 delivery declarations, the known recipe graph, licenses,
 open work items and recovery records. It reads the current checkout.
+A registered export identifies its owner. Check actual use separately.
 External consumers, deployed routes, dynamic lookups and current archive
 availability need separate evidence before retirement. Check package globs,
 discovery, links and symlink targets. Repair surviving readers and narrow any
