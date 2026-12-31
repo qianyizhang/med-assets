@@ -10,6 +10,8 @@
 
 **Ultrasound playback retirement · December 2026.** [Gallery](gallery/README.md) hosts teaching collections and the selected Guides player. [Guides and Scanner](../sites/workbench/README.md) share the regional study. [AssetKit](../reviews/ultrasound/README.md) checks Library exports and evidence independently. Keep Worked case definitions and simulations with their owners. The packed player and Development UI require [historical replay](../sites/workbench/README.md#historical-playback).
 
+**Historical verification · December 2026.** Run [scanner physics replay](../experiments/ultrasound-sweep/volumetric/README.md#replay-historical-scanner-evidence) and the [paired Gallery v10 comparison](../sites/anatomy-gallery/README.md#replay-frozen-v10) at their recorded revisions. Current checks use the selected regional study and one Gallery candidate across two origins. Preserve model recipes, release pins and [private recovery](../transport/README.md#private-recovery).
+
 See [asset reviews](../reviews/) for individual findings, the [regional decision register](ultrasound/README.md#decision-register) for Ultrasound Anatomy and the [backlog](../records/work-items/backlog.md) for open work.
 
 ## Earlier decisions and recovery records

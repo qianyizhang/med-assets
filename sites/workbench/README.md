@@ -37,6 +37,8 @@ WB=sites/workbench/workbench
 
 The package contains the registered v2 study, companion valve control, selected references and any verified AI illustration set, locked viewer and the shared compiled interface. The matching checkout and Python environment supply the verifier and loopback server. [Recovery](recovery.py) checks archive identity before extraction and all selections before installing. An edited study cannot replace the default selection through this command.
 
+For a consolidated pre-release package, follow the private recovery receipt in `.local/ultrasound/recovery/README.md`. Verify the container, extract to fresh storage and verify the individual ZIP before invoking the recorded checkout’s restore command. Keep both levels of checksums independent of the files being restored.
+
 Match the archive to its recorded checkout. Historical archives can have the same study digest and different reference licenses or viewer inputs. For current experiments, pack the verified current installation and restore into a fresh directory as above. Keep historical pins intact. Use [trial replay](../../docs/ultrasound/protocol-benchmark.md#replay-an-isolated-trial) to check a separate Scanner comparison against its original evidence.
 
 ## Regional scanner
@@ -47,7 +49,7 @@ Use the same `--study` override for sealed v1 saved scans. Motion requires a v2 
 
 ## Validate a study
 
-Use [study validation](validation/README.md) for the private assembly audit, relationship gate and preset screens. These commands need no running server. The [historical volume recipes](../../experiments/ultrasound-sweep/volumetric/README.md) retain their original replay inputs.
+Use [study validation](validation/README.md) for the private assembly audit, relationship gate and preset screens. These commands need no running server. Use the [volume recipes](../../experiments/ultrasound-sweep/volumetric/README.md) for reconstruction and the [matching historical checkout](../../experiments/ultrasound-sweep/volumetric/README.md#replay-historical-scanner-evidence) for v0.3 capture, sealing and physics reports.
 
 ## Check both launchers
 

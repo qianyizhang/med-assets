@@ -1,44 +1,33 @@
 import assert from 'node:assert/strict';
-import { mkdir, open, readFile, writeFile } from 'node:fs/promises';
+import { open, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import publication from '../snapshot-reference.json' with { type: 'json' };
-import airway from '../../../lessons/one-breath/assets.json' with { type: 'json' };
+import publication from '../../snapshot-reference.json' with { type: 'json' };
+import airway from '../../../../lessons/one-breath/assets.json' with { type: 'json' };
 import { Readable } from 'node:stream';
-import { memberSlice, packKey } from '../app/src/content/shared/packed-release.mjs';
-import { packFile } from '../../../transport/tools/gallery_release_files.mjs';
-import { assertIdentity, sha256 as digest } from './verification/assertions.mjs';
+import { memberSlice, packKey } from '../../app/src/content/shared/packed-release.mjs';
+import { packFile } from '../../../../transport/tools/gallery_release_files.mjs';
+import { assertIdentity, sha256 as digest } from './assertions.mjs';
 
-const frozenV10 = publication.frozenV10Publication ?? publication.livePublication;
 const address = ({ sha256, name }) => `/assets/${sha256}/${name}`;
 const candidateFile = { name: 'bronchial-first-fork.glb', bytes: 7401468,
   sha256: 'dec2886f07745086e56a31676b96005e0741d4475782fd879f47faf15769a42e' };
-const publishedFile = { name: 'bronchial_central_fairing.glb', bytes: 10655808,
+const previousFork = { name: 'bronchial_central_fairing.glb', bytes: 10655808,
   sha256: 'c9e2eb595d677203b52aa870a9f0203f059a8f686a65056983fcc59ccd607587' };
 const retiredElbow = { name: 'native-elbow.glb', bytes: 186792,
   sha256: '206915ffa0b6b625ca17e32f35b893e1d1a103f25bce59f41e02d657ab9e7fd5' };
 const firstFork = 'library/bronchial_tree/first-fork-fairing-r15';
-const sourceFork = 'library/bronchial_tree/authored-central-fairing-r13';
 const origins = ['http://127.0.0.1:19852', 'https://gallery-release.invalid'];
-const [candidateURL, publishedURL, candidateProject, publishedProject] = process.argv.slice(2);
-const capture = process.env.MODEL_SURVEY_CAPTURE_DIR;
-const workerOnly = process.argv.includes('--worker-only');
-assert.ok(candidateURL && publishedURL && candidateProject && publishedProject && capture,
-  'Pass CANDIDATE_URL PUBLISHED_URL CANDIDATE_PROJECT PUBLISHED_PROJECT and set MODEL_SURVEY_CAPTURE_DIR.');
 
-async function checkCompiledCatalog(project, candidate) {
+async function checkCompiledCatalog(project) {
   const gallery = resolve(project, 'src/content/gallery');
-  const { libraryRows } = await import(pathToFileURL(join(gallery, candidate ? 'library-compiler.js' : 'library-data.js')));
+  const { libraryRows } = await import(pathToFileURL(join(gallery, 'library-compiler.js')));
   const compiled = await import(pathToFileURL(join(gallery, 'selected-library.js')));
   const read = async (name) => JSON.parse(await readFile(join(gallery, name), 'utf8'));
   const rawReview = await read('teaching-inputs/teaching-assessments.json');
-  const expected = candidate
-    ? libraryRows(rawReview, { assetkitExports: await read('teaching-inputs/assetkit-exports.json') })
-    : libraryRows(await read('../../data.json'), rawReview, { localPreview: false });
-  if (candidate) {
-    const { addSweepRevisions } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
-    addSweepRevisions(expected, await read('teaching-inputs/ultrasound-library.json'));
-  }
+  const expected = libraryRows(rawReview, { assetkitExports: await read('teaching-inputs/assetkit-exports.json') });
+  const { addSweepRevisions } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
+  addSweepRevisions(expected, await read('teaching-inputs/ultrasound-library.json'));
   const projection = rows => rows.map(({ id, path, history, recommended, lessons }) => ({
     id, path, recommended: recommended?.library, lessons: lessons?.map(record => record.library),
     history: history.map(({ library, exports, assessment, fileAssessments }) => ({
@@ -47,20 +36,18 @@ async function checkCompiledCatalog(project, candidate) {
         .map(([path, row]) => [path, row.export.sha256, row.axes.map(axis => axis.score)]),
     })),
   }));
-  assert.equal(compiled.candidate, candidate);
+  assert.equal(compiled.candidate, true);
   assert.deepEqual(projection(compiled.rows), projection(expected), 'Compiled catalog lost a selected record or assessment');
-  if (candidate) {
-    // The built Library is the browser check's catalog input. Independently check
-    // that it includes every assessment and evidence identity supplied to the build.
-    const evidenceIdentities = ({ assessments, campaign }) => (assessments.concat(campaign ?? []))
-      .map(({ releaseEvidence, views, ...assessment }) => ({
-        ...assessment, views: views.map(({ url, ...view }) => view),
-      }));
-    assert.deepEqual(evidenceIdentities(compiled.teachingReview), evidenceIdentities(rawReview));
-    const fork = compiled.rows.find(row => row.id === 'bronchial_tree').recommended.exports[0];
-    assert.equal(fork.license, 'CC BY 4.0');
-    assert.match(fork.credit, /Jakob Wasserthal/);
-  }
+  // The built Library is the browser check's catalog input. Independently check
+  // that it includes every assessment and evidence identity supplied to the build.
+  const evidenceIdentities = ({ assessments, campaign }) => (assessments.concat(campaign ?? []))
+    .map(({ releaseEvidence, views, ...assessment }) => ({
+      ...assessment, views: views.map(({ url, ...view }) => view),
+    }));
+  assert.deepEqual(evidenceIdentities(compiled.teachingReview), evidenceIdentities(rawReview));
+  const fork = compiled.rows.find(row => row.id === 'bronchial_tree').recommended.exports[0];
+  assert.equal(fork.license, 'CC BY 4.0');
+  assert.match(fork.credit, /Jakob Wasserthal/);
   return expected.length;
 }
 
@@ -74,38 +61,24 @@ function browseAsset(page, name) {
   }, name);
 }
 
-async function checkWorker(project, origin, expected, candidate) {
+async function checkWorker(project, origin, release) {
   const { createDataAppWorker } = await import(pathToFileURL(resolve(project, 'src/data-app-worker.js')));
   const worker = createDataAppWorker({
-    deploymentAssets: { html: frozenV10.html, snapshot: frozenV10.snapshot },
+    deploymentAssets: { html: publication.livePublication.html, snapshot: publication.livePublication.snapshot },
   });
   const deniedBucket = new Proxy({}, { get() { assert.fail('A rejection or value route must not access storage'); } });
   const request = (path, method = 'GET') => worker.fetch(new Request(origin + path, { method }), { BUCKET: deniedBucket });
   const study = await request('/api/gallery/v1/studies');
   assert.equal(study.status, 200);
-  assert.deepEqual(await study.json(), expected);
+  assert.deepEqual(await study.json(), release.studies);
   assert.equal((await request('/api/gallery/v1/studies', 'POST')).status, 405);
   const rubric = await request('/rubric');
   assert.equal(rubric.status, 302);
   assert.equal(rubric.headers.get('location'), origin + '/#/rubric');
   assert.equal((await request('/api/deployment-assets/html')).status, 403);
   assert.equal((await request('/api/deployment-assets/snapshot')).status, 403);
-  assert.equal((await request(address(candidate ? publishedFile : retiredElbow), 'PUT')).status, 403);
-  const release = JSON.parse(await readFile(resolve(project, 'src/content/assets/gallery-release.json')));
-  assert.equal(release.selection, candidate ? 'candidate' : 'published');
+  assert.equal((await request(address(previousFork), 'PUT')).status, 403);
   assert.equal((await request('/assets/index.json')).status, 200);
-  if (!candidate) {
-    assert.equal((await request(address(candidateFile))).status, 404);
-    const old = await worker.fetch(new Request(origin + address(retiredElbow), { method: 'HEAD' }), {
-      BUCKET: { head: async key => {
-        assert.equal(key, packKey(retiredElbow.sha256));
-        return { size: retiredElbow.bytes, customMetadata: { sha256: retiredElbow.sha256 } };
-      } },
-    });
-    assert.equal(old.status, 200);
-    assert.equal(old.headers.get('etag'), '"' + retiredElbow.sha256 + '"');
-    return;
-  }
 
   const directory = resolve(project, 'release');
   const packed = JSON.parse(await readFile(join(directory, 'manifest.json')));
@@ -286,7 +259,7 @@ async function checkDownload(browser, origin, path, file, html) {
   }
 }
 
-async function checkRelease(browser, origin, upstream, candidate, candidateStage) {
+async function checkRelease(browser, origin, upstream) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
   try {
     const page = await context.newPage();
@@ -313,18 +286,11 @@ async function checkRelease(browser, origin, upstream, candidate, candidateStage
       return response.json();
     });
     assert.equal(studies.version, 1);
-    assert.equal(studies.lessons.find(lesson => lesson.id === 'right-arm')?.stops.join(','), candidate ? 'elbow,shoulder' : undefined);
+    assert.equal(studies.lessons.find(lesson => lesson.id === 'right-arm')?.stops.join(','), 'elbow,shoulder');
 
     await visit('library/bronchial_tree');
-    const file = candidate ? candidateFile : publishedFile;
-    if (!candidate) {
-      const history = page.getByRole('navigation', { name: 'Revision history' });
-      const old = history.locator('a[href="#/' + sourceFork + '"]');
-      await old.waitFor();
-      assert.equal(await history.locator('a[href="#/' + firstFork + '"]').count(), 0);
-      await old.click();
-    }
-    const score = candidate ? '14/16' : '11/16';
+    const file = candidateFile;
+    const score = '14/16';
     await page.getByText('Rating · ' + score, { exact: false }).waitFor();
     const download = page.getByRole('link', { name: file.name + ' ↓', exact: true });
     const href = await download.getAttribute('href');
@@ -333,65 +299,47 @@ async function checkRelease(browser, origin, upstream, candidate, candidateStage
     await page.getByText('Assessment and reviewed views', { exact: true }).click();
     const assessment = page.locator('details[open]').filter({ hasText: 'Assessed export' }).first();
     await assessment.getByText(file.sha256, { exact: true }).waitFor();
-    const witness = assessment.getByRole('link', { name: candidate ? /^Start at the trunk/ : /^Neutral r13 overview/ });
+    const witness = assessment.getByRole('link', { name: /^Start at the trunk/ });
     const evidence = await witness.getAttribute('href');
     assert.equal(new URL(evidence, origin).origin, origin);
     const checked = await browseAsset(page, evidence);
     assert.equal(checked.status, 200);
-    assert.equal(checked.sha256, candidate
-      ? '25f4c42dd5bd378dc9a2fbcd90758f65d17e4d006de9aedad8eaaa202d0d9281'
-      : 'c8d4264c82cf9f391d4a2a8110355dce8f4ffd359be3ea85dab7a2383254f6e1');
+    assert.equal(checked.sha256,
+      '25f4c42dd5bd378dc9a2fbcd90758f65d17e4d006de9aedad8eaaa202d0d9281');
 
     const index = await page.evaluate(async () => (await fetch('/assets/index.json')).json());
     assert.equal(index.assets.some(asset => asset.sha256 === candidateFile.sha256), false);
-    assert.equal(index.assets.some(asset => asset.sha256 === retiredElbow.sha256), !candidate);
+    assert.equal(index.assets.some(asset => asset.sha256 === retiredElbow.sha256), false);
     const elbow = await browseAsset(page, address(retiredElbow));
-    assert.equal(elbow.status, candidate ? 404 : 200);
-    if (!candidate) assert.deepEqual(elbow, { status: 200, bytes: retiredElbow.bytes, sha256: retiredElbow.sha256 });
-    assert.equal((await browseAsset(page, address(candidateFile))).status, candidate ? 200 : 404);
+    assert.equal(elbow.status, 404);
+    assert.equal((await browseAsset(page, address(candidateFile))).status, 200);
 
     await visit(firstFork);
-    if (candidate) await page.getByRole('link', { name: candidateFile.name + ' ↓', exact: true }).waitFor();
-    else await heading('View unavailable').waitFor();
+    await page.getByRole('link', { name: candidateFile.name + ' ↓', exact: true }).waitFor();
     await visit('use-cases/right-arm/elbow');
-    if (candidate) {
-      await heading('Right elbow').waitFor();
-      await page.getByRole('navigation', { name: 'Right arm lessons' }).waitFor();
-    } else await heading('View unavailable').waitFor();
+    await heading('Right elbow').waitFor();
+    await page.getByRole('navigation', { name: 'Right arm lessons' }).waitFor();
 
     const cutaway = airway.assets.find(asset => asset.id === 'tracheaCutaway');
-    if (candidate) {
-      const open = airway.assets.find(asset => asset.id === 'tracheaOpen');
-      for (const [asset, rating] of [[open, '12/16'], [cutaway, '14/16']]) {
-        await visit('library/trachea/open-airway-r06?file=' + asset.sha256);
-        await page.getByText('Rating · ' + rating, { exact: false }).waitFor();
-        await page.getByText('Assessment and reviewed views', { exact: true }).click();
-        await page.locator('details[open]').filter({ hasText: 'Assessed export' }).first()
-          .getByText(asset.sha256, { exact: true }).waitFor();
-      }
+    const open = airway.assets.find(asset => asset.id === 'tracheaOpen');
+    for (const [asset, rating] of [[open, '12/16'], [cutaway, '14/16']]) {
+      await visit('library/trachea/open-airway-r06?file=' + asset.sha256);
+      await page.getByText('Rating · ' + rating, { exact: false }).waitFor();
+      await page.getByText('Assessment and reviewed views', { exact: true }).click();
+      await page.locator('details[open]').filter({ hasText: 'Assessed export' }).first()
+        .getByText(asset.sha256, { exact: true }).waitFor();
     }
     await visit('use-cases/one-breath');
     const scene = page.getByRole('region', { name: 'Interactive scene' });
-    let stageLink = '#/stage';
-    if (candidate) {
-      await scene.getByRole('button', { name: 'Inspect in 3D' }).click();
-      await scene.locator('canvas').waitFor();
-      const stage = scene.getByRole('link', { name: /Open in 3D Stage/ });
-      stageLink = await stage.getAttribute('href');
-      assert.match(stageLink, /^#\/stage\/trachea-cutaway-v1/);
-      await stage.click();
-      await heading('3D Stage').waitFor();
-      await scene.locator('canvas').waitFor();
-      await page.getByRole('link', { name: 'Return to One Breath' }).waitFor();
-    } else {
-      await page.getByRole('heading', { level: 1, name: /One Breath/ }).waitFor();
-      assert.equal(await scene.count(), 0);
-      await page.goto(origin + '/' + candidateStage);
-      await heading('View unavailable').waitFor();
-      await visit('stage');
-      await heading('3D Stage').waitFor();
-      await scene.locator('canvas').waitFor();
-    }
+    await scene.getByRole('button', { name: 'Inspect in 3D' }).click();
+    await scene.locator('canvas').waitFor();
+    const stage = scene.getByRole('link', { name: /Open in 3D Stage/ });
+    const stageLink = await stage.getAttribute('href');
+    assert.match(stageLink, /^#\/stage\/trachea-cutaway-v1/);
+    await stage.click();
+    await heading('3D Stage').waitFor();
+    await scene.locator('canvas').waitFor();
+    await page.getByRole('link', { name: 'Return to One Breath' }).waitFor();
     const trachea = await browseAsset(page, address({ ...cutaway, name: cutaway.file }));
     assert.deepEqual(trachea, { status: 200, bytes: cutaway.bytes, sha256: cutaway.sha256 });
 
@@ -399,7 +347,7 @@ async function checkRelease(browser, origin, upstream, candidate, candidateStage
     await page.getByText('Historical r03 GLB unavailable locally.', { exact: false }).waitFor();
     assert.equal(await page.getByRole('link', { name: /A_1_31_T2_SEG_na__layered.glb ↓/ }).count(), 0);
     assert.deepEqual(errors, []);
-    return { studies, assets: index.assets.length, fork: candidate ? firstFork : sourceFork, score, evidence: checked,
+    return { studies, assets: index.assets.length, fork: firstFork, score, evidence: checked,
       download: file, elbow, trachea, stage: stageLink };
   } finally {
     await context.unrouteAll({ behavior: "wait" });
@@ -407,41 +355,26 @@ async function checkRelease(browser, origin, upstream, candidate, candidateStage
   }
 }
 
-await mkdir(capture, { recursive: true });
-const builds = [['candidate', candidateURL, candidateProject], ['published', publishedURL, publishedProject]];
-for (const [name, , project] of builds) {
+export async function checkReleaseWorker(project) {
   const release = JSON.parse(await readFile(resolve(project, 'src/content/assets/gallery-release.json')));
-  for (const origin of origins) await checkWorker(project, origin, release.studies, name === 'candidate');
-  console.log('PASS generated Worker', name, origins.join(', '));
+  assert.equal(release.selection, 'candidate', 'Expected a candidate Gallery build');
+  for (const origin of origins) await checkWorker(project, origin, release);
+  console.log('Verified generated Worker at both origins');
 }
-if (workerOnly) process.exit(0);
-const { chromium } = await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
-const browser = await chromium.launch({
-  executablePath: process.env.MODEL_SURVEY_BROWSER, headless: true, chromiumSandbox: true,
-  args: ['--enable-unsafe-swiftshader'],
-});
-try {
-  const releases = {};
-  for (const [name, upstream, project] of builds) {
-    const libraryRows = await checkCompiledCatalog(project, name === 'candidate');
-    const html = await readFile(join(project, 'dist/index.html'));
-    const htmlSha256 = digest(html);
-    await checkDownload(browser, upstream, name === 'candidate' ? firstFork : sourceFork,
-      name === 'candidate' ? candidateFile : publishedFile, { bytes: html.length, sha256: htmlSha256 });
-    const results = [];
-    for (const origin of origins) {
-      const observed = await checkRelease(browser, origin, upstream, name === 'candidate', releases.candidate?.stage);
-      results.push(observed);
-      console.log('PASS', name, origin, observed.score);
-    }
-    assert.deepEqual(results[0], results[1], name + ' release changed by browser origin');
-    const { studies, ...observed } = results[0];
-    releases[name] = { htmlSha256, libraryRows, studyApiSha256: digest(JSON.stringify(studies)), ...observed };
-  }
-  assert.notEqual(releases.candidate.download.sha256, releases.published.download.sha256);
+
+export async function checkPackedRelease({ browser, base, builtApp, capture }) {
+  await checkReleaseWorker(builtApp);
+  const libraryRows = await checkCompiledCatalog(builtApp);
+  const html = await readFile(join(builtApp, 'dist/index.html'));
+  const htmlSha256 = digest(html);
+  await checkDownload(browser, base, firstFork, candidateFile, { bytes: html.length, sha256: htmlSha256 });
+  const results = [];
+  for (const origin of origins) results.push(await checkRelease(browser, origin, base));
+  assert.deepEqual(results[0], results[1], 'Candidate changed by browser origin');
+  const { studies, ...observed } = results[0];
+  const candidate = { htmlSha256, libraryRows, studyApiSha256: digest(JSON.stringify(studies)), ...observed };
   await writeFile(join(capture, 'release-browser.json'), JSON.stringify({
-    browser: browser.version(), origins, publishedVersion: frozenV10.version, releases,
+    browser: browser.version(), origins, candidate,
   }, null, 2) + '\n');
-} finally {
-  await browser.close();
+  console.log('Verified packed candidate, exact downloads and origin parity');
 }

@@ -19,6 +19,21 @@ with patch.object(sys, 'path', [str(TOOLS), *sys.path]):
 recipe = TOOLS / 'framework.py'
 
 
+class GalleryReleaseTests(unittest.TestCase):
+    def test_worker_check_rejects_historical_project_before_loading_worker(self):
+        with tempfile.TemporaryDirectory() as project:
+            assets = Path(project) / 'src/content/assets'
+            assets.mkdir(parents=True)
+            (assets / 'gallery-release.json').write_text(json.dumps({'selection': 'published'}))
+            result = subprocess.run(
+                ['node', TOOLS / 'verify_gallery.mjs', '--worker-only'],
+                env={**os.environ, 'MODEL_SURVEY_APP_DIR': project},
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('Expected a candidate Gallery build', result.stderr)
+
+
 class FrameworkTests(unittest.TestCase):
     def test_retained_lesson_only_embeds_its_main_element(self):
         spec = importlib.util.spec_from_file_location('gallery_runtime', recipe.with_name('gallery_runtime.py'))

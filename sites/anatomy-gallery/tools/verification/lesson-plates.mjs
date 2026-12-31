@@ -3,7 +3,7 @@ import { sha256 } from './assertions.mjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export async function checkLessonPlates({ browser, base: dest, published, capture: captures }) {
+export async function checkLessonPlates({ browser, base: dest, capture: captures }) {
   const decisions = (await Promise.all(['reopen-paired', 'target-risk'].map(async (batch) =>
     JSON.parse(await readFile(new URL('../../../../reviews/teaching-assessments/' + batch + '/decisions.json', import.meta.url)))
   ))).flat();
@@ -65,20 +65,15 @@ export async function checkLessonPlates({ browser, base: dest, published, captur
     const hosted = 'https://gallery-hosted-check.invalid';
     const proxy = async (route) => {
       const local = new URL(route.request().url());
-      const response = await page.request.get(published + local.pathname + local.search);
+      const response = await page.request.get(dest + local.pathname + local.search);
       await route.fulfill({ response });
     };
-    const hostedReviewRequests = [];
-    const audit = (request) => {
-      if (request.url().startsWith(hosted + '/review-evidence/')) hostedReviewRequests.push(request.url());
-    };
     await page.route(hosted + '/**', proxy);
-    page.on('request', audit);
+    const response = page.waitForResponse(r => r.url().startsWith(hosted + '/review-evidence/' + view.sha256 + '/'));
     await page.goto(hosted + '/#/' + item.route);
+    await img.waitFor();
+    assert.equal(sha256(await (await response).body()), view.sha256);
     await showOriginal();
-    assert.equal(await page.getByRole('heading', { name: item.title, exact: true }).count(), 0);
-    assert.deepEqual(hostedReviewRequests, []);
-    page.off('request', audit);
     await page.unroute(hosted + '/**', proxy);
   }
 
