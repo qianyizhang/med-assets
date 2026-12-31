@@ -31,13 +31,13 @@ A reusable lesson from this release is to compare ordered image and map hashes b
 
 The [Pages deployment](https://github.com/qianyizhang/med-assets/actions/runs/52688591376) and Gallery build 20 use the same 58 Guides files from `ed09ba49`. That Pages build also included Echo Atlas. Gallery adds the standalone inventory. The hosting layer inserts a script into the HTML response. The other 58 Gallery responses match their stored hashes.
 
-The [Gallery receipt](../../sites/anatomy-gallery/snapshot-reference.json) pins the deployed Worker and recovery inputs. The release keeps build 18’s Library, teaching evidence, presentation, snapshot and stored Gallery HTML. Only the Guides files and changelog changed. The 13 new objects (16,568,793 bytes) passed readback. The temporary upload route returned 404 with the staging credential after deployment.
+The [build 20 receipt](https://github.com/qianyizhang/med-assets/blob/34bb68dce5d63eaa49a29d28b12cd469ad1ce1b0/sites/anatomy-gallery/snapshot-reference.json#L45-L88) pins the deployed Worker and recovery inputs. The release keeps build 18’s Library, teaching evidence, presentation, snapshot and stored Gallery HTML. Only the Guides files and changelog changed. The 13 new objects (16,568,793 bytes) passed readback. The temporary upload route returned 404 with the staging credential after deployment.
 
 Chrome matched the opening scans, tissue maps and cues at nine sampled stops and all 12 issue summaries in both languages on both sites. Entry and return worked from Gallery Use Cases. The Gallery preview also passed the missing-pack retry. These checks cover delivery and preserve the [known limitations](README.md#known-issues-and-the-v11-target).
 
 Fresh downloads of both recovery archives reproduced the complete release byte for byte. Use those pins for exact replay. A fresh Gallery build from `ed09ba49` also picks up seven unrelated review documents. The published patch kept the earlier versions of those documents and compiled the existing `src/content/gallery-worker.mjs` from the Site source against the updated route tables.
 
-To roll back Gallery alone, redeploy the saved build 18 in `guidesV10Publication`. Skip staging build 19. To recover build 20 offline, [combine the verified build 18 archive with the patch](../../transport/README.md#gallery-release-recovery).
+The [current Gallery receipt](../../sites/anatomy-gallery/snapshot-reference.json) records the latest deployment. To recover build 20 offline, [combine the verified build 18 archive with the patch](../../transport/README.md#gallery-release-recovery).
 
 ## Replay and rollback
 
