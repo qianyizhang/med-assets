@@ -18,6 +18,18 @@ The ordinary local Site connects the s1233 Library entry, lesson, comparison and
 
 The exact BodyParts3D review opens in Compare and links back to the same Library family.
 
+## Finding a model or lesson
+
+Offer one search on the home page. Send the query to Asset Library so visitors
+can share the results and return from a revision without repeating the search.
+Keep the full filter set in one disclosure. Show how many filters are active
+and open the controls when restoring a filtered address.
+
+Keep Asset Library and Use Cases as the two visual entrances. Give frequent
+visitors direct links to Body Systems, Lessons and, when packaged, Ultrasound
+Guides. Group the teaching choices on Use Cases and keep verification notes
+below them.
+
 ## Shared design across four surfaces
 
 Use **Asset Library** and **Use Cases** as the main navigation entries. Place **Compare revisions** beside the revision selector and **Open in 3D Stage** beside the view it opens. Give Compare and 3D Stage direct URLs and list both under **Tools** for visitors starting a new session.

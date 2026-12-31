@@ -20,30 +20,31 @@ export function GuidesLink() {
 export function UseCases() {
   return (
     <>
-      <Heading title="Use Cases">
-        Follow a teaching question from a regional view to the structure that answers it.
-      </Heading>
-      {guides.enabled && <section className="ga-collection-link">
-        <GuidesLink />
-        <p>Explore nine regions, identify landmarks and practice matching a probe angle to a scan plane.</p>
-      </section>}
-      <section className="ga-collection-link">
-        <Link to="use-cases/systems">Body Systems →</Link>
-        <p>Orient in one of eleven system assemblies, then inspect a detail or follow a relationship.</p>
-      </section>
-      <section className="ga-collection-link">
-        <Link to={salivary.lesson + '/location'}>Head &amp; Neck →</Link>
-        <p>Find the major salivary glands and follow the supported parotid duct course.</p>
-        <div className="ga-related">
-          <Link className="ga-collection-related" to={oralSpacesPath}>Oral spaces · <span lang="zh">口腔空间关系</span> →</Link>
-        </div>
-      </section>
-      <section className="ga-collection-link">
-        <Link to="use-cases/airway">Airway Review →</Link>
-        <p>Follow nasal airspace, the open trachea and the bronchial junction.</p>
-      </section>
-      <div className="ga-related">
-        <Link to="use-cases/lessons">Lessons →</Link>
+      <Heading title="Use Cases" />
+      <div className="ga-lesson-index">
+        {guides.enabled && <section className="ga-collection-link">
+          <GuidesLink />
+          <p>Explore nine regions, identify landmarks and practice matching a probe angle to a scan plane.</p>
+        </section>}
+        <section className="ga-collection-link">
+          <Link to="use-cases/systems">Body Systems →</Link>
+          <p>Orient in one of eleven system assemblies, then inspect a detail or follow a relationship.</p>
+        </section>
+        <section className="ga-collection-link">
+          <Link to={salivary.lesson + '/location'}>Head &amp; Neck →</Link>
+          <p>Find the major salivary glands and follow the supported parotid duct course.</p>
+          <div className="ga-related">
+            <Link className="ga-collection-related" to={oralSpacesPath}>Oral spaces · <span lang="zh">口腔空间关系</span> →</Link>
+          </div>
+        </section>
+        <section className="ga-collection-link">
+          <Link to="use-cases/airway">Airway Review →</Link>
+          <p>Follow nasal airspace, the open trachea and the bronchial junction.</p>
+        </section>
+        <section className="ga-collection-link">
+          <Link to="use-cases/lessons">Lessons →</Link>
+          <p>Identify a tooth, trace a nerve or follow the path of a breath.</p>
+        </section>
       </div>
       <details>
         <summary>Teaching checks · {checks.filter((c) => c.status === 'passed').length} passed · {checks.filter((c) => c.status === 'blocked').length} blocked</summary>

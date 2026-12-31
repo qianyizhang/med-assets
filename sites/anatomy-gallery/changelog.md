@@ -1,6 +1,17 @@
 # Anatomy Gallery changelog
 
-**The current Gallery release is 0.4.1.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+**The current Gallery release is 0.5.1.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+
+## 0.5.1 · Finding models and lessons · December 31, 2026
+
+- Search [Asset Library](/#/library) directly from the home page. Open Filters to narrow results by body system, purpose, type, review status or rating.
+- Start [Ultrasound Guides](/guides/?from=gallery), [Body Systems](/#/use-cases/systems) or [Lessons](/#/use-cases/lessons) from home.
+- Updated the evidence behind Library entries after retiring older teaching tools. Exact model downloads and the 123 Guides stops stay available.
+
+## 0.5.0 · Dental lessons · December 30, 2026
+
+- Find [dental arch identification](/#/use-cases/dental-arch) and [prepared incisor layers](/#/use-cases/dental-layers) under Lessons.
+- The Experiments & Archive page, dental shot studies and film player have retired. Their old bookmarks show **View unavailable**.
 
 ## 0.4.1 · Ultrasound Anatomy v1.0.1 · December 30, 2026
 

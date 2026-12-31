@@ -6,7 +6,7 @@ import {
 } from './catalog.js';
 import { adrenalLesson, adrenalLibrary } from './adrenal-study.js';
 import { FDI31_ID } from '../shared/fdi31-download.js';
-import { Library, Revision, CollectionEntry } from './Library.jsx';
+import { Library, LibrarySearch, Revision, CollectionEntry } from './Library.jsx';
 import { libraryAliases, selectExactExport } from './library-view.js';
 import { firstForkPath } from './local-models.js';
 import guides from './guides.json';
@@ -64,22 +64,29 @@ function useRoute() {
 
 function GalleryHome() {
   return <>
-    <Heading title="Anatomy Gallery" />
+    <LibrarySearch onSearch={(q) => {
+      location.hash = route(q ? 'library?' + new URLSearchParams({ q }) : 'library');
+    }} />
     <nav className="ga-entrances" aria-label="Explore the Gallery">
       <Link to="library" aria-labelledby="ga-home-library">
         <img src={portrait('updated-iso')} alt="" />
         <div>
           <h2 id="ga-home-library">Asset Library</h2>
-          <p>Find an anatomical asset, inspect its parts and choose a revision to reuse.</p>
+          <p>Browse {rows.length} entries. Inspect a model, check its sources or download a specific version.</p>
         </div>
       </Link>
       <Link to="use-cases" aria-labelledby="ga-home-use-cases">
         <img src={assetUrl(byPath.get('lessons/body-systems/display/digestive-s1233-assembly-iso.webp'))} alt="" />
         <div>
           <h2 id="ga-home-use-cases">Use Cases</h2>
-          <p>Explore Body Systems, follow a lesson or revisit a teaching experiment.</p>
+          <p>Follow a structure through the body or practice identifying it in a lesson.</p>
         </div>
       </Link>
+    </nav>
+    <nav className="ga-shortcuts" aria-label="Start a lesson">
+      {guides.enabled && <a href="/guides/?from=gallery">Ultrasound Guides</a>}
+      <Link to="use-cases/systems">Body Systems</Link>
+      <Link to="use-cases/lessons">Lessons</Link>
     </nav>
   </>;
 }
@@ -87,9 +94,9 @@ function GalleryHome() {
 function Header({ surface }) {
   return (
     <header className="ga-bar">
-      <Link to="" className="ga-brand" aria-current={surface === 'home' ? 'page' : undefined}>
-        Anatomy Gallery
-      </Link>
+      {surface === 'home'
+        ? <h1 className="ga-brand">Anatomy Gallery</h1>
+        : <Link to="" className="ga-brand">Anatomy Gallery</Link>}
       <nav aria-label="Gallery">
         <Link to="library" aria-current={surface === 'library' ? 'page' : undefined}>
           Asset Library
