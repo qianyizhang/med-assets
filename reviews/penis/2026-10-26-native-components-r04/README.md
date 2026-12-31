@@ -34,3 +34,8 @@ Reference text checked; no third-party figure reproduced.
 
 ## Rights
 Selected Z-Anatomy derivative geometry and source-derived renders: CC BY-SA4.0. Preserve `sources/datasets/z-anatomy/penile-components/License.txt` and attribution: BodyParts3D — Database Center for Life Science — historical CC BY-SA2.1 Japan; Z-Anatomy — libre3D atlas — CC BY-SA4.0; Kousaku Okubo, Gauthier Kervyn, Marcin Zielinski and upstream credited contributors. The source license inventory has no penis-specific exception; this is not an independent per-object provenance audit. No separate public license is declared for newly authored scripts/prose; reference sources retain their own rights.
+
+
+## October replay records
+
+Use the [original verification files](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/penis/2026-10-26-native-components-r04) for the archived build, render and replay details. Read relative paths in those receipts in the same checkout. The review findings and their original limits still apply to the exact assets assessed there.

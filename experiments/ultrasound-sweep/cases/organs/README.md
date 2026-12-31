@@ -22,7 +22,7 @@ The [acquisition module](playable.js) exposes ordered chapters and tissue sectio
 
 Run `node experiments/ultrasound-sweep/cases/organs/test-playable.mjs` to check changing section and locator geometry, exact evidence-frame measurements, replay links and representative repeat outcomes. Every record view resolves to a playable chapter. The local Chrome spot check decoded seven representative canvas pairs and compared scan and locator pixels across frames.
 
-The breast gland and tail use footprints and anterior/posterior depth samples from the original gland mesh. The B-mode section and the 3D surface share the calibrated depth envelope. The retromammary fat sits immediately anterior to the pectoral fascia. See the [historical findings](../../development/asset-reviews/organs/findings.json) and [earlier inspection views](https://github.com/qianyizhang/med-assets/pull/263/artifacts/16). Neither qualifies the current player.
+The breast gland and tail use footprints and anterior/posterior depth samples from the original gland mesh. The B-mode section and the 3D surface share the calibrated depth envelope. The retromammary fat sits immediately anterior to the pectoral fascia. See the [historical findings](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep/development/asset-reviews/organs/findings.json) and [earlier inspection views](https://github.com/qianyizhang/med-assets/pull/263/artifacts/16). Neither qualifies the current player.
 
 The bilateral supplemental screening traverses use 1 mm steps across each band. The geometry check covers the modeled gland, fat and axillary tail down to their posterior extents. This is a check of the authored case geometry.
 

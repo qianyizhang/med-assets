@@ -30,3 +30,8 @@ A faithful export can faithfully preserve a misleading anatomical relationship. 
 
 ## Rights
 Selected Z-Anatomy derivative meshes and source-derived renders: CC BY-SA4.0. Retain source License.txt, attribution to Z-Anatomy—the libre3D atlas, historical BodyParts3D—Database Center for Life Science—CC BY-SA2.1Japan, Kousaku Okubo, Gauthier Kervyn, Marcin Zielinski and upstream credited contributors. Source license inventory contains no salivary-specific exception; this is not an independent per-object rights audit. No separate public license is declared for newly authored scripts/prose. References retain their own rights.
+
+
+## October replay records
+
+Use the [original verification files](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/salivary_glands/2026-10-26-native-scoped-r02) for the archived build, render and replay details. Read relative paths in those receipts in the same checkout. The review findings and their original limits still apply to the exact assets assessed there.

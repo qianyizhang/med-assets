@@ -39,3 +39,8 @@ The four `*-bindings.json` files bind each image to its exact GLB, render frame,
 `checks/native-visibility-contract.json` and `checks/animated-native-visibility-contract.json` retain the independent exact-native source membership, driver and evaluated-state evidence. The initial diagnosis correctly identified RV chordae and tricuspid leaflets; its initial rejection of hiding was superseded when the original native visibility rule was found. This correction restores that authored presentation, and is explicitly not a repair of the internal geometry.
 
 The full private worker bundle retains initial identity renders, the earlier diagnosis, v1 models/recipes/renders, reviewer requests and v2 models/receipts. No failed or superseded artifact is replaced. The current bounded local package is v2.
+
+
+## October replay records
+
+Use the [original verification files](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/heart_exterior/2026-10-30-native-visibility-r01) for the archived build, render and replay details. Read relative paths in those receipts in the same checkout. The review findings and their original limits still apply to the exact assets assessed there.
