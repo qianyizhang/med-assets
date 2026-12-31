@@ -22,6 +22,32 @@ After building, run `sites/workbench/workbench guides --check-live` (add `--port
 
 If the check reports a mismatch, confirm the intended checkout and study before interrupting a preview. Restart a foreground server with Control–C and `sites/workbench/workbench guides`. For the installed macOS job, confirm its command points to this checkout, then explicitly refresh it with `launchctl kickstart -k "gui/$(id -u)/local.med-assets.guides-8866"`. Once it is listening, repeat `--check-live` and reload the browser. Neither check restarts a service.
 
+## Rebuild Guides from source
+
+For v1.0.1 use the [private source archive](../../docs/ultrasound/release-v1.0.1.md#replay-and-rollback) and a fresh output directory. The [builder](rebuild.py) compiles both players, renders 116 saved presets with Scanner and verifies the issued study digest before creating the selected site. It uses authored regional fields, meshes, poses, sweeps, valve inputs, the locked viewer and licensed references. It does not reconstruct donor anatomy or create clinical media. The private archive also holds the original comparison images. Scanner receives no PNGs in the draft study. The builder adds the prior images only after rendering.
+
+Install the [locked workspace](../../README.md#local-checkout) and set the [browser variables](#check-both-launchers). The reference run used Chrome 159.0.8154.113 with Metal on macOS. Run in Bash from the repository root with the private archive available. No installed player or existing release packs are needed.
+
+```bash
+set -euo pipefail
+umask 077
+archive=.local/ultrasound/recovery/guides-sources-v1.0.1.tar.zst
+printf '%s  %s\n' c6876518fcc523aaa27af5d5039c51080378dde4b2d9985ec9896da8b40eb49b "$archive" | shasum -a 256 -c -
+mkdir -p .artifacts
+work=$(mktemp -d "$PWD/.artifacts/guides.XXXXXXXX")
+mkdir "$work/source"
+zstd -dc "$archive" | tar -xf - -C "$work/source"
+uv run --locked python -m sites.workbench.rebuild "$work/source" "$work/result"
+data="$work/result/v1"
+for player in guides scanner; do
+  sites/workbench/workbench "$player" --data "$data" --build "$data/builds" --check
+done
+```
+
+Expect study `01bb141c…`, 24 freshly built packs and 364 verified release members. [Compare the selected site](delivery/README.md#build-the-release-candidate) at `$work/result/selected` against the [Pages build](delivery/README.md#github-pages-from-main) from this checkout. Keep `v1/`, `frames/` and source material private. A browser or GPU change can alter PNG bytes. Stop on any mismatch and retain the original selection. This command does not install or publish anything.
+
+To recreate the inputs if the source archive is missing, run `uv run --locked python -m sites.workbench.rebuild --export-inputs "$verified/v1" "$work/source"` against a verified v1.0.1 package with its builds and a fresh destination. This optional extraction leaves out compiled files, release packs, the sealed manifest and all current capture images. Preserve the source archive separately from [rollback](#prepare-a-guided-study).
+
 ## Prepare a guided study
 
 Both screens use `$WORKBENCH_DATA/v1`, defaulting to `.local/ultrasound/v1`. Pass `--data` for the exact folder containing [the four input directories](guides/README.md#build-and-serve). Only authorized local users can supply clinical media. Keep private packages and their checksums outside Git. Use a fresh output path for each command.
@@ -49,7 +75,7 @@ Use the same `--study` override for sealed v1 saved scans. Motion requires a v2 
 
 ## Validate a study
 
-Use [study validation](validation/README.md) for the private assembly audit, relationship gate and preset screens. These commands need no running server. Use the [volume recipes](../../experiments/ultrasound-sweep/volumetric/README.md) for reconstruction and the [matching historical checkout](../../experiments/ultrasound-sweep/volumetric/README.md#replay-historical-scanner-evidence) for v0.3 capture, sealing and physics reports.
+Use [study validation](validation/README.md) for the private assembly audit, relationship gate and preset screens. These commands need no running server. Use the [volume recipes](../../experiments/ultrasound-sweep/volumetric/README.md#reproduce-the-registered-scans) for v0.3 and cardiac capture, sealing and physics reports. The [current rebuild](#rebuild-guides-from-source) independently checks the v2 seal.
 
 ## Check both launchers
 

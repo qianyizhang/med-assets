@@ -191,7 +191,7 @@ tests and policy exemptions. Keep shared checks and stable paths used by active
 readers. Check live delivery before retiring an externally used address.
 
 - **Audit dumps** · Keep a deterministic audit generator, a compact decision/summary ledger (counts, denominators, dispositions and open gaps), and the SHA-256 and byte count of the full report in Git. Do not commit multi-megabyte deterministically reproducible JSON or scene-occurrence dumps to plain Git (roughly >0.5 MB) unless a named offline consumer requires those raw bytes without replay; keep the raw dump under ignored `.artifacts/<outcome>/` (or an archived/LFS bundle when independent retention is required).
-- **Ultrasound** · Use the [regional selection and benchmark](ultrasound/README.md) for new changes. Keep historical checks with their recorded inputs.
+- **Ultrasound** · Use the [regional selection and benchmark](ultrasound/README.md) for new changes. Keep [source rebuild inputs](../sites/workbench/README.md#rebuild-guides-from-source) and historical controls with their study pins.
 
 Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
 to trace exact repository-relative paths. The report includes AssetKit's indexed
