@@ -166,7 +166,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | --- | --- |
 | Offline PR CI | Each PR runs the [read-only workflow](../.github/workflows/offline-verification.yml) with offline verification and the separate AssetKit suite. |
 | GitHub Pages | [Pages CI](../.github/workflows/pages.yml) builds Guides on PRs using [approved public inputs](../sites/workbench/delivery/README.md#github-pages-from-main). A push or manual run on `main` can deploy the verified tip. Review publication scope before merging. |
-| Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
+| Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. Run the release case on one candidate across both origins. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
 | Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check mesh sections, masks, calipers and probe geometry. The [paired Workbench check](../sites/workbench/README.md#check-both-launchers) compares both regional screens. [Gallery](../sites/anatomy-gallery/README.md#packed-ultrasound-checks) verifies Library exports and figures. |
 | Historical runtime evidence | The [archived Firefox run](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
@@ -191,7 +191,7 @@ tests and policy exemptions. Keep shared checks and stable paths used by active
 readers. Check live delivery before retiring an externally used address.
 
 - **Audit dumps** · Keep a deterministic audit generator, a compact decision/summary ledger (counts, denominators, dispositions and open gaps), and the SHA-256 and byte count of the full report in Git. Do not commit multi-megabyte deterministically reproducible JSON or scene-occurrence dumps to plain Git (roughly >0.5 MB) unless a named offline consumer requires those raw bytes without replay; keep the raw dump under ignored `.artifacts/<outcome>/` (or an archived/LFS bundle when independent retention is required).
-- **Ultrasound** · Use the [regional selection and benchmark](ultrasound/README.md) for new changes. Keep historical checks with their recorded inputs.
+- **Ultrasound** · Use the [regional selection and benchmark](ultrasound/README.md) for new changes. Keep [source rebuild inputs](../sites/workbench/README.md#rebuild-guides-from-source) and historical controls with their study pins.
 
 Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
 to trace exact repository-relative paths. The report includes AssetKit's indexed
@@ -254,8 +254,7 @@ files can reduce actual savings.
 
 Before deletion, check other readers, running previews and link targets.
 Remove obsolete test pointers and reproducible builds without archiving them.
-Keep [rollback inputs](../transport/README.md#artifact-backups) and verify
-a fresh restore before consolidating historical releases. Recheck holds within 30 days.
+Keep [rollback inputs](../transport/README.md#artifact-backups). For a [local consolidation](../transport/README.md#private-recovery), verify a fresh restore before removing originals. Recheck holds within 30 days.
 
 ## Contribution and delivery
 

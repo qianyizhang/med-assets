@@ -12,8 +12,10 @@ import { checkLibrary } from './verification/library.mjs';
 import { checkRefinementScenes } from './verification/refinement-scenes.mjs';
 import { checkStaticReviews } from './verification/static-reviews.mjs';
 import { checkUltrasound } from './verification/ultrasound.mjs';
+import { checkPackedRelease, checkReleaseWorker } from './verification/release.mjs';
 
 const cases = {
+  release: checkPackedRelease,
   authoring: checkGalleryAuthoring,
   collections: checkGalleryCollections,
   library: checkLibrary,
@@ -27,6 +29,7 @@ const cases = {
   ultrasound: checkUltrasound,
 };
 const suites = {
+  delivery: ['release'],
   catalog: ['authoring', 'collections', 'library'],
   scenes: ['cardiac-scenes', 'bronchial-scenes', 'refinement-scenes'],
   lessons: ['layer-lessons', 'ovary', 'lesson-plates'],
@@ -37,6 +40,7 @@ const { values } = parseArgs({ options: {
   suite: { type: 'string', multiple: true },
   case: { type: 'string', multiple: true },
   list: { type: 'boolean' },
+  'worker-only': { type: 'boolean' },
 } });
 
 if (values.list) {
@@ -70,13 +74,13 @@ if (values.list) {
     return url.origin;
   };
   const base = loopback(process.env.MODEL_SURVEY_PREVIEW_URL || 'http://127.0.0.1:8858');
-  const publishedPreview = process.env.MODEL_SURVEY_PUBLISHED_PREVIEW_URL;
-  if (selected.has('lesson-plates')) {
-    assert.ok(publishedPreview, 'Set MODEL_SURVEY_PUBLISHED_PREVIEW_URL to the separate published rehearsal preview.');
-  }
-  const published = publishedPreview ? loopback(publishedPreview) : undefined;
   const builtApp = path.resolve(process.env.MODEL_SURVEY_APP_DIR
     || path.join(repo, 'sites/anatomy-gallery/.local/gallery-candidate'));
+  if (values['worker-only']) {
+    assert.ok(!values.all && !values.suite && !values.case, 'Use --worker-only without browser cases.');
+    await checkReleaseWorker(builtApp);
+    process.exit(0);
+  }
   const output = path.resolve(process.env.MODEL_SURVEY_CAPTURE_DIR
     || path.join(repo, '.artifacts/gallery-verification'));
   const { chromium } = await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
@@ -115,7 +119,7 @@ if (values.list) {
       try {
         console.log('Checking ' + name);
         await cases[name]({
-          browser: session, base, published, repo, builtApp, capture, directory: capture + path.sep,
+          browser: session, base, repo, builtApp, capture, directory: capture + path.sep,
         });
         assert.deepEqual(errors, [], name + ' page errors');
       } catch (error) {

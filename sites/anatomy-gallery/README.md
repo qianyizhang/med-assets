@@ -142,8 +142,11 @@ printf '%s  %s\n' b119d12031aad366c3791f61cde83ec363e87e524e9c81230b14a2ece58fdd
 For a fresh reconstruction, the [historical builder](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/sites/anatomy-gallery/tools/bootstrap.py)
 takes `--selection published --source PATH --output FRESH` in that revision
 with the original seed and a Site checkout containing the pinned commit.
-Use `tools/verify_release_builds.mjs` with the candidate and restored loopback
-URLs followed by their project directories and the browser environment below.
+For the original two-project comparison, use the [paired verifier at
+`feee3108`](https://github.com/qianyizhang/med-assets/blob/feee3108c137302d22b7cad2d86c9b5ae851bbeb/sites/anatomy-gallery/tools/verify_release_builds.mjs)
+in that checkout with both preview URLs, the corresponding project paths
+and a fresh capture directory. Keep the frozen ZIP and release records for
+rollback. Current [release checks](#recipes-and-checks) only need the candidate.
 
 For legacy catalogue thumbnails and portraits, the loopback preview can also read
 the exact original snapshot from `.local/recovery/previews/snapshot.<sourceSnapshotSha256>.json`.
@@ -257,7 +260,7 @@ Use the [promotion workflow](../../docs/guides/teaching-assessments.md) and
 Preview verifies file and image identities. A `teachingView` selects a learner image.
 Each export retains its own scores and tasks even when files share a Library route.
 
-Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for the restored v10 preview to check what is included there. The packaged family bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
+Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. The lesson-plates case checks the same candidate through a second origin, including the exact teaching images and the missing-evidence fallback. The packaged family bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
 
 ```sh
 python3.12 -m unittest discover -s tests -p 'test_model_survey_*.py' -v
@@ -269,11 +272,15 @@ node --test sites/anatomy-gallery/tools/preview_gallery.test.mjs
 node sites/anatomy-gallery/tools/verify_gallery.mjs --case authoring
 node sites/anatomy-gallery/tools/verify_gallery.mjs
 node sites/anatomy-gallery/tools/verify_gallery.mjs --list
+node sites/anatomy-gallery/tools/verify_gallery.mjs --worker-only
+node sites/anatomy-gallery/tools/verify_gallery.mjs --case release
 node sites/anatomy-gallery/tools/verify_gallery.mjs --suite catalog --suite scenes
 node sites/anatomy-gallery/tools/verify_gallery.mjs --suite lessons --suite evidence
 node sites/anatomy-gallery/tools/verify_gallery.mjs --case library
 node sites/anatomy-gallery/tools/verify_gallery.mjs --all
 ```
+
+Set `MODEL_SURVEY_APP_DIR` to the fresh candidate and `MODEL_SURVEY_PREVIEW_URL` to its loopback origin. The [release case](tools/verification/release.mjs) compares the compiled catalog with its inputs, tests the generated Worker and checks the same release on two origins. The resulting `release/release-browser.json` records the HTML, study API, downloads and evidence identities. Use `--worker-only` without a preview to check packed reads, ranges, missing objects and write admission against simulated storage.
 
 Use `--case ovary` for bilingual entries and image recovery, `--case refinement-scenes`
 for both [shared Cardiac Atlas](../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/)

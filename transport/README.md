@@ -148,6 +148,12 @@ by key, size and SHA-256. Collections also pin member checksums, original
 paths and attribution. Use approved private storage for restricted assets.
 A fresh ZIP download and member-by-member restore establish recovery.
 
+### Private recovery
+
+Keep private archives off public storage. Record each original path, revision, digest and restore command in the local receipt. For a container holding multiple packages, pin its digest separately. Extract to fresh private storage and check each package against its original digest. Run the matching reader for each package. For workspace snapshots, compare the restored path set, modes and file hashes. Keep the originals on any mismatch.
+
+[Workbench](../sites/workbench/README.md#prepare-a-guided-study) owns the study restore. The ignored recovery cache keeps migration instructions alongside the archived workspaces. Copies on one disk still need an independent backup for protection against disk loss.
+
 ### Plan and verify a new collection
 
 Run the [collection planner](tools/archive_collection.py) from the repository

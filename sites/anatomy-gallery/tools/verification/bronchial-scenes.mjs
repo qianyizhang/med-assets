@@ -152,7 +152,6 @@ export async function checkBronchialScenes({ browser, base, capture }) {
 
   const manifest = await (await page.request.get(base + '/assets/index.json')).json();
   assert.ok(!manifest.assets.some((asset) => asset.sha256 === candidate.sha256));
-  // verify_release_builds.mjs checks the separate published v10 project.
   const testOrigin = 'https://gallery.example.test';
   const alternate = await context.newPage();
   await alternate.route(testOrigin + '/**', async route => {
