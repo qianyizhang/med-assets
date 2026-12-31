@@ -20,13 +20,19 @@ MODEL_NOTICES = (
     "models/breasts_hra/exports/source-candidate-02/ATTRIBUTION.md",
     "models/lymph_node/ATTRIBUTION.md",
     "models/placenta/ATTRIBUTION.md",
-    "experiments/ultrasound-sweep/cardiac/CC-BY-SA-3.0.txt",
+    "sources/licenses/CC-BY-SA-3.0.txt",
 )
+
+# The original source label is part of the issued notice bytes.
+NOTICE_LABELS = {
+    "sources/licenses/CC-BY-SA-3.0.txt": "experiments/ultrasound-sweep/cardiac/CC-BY-SA-3.0.txt",
+}
 
 
 def model_notices() -> bytes:
     return b"\n\n".join(
-        name.encode() + b"\n\n" + repo_file(REPO, name).read_bytes() for name in MODEL_NOTICES
+        NOTICE_LABELS.get(name, name).encode() + b"\n\n" + repo_file(REPO, name).read_bytes()
+        for name in MODEL_NOTICES
     )
 
 
