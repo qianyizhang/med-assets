@@ -452,26 +452,6 @@
           "label": "Normal intracranial tissue",
           "registration": "synthetic"
         },
-        {
-          "partId": "abnormal-calvarium",
-          "label": "Abnormal calvarium",
-          "registration": "synthetic"
-        },
-        {
-          "partId": "abnormal-intracranial-tissue",
-          "label": "Abnormal intracranial tissue",
-          "registration": "synthetic"
-        },
-        {
-          "partId": "limited-calvarium",
-          "label": "Limited calvarium",
-          "registration": "synthetic"
-        },
-        {
-          "partId": "limited-intracranial-tissue",
-          "label": "Limited intracranial tissue",
-          "registration": "synthetic"
-        },
         {"partId": "proximal-femoral-cartilage", "label": "Proximal femoral cartilage", "registration": "synthetic"},
         {"partId": "distal-femoral-cartilage", "label": "Distal femoral cartilage", "registration": "synthetic"},
         {"partId": "thigh-muscle", "label": "Thigh muscle", "registration": "synthetic"}
@@ -897,13 +877,7 @@
           "partIds": [
             "normal-femur",
             "normal-calvarium",
-            "normal-intracranial-tissue",
-            "abnormal-femur",
-            "abnormal-calvarium",
-            "abnormal-intracranial-tissue",
-            "limited-femur",
-            "limited-calvarium",
-            "limited-intracranial-tissue"
+            "normal-intracranial-tissue"
           ],
           "exports": [
             {
@@ -938,72 +912,6 @@
               "localPath": "exports/r02/normal-intracranial-tissue.mesh",
               "bytes": 159008,
               "sha256": "e574422a54e99ce67cc2a656e3fe8582c906d8de24c2b5300c01af013a65a2c1"
-            },
-            {
-              "id": "abnormal-femur",
-              "format": "mesh",
-              "triangles": 6336,
-              "partIds": [
-                "abnormal-femur"
-              ],
-              "localPath": "exports/r02/abnormal-femur.mesh",
-              "bytes": 114080,
-              "sha256": "dcf92ff481fda6ffb8b6a4ef6265e808b88e9e71b1e9d0a1ac5924cb0a690b49"
-            },
-            {
-              "id": "abnormal-calvarium",
-              "format": "mesh",
-              "triangles": 17664,
-              "partIds": [
-                "abnormal-calvarium"
-              ],
-              "localPath": "exports/r02/abnormal-calvarium.mesh",
-              "bytes": 318008,
-              "sha256": "f220d54cf4920330e9d8e1d9c6f0e6ca317b1753b9c487bee3a5a96985edbbb4"
-            },
-            {
-              "id": "abnormal-intracranial-tissue",
-              "format": "mesh",
-              "triangles": 8832,
-              "partIds": [
-                "abnormal-intracranial-tissue"
-              ],
-              "localPath": "exports/r02/abnormal-intracranial-tissue.mesh",
-              "bytes": 159008,
-              "sha256": "4b3b4e270cd02d52ad93553260c897c8927450280331d9da57d31172622afdb4"
-            },
-            {
-              "id": "limited-femur",
-              "format": "mesh",
-              "triangles": 6336,
-              "partIds": [
-                "limited-femur"
-              ],
-              "localPath": "exports/r02/limited-femur.mesh",
-              "bytes": 114080,
-              "sha256": "7562371d65f64899c92366fac09e27f6ad3ea4e8eb9f55c2f5b39c24c7601381"
-            },
-            {
-              "id": "limited-calvarium",
-              "format": "mesh",
-              "triangles": 17664,
-              "partIds": [
-                "limited-calvarium"
-              ],
-              "localPath": "exports/r02/limited-calvarium.mesh",
-              "bytes": 318008,
-              "sha256": "6d43fb66c9c128b49ed9b2681058a83ade09d78d150b74db28e9121e1c8f129c"
-            },
-            {
-              "id": "limited-intracranial-tissue",
-              "format": "mesh",
-              "triangles": 8832,
-              "partIds": [
-                "limited-intracranial-tissue"
-              ],
-              "localPath": "exports/r02/limited-intracranial-tissue.mesh",
-              "bytes": 159008,
-              "sha256": "9fff518d8b8869c2d0ad8a16aee80f5eff0e41b4cecc42cedd1f567c309820b8"
             }
           ],
           "qualifications": []

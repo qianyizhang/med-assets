@@ -29,9 +29,17 @@ Keep the `r01` case-calibrated ports, measured shafts and separate digit parts. 
 
 ## Volumetric geometry r02
 
-Three measured femora use the projected anterior bow. Three calvaria preserve the original outer triangles and have matched intracranial-tissue exports. The [r02 input record](volumetric-r02-inputs.json) pins the r01 source geometry and the 1.5 mm scene scale. The revised forms are schematic away from the saved planes.
+The normal case keeps its three r02 meshes for regional use. The abnormal and limited cases remain reproducible from r01. The six generated copies retired after all nine outputs matched the [original r02 exports](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/models/pregnancy_mid_biometry_worked/exports/r02) byte for byte. The issued Worked visits still use their r01 geometry.
 
-Run the [shared recipe](recipes/volumetric_biometry.py) with the input record and a fresh output directory. Use Python 3.12 with the versions in the input record and the project packages importable. The r02 ports are provisional for the local PoC. The established Worked visit continues to use its issued r01 geometry.
+From this directory, run the [shared recipe](recipes/volumetric_biometry.py) with Python 3.12 and the [pinned package versions](volumetric-r02-inputs.json) in a fresh output directory.
+
+```sh
+python recipes/volumetric_biometry.py volumetric-r02-inputs.json "$FRESH_OUTPUT"
+```
+
+The three femora use a projected anterior bow. Each calvarium preserves the original outer triangles and has a matching intracranial surface. The 1.5 mm scene scale and source geometry stay fixed. The forms away from the measured planes are schematic.
+
+Before reintroducing either generated case, reinstate the [original review conditions](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/ultrasound/lifecycle.json). Compare the outer surface to the matching r01 head, test the new inner wall separately, and verify femoral spans, head boundaries and adjacent planes in all three cases. No case has been promoted.
 
 ## Workbench comparison
 
