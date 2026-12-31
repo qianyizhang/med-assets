@@ -2,7 +2,7 @@
 
 Start from a learner question. Use the [collection index](../../../sites/anatomy-gallery/app/src/content/gallery/UseCases.jsx) for published entry points, the [study catalog](../../../sites/anatomy-gallery/app/src/content/gallery/catalog.js) for ordered stops and [teaching checks](../../../reviews/teaching-assessments/use-case-checks.json) for actions reviewed outside Body Systems.
 
-[Body Systems](body-systems.md) owns assembly navigation and linked lessons. [Ultrasound Guides](../../ultrasound/README.md) owns the regional study. The [earlier tours](ultrasound-anatomy.md) require the [archived Development launcher](../../../sites/workbench/README.md#historical-playback) and its original private inputs.
+[Body Systems](body-systems.md) owns assembly navigation and linked lessons. [Ultrasound Guides](../../ultrasound/README.md) owns the regional study. The [earlier tours](../../ultrasound/frozen-tours.md) require the [archived Development launcher](../../../sites/workbench/README.md#historical-playback) and its original private inputs.
 
 ## Collection pages
 

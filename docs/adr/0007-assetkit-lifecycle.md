@@ -21,4 +21,4 @@ Asset status follows the first present state in this order — maintained, draft
 
 Use `uv run assetkit find <term>` to search declared assets and other files. Only declared exports can satisfy a reader pin. Run `uv run assetkit validate --strict` and `uv run assetkit review check` to verify package identities, readers, and exact teaching selections.
 
-The recovery on main carries over the maintained defaults from the branch where the corresponding revisions exist. New experimental fits stay drafts. The [Worked playback receipt](../../experiments/ultrasound-sweep/gallery-worked/README.md) identifies the exact producers for this checkout.
+The recovery on main carries over the maintained defaults from the branch where the corresponding revisions exist. New experimental fits stay drafts. The [Worked geometry index](../../experiments/ultrasound-sweep/gallery-worked/README.md) identifies historical byte matches. Its original receipt pins the producers of the frozen catalog.

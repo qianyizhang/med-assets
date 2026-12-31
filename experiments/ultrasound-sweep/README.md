@@ -1,15 +1,15 @@
 # Ultrasound case sources and acquisition replay
 
-Use [Guides and Scanner](../../sites/workbench/README.md) for current teaching and regional authoring. This directory retains [Worked case records, evidence and simulations](cases/README.md), source reconstruction and the [3D modeling standard](../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) for those acquisitions. The legacy player, tour builders and Development dashboard generator are retired. The installed snapshot remains available for replay.
+Use [Guides and Scanner](../../sites/workbench/README.md) for current teaching and regional authoring. This directory retains [Worked case records, evidence and simulations](cases/README.md) and source reconstruction. Use the [3D modeling standard](../../docs/ultrasound/refinement-spec.md#acquisition-modeling-standard) for those acquisitions. The legacy player, tour builders and Development dashboard generator are retired. The installed snapshot remains available for replay.
 
 See the [case inventory](cases/README.md), [research sources](research/README.md)
 and [Library evidence](../../reviews/ultrasound/README.md). For historical UI
-behavior use the [frozen tour specification](../../docs/gallery/use-cases/ultrasound-anatomy.md)
+behavior use the [frozen tour specification](../../docs/ultrasound/frozen-tours.md)
 and [archived launcher](../../sites/workbench/README.md#historical-playback).
 
 ## Review a renderer change
 
-Use [matched regional controls](../../sites/workbench/README.md#check-both-launchers), including saved planes, sweep order, seed, console settings and orientation. The [offline deck](../../sites/anatomy-gallery/README.md#ultrasound-anatomy) keeps keyboard review and local annotations. Submit selected shareable comparisons as PR artifacts against the tested revision.
+Use [matched regional controls](../../sites/workbench/README.md#check-both-launchers), including saved planes, sweep order, seed, console settings and orientation. The [offline deck](../../sites/anatomy-gallery/README.md#offline-teaching-deck) keeps keyboard review and local annotations. Submit selected shareable comparisons as PR artifacts against the tested revision.
 
 ## Replay
 

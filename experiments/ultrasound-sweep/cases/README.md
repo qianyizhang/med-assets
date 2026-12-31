@@ -62,7 +62,7 @@ The [frozen Workbench](../../../sites/workbench/README.md#historical-playback) o
 
 ## Editable anatomy and B-mode assets
 
-The [3D modeling standard](../../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) defines the relationship to standalone sweeps and the checks at a saved finding.
+The [3D modeling standard](../../../docs/ultrasound/refinement-spec.md#acquisition-modeling-standard) defines the relationship to standalone sweeps and the checks at a saved finding.
 
 | Family | Geometry, acquisition and inspection |
 | --- | --- |

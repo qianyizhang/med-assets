@@ -5,7 +5,7 @@ The former standalone viewer is archived. This package retains the
 calibrated sampling, reconstruction and measurement routines. The original
 display interactions below describe the [historical exam](https://github.com/qianyizhang/med-assets/tree/e1a025ab/experiments/ultrasound-sweep/carotid-survey).
 
-Each side has nine stations covering proximal and distal common carotid artery (CCA), bulb and bifurcation, proximal/mid/distal internal carotid artery (ICA), external carotid artery (ECA), vertebral artery and subclavian artery. The atlas shows a normal-anatomy teaching example. This exam demonstrates acquisition and documentation. Independent clinical and sonographer review remains open. [Study specification](../../../docs/gallery/use-cases/ultrasound-anatomy.md#bilateral-carotid-duplex-exam) · [IAC extracranial cerebrovascular documentation, §1.7B](https://intersocietal.org/wp-content/uploads/2026/08/IACVascularTestingStandardsAug2026.pdf#page=24)
+Each side has nine stations covering proximal and distal common carotid artery (CCA), bulb and bifurcation, proximal/mid/distal internal carotid artery (ICA), external carotid artery (ECA), vertebral artery and subclavian artery. The atlas shows a normal-anatomy teaching example. This exam demonstrates acquisition and documentation. Independent clinical and sonographer review remains open. [Study specification](../../../docs/ultrasound/frozen-tours.md#bilateral-carotid-duplex-exam) · [IAC extracranial cerebrovascular documentation, §1.7B](https://intersocietal.org/wp-content/uploads/2026/08/IACVascularTestingStandardsAug2026.pdf#page=24)
 
 ## Measurement and reconstruction
 

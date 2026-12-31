@@ -1,6 +1,6 @@
 # med-assets glossary
 
-Shared terms for teaching assets, the public Gallery, storage and anatomical alignment.
+[AssetKit](src/assetkit/README.md) resolves reusable exports and their consumers. The [local library](sites/assetkit/README.md) shows package records and dependencies, including provisional uses such as the [Bio OS handoff](lessons/bio-os/README.md). The public [Asset Library](docs/gallery/asset-library.md) lists the revisions Gallery has selected for visitors.
 
 Use the [AssetKit glossary](src/assetkit/GLOSSARY.md) for [revision status and defaults](src/assetkit/GLOSSARY.md#lifecycle), [export keys and byte pins](src/assetkit/GLOSSARY.md#identity), [consumer dependencies](src/assetkit/GLOSSARY.md#dependencies) and [review decisions](src/assetkit/GLOSSARY.md#review-and-selection).
 
@@ -107,10 +107,12 @@ arm abduction, or supine flattening.
 
 ## Ultrasound acquisition
 
+[Guides and Scanner](sites/workbench/README.md) use the selected regional study. The [frozen tours](docs/ultrasound/frozen-tours.md) describe the earlier player. A **Worked visit** is a [preserved case declaration](lessons/ultrasound-anatomy/README.md#worked-visits) with chapters and saved acquisitions. **Development** in those records refers to the archived Workbench interface.
+
 | Term | Meaning |
 | --- | --- |
 | Ultrasound Anatomy | The independently versioned teaching product. [Delivery strategy](docs/ultrasound/README.md#delivery-strategy) |
-| Ultrasound Guides | The learner-facing application, shortened to **Guides** in context. Gallery and Pages share a teaching selection. Their [player builds](docs/ultrasound/release-v1.md) can differ. |
+| Ultrasound Guides | The learner-facing application, shortened to **Guides** in context. Gallery and Pages share a teaching selection. Their [player builds](docs/ultrasound/README.md#delivery-strategy) can differ. |
 | Workbench Scanner | The local inspection and development interface, shortened to **Scanner**. |
 | Promotion | Approve the teaching selection by merging its [review PR](docs/adr/0008-promote-ultrasound-guides-by-pr.md). [Pages](sites/workbench/delivery/README.md#github-pages-from-main) publishes verified builds from `main`. Gallery publication requires a separate decision. |
 | Adverse control | A deliberate change used to test whether verification catches a problem. For example, replace an image while keeping its old receipt and check that verification rejects it. For a protected comparison, change the simulation and check that the protected pixels stay identical. |

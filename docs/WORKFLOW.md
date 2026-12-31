@@ -2,21 +2,25 @@
 
 ## Ownership
 
-For [asset changes](#maintaining-an-asset), start with the package and its consumers. See [verification](#verification) for required checks, [retention](#retention) before removing files and [delivery](#contribution-and-delivery) for closeout.
+Start with the task. For a changed export, use [AssetKit](../src/assetkit/README.md#quickstart) to find its package and trace the consumers that pin it. A package can serve several products. Each consumer owns its selection and the evidence for its use.
 
-| Owner | Scope |
-| --- | --- |
-| [Models](../models/), [assemblies](../assemblies/), [diagrams](../diagrams/) | Editable inputs, exports, recipes, parts and registration. |
-| [Body](../body/) and [heart](../heart/) | Imported packages with stable coordinates and public identities. [Keep both original atlas roots](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-ATL-001-rehome-imported-atlases.md). |
-| [Lessons](../lessons/), [experiments](../experiments/), [reviews](../reviews/) | Teaching sequences, bounded trials and their findings, limitations and evidence. |
-| [Sources](../sources/) and [transport](../transport/) | Shared inputs, licenses, provenance, delivery and recovery. |
-| [Gallery](../sites/anatomy-gallery/), [Workbench](../sites/workbench/) and [Guides packaging](../sites/workbench/delivery/README.md) | Gallery hosts the public collections. Workbench supports private review and builds Guides for [Pages and Gallery](ultrasound/README.md#delivery-strategy). Keep publishing checkouts and inline media ignored. |
-| [Shared contracts](../src/med_assets/), [ultrasound runtime](../packages/ultrasound-runtime/) and [tools](../tools/) | Reusable operations, player and repository commands. Keep case and package parameters with their owners. |
-| [Tests](../tests/) and [workflows](../.github/workflows/) | Regression fixtures and hosted checks. Gallery owns its browser checks. |
-| [Docs](./) and [records](../records/) | Product requirements, practices and [decisions](DECISIONS.md) in docs. Campaigns, evidence and [open work](../records/work-items/backlog.md) in records. |
+| Task | Source of truth | Where to check the result |
+| --- | --- | --- |
+| Author reusable anatomy | [Models](../models/), [assemblies](../assemblies/) and [diagrams](../diagrams/) own editable inputs, recipes, parts, frames and exports. [Body](../body/) and [heart](../heart/) preserve the imported atlases. | [Package records](#governance-records) and [rebuilds](#maintaining-an-asset). Check [sources and licenses](../sources/README.md). |
+| Find or review an export | [AssetKit](../src/assetkit/README.md) resolves package declarations. [Reviews](../reviews/README.md) hold scoped findings. | [Local library](../sites/assetkit/README.md), [comparison decks](../packages/review-deck/README.md) and [teaching assessments](guides/teaching-assessments.md). |
+| Publish a lesson in Anatomy Gallery | [Lessons](../lessons/) own the teaching sequence and bindings. [Gallery](../sites/anatomy-gallery/README.md) owns public routes, admission and release assembly. | [Body Systems plates](../lessons/body-systems/README.md), [other lesson checks](gallery/use-cases/README.md#lesson-checks) and [Gallery browser checks](#runtime-and-delivery-boundaries). |
+| Change Ultrasound Anatomy | The [regional selection](../packages/ultrasound-runtime/regional/guided-studies.json) pins the study for [Guides and Scanner](../sites/workbench/README.md). They share the [runtime](../packages/ultrasound-runtime/README.md) and [schemas](../packages/contracts/README.md). | [Regional review](ultrasound/README.md#make-a-change) and [Guides packaging](../sites/workbench/delivery/README.md). Pages and Gallery [publish separately](ultrasound/README.md#delivery-strategy). |
+| Prepare Bio OS inputs | The [admission ledger](../lessons/bio-os/README.md) binds geometry to prepared files and upstream inputs. Bio OS owns film direction. | [Handoff and rollback](../lessons/bio-os/README.md#refresh-or-roll-back). A provisional adoption grants no Gallery or teaching approval. |
+| Recover or retire files | [Transport](../transport/README.md) owns storage, delivery and recovery. | [Retention](#retention) and [verified restore](../transport/README.md#restore-an-archived-collection). |
 
-Use [AssetKit](../src/assetkit/README.md) to find reusable assets and trace dependencies.
-Keep identity-bearing roots stable. Before a [package move](../src/assetkit/DESIGN.md#moving-a-package),
+[Experiments](../experiments/) can contain active inputs. The [ultrasound case sources](../experiments/ultrasound-sweep/README.md) still support reconstruction and simulations. [Worked visits](../lessons/ultrasound-anatomy/README.md#worked-visits) preserve chapter bindings. Only [historical playback](../sites/workbench/README.md#historical-playback) needs the retired launcher.
+
+Keep shared Python operations in [med_assets](../src/med_assets/) and repository commands in [tools](../tools/). Keep case and package parameters with their owners. [Tests](../tests/) and [workflows](../.github/workflows/) enforce the [verification gates](#verification). Keep publishing checkouts and inline media ignored.
+
+Use [docs](./) for requirements, practices and [decisions](DECISIONS.md). Use [records](../records/) for campaign evidence and [open work](../records/work-items/backlog.md). Follow [delivery](#contribution-and-delivery) for closeout.
+
+[Keep both original atlas roots](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-ATL-001-rehome-imported-atlases.md).
+Before a [package move](../src/assetkit/DESIGN.md#moving-a-package),
 agree on the mapping and verify live readers, archive restore, storage policy and exact delivery.
 Preserve snapshot layouts where replay requires them.
 
@@ -76,7 +80,7 @@ Migrate readers and [retire](#retention) superseded meshes without reconstructio
 | Related 3D views | Consistent materials, matched-scale isometric and straight orthographic views by default, and sections or alternate angles for hidden relationships. [Visual comparisons](#visual-comparisons). |
 | Diagram or lesson | Required relationship visible in the diagram or learner action demonstrated in the running lesson. |
 
-- **Ultrasound acquisitions** · Use the [sweep and tour modeling standard](gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) when choosing or changing scan anatomy. It defines the acquisition-specific evidence to use with the shared rubric.
+- **Ultrasound acquisitions** · Use the [acquisition modeling standard](ultrasound/refinement-spec.md#acquisition-modeling-standard) when choosing or changing scan anatomy. It defines the acquisition-specific evidence to use with the shared rubric.
 
 ## Blender workflow
 
@@ -168,7 +172,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | Offline PR CI | Each PR runs the [read-only workflow](../.github/workflows/offline-verification.yml) with offline verification and the separate AssetKit suite. |
 | GitHub Pages | [Pages CI](../.github/workflows/pages.yml) builds Guides on PRs using [approved public inputs](../sites/workbench/delivery/README.md#github-pages-from-main). A push or manual run on `main` can deploy the verified tip. Review publication scope before merging. |
 | Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
-| Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check the slicer and B-mode renderer. The [paired Workbench check](../sites/workbench/README.md#check-both-launchers) compares both regional screens. [Gallery](../sites/anatomy-gallery/README.md#packed-ultrasound-checks) verifies Library exports and figures. |
+| Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check mesh sections, masks, calipers and probe geometry. The [paired Workbench check](../sites/workbench/README.md#check-both-launchers) compares both regional screens. [Gallery](../sites/anatomy-gallery/README.md#packed-ultrasound-checks) verifies Library exports and figures. |
 | Historical runtime evidence | The [archived Firefox run](https://github.com/qianyizhang/med-assets/blob/1a081e6c8bf46d869ad2780a2997f549f134c354/reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
 | Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. |

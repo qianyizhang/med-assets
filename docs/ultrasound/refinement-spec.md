@@ -2,6 +2,29 @@
 
 Start from the [current study](README.md) and name the learner task. Use the [asset map](asset-map.md) to locate a source or check a prior decision. The historical examples below have specific views and limits. Repeat the matched checks for any changed use.
 
+## Acquisition modeling standard
+
+A learner should be able to point to the probe’s contact, follow its imaging plane into the patient and identify the structure responsible for the current B-mode finding. The primary assets for a modeled acquisition are the case’s 3D anatomy and its B-mode renderer. Apply these checks to the selected regional study and to matching [historical acquisitions](frozen-tours.md). Calipers and report links belong to the frozen tours.
+
+### Choose and build the anatomy
+
+1. **Check the closest acquisition.** Match the task, case, side, plane and protected landmarks. Record the gap before changing anatomy, acquisition or fit. Inspect one delivered stop or chapter before applying a change across a batch.
+2. **Follow the [reuse hierarchy](../adr/0003-universal-atlas-base-and-reuse.md).** Prefer unchanged parts, then a reversible pose. Swap only the part requiring a different shape. Use same-case anatomy or document registration and its limits. Record a borrowed exterior’s source and fit separately. Contact and orientation alone establish no internal fidelity.
+3. **Support procedural shapes with evidence.** Supply an editable recipe and anatomical reference. Label inferred construction and generated references. Compare anatomy with its source and appearance with independently acquired ultrasound. Withhold a finding or measurement if a required landmark or boundary lacks evidence.
+
+| What the model must show | How to build and review it |
+| --- | --- |
+| A recognizable patient and case anatomy | Use a fitted, attributed exterior and internal surfaces that preserve the relevant side, stage, pathology and spatial relationships. Check the task-critical shape in the assembled scene and the labeled scan plane. |
+| The physical probe and its field | Seat the appropriate curved, linear, phased-array or endocavitary probe at the authored external or internal contact. Transform the footprint, image-width direction and beam together. Show the sampled field at its physical depth and width or sector angle. Outline a magnified or cropped raster within that plane. |
+| One acquisition frame | For simulated B-mode, use the same case, transform and time for the 3D scene and calibrated section. Derive the grayscale image, tissue overlay and calipers from that section. Keep the overlay registered during playback. Apply case changes to the geometry that both views use. Draw a caliper at its saved frame in its acquisition plane. A recorded acquisition retains its own tracked frames and calibration. |
+| A readable 3D view | Include a shaded exterior, internal surfaces, a physical transducer, orientation axes and an identifiable field in one orbitable scene. The default oblique view should expose both contact and anatomy. Camera presets, orbit, zoom and skin opacity are inspection controls. They preserve the sampled plane and B-mode frame. Diagrams, waveforms and acquired images can sit alongside the scene. |
+
+### Record and review the acquisition
+
+- **Pin the source and recipe.** Record the subject and anatomy revisions or case recipe, selected parts, spatial axes, transforms and units, probe poses, field dimensions, section palette, orbit target and keyframe names and frame numbers. For acquired comparisons, retain the author, source, reuse terms, edits and case differences. Cross-case references support visual comparison. Claims of pixel alignment or measured anatomical agreement need matched acquisitions. [Source records](../../experiments/ultrasound-sweep/research/README.md)
+- **Review anatomy and acquisition together.** Replay the pinned inputs. For new or changed task-critical anatomy, retain a representative scene, the corresponding B-mode and overlay, the source comparison, and the result of checking the protected structure or measured boundary in its scan plane at teaching scale. Use a matched baseline when replacing geometry. Inspect a second angle, check the actual probe contact at the authored windows, and ensure the target and named endpoint relationships are visible. Reopen a saved plane in [Guides and Scanner](../../sites/workbench/README.md#check-both-launchers) and check the neighboring frame. For a frozen finding, verify the same pose, scan and calipers in both original players, then scrub a neighboring frame. Exercise the relevant direct route, inspection controls, playback, sources and missing-media paths.
+- **Record each review result.** Use the [regional benchmark](protocol-benchmark.md) for new work and [Development review](frozen-tours.md#development-review) for the original qualification, motion and rendering evidence. Playback and geometry checks establish the behavior they exercise. The anatomy assessment establishes fitness for the named task. Independent clinical review is required for claims about scanning technique or sonographic fidelity.
+
 ## Before a mesh change
 
 ### Regional scan changes
@@ -30,7 +53,7 @@ For completed standalone packed sweep trials, interpret the original visibility 
 
 ## Qualification and acceptance
 
-Use the [four-axis rubric](../guides/asset-quality.md) and [ultrasound review contract](../gallery/use-cases/ultrasound-anatomy.md#development-review). For Wave 5, a task is **Qualified** when fidelity, form, readability and economy each score at least 3 with current evidence on the exact part, geometry and task. Four evidenced 4s can be highlighted as an **Exemplar**. Keep zero distinct from unrated. An axis below 3 requires remediation or a defined exception to the AssetKit requirement. Missing, prior, or mismatched evidence leaves the task unqualified. The historic pancreas orientation adoption retains its exact scope and score. It earns no tracing or measurement approval. The workbench assessment filter and frozen Workbench review use this rule with the retained review scores. The general Gallery teaching register keeps its own admission policy.
+Use the [four-axis rubric](../guides/asset-quality.md) with the [acquisition modeling standard](#acquisition-modeling-standard). For [Wave 5 in frozen Development](frozen-tours.md#development-review), a task is **Qualified** when fidelity, form, readability and economy each score at least 3 with current evidence on the exact part, geometry and task. Four evidenced 4s can be highlighted as an **Exemplar**. Keep zero distinct from unrated. An axis below 3 requires remediation or a defined exception to the AssetKit requirement. Missing, prior, or mismatched evidence leaves the task unqualified. The historic pancreas orientation adoption retains its exact scope and score. It earns no tracing or measurement approval. The workbench assessment filter and frozen Workbench review use this rule with the retained review scores. The general Gallery teaching register keeps its own admission policy.
 
 | Axis | Evidence for the packet |
 | --- | --- |

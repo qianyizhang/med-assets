@@ -1,14 +1,14 @@
 # Ultrasound Anatomy · Frozen tour specification
 
-For current teaching and authoring, use [Ultrasound Guides and Scanner](../../ultrasound/README.md). Their regional study has its own review and release process. The [3D modeling standard](#3d-modeling-standard-for-sweeps-and-tours) below still applies when the task matches.
+For current teaching and authoring, use [Ultrasound Guides and Scanner](README.md). Their regional study has its own review and release process. The [3D modeling standard](refinement-spec.md#acquisition-modeling-standard) still applies when the task matches.
 
-The loopback links in this historical specification require the old launcher. [Start frozen Development](../../../sites/workbench/README.md#historical-playback) to replay the earlier sweeps, exams and reviews. The learner connects probe contact, imaging field, section and image at a saved frame. Check differences in shape, depth and landmarks against the credited comparison. The model’s calipers, Doppler exercises and exam reports belong to that snapshot. Keep their conclusions within the recorded case and task.
+The loopback links in this historical specification require the old launcher. [Start frozen Development](../../sites/workbench/README.md#historical-playback) to replay the earlier sweeps, exams and reviews. The learner connects probe contact, imaging field, section and image at a saved frame. Check differences in shape, depth and landmarks against the credited comparison. The model’s calipers, Doppler exercises and exam reports belong to that snapshot. Keep their conclusions within the recorded case and task.
 
-[Full tour specification and sources](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md) · [Replay inputs](../../../experiments/ultrasound-sweep/README.md) · [Campaign](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-gallery.md)
+[Full tour specification and sources](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md) · [Replay inputs](../../experiments/ultrasound-sweep/README.md) · [Campaign](https://github.com/qianyizhang/med-assets/blob/d93db10618e655842e2739984d81ef7f5ebada44/records/campaigns/ultrasound-gallery.md)
 
 ## Sweeps and exam tours
 
-A [sweep](../../../GLOSSARY.md#ultrasound-acquisition) binds case anatomy, probe track and imaging field. A tour selects frame intervals, case parameters and evidence frames from one or more sweeps. A full exam follows one case from referral through acquisitions to its impression. Report links seek to the saved finding.
+A [sweep](../../GLOSSARY.md#ultrasound-acquisition) binds case anatomy, probe track and imaging field. A tour selects frame intervals, case parameters and evidence frames from one or more sweeps. A full exam follows one case from referral through acquisitions to its impression. Report links seek to the saved finding.
 
 For a shared acquisition, reopen the chapter’s evidence frame in the standalone player. Check that the pose, section and B-mode match and advance together. Preserve camera state across sections of the same sweep. Explain any repositioning. Record gaps before moving findings or measurements to another acquisition. See the [original viewer and timeline examples](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md#sweeps-and-exam-tours).
 
@@ -31,7 +31,7 @@ The survey at `a4c9877` identified gaps in the standalone sweeps and exams. Use 
 
 ### Acceptance
 
-Apply the [3D modeling standard](#3d-modeling-standard-for-sweeps-and-tours) to each acquisition before assessing the assembled visit.
+Apply the [3D modeling standard](refinement-spec.md#acquisition-modeling-standard) to each acquisition before assessing the assembled visit.
 
 1. Map each required and indication-triggered acquisition to a playable chapter. Record gaps where the anatomy or acquisition is missing or still in draft. A companion plate can explain a gap.
 2. Review the normal, abnormal and technically limited pathways for each scenario through full-exam playback. In each visit, follow the same case across positions, planes and indicated Doppler samples. Show the repeat attempt and residual blind spot when a required view is unobtainable.
@@ -39,28 +39,7 @@ Apply the [3D modeling standard](#3d-modeling-standard-for-sweeps-and-tours) to 
 
 This checklist covers the frozen exam families. Additional scenarios require separate review. [AIUM practice parameters](https://www.aium.org/resources/practice-parameters)
 
-## 3D modeling standard for sweeps and tours
-
-A learner should be able to point to the probe’s contact, follow its imaging plane into the patient and identify the structure responsible for the current B-mode finding. The primary assets for a modeled acquisition are the case’s 3D anatomy and its B-mode renderer. The same standard applies to standalone sweeps and tour chapters.
-
-### Choose and build the anatomy
-
-1. **Check the closest acquisition.** Match the task, case, side, plane and protected landmarks. Record the gap before changing anatomy, acquisition or fit. Inspect one delivered chapter before applying a change across a batch.
-2. **Follow the [reuse hierarchy](../../adr/0003-universal-atlas-base-and-reuse.md).** Prefer unchanged parts, then a reversible pose. Swap only the part requiring a different shape. Use same-case anatomy or document registration and its limits. Record a borrowed exterior’s source and fit separately. Contact and orientation alone establish no internal fidelity.
-3. **Support procedural shapes with evidence.** Supply an editable recipe and anatomical reference. Label inferred construction and generated references. Compare anatomy with its source and appearance with independently acquired ultrasound. Withhold a finding or measurement if a required landmark or boundary lacks evidence.
-
-| What the model must show | How to build and review it |
-| --- | --- |
-| A recognizable patient and case anatomy | Use a fitted, attributed exterior and internal surfaces that preserve the relevant side, stage, pathology and spatial relationships. Check the task-critical shape in the assembled scene and the labeled scan plane. |
-| The physical probe and its field | Seat the appropriate curved, linear, phased-array or endocavitary probe at the authored external or internal contact. Transform the footprint, image-width direction and beam together. Show the sampled field at its physical depth and width or sector angle. Outline a magnified or cropped raster within that plane. |
-| One acquisition frame | For simulated B-mode, use the same case, transform and time for the 3D scene and calibrated section. Derive the grayscale image, tissue overlay and calipers from that section. Keep the overlay registered during playback. Apply case changes to the geometry that both views use. Draw a caliper at its saved frame in its acquisition plane. A recorded acquisition retains its own tracked frames and calibration. |
-| A readable 3D view | Include a shaded exterior, internal surfaces, a physical transducer, orientation axes and an identifiable field in one orbitable scene. The default oblique view should expose both contact and anatomy. Camera presets, orbit, zoom and skin opacity are inspection controls. They preserve the sampled plane and B-mode frame. Diagrams, waveforms and acquired images can sit alongside the scene. |
-
-### Record and review the acquisition
-
-- **Pin the source and recipe.** Record the subject and anatomy revisions or case recipe, selected parts, spatial axes, transforms and units, probe poses, field dimensions, section palette, orbit target and keyframe names and frame numbers. For acquired comparisons, retain the author, source, reuse terms, edits and case differences. Cross-case references support visual comparison. Claims of pixel alignment or measured anatomical agreement need matched acquisitions. [Source records](../../../experiments/ultrasound-sweep/research/README.md)
-- **Review anatomy and acquisition together.** Replay the pinned inputs. For new or changed task-critical anatomy, retain a representative scene, the corresponding B-mode and overlay, the source comparison, and the result of checking the protected structure or measured boundary in its scan plane at teaching scale. Use a matched baseline when replacing geometry. Inspect a second angle, check the actual probe contact at the authored windows, and ensure the target and named endpoint relationships are visible. Verify that a saved finding reopens the same pose, scan and calipers in both players, then scrub a neighboring frame. Exercise the relevant direct route, inspection controls, playback, sources and missing-media paths.
-- **Record each review result.** Use [Development review](#development-review) for asset qualification, motion and rendering evidence. Playback and geometry checks establish the behavior they exercise. The anatomy assessment establishes fitness for the named task. Independent clinical review is required for claims about scanning technique or sonographic fidelity.
+### Historical scene implementations
 
 The regular sweeps and registered AAA cases use the [sweep scene](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/packages/ultrasound-runtime/scene.js). The [case scene](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/packages/ultrasound-runtime/case-scene.js) shares its camera and probe geometry and takes the case-specific surfaces and frame transform from the family acquisition module. The specialized echo and duplex studies also expose their registered acquisition geometry. These models illustrate authored teaching cases. Clinical fidelity and independent sonographer review are tracked with each family.
 
@@ -69,7 +48,7 @@ The regular sweeps and registered AAA cases use the [sweep scene](https://github
 | Surface or action | What the visitor gets |
 | --- | --- |
 | Select a sweep | A direct, reloadable route for the named organ and side. The sweep opens at its designated comparison with the corresponding pose and images. The previous gallbladder entry still opens the gallbladder sweep. |
-| Orbit the patient | One orbitable scene containing patient exterior, probe, wireframe imaging field, and internal structures. The selected organ or regional vessel segment is the pivot. Changing frame or torso opacity preserves camera orientation. [Spatial terms](../../../GLOSSARY.md#ultrasound-acquisition) |
+| Orbit the patient | One orbitable scene containing patient exterior, probe, wireframe imaging field, and internal structures. The selected organ or regional vessel segment is the pivot. Changing frame or torso opacity preserves camera orientation. [Spatial terms](../../GLOSSARY.md#ultrasound-acquisition) |
 | Select a camera view | Oblique, axial, coronal and sagittal presets orient the **3D camera**. Reselecting a preset restores its framing after manual orbit. The sweep timeline continues to own the sampled ultrasound plane. The carotid exam has a separate volume viewer for reslicing its recorded B-mode stack. |
 | Adjust torso opacity | Move continuously from an external contact view to isolated probe and internal geometry. Retain the value across playback, reference ticks, camera presets and a round trip through the current asset review. |
 | Play or scrub | One ordered pose sequence drives probe, field, section and simulated scan. Support pause, replay, keyboard scrubbing, patterned phase spans, and labeled reference ticks. Decode images before switching them. Keep control bounds stable as the readout changes. |
@@ -83,11 +62,11 @@ The [nine paired abdominal views](https://github.com/qianyizhang/med-assets/blob
 
 ## AAA screening tours
 
-[Three cases](http://127.0.0.1:8874/tours/aaa/index.html) share a fitted torso and probe. In the positive case, the modeled outer-wall span includes thrombus. A separately selectable thrombus boundary remains open. The indeterminate case preserves the failed window, repeat and withheld measurements. [Case evidence](../../../experiments/ultrasound-sweep/cases/vascular/README.md)
+[Three cases](http://127.0.0.1:8874/tours/aaa/index.html) share a fitted torso and probe. In the positive case, the modeled outer-wall span includes thrombus. A separately selectable thrombus boundary remains open. The indeterminate case preserves the failed window, repeat and withheld measurements. [Case evidence](../../experiments/ultrasound-sweep/cases/vascular/README.md)
 
 ## Normal aortic screening survey
 
-The [three-level survey](http://127.0.0.1:8874/index.html?sweep=aortic-screening) measures the CT segmentation. The [acquired images](../../../experiments/ultrasound-sweep/research/aortic-screening.json) retain their own annotations and scale. See [model spans and missing branch labels](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md#normal-aortic-screening-survey).
+The [three-level survey](http://127.0.0.1:8874/index.html?sweep=aortic-screening) measures the CT segmentation. The [acquired images](../../experiments/ultrasound-sweep/research/aortic-screening.json) retain their own annotations and scale. See [model spans and missing branch labels](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md#normal-aortic-screening-survey).
 
 ## Thyroid coverage
 
@@ -99,7 +78,7 @@ The [s1127 sweeps](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197
 
 ### Bilateral carotid duplex exam
 
-The [combined exam](http://127.0.0.1:8874/carotid-survey/) uses nine stations per side. Lumen contours supply the reconstructed surface and stored grayscale pixels supply the B-mode volume. Coverage stops short of the intrathoracic origins and skull base. Waveforms are illustrative. Independent sonographer review remains open. [Acquisition and replay](../../../experiments/ultrasound-sweep/carotid-survey/README.md)
+The [combined exam](http://127.0.0.1:8874/carotid-survey/) uses nine stations per side. Lumen contours supply the reconstructed surface and stored grayscale pixels supply the B-mode volume. Coverage stops short of the intrathoracic origins and skull base. Waveforms are illustrative. Independent sonographer review remains open. [Acquisition and replay](../../experiments/ultrasound-sweep/carotid-survey/README.md)
 
 ## Breast coverage
 
@@ -111,13 +90,13 @@ The [four modeled stages and comparison planes](https://github.com/qianyizhang/m
 
 ## Development review
 
-[Start Development](../../../sites/workbench/README.md#historical-playback) and open [Assets](http://127.0.0.1:8874/development/assets.html?panel=assets). Filter by region and tour, then select an exact use.
+[Start Development](../../sites/workbench/README.md#historical-playback) and open [Assets](http://127.0.0.1:8874/development/assets.html?panel=assets). Filter by region and tour, then select an exact use.
 
 - **Asset** isolates parts. **Scene** preserves their placement among neighboring assets. Change acquisitions to inspect another case or chapter.
 - **Compare** groups meshes by digest and physical scale. A verified placement reopens the saved probe and scan plane. **Centered overlay** aligns bounding-box centers at one scale. Keep the saved witness available when the pose or mesh cannot load.
 - **Coverage** shows the frozen dispositions and exceptions. Keep the 28 standalone sweeps separate from the 32 Worked visits and 410 chapters. See [historical counts and reuse criteria](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md#development-review) for the original denominators.
 
-Use **Browse geometry bindings** to look up a named part, its geometry, source revision and downstream chapters. Keep one asset identity across releases. Keep the subject, fitted variant, delivered file and teaching use traceable. A live scene can use a fitted asset in the case frame or show an independent reference in its own source frame. The acquisition picker identifies the frame being shown. [Gallery vocabulary](../../../GLOSSARY.md#gallery-and-surfaces)
+Use **Browse geometry bindings** to look up a named part, its geometry, source revision and downstream chapters. Keep one asset identity across releases. Keep the subject, fitted variant, delivered file and teaching use traceable. A live scene can use a fitted asset in the case frame or show an independent reference in its own source frame. The acquisition picker identifies the frame being shown. [Gallery vocabulary](../../GLOSSARY.md#gallery-and-surfaces)
 
 | Binding kind | Evidence needed | Workbench example |
 | --- | --- | --- |
@@ -133,20 +112,20 @@ Choose **Rebuilds and missing parts** under **Availability** to see the remainin
 
 For available geometry, **Unrated** means no current assessment covers that part and teaching task. Opening another use of the same shape can reveal a review for a different task. Only a retained assessment with an explicit matching binding supplies the score.
 
-A **qualification review** names one learner task and binds its evidence to the part and geometry revision. Use the [canonical four-axis rubric](../../guides/asset-quality.md). The frozen Workbench assessment filter applies the [Wave 5 qualification rule](../../ultrasound/refinement-spec.md#qualification-and-acceptance). Retain unrated and below-target results so the coverage is visible. An inventory entry, a fitted exterior, or a qualified part for a different task carries no qualification for the current acquisition.
+A **qualification review** names one learner task and binds its evidence to the part and geometry revision. Use the [canonical four-axis rubric](../guides/asset-quality.md). The frozen Workbench assessment filter applies the [Wave 5 qualification rule](refinement-spec.md#qualification-and-acceptance). Retain unrated and below-target results so the coverage is visible. An inventory entry, a fitted exterior, or a qualified part for a different task carries no qualification for the current acquisition.
 
 - Compare geometry at matched scale and inspect each rubric axis against its witnesses.
 - Play motion in the source sweep or Worked visit. Keep the camera steady to see jumps or loss of contact between the probe, patient and imaging field.
 - At a named frame, compare simulated B-mode with the credited acquisition. Record missing evidence and differences in case, plane or scale. Link the exact sweep and frame so the reviewer can inspect the pose.
 
-For a renderer change, use the [batch comparison procedure](../../../experiments/ultrasound-sweep/README.md#review-a-renderer-change) to hold the case, pose, field, reference, crop and scale fixed. Report anatomy or acquisition changes with their own evidence.
+For a renderer change, use the [batch comparison procedure](../../experiments/ultrasound-sweep/README.md#review-a-renderer-change) to hold the case, pose, field, reference, crop and scale fixed. Report anatomy or acquisition changes with their own evidence.
 
-Keep the identities and decisive images needed to reproduce a finding. Retire superseded trial clips and render batches under the [retention policy](../../WORKFLOW.md#retention).
+Keep the identities and decisive images needed to reproduce a finding. Retire superseded trial clips and render batches under the [retention policy](../WORKFLOW.md#retention).
 
 ## Asset display and integration
 
-Use the [asset map](../../ultrasound/asset-map.md) for ownership and holds. [Source leads and standalone limits](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md#starting-assets-and-standalone-sweep-limits) describe the initial inventory at `e51891b`. The [current Library](../../../reviews/ultrasound/README.md) verifies exports and figures independently of tour playback.
+Use the [asset map](asset-map.md) for ownership and holds. [Source leads and standalone limits](https://github.com/qianyizhang/med-assets/blob/fb99a29aa9e197d81aa2512aa365be8f4e6f0fdd/docs/gallery/use-cases/ultrasound-anatomy.md#starting-assets-and-standalone-sweep-limits) describe the initial inventory at `e51891b`. The [current Library](../../reviews/ultrasound/README.md) verifies exports and figures independently of tour playback.
 
 ## Cardiac cycle
 
-The adult study covers 17 views from parasternal, apical, subcostal and suprasternal windows. The default spatial pane shows the probe seated on an orbitable torso. Close-up and chest landmarks reveal the contact and beam, while the heart section shows the sampled tissues. Plane rotation and cardiac phase are independent. Open Doppler and measurements for view-specific exercises, or inspect licensed acquired cines, stills and spectra. Each recorded reference keeps its original plane. [Replay, licensed acquisition and landmark review](../../../experiments/ultrasound-sweep/cardiac/README.md)
+The adult study covers 17 views from parasternal, apical, subcostal and suprasternal windows. The default spatial pane shows the probe seated on an orbitable torso. Close-up and chest landmarks reveal the contact and beam, while the heart section shows the sampled tissues. Plane rotation and cardiac phase are independent. Open Doppler and measurements for view-specific exercises, or inspect licensed acquired cines, stills and spectra. Each recorded reference keeps its original plane. [Replay, licensed acquisition and landmark review](../../experiments/ultrasound-sweep/cardiac/README.md)

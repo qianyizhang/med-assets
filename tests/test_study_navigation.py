@@ -7,7 +7,18 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\[[^\]]+\]\(([^)]+)\)')
-NAVIGATION_DOCS = ('README.md', 'AGENTS.md', 'CONTRIBUTING.md', 'docs/WORKFLOW.md', 'docs/DECISIONS.md')
+NAVIGATION_DOCS = (
+    'README.md', 'AGENTS.md', 'CONTRIBUTING.md', 'GLOSSARY.md',
+    *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / 'docs').rglob('*.md'))),
+    'src/assetkit/README.md', 'src/assetkit/DESIGN.md', 'src/assetkit/GLOSSARY.md',
+    'sites/assetkit/README.md', 'sites/anatomy-gallery/README.md', 'sites/workbench/README.md',
+    'packages/contracts/README.md', 'packages/ultrasound-runtime/README.md', 'packages/review-deck/README.md',
+    'lessons/body-systems/README.md', 'lessons/ultrasound-anatomy/README.md', 'lessons/bio-os/README.md',
+    'reviews/README.md', 'reviews/ultrasound/README.md', 'records/work-items/backlog.md',
+    'sources/README.md', 'transport/README.md',
+    'experiments/ultrasound-sweep/README.md', 'experiments/ultrasound-sweep/cases/README.md',
+    'experiments/ultrasound-sweep/carotid-survey/README.md',
+)
 
 
 class DirectoryNavigation(unittest.TestCase):
@@ -22,6 +33,8 @@ class DirectoryNavigation(unittest.TestCase):
                 with self.subTest(doc=name, link=link):
                     self.assertTrue(target.exists(), link)
                     if url.fragment:
+                        if target.is_dir():
+                            target = target / 'README.md'
                         headings = re.findall(r'^#{2,6} (.+)$', target.read_text(), re.MULTILINE)
                         anchors = {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in headings}
                         self.assertIn(url.fragment, anchors)

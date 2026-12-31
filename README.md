@@ -1,17 +1,26 @@
 # Medical teaching assets
 
-Browse [Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/) for teaching material or try [Ultrasound Anatomy](https://qianyizhang.github.io/med-assets/) for probe practice. This beta collection includes editable models, registered assemblies, diagrams and runnable lessons. Check each package’s license and teaching limits before reuse.
+Use this beta collection of models, assemblies and diagrams to build anatomy lessons. Start with [Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/) or [practice a scan](https://qianyizhang.github.io/med-assets/). A teaching review covers a specific task on a specific export. Check the [terms and attribution](sources/README.md) and [teaching limits](reviews/README.md) before reuse.
 
 | I want to… | Start here |
 | --- | --- |
-| Find a model or its evidence | [AssetKit](src/assetkit/README.md) · [Maintained teaching files](docs/gallery/maintained-models.md) · [Source studies](sources/) |
-| Rebuild, review or retire an asset | [Workflow](docs/WORKFLOW.md#maintaining-an-asset) · [Teaching rubric](docs/guides/asset-quality.md) · [Collection maintenance](docs/WORKFLOW.md#collection-maintenance) · [Retention](docs/WORKFLOW.md#retention) |
-| Contribute | [Instructions](AGENTS.md) · [Glossary](GLOSSARY.md) · [Decisions](docs/DECISIONS.md) · [Open work](records/work-items/backlog.md) |
-| Restore an archived collection | [Recovery instructions](transport/README.md#restore-an-archived-collection) |
+| Find a model or see who uses it | [AssetKit](#assetkit) · [Local library](sites/assetkit/README.md) · [Teaching register](docs/gallery/maintained-models.md) |
+| Explore a body system or teach a lesson | [Anatomy Gallery](#anatomy-gallery) · [Body Systems](lessons/body-systems/README.md) · [Lesson authoring](docs/gallery/use-cases/README.md#develop-a-use-case) |
+| Practice a scan or review a guide | [Ultrasound Anatomy](#ultrasound-anatomy) · [Private Workbench](sites/workbench/README.md) · [Review a change](docs/ultrasound/README.md#make-a-change) |
+| Prepare geometry for Bio OS | [Selection and handoff](lessons/bio-os/README.md) · [Biological asset standard](docs/guides/biological-assets.md) |
+| Rebuild, review or retire an asset | [Workflow](docs/WORKFLOW.md#maintaining-an-asset) · [Teaching rubric](docs/guides/asset-quality.md) · [Retention](docs/WORKFLOW.md#retention) · [Recovery](transport/README.md#restore-an-archived-collection) |
+
+## AssetKit
+
+From a [local checkout](#local-checkout), run `uv run assetkit serve` to browse the [local library](sites/assetkit/README.md). For a command-line example, trace a liver export to its readers with `uv run assetkit impact anatomy:s1233:liver-window@r02:liver`. The [quickstart](src/assetkit/README.md#quickstart) shows how to find an export and check its pins.
+
+A package default, a Gallery recommendation and the revision a lesson uses can all differ. Follow the [exact teaching selection](docs/guides/teaching-assessments.md) when changing a learner view.
 
 ## Anatomy Gallery
 
-Use **Asset Library** to choose a revision and **Use Cases** to open a lesson. Find **Compare** and **3D Stage** under Tools. See the [routes and API](docs/gallery/routes-and-api.md), [product requirements](docs/gallery/README.md), [design guide](docs/gallery/design.md) and [local build](sites/anatomy-gallery/README.md#restore-and-build-locally).
+Choose a revision in **Asset Library** or a lesson in **Use Cases**. Try [Body Systems](https://med-assets-model-survey.landy123007.chatgpt.site/#/use-cases/systems) to see how structures fit together. Under Tools, **Compare** opens authored reviews and **3D Stage** lets you inspect a scene.
+
+[Routes and API](docs/gallery/routes-and-api.md) · [Product requirements](docs/gallery/README.md) · [Design guide](docs/gallery/design.md) · [Local build](sites/anatomy-gallery/README.md#restore-and-build-locally)
 
 ## Ultrasound Anatomy
 
@@ -21,14 +30,16 @@ Why does the same blood vessel look like a circle in one scan and a long channel
 
 The [renderer](packages/ultrasound-runtime/volumetric/shaders.js) samples the same plane for the grayscale scan and tissue map. The [fetal heart](models/pregnancy_mid_ultrasound/cardiac-parts.md) shows how the model places vessels and valves in a shared frame. See [teaching scope and known limitations](docs/ultrasound/README.md) before using the simulator. It has no clinical validation for diagnosis or measurement.
 
-[v1.0.1 selection and remaining limits](docs/ultrasound/release-v1.0.1.md) · [Pages builds and recovery](sites/workbench/delivery/README.md#github-pages-from-main) · Pull requests build the public site for review. A push to `main` publishes the verified build through GitHub Actions.
+[v1.0.1 selection and remaining limits](docs/ultrasound/release-v1.0.1.md) · [Pages builds and recovery](sites/workbench/delivery/README.md#github-pages-from-main) · [Gallery packaging](sites/anatomy-gallery/README.md#include-ultrasound-guides)
 
 ### Ultrasound entry points
 
 - [Workbench Guides and Scanner](sites/workbench/README.md) share a private installation for authoring and review.
-- [Historical playback](sites/workbench/README.md#historical-playback) requires the archived launcher. [Asset Library](sites/anatomy-gallery/README.md#ultrasound-anatomy) retains their models.
+- [Historical playback](sites/workbench/README.md#historical-playback) requires the archived launcher and original private inputs. [Asset Library](sites/anatomy-gallery/README.md#ultrasound-anatomy) still lists selected meshes and evidence.
 
 ## Local checkout
+
+Start with the [ownership map](docs/WORKFLOW.md#ownership) to locate the package, its consumers and the checks for a change. See [contributing](CONTRIBUTING.md), [terms](GLOSSARY.md), [decisions](docs/DECISIONS.md) and [open work](records/work-items/backlog.md).
 
 Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`), the [pinned Node.js version](.nvmrc) with npm and a C11 compiler available as `cc`. With nvm, run `nvm use` after `cd med-assets`. These [checks](docs/WORKFLOW.md#verification) work with LFS pointers.
 

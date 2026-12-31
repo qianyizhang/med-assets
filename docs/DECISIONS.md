@@ -8,7 +8,7 @@
 | [0007 · AssetKit lifecycle](adr/0007-assetkit-lifecycle.md) | Select a maintained default and justify retained revisions. |
 | [0008 · Ultrasound Guides](adr/0008-promote-ultrasound-guides-by-pr.md) | Promote a reviewed selection by PR. [Pages](../sites/workbench/delivery/README.md#github-pages-from-main) publishes from `main`. Gallery publication stays separate. |
 
-See [asset reviews](../reviews/) for individual findings, the [regional decision register](ultrasound/README.md) for Ultrasound Anatomy and the [backlog](../records/work-items/backlog.md) for open work.
+See [asset reviews](../reviews/) for individual findings, the [regional decision register](ultrasound/README.md#decision-register) for Ultrasound Anatomy and the [backlog](../records/work-items/backlog.md) for open work.
 
 ## Earlier decisions and recovery records
 

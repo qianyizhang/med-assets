@@ -2,7 +2,7 @@
 
 **Accepted · 2026-12-24**
 
-[Development and Scanner](../../sites/workbench/README.md) are local review tools.
+[Scanner](../../sites/workbench/README.md#regional-scanner) supports local review. [Development](../../sites/workbench/README.md#historical-playback) is archived.
 [Guides](../../sites/workbench/guides/README.md) is the learner-facing player.
 Saving a candidate, verifying a study or upgrading its format leaves the teaching
 selection unchanged.
