@@ -15,6 +15,8 @@ Use [matched regional controls](../../sites/workbench/README.md#check-both-launc
 
 For the original player use the [assembly checkout](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/README.md#replay) at `5af68c19` with its matching inputs. The [earlier procedure](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/README.md#replay) documents the inputs. For the frozen local release, use the revision in its source receipt. Keep the acquisition modules, clinical source records and supporting packages that named asset recipes still consume.
 
+The [historical sweep tools](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep) include the Blender probe plates, soft-tissue compositor and staged aortic and early-pregnancy checks. Use that checkout for the original outputs. The [current regional checks](../../sites/workbench/README.md#check-both-launchers) cover Guides and Scanner.
+
 ### Source and authoring dispositions
 
 | Input or demand | Owner and disposition |
