@@ -76,14 +76,14 @@
       "reason": "The five shared chest surfaces support both arch courses. Rebuild the four short controls for the earlier comparison.",
       "recheck": "Compare branch continuity and contact at the fixed ports.",
       "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
-      "evidenceSha256": "b8301632860e62a54dfdde4b890fcaa6fba6e9966791d7e688f22b129d59b94b",
+      "evidenceSha256": "651cb7c142b9dd3c4dda00805b0b93e84df50c694b510d98caeb34f3f73edf3e",
       "scopeSha256": "16b9930e6c66c1d653bef028343e17f578ad08f0208b8e78e4263935c1de72a3"
     },
     "anatomy:authored:pregnancy-mid@arch-fit-r02": {
       "reason": "The extended arch fit remains a comparison and recipe input. It has a distinct registration constraint.",
       "recheck": "Review the branches with the closed heart wall and the earlier assembly.",
       "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
-      "evidenceSha256": "b8301632860e62a54dfdde4b890fcaa6fba6e9966791d7e688f22b129d59b94b",
+      "evidenceSha256": "651cb7c142b9dd3c4dda00805b0b93e84df50c694b510d98caeb34f3f73edf3e",
       "scopeSha256": "d2aae6b890f26e5a5a12314dde319fb207a505f98db63c800a4cf1c05d9d46ad"
     },
     "anatomy:authored:pregnancy-mid@cardiac-parts-r01": {
@@ -104,7 +104,7 @@
       "reason": "The pelvic blades and arteries fit the existing cord envelope and maternal frame.",
       "recheck": "Check the paired paths, bladder and endpoints together.",
       "evidence": "models/pregnancy_mid_ultrasound/registered-fits.md",
-      "evidenceSha256": "b8301632860e62a54dfdde4b890fcaa6fba6e9966791d7e688f22b129d59b94b",
+      "evidenceSha256": "651cb7c142b9dd3c4dda00805b0b93e84df50c694b510d98caeb34f3f73edf3e",
       "scopeSha256": "6eb522fdda4b73f72353e67631bc48408bcc20d60ba12bf2a54451ed60211e68"
     },
     "anatomy:authored:pregnancy-mid@trunk-fit-r01": {
