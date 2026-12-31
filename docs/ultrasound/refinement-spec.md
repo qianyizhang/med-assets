@@ -24,21 +24,9 @@ Use the [assembly checks](../../src/assetkit/README.md#propose-an-assembly-fit) 
 
 Challenge the opening, every change of identity along the path, both directions and a shorter sequence that skips the strongest clue. Verify the marker direction, seated movement limits, side rays and the actual saved index in each player. Compare the visible cue and the stored acquisition purpose separately. A successful width comparison need not demonstrate a complete fork.
 
-Before modifying a vessel course, test its fixed rings and endpoints against the full envelope of each neighbor. Recheck both the named lumen and the surrounding wall. A clearance measured in a resting pose can disappear during motion. [Screen the actual openings](protocol-benchmark.md#screen-before-expanding) as soon as a comparison field exists. For standalone packed sweep meshes also follow the preflight below.
+Before modifying a vessel course, test its fixed rings and endpoints against the full envelope of each neighbor. Recheck both the named lumen and the surrounding wall. A clearance measured in a resting pose can disappear during motion. [Screen the actual openings](protocol-benchmark.md#screen-before-expanding) as soon as a comparison field exists.
 
-### Wave 5 mesh preflight
-
-Before dispatching a standalone mesh trial, run the preflight on the current packed mesh and captures from the saved scene. Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay).
-
-```sh
-python experiments/ultrasound-sweep/mesh_preflight.py "$PLAN" > "$REPORT"
-```
-
-The JSON plan has `schemaVersion: 1`, a `visibility` receipt pin (`path`, `sha256`, `bytes`), and a `uses` array. Paths in the plan resolve from the plan's directory. Each use names `sweep`, `part`, `frame`, `cameras`, the packed `mesh` path, `mmPerUnit`, and the expected `topology` (`components`, `euler`, `openEdges`). Choose the `budget` class `small-subpart` or `static-organ-or-context` using the named role. Set `economyTarget` to 4 to require a comparison even within budget (default 3). The `mode` is `default` or `optIn`. Specify a distinct visible `control` with its `part`, `frame` and `camera` on the same sweep.
-
-Capture the scene canvas at the same camera, zoom, dimensions and viewer state with the part on and off. In the receipt, record the Gallery manifest identity in `candidate`. Each `views["<sweep>-<frame>"]` entry identifies `route`, `frame`, the served `meshes[part]` identities, `cameras[camera].default` and `hiddenRoleProbes[part][camera]`. A capture has `file`, `sha256` and `bytes`, with its PNG beside the receipt. For an exterior-hidden diagnostic, include `cameras[camera].optIn` and give the role-off probe separate `opaque` and `optIn` captures. With a default-only probe, supply its single role-off capture directly.
-
-The report lists exact bytes, triangles, topology findings, and the count of pixels that change by at least 8 RGB levels in any channel. A valid positive control and visibility in every required camera are needed for either `fast-path` or `lighter-trial`. Exit 1 means at least one use is held. Exit 2 means an input or digest failed verification. A lighter-trial result calls for the bounded comparison in the [refinement guide](../guides/scan-surface-refinement.md#mesh-simplification). The report supports dispatch. Learner readability, protected geometry and formal qualification still need task-specific evidence.
+For completed standalone packed sweep trials, interpret the original visibility receipts with the [Wave 5 preflight](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/docs/ultrasound/refinement-spec.md#wave-5-mesh-preflight) in that checkout. Regional scan changes use the saved views and controls above.
 
 ## Qualification and acceptance
 
@@ -51,7 +39,7 @@ Use the [four-axis rubric](../guides/asset-quality.md) and [ultrasound review co
 | Readability | Show the frozen learner action in the exact 3D scene and matching acquisition frame at teaching zoom, with probe contact, section, registered overlay and any saved calipers. For acquisition-only claims, test the maneuver, image or measurement with the owning reader. |
 | Economy | Record triangles, delivered bytes and the consuming bundle. Compare the lightest candidate that preserves the protected feature. Use mesh budgets as guidance for the actual viewer. |
 
-**Fast-path `economy = 3`.** Use the [mesh preflight](#wave-5-mesh-preflight) before authoring or polishing. A clean, visible and replayable export within its soft budget can skip decimation for economy 3. Reviewers still record the purpose of its connected components and the silhouette at teaching zoom along with its triangles and bytes.
+**Fast-path `economy = 3`.** Before authoring or polishing, [verify topology, budget and visibility](../guides/scan-surface-refinement.md#mesh-simplification) in the saved views, with the target hidden and a positive control visible in matched captures. A clean, visible and replayable export within its soft budget can skip decimation for economy 3. Reviewers still record the purpose of its connected components and the silhouette at teaching zoom along with its triangles and bytes.
 
 The lead independently inspects the worker's measurements and witnesses before recording **adopt for the named task**, **keep baseline**, or **hold pending evidence**. Hold the candidate when the reference or placement cannot support the claim, a decisive gate fails, an identity mismatches, or a saved acquisition breaks. Keep the verified baseline where it still supports its named task. If the investigation calls for a different landmark, action, measurement meaning, or acquisition, return the result to the lead for a decision on the original claim. The lead must approve a new brief and its frozen gates before a changed claim proceeds. Keep the representation visible in the ledger. Grant a higher rating only with new axis-specific observations. [Scan-surface refinement](../guides/scan-surface-refinement.md#decide-whether-to-ship)
 
