@@ -18,7 +18,6 @@ from med_assets.artifacts import (
     verify_bytes,
 )
 
-from .issued_refs import ISSUED_OWNERS, ISSUED_POSITIONS
 from .poses import pose_definitions, qualified_pose
 
 MODES = {"ct-raster", "runtime-slicer"}
@@ -131,23 +130,6 @@ def binding_path(registry, part, coordinates, *, visit, sweep):
     if not reviewed_neighbor:
         export.frame.require_voxel_sweep(sweep)
     return export.local_path
-
-
-def player_record(record):
-    """Reproduce the issued HTML field order independently of the package checkout."""
-    layout = ISSUED_POSITIONS.get(record["id"])
-    if layout is None:
-        return record
-    default, overrides = layout
-    result = deepcopy(record)
-    for part in result["workedSlicer"]["parts"]:
-        ref = part["ref"]
-        alias = ISSUED_OWNERS.get(ref["asset"])
-        if alias is not None and "record" not in ref:
-            fields = list(ref.items())
-            fields.insert(overrides.get(part["id"], default), ("record", alias))
-            part["ref"] = dict(fields)
-    return result
 
 
 def visit_data(declaration, registry):

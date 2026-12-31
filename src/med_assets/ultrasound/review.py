@@ -1,99 +1,13 @@
-"""Validate retained ultrasound workbench review packages and assembled recipe identities."""
+"""Validate retained ultrasound workbench review packages."""
 
 import json
 from hashlib import sha256
 
 from ..artifacts import HEX64, POINTER_PREFIX, parse_pointer, repo_file, unique_keys
 
-
-def recipe_hashes(destination, owners, records, *, rubric):
-    """Invalidate scores if the modeled family, a fitted surface or the rubric changes."""
-    destination = destination.resolve()
-    hashes = {}
-
-    def digest(paths):
-        for path in paths:
-            if path not in hashes:
-                relative = path.relative_to(destination).as_posix()
-                hashes[path] = sha256(repo_file(destination, relative).read_bytes()).hexdigest()
-        return sorted((str(path.relative_to(destination)), hashes[path]) for path in paths)
-
-    regional_meshes = {}
-    if owners - {"echo"}:
-        for path in destination.rglob("*.mesh"):
-            relative = path.relative_to(destination)
-            group = relative.parts[1] if relative.parts[0] == "sweeps" else relative.parts[0]
-            regional_meshes.setdefault(group, []).append(path)
-
-    result = {}
-    for owner in sorted(owners):
-        modules = list((destination / "cases" / owner).glob("playable*.js"))
-        inputs = [destination / "case-scene.js", destination / "scene.js"]
-        if owner == "echo":
-            inputs += list((destination / "cardiac").rglob("*.js"))
-            inputs += list((destination / "cardiac/torso").glob("*.raw"))
-        else:
-            groups = {
-                "organs": ("scenes", "liver", "breast", "axilla", "thyroid", "carotid", "kidney"),
-                "vascular": ("thyroid", "carotid", "scenes"),
-                "pregnancy": ("pregnancy", "scenes"),
-            }[owner]
-            for group, paths in regional_meshes.items():
-                if group.startswith(groups):
-                    inputs.extend(paths)
-            if owner == "vascular":
-                inputs.append(destination / "cases/organs/playable-scene-skin.js")
-        fingerprint = dict(
-            modules=digest(set(modules + inputs)),
-            rubric=sha256(rubric.read_bytes()).hexdigest(),
-            cases=[row["record"] for row in records if row["owner"] == owner],
-        )
-        result[owner] = sha256(json.dumps(fingerprint, sort_keys=True).encode()).hexdigest()
-    return result
-
-
 AXES = frozenset({"fidelity", "form", "readability", "economy"})
 MAX_AXIS_SCORE = 4
 RUBRIC_PATH = "docs/guides/asset-quality.md"
-
-
-def chapter_mesh_bindings(destination, evidence, *, validate_mesh):
-    """Fingerprint files declared by the player for a specific chapter part."""
-    bindings = {}
-    digests = {}
-
-    def digest(path, *, mesh=False):
-        if (path, mesh) not in digests:
-            raw = repo_file(destination, path).read_bytes()
-            if mesh:
-                validate_mesh(raw, path)
-            digests[path, mesh] = sha256(raw).hexdigest()
-        return digests[path, mesh]
-
-    for case, chapters in evidence.items():
-        for chapter in chapters:
-            for part, binding in chapter.get("reviewMeshes", {}).items():
-                path = binding["path"]
-                fingerprint = {
-                    "case": case,
-                    "chapter": chapter["id"],
-                    "part": part,
-                    "frame": chapter["evidenceFrame"],
-                    "observation": chapter["observation"],
-                    "measurement": chapter.get("measurement"),
-                    "placement": binding["placement"],
-                    "inputs": {name: digest(name) for name in binding["inputs"]},
-                }
-                chapter_sha = sha256(
-                    json.dumps(fingerprint, sort_keys=True, allow_nan=False).encode()
-                ).hexdigest()
-                parts = bindings.setdefault(case, {}).setdefault(chapter["id"], {})
-                parts[part] = {
-                    "path": path,
-                    "meshSha256": digest(path, mesh=True),
-                    "chapterSha256": chapter_sha,
-                }
-    return bindings
 
 
 def review_images(record):

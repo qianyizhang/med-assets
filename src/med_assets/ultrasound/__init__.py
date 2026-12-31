@@ -5,8 +5,6 @@ from .review import (
     AXES,
     MAX_AXIS_SCORE,
     RUBRIC_PATH,
-    chapter_mesh_bindings,
-    recipe_hashes,
     review_images,
     validate_reviews,
 )
@@ -16,9 +14,7 @@ __all__ = [
     "GALLERY_MEDIA_LICENSES",
     "MAX_AXIS_SCORE",
     "RUBRIC_PATH",
-    "chapter_mesh_bindings",
     "gallery_reference",
-    "recipe_hashes",
     "review_images",
     "validate_reviews",
 ]
