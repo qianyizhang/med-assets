@@ -6,9 +6,6 @@ from dataclasses import asdict, dataclass
 from functools import cached_property
 
 import numpy as np
-from audit_occupancy import digest
-from bake_regional_volumes import unpack
-from raster import Raster
 from scipy import ndimage
 
 from assetkit.anatomy.relationships import Measurement
@@ -16,6 +13,10 @@ from assetkit.occupancy import Grid, Occupancy, components
 from assetkit.solids import Solid, measure
 from med_assets.ultrasound.validation.relationships import Rule
 from sites.workbench.volumetric import RegionalBundle
+
+from .audit_occupancy import digest
+from .bake_regional_volumes import unpack
+from .raster import Raster
 
 
 @dataclass(frozen=True)

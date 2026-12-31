@@ -45,6 +45,10 @@ For a trial, edit a separate restored `study/` and its declared payloads, update
 
 Use the same `--study` override for sealed v1 saved scans. Motion requires a v2 study. The [format upgrader](regional_study.py) remains available for old inputs. It adds orientation and sweep paths without changing the source. Never transfer a previous assessment by view ID alone.
 
+## Validate a study
+
+Use [study validation](validation/README.md) for the private assembly audit, relationship gate and preset screens. These commands need no running server. The [historical volume recipes](../../experiments/ultrasound-sweep/volumetric/README.md) retain their original replay inputs.
+
 ## Check both launchers
 
 With Chrome and Playwright configured via `MODEL_SURVEY_BROWSER` and `MODEL_SURVEY_PLAYWRIGHT_MODULE`, run these checks in the repository root. Supply a sealed cardiac study as the optional argument for saved-scan replay. The second command uses the running service.

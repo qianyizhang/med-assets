@@ -10,10 +10,6 @@ from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
-from bake_regional_volumes import unpack
-from guide_screen_tasks import CHAMBERS, OTHER_TASKS
-from occupancy_fields import decode_detail, materials, registered_labels
-from raster import Raster
 
 from assetkit.anatomy import Part
 from assetkit.occupancy import Grid, Occupancy
@@ -24,6 +20,11 @@ from med_assets.ultrasound.validation.regression import Frame, compare_sweeps
 from med_assets.ultrasound.validation.triage import assembly_reviews, route
 from med_assets.ultrasound.validation.triage import settings as triage_settings
 from sites.workbench.regional_player import REPO, selected_study
+
+from .bake_regional_volumes import unpack
+from .guide_screen_tasks import CHAMBERS, OTHER_TASKS
+from .occupancy_fields import decode_detail, materials, registered_labels
+from .raster import Raster
 
 # Diagnostic hypotheses for the named retests. No findings are inferred from issue numbers.
 # Only complete-outline tasks require every sampled point of the named section in the crop.

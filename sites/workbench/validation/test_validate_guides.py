@@ -22,7 +22,7 @@ def part(name, *xs, pieces=1):
 
 class ReportTests(unittest.TestCase):
     def test_retired_retests_stay_available_without_reopening_the_issue(self):
-        from validate_guides import TASKS, historical_retests
+        from .validate_guides import TASKS, historical_retests
 
         live = {key: {"retest": "Trace the landmark"} for key in TASKS}
         key = next(iter(live))

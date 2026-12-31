@@ -25,7 +25,7 @@ for detail and excludes deferens. The rejected V1 renders and routine execution
 receipts are retired; the findings remain in the independent review. Committed
 old output remains in Git history.
 
-The [historical flat-strip image](../2026-10-23-v10-exterior-review/draft_testes/screenshots/contact.png)
+The [historical flat-strip image](https://github.com/qianyizhang/med-assets/blob/3ab8a616db66e4bb0cc4754dec8d2dfca5bbd350/reviews/testes/2026-10-23-v10-exterior-review/draft_testes/screenshots/contact.png)
 was also inspected. Its original GLB is external to this checkout:
 `71c760a96d57798b83bfc4af9d94c577606591f13d59c6c102be79986e500f09`
 (80,204 bytes). It is a different, unregistered model; no matched old-draft/source

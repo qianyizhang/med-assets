@@ -8,9 +8,7 @@ from pathlib import Path
 import gestation
 import mid_pregnancy
 import numpy as np
-from bake_regional_volumes import packed, unpack
 from gestation import materials, vault_interior
-from raster import Raster
 from rebuild import SOURCE
 from scipy import ndimage
 from stage_sources import (
@@ -26,6 +24,8 @@ from stage_sources import (
     recipe,
 )
 
+from sites.workbench.validation.bake_regional_volumes import packed, unpack
+from sites.workbench.validation.raster import Raster
 from sites.workbench.volumetric import RegionalBundle
 
 # Frozen source sections, centered in depth with one millimetre between the 23 planes.

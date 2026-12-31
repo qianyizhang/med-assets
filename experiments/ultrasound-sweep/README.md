@@ -1,11 +1,8 @@
 # Ultrasound case sources and acquisition replay
 
-Use [Guides and Scanner](../../sites/workbench/README.md) for current teaching and regional authoring. This directory retains [Worked case records, evidence and simulations](cases/README.md) and source reconstruction. Use the [3D modeling standard](../../docs/ultrasound/refinement-spec.md#acquisition-modeling-standard) for those acquisitions. The legacy player, tour builders and Development dashboard generator are retired. The installed snapshot remains available for replay.
+For current work use [Guides and Scanner](../../sites/workbench/README.md), [study validation](../../sites/workbench/validation/README.md) and the [acquisition standard](../../docs/ultrasound/refinement-spec.md#acquisition-modeling-standard).
 
-See the [case inventory](cases/README.md), [research sources](research/README.md)
-and [Library evidence](../../reviews/ultrasound/README.md). For historical UI
-behavior use the [frozen tour specification](../../docs/ultrasound/frozen-tours.md)
-and [archived launcher](../../sites/workbench/README.md#historical-playback).
+This directory retains [Worked cases and simulations](cases/README.md), [source studies](research/README.md) and [volume reconstruction](volumetric/README.md). [Library evidence](../../reviews/ultrasound/README.md) remains independently verifiable. The packed player, tour builders and Development generator retired. See [frozen tours](../../docs/ultrasound/frozen-tours.md) for coverage and replay.
 
 ## Review a renderer change
 
@@ -15,7 +12,7 @@ Use [matched regional controls](../../sites/workbench/README.md#check-both-launc
 
 For the original player use the [assembly checkout](https://github.com/qianyizhang/med-assets/blob/5af68c199e870b62150b834400df795bb250399d/experiments/ultrasound-sweep/README.md#replay) at `5af68c19` with its matching inputs. The [earlier procedure](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/experiments/ultrasound-sweep/README.md#replay) documents the inputs. For the frozen local release, use the revision in its source receipt. Keep the acquisition modules, clinical source records and supporting packages that named asset recipes still consume.
 
-The [historical sweep tools](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep) include the Blender probe plates, soft-tissue compositor and staged aortic and early-pregnancy checks. Use that checkout for the original outputs. The [current regional checks](../../sites/workbench/README.md#check-both-launchers) cover Guides and Scanner.
+The [historical sweep tools](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep) include the Blender probe plates, soft-tissue compositor and staged aortic and early-pregnancy checks. Use that checkout for the original outputs.
 
 ### Source and authoring dispositions
 

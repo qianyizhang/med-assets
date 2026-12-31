@@ -8,15 +8,16 @@ from unittest.mock import patch
 
 import manifold3d as md
 import numpy as np
-from occupancy_sections import scan_sections
-from raster import Raster
-from relationship_inventory import changes, inspect_region
-from relationship_measurements import Pair, Role
 
 from assetkit.anatomy.relationships import compare_relationship
 from assetkit.occupancy import Grid, Occupancy
 from assetkit.solids import Solid
 from med_assets.ultrasound.validation.relationships import RULES
+
+from .occupancy_sections import scan_sections
+from .raster import Raster
+from .relationship_inventory import changes, inspect_region
+from .relationship_measurements import Pair, Role
 
 GRID = Grid("carotid-neck", (11, 8, 6), (1.0, 1.0, 1.0))
 
@@ -143,7 +144,7 @@ class ProtectedSites(unittest.TestCase):
                 return self.role(slab(2.4, 5.7), name, grid)
             return self.role(slab(0.8, 2.65 if study == "gold" else 2.35), name, grid)
 
-        with patch("relationship_inventory.part", side_effect=load):
+        with patch("sites.workbench.validation.relationship_inventory.part", side_effect=load):
             [(row, *_)] = inspect_region("gold", "trial", GRID.frame, before, after, self.raster)
         self.assertGreater(row.before.mm3, 0)
         self.assertEqual(row.before.cells, 0)
@@ -163,7 +164,7 @@ class ProtectedSites(unittest.TestCase):
             body = slab(1.2, end) if key == "a" else slab(0.8, end + 0.2)
             return self.role(body, name, grid)
 
-        with patch("relationship_inventory.part", side_effect=load):
+        with patch("sites.workbench.validation.relationship_inventory.part", side_effect=load):
             [(row, *_)] = inspect_region("gold", "trial", GRID.frame, before, after, self.raster)
         self.assertFalse(row.after.violation)
         self.assertGreater(row.lost_host_cells, 0)

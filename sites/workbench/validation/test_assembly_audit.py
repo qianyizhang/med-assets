@@ -8,14 +8,15 @@ import zlib
 from pathlib import Path
 
 import numpy as np
-from audit_occupancy import active_meshes, run
-from occupancy_fields import Footprints, decode_detail, memberships, overlay
-from occupancy_sections import _runs, scan_sections
 from trimesh.creation import box
 
 from assetkit.occupancy import Grid, Occupancy, compare, components, contacts
 from assetkit.solids import Solid, measure
 from sites.workbench.regional_player import SELECTION
+
+from .audit_occupancy import active_meshes, run
+from .occupancy_fields import Footprints, decode_detail, memberships, overlay
+from .occupancy_sections import _runs, scan_sections
 
 GRID = Grid("fixture", (11, 9, 7), (1, 1, 1))
 

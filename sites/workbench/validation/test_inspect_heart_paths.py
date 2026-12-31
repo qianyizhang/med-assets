@@ -3,9 +3,10 @@
 import unittest
 
 import numpy as np
-from inspect_heart_paths import Passage, passage
 
 from assetkit.occupancy import Grid, Occupancy
+
+from .inspect_heart_paths import Passage, passage
 
 
 class TestPassage(unittest.TestCase):

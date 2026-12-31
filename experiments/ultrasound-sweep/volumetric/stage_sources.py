@@ -5,10 +5,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from bake_regional_volumes import unpack
 
 from med_assets.artifacts import repo_file
 from med_assets.ultrasound.ledger import digest, read
+from sites.workbench.validation.bake_regional_volumes import unpack
 
 RECIPE = "ec617a2244165cb33923d14f1222c2ba52553f6696802f0ef9f3a24f2f77f38d"
 MID = "pregnancy-mid"

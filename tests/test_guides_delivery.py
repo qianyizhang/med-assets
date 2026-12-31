@@ -55,6 +55,18 @@ class PortableGuides(unittest.TestCase):
             "857de434a3d79a9515b15b49a2e963dd54df370343570d381eaf8e98f40265c1",
         )
 
+    def test_missing_shared_license_cannot_fall_back_to_the_issued_label(self):
+        from sites.workbench.delivery import portable
+
+        for name in portable.MODEL_NOTICES:
+            path = self.root / portable.NOTICE_LABELS.get(name, name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"notice")
+        with patch.object(portable, "REPO", self.root), self.assertRaisesRegex(
+            ValueError, r"Missing artifact file: .*sources/licenses/CC-BY-SA-3\.0\.txt"
+        ):
+            model_notices()
+
     def test_round_trip_and_reuse(self):
         root, writer = self.sample("one")
         self.verify(root)

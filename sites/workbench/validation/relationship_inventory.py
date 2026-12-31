@@ -8,12 +8,13 @@ from dataclasses import asdict, replace
 from functools import cache
 
 import numpy as np
-from audit_occupancy import digest
-from relationship_measurements import Pair, part, record
 
 from assetkit.occupancy import Grid
 from med_assets.ultrasound.validation.relationships import RULES, classify
 from med_assets.ultrasound.validation.repair import Comparison
+
+from .audit_occupancy import digest
+from .relationship_measurements import Pair, part, record
 
 
 def checksum(value):

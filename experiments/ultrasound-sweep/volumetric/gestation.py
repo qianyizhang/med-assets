@@ -5,8 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
-from bake_regional_volumes import packed, unpack
-from raster import Raster
 from scipy import ndimage
 
 from assetkit.recipe_inputs import load_recipe_asset
@@ -14,6 +12,8 @@ from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.ultrasound.ledger import digest, encode, read
 from models.pregnancy_first_normal_worked import spinal_echoes
 from models.pregnancy_late_ultrasound import maternal_bladder
+from sites.workbench.validation.bake_regional_volumes import packed, unpack
+from sites.workbench.validation.raster import Raster
 from sites.workbench.volumetric import RegionalBundle
 
 ROOT = Path(__file__).resolve().parents[3]

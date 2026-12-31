@@ -1,12 +1,14 @@
 # Ultrasound Anatomy v1.0.1
 
-[The patch](release-v1.0.1.md) retains all 123 stops and reduces the open visibility list from 18 to 12. The right-heart identification problem remains open. Use the selected release package with this checkout.
+[v1.0.1](release-v1.0.1.md) keeps all 123 stops. Twelve visibility issues remain, including right-heart identification. [v1.1 remains on hold](#known-issues-and-the-v11-target).
 
 [中文版](https://qianyizhang.github.io/med-assets/?lang=zh) · [Open Guides on GitHub Pages](https://qianyizhang.github.io/med-assets/) · [Open Guides in Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) · [Release and recovery](release-v1.0.1.md#replay-and-rollback)
 
-Teach orientation, landmark identification and probe-to-plane practice with [Guides](../../sites/workbench/guides/README.md). For authoring, [Scanner](../../sites/workbench/README.md#regional-scanner) opens the same private study with four extra experimental controls. Both use regional format v2. See [probe controls](../../sites/workbench/guides/README.md#control-the-scene) and [acquisition terms](../../GLOSSARY.md#ultrasound-acquisition).
+Use [Guides](../../sites/workbench/guides/README.md#control-the-scene) for orientation, landmark identification and probe practice. [Scanner](../../sites/workbench/README.md#regional-scanner) adds four experimental controls to the same private v2 study. See [acquisition terms](../../GLOSSARY.md#ultrasound-acquisition).
 
-The [selection](../../packages/ultrasound-runtime/regional/guided-studies.json) pins the study, renderer, filling companion, references and ordered guide catalog. Its 44 guides cover 123 stops in nine regions using 116 standard presets. The [Protocol View benchmark](protocol-benchmark.md) has a separate private recovery package. Preserve it alongside the player ZIP.
+The [selection](../../packages/ultrasound-runtime/regional/guided-studies.json) pins the study, renderer, filling companion, references and 44 guides across nine regions and 116 presets. Keep the [Protocol View benchmark](protocol-benchmark.md) recovery package alongside the player ZIP.
+
+[Review a change](#make-a-change) · [Validate the assembly](../../sites/workbench/validation/README.md) · [Trace geometry](asset-map.md) · [Decisions](#decision-register)
 
 ## Delivery strategy
 
@@ -41,13 +43,12 @@ Four stops open on the illustration. The two with both options open on Clinical.
 
 ## Known issues and the v1.1 target
 
-The v1.0 baseline was **18 affected presets across 123 stops**. The v1.0.1 selection retains [12 open issues](../../sites/workbench/guides/known-issues.json) and preserves the [six retired retests](../../records/campaigns/ultrasound-guides-v1.0.1-retests.json). Keep the full teaching set. Select **Prototype** under Ultrasound to inspect the list in Guides. The [issue list](../../sites/workbench/guides/known-issues.json) also drives the private deck’s **Known issues** queue. Image exclusions and wording edits are separate from this count.
+Of the original 18 affected presets, [12 remain open](../../sites/workbench/guides/known-issues.json). The [six retired retests](../../records/campaigns/ultrasound-guides-v1.0.1-retests.json) remain regression controls. See **Prototype** in Guides or **Known issues** in the private deck. Count image exclusions and wording changes separately.
 
-**Require all three conditions for v1.1.** Keep all 123 stops and their learning objectives, resolve at least eight affected presets net of new issues (at most ten remain), and demonstrate zero [misleading interpretations](../../.agents/skills/build-review-deck/DESIGN.md#teaching-review) in independent review across the selection. Report new, resolved and remaining presets separately. Count a preset once even when several stops use it. Unreviewed risks keep the release on hold.
+**v1.1 requires all three conditions.** Preserve the 123 stops and objectives, resolve at least eight presets net of new issues (at most ten left), and demonstrate zero [misleading interpretations](../../.agents/skills/build-review-deck/DESIGN.md#teaching-review) in independent review of the full selection. Unreviewed risks keep the release on hold. Report new, resolved and remaining presets separately. Count each preset once.
 
-**Retire a visibility issue** only in a [promotion PR](../adr/0008-promote-ultrasound-guides-by-pr.md) with evidence that the original `retest` passes on the saved view and relevant neighboring cuts or phases. Require independent grayscale identification at teaching size, mapped verification and protected checks. Keep the learner explanation in `summary` and the private visual check in `retest`, keyed by exact preset ID. A pass can retire that issue while [Protocol View ratings](protocol-benchmark.md#rate-a-new-capture) or asset qualification remain held. Those holds still govern their own claims.
-
-**Reassess severity separately.** A teaching change can reduce severity only when independent review of the revised experience demonstrates that the plausible wrong answer is avoided. Record the specific error and how reviewers distinguished it. A warning alone is insufficient. Count no resolution for a downgrade, wording change, hidden stop, renamed stop or narrower objective.
+- **Retirement** requires a [promotion PR](../adr/0008-promote-ultrasound-guides-by-pr.md). Keep the learner `summary` and private `retest` keyed by preset ID. Pass the original task on the saved view and relevant neighboring cuts or phases with independent grayscale identification at teaching size, mapped verification and protected checks. [Protocol View ratings](protocol-benchmark.md#rate-a-new-capture) and asset qualification retain their own holds.
+- **Severity** can drop when independent review shows how the revised experience prevents a specific wrong answer. Warnings alone cannot establish this. Downgrades, wording changes, hidden or renamed stops and narrower objectives earn no resolution credit.
 
 The [repair handoff](../../records/campaigns/ultrasound-guides-v1-1.md#current-handoff) links the original 18 tasks and the four dated comparisons. Freeze a [trial record](experiment-template.md) before tuning. [Screen protected views](protocol-benchmark.md#screen-before-expanding) before expanding the test. Review [form and orientation](protocol-benchmark.md#review-form-and-orientation) separately from identification. An interim readiness decision requires the same combined-study evidence as the final one.
 

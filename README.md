@@ -12,9 +12,7 @@ Use this beta collection of models, assemblies and diagrams to build anatomy les
 
 ## AssetKit
 
-From a [local checkout](#local-checkout), run `uv run assetkit serve` to browse the [local library](sites/assetkit/README.md). For a command-line example, trace a liver export to its readers with `uv run assetkit impact anatomy:s1233:liver-window@r02:liver`. The [quickstart](src/assetkit/README.md#quickstart) shows how to find an export and check its pins.
-
-A package default, a Gallery recommendation and the revision a lesson uses can all differ. Follow the [exact teaching selection](docs/guides/teaching-assessments.md) when changing a learner view.
+From a [local checkout](#local-checkout), run `uv run assetkit serve` or trace a liver export with `uv run assetkit impact anatomy:s1233:liver-window@r02:liver`. A [package default](src/assetkit/README.md#quickstart), Gallery recommendation and [teaching selection](docs/guides/teaching-assessments.md) can differ.
 
 ## Anatomy Gallery
 
@@ -28,18 +26,13 @@ Choose a revision in **Asset Library** or a lesson in **Use Cases**. Try [Body S
 
 Why does the same blood vessel look like a circle in one scan and a long channel in another? Open the [right carotid guide](https://qianyizhang.github.io/med-assets/#carotid/0/0), compare its first two views and watch where the scan plane crosses the vessel. Select **Anatomy** to check the tissues in that slice, then **Match angle** to try to reproduce the view yourself.
 
-The [renderer](packages/ultrasound-runtime/volumetric/shaders.js) samples the same plane for the grayscale scan and tissue map. The [fetal heart](models/pregnancy_mid_ultrasound/cardiac-parts.md) shows how the model places vessels and valves in a shared frame. See [teaching scope and known limitations](docs/ultrasound/README.md) before using the simulator. It has no clinical validation for diagnosis or measurement.
+The [renderer](packages/ultrasound-runtime/volumetric/shaders.js) samples one plane for both images. See the [fetal heart model](models/pregnancy_mid_ultrasound/cardiac-parts.md) for a placement example. The simulator has [known teaching limits](docs/ultrasound/README.md#known-issues-and-the-v11-target) and no clinical validation for diagnosis or measurement.
 
-[v1.0.1 selection and remaining limits](docs/ultrasound/release-v1.0.1.md) · [Pages builds and recovery](sites/workbench/delivery/README.md#github-pages-from-main) · [Gallery packaging](sites/anatomy-gallery/README.md#include-ultrasound-guides)
-
-### Ultrasound entry points
-
-- [Workbench Guides and Scanner](sites/workbench/README.md) share a private installation for authoring and review.
-- [Historical playback](sites/workbench/README.md#historical-playback) requires the archived launcher and original private inputs. [Asset Library](sites/anatomy-gallery/README.md#ultrasound-anatomy) still lists selected meshes and evidence.
+[Selection and recovery](docs/ultrasound/release-v1.0.1.md) · [Validate a study](sites/workbench/validation/README.md) · [Pages builds](sites/workbench/delivery/README.md#github-pages-from-main) · [Gallery packaging](sites/anatomy-gallery/README.md#include-ultrasound-guides)
 
 ## Local checkout
 
-Start with the [ownership map](docs/WORKFLOW.md#ownership) to locate the package, its consumers and the checks for a change. See [contributing](CONTRIBUTING.md), [terms](GLOSSARY.md), [decisions](docs/DECISIONS.md) and [open work](records/work-items/backlog.md).
+[Ownership](docs/WORKFLOW.md#ownership) · [Contributing](CONTRIBUTING.md) · [Glossary](GLOSSARY.md) · [Decisions](docs/DECISIONS.md) · [Open work](records/work-items/backlog.md)
 
 Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`), the [pinned Node.js version](.nvmrc) with npm and a C11 compiler available as `cc`. With nvm, run `nvm use` after `cd med-assets`. These [checks](docs/WORKFLOW.md#verification) work with LFS pointers.
 
@@ -49,7 +42,7 @@ GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/qianyizhang/med-assets.git
 cd med-assets
 npm ci --ignore-scripts
 uv sync --locked
-uv sync --script experiments/ultrasound-sweep/volumetric/test_raster.py
+uv sync --script sites/workbench/validation/test_raster.py
 uv run pre-commit install
 uv run python tools/verify.py offline
 uv run pytest src/assetkit/tests

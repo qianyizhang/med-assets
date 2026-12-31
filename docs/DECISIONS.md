@@ -8,6 +8,8 @@
 | [0007 · AssetKit lifecycle](adr/0007-assetkit-lifecycle.md) | Select a maintained default and justify retained revisions. |
 | [0008 · Ultrasound Guides](adr/0008-promote-ultrasound-guides-by-pr.md) | Promote a reviewed selection by PR. [Pages](../sites/workbench/delivery/README.md#github-pages-from-main) publishes from `main`. Gallery publication stays separate. |
 
+**Ultrasound playback retirement · December 2026.** [Gallery](gallery/README.md) hosts teaching collections and the selected Guides player. [Guides and Scanner](../sites/workbench/README.md) share the regional study. [AssetKit](../reviews/ultrasound/README.md) checks Library exports and evidence independently. Keep Worked case definitions and simulations with their owners. The packed player and Development UI require [historical replay](../sites/workbench/README.md#historical-playback).
+
 See [asset reviews](../reviews/) for individual findings, the [regional decision register](ultrasound/README.md#decision-register) for Ultrasound Anatomy and the [backlog](../records/work-items/backlog.md) for open work.
 
 ## Earlier decisions and recovery records

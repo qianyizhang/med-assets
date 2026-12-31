@@ -12,10 +12,17 @@ from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
-from audit_occupancy import active_meshes, audit_region, configurations, digest, owners
-from occupancy_fields import catalog
-from raster import Raster
-from relationship_inventory import (
+from assetkit.guides import read_guides
+from med_assets.artifacts import unique_keys
+from med_assets.ultrasound.validation.repair import evaluate
+from sites.workbench.guides.__main__ import filling_assets
+from sites.workbench.regional_player import REPO, SELECTION, selected_study
+from sites.workbench.volumetric import RegionalBundle
+
+from .audit_occupancy import active_meshes, audit_region, configurations, digest, owners
+from .occupancy_fields import catalog
+from .raster import Raster
+from .relationship_inventory import (
     changes,
     checksum,
     delta,
@@ -25,13 +32,6 @@ from relationship_inventory import (
     sampling,
     scans,
 )
-
-from assetkit.guides import read_guides
-from med_assets.artifacts import unique_keys
-from med_assets.ultrasound.validation.repair import evaluate
-from sites.workbench.guides.__main__ import filling_assets
-from sites.workbench.regional_player import REPO, SELECTION, selected_study
-from sites.workbench.volumetric import RegionalBundle
 
 FROZEN = REPO / "records/campaigns/ultrasound-relationship-v1.0.1.json"
 

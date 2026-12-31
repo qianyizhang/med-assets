@@ -83,7 +83,7 @@ arterial identity, flow, number, angles or obstruction.
 
 ## Replay the surfaces
 
-Use Python 3.12 from the repository root with the project installed, hydrated Git LFS and the prepared scientific cache. The two builds each require a new directory below `.artifacts`. The registered recipes import the [packed mesh reader and writer](../../experiments/ultrasound-sweep/volumetric/bake_regional_volumes.py) and the [assembly checks](check_trunk_fit.py).
+Use Python 3.12 from the repository root with the project installed, hydrated Git LFS and the prepared scientific cache. The two builds each require a new directory below `.artifacts`. The registered recipes import the [packed mesh reader and writer](../../sites/workbench/validation/bake_regional_volumes.py) and the [assembly checks](check_trunk_fit.py).
 
 ```sh
 mkdir -p .artifacts
@@ -92,7 +92,7 @@ G=models/pregnancy_mid_ultrasound/recipes/registered-fits
 export UV_CACHE_DIR="${US_SCIENTIFIC_CACHE:-$HOME/.cache/uv}"
 uv pip install --offline --no-deps --only-binary :all: \
   --target "$STUDY/lib" manifold3d==3.3.2
-export PYTHONPATH="$STUDY/lib:$PWD/models/pregnancy_mid_ultrasound:$PWD/experiments/ultrasound-sweep/volumetric"
+export PYTHONPATH="$STUDY/lib:$PWD/models/pregnancy_mid_ultrasound:$PWD/sites/workbench/validation"
 export OMP_NUM_THREADS=1
 run_surface_check() {
   uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
