@@ -4,7 +4,7 @@
 
 ## What the visitor sees
 
-List every publicly listable reusable asset, including assets encountered in assemblies, lessons or reviews. A name, anatomy or use can connect several independently sourced lineages in the index. A new export, language, format, pose or review stays with the lineage when it shares the maintained asset. Give a component its own page when it has independent reuse and a maintained identity. A part available only within a parent revision opens the parent asset page at the exact revision and selects the part. Keep known public entries visible with their actual export availability and review status.
+List a family in browsing and ordinary search when it has a maintained teaching selection or a model in the ultrasound library. Keep the full delivery catalog for direct links and exact path or SHA-256 lookups. A name, anatomy or use can connect several independently sourced lineages in the index. A new export, language, format, pose or review stays with the lineage when it shares the maintained asset. Give a component its own page when it has independent reuse and a maintained identity. A part available only within a parent revision opens the parent asset page at the exact revision and selects the part. Show actual export availability and review status on each record.
 
 Use kind, authoring method and export format as separate filters in the Library. On the asset page, describe them for the selected revision.
 

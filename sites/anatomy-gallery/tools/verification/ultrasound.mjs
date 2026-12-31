@@ -20,9 +20,9 @@ export async function checkUltrasound({ browser, base, capture, builtApp }) {
     checked.add(url);
   }
   await page.goto(base + '/#/use-cases');
-  await page.getByText('Airway Review →', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Body Systems', exact: true }).waitFor();
   const {enabled} = JSON.parse(await readFile(join(builtApp, 'src/content/gallery/guides.json')));
-  const guides = page.getByRole('link', {name: 'Ultrasound Guides →'});
+  const guides = page.getByRole('link', {name: 'Ultrasound Guides'});
   assert.equal(await guides.count(), enabled ? 1 : 0);
   if (enabled) {
     page.setDefaultTimeout(25000);

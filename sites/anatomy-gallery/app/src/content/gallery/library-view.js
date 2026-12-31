@@ -77,6 +77,16 @@ function browseLibraryRow(row, search) {
   return { ...row, media, history, fileCount: paths.size };
 }
 
+export function isMaintainedFamily(row) {
+  return [row, ...row.history].some(entry => entry.sweepAsset || entry.assessment?.maintained
+    || Array.from(entry.fileAssessments?.values() ?? []).some(a => a.maintained));
+}
+
+export function exactFileMatch(row, search) {
+  const matches = file => file.path.toLowerCase() === search || file.sha256 === search;
+  return row.media?.some(matches) || row.history.some(record => record.exports.some(matches));
+}
+
 export function selectLibraryRow(family, search) {
   const needle = search?.toLowerCase() ?? '';
   const row = browseLibraryRow(family, needle);

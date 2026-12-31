@@ -52,6 +52,24 @@ checks the Balanced GLB against the published manifest, size and SHA-256.
 See the [specimen package](../../reviews/swirendo_fdi31/2026-10-28-balanced-focus/README.md)
 and [publication record](snapshot-reference.json) for the archived standalone review.
 
+## Reproduce Gallery 0.5.2 build 24
+
+Use the [release tag](https://github.com/qianyizhang/med-assets/tree/gallery-v0.5.2-build-24) for the exact source and the [build 24 receipt](https://github.com/qianyizhang/med-assets/blob/5104d955ab07ec59065fb0b76ae03be1cbdbb7af/sites/anatomy-gallery/snapshot-reference.json) for the original Site version, Worker and manifest. The tag predates the receipt. The Site publication commit is a separate source history.
+
+In a fresh checkout of `gallery-v0.5.2-build-24`, prepare the [local build inputs](#restore-and-build-locally) and [selected Guides](#include-ultrasound-guides). Use Node 24 and the locked environment. Set `GUIDES` to that standalone directory and `OUT` to an unused absolute path. With the dependencies and viewer already cached, run from the tagged repository root.
+
+```sh
+env -u CODEX_SESSION_ID -u CODEX_THREAD_ID uv run --offline python sites/anatomy-gallery/tools/bootstrap.py \
+  --offline --clean-build --guides "$GUIDES" \
+  --guides-sha256 f3f91ac39e3e908fe03b591400fb3a0869b19a8cdbf4445e1ed5abc68690ded4 --output "$OUT"
+node transport/tools/gallery_release.mjs verify "$OUT/release" \
+  --manifest-sha256 6387c4b7f93d48178c3a922efe17d37e10ad4e2820bee433c181e1be3b24d960
+```
+
+The manifest binds the offline HTML and 1,286 deployment packs. The Site stores its own HTML and snapshot under separate pins. Preserve the original archive and publishing ancestry for [release recovery](../../transport/README.md#gallery-release-recovery).
+
+Build 24 still carries a retired relative image link in the [epididymis review](../../reviews/testes/2026-10-30-native-epididymis/README.md). The integration on `main` keeps the historical image link correction. It changes one review route, its pack and the generated HTML. The Guides package and the other 1,725 routes match. Use a fresh manifest for any future release. Merging the integration does not publish Gallery.
+
 ## Restore and build locally
 
 Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Hydrate the tracked media, [restore the editable Blender sources](../../transport/README.md#editable-blender-sources), [restore the archived models](../../transport/README.md#on-demand-gallery-revisions) and [restore the exact original image cache](#restore-original-review-pngs) when needed. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
@@ -64,7 +82,7 @@ node sites/anatomy-gallery/tools/preview_gallery.mjs sites/anatomy-gallery/.loca
 
 Use `--offline` for subsequent fresh outputs with the pinned viewer files, npm packages and uv wheels already available. Bootstrap verifies the local framework commit, tree, runtime manifest, Site bindings and seed identity on each run. The first run can fetch the pinned Three.js files and MIT license, install the lockfile's npm packages, and fetch the exact Pillow versions. A build appears at `--output` after protected runtime verification and client compilation. For byte-for-byte rehearsal comparisons, prefix the bootstrap command with `env -u CODEX_SESSION_ID -u CODEX_THREAD_ID`. The pinned framework embeds a local chat link in the HTML when either variable contains a valid thread ID.
 
-- **Framework and seed** · Bootstrap can use the existing `.local/publication` checkout and `app/src/data.json`, or recover missing inputs from the verified ZIP into `.local/bootstrap`. Supply another pinned checkout with `--source` and an exact seed or immutable snapshot with `--seed`. The restored Model Survey seed keeps its recorded bytes. The assembled app uses the Anatomy Gallery title.
+- **Framework and seed** · Bootstrap can use the existing `.local/publication` checkout and `app/src/data.json`, or recover missing inputs from the verified ZIP into `.local/bootstrap`. Supply another pinned checkout with `--source` and an exact seed or immutable snapshot with `--seed`. The restored Model Survey seed keeps its recorded bytes. The assembled app uses the Anatomy Gallery title. The first release heading in [the changelog](changelog.md) must end in an ISO calendar date after the final ` · ` separator. That date identifies the Gallery edition in the header. The original survey cutoff stays in `survey.asOf` and query timestamps stay unchanged.
 - **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json) from the repository’s `.local/viewer-inputs/` by default. Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
 - **Review displays** · [Display bindings](../../sources/display-derivatives.json) pin the original PNG and the lossless WebP at inspection resolution. Bootstrap verifies displays marked `outputTracked` against Git LFS. It generates the remaining displays with Pillow 11.3.0 and libwebp 1.5.0 or Pillow 12.2.0 and libwebp 1.6.0. The lossless WebP settings preserve exact decoded RGBA.
 

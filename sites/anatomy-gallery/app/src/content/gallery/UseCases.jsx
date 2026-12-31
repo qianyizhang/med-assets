@@ -1,5 +1,5 @@
 import React from 'react';
-import { lessonPath, comparePath, libraryPath, salivary } from './catalog.js';
+import { lessonPath, comparePath, libraryPath } from './catalog.js';
 import { adrenalLesson } from './adrenal-study.js';
 import { baseView } from './presets.js';
 import { Scene } from './Scene.jsx';
@@ -11,60 +11,40 @@ import { dentalLayersPath, heartSlicePath, oneBreathPath } from './SpecialistSti
 
 import './use-cases.css';
 import guides from './guides.json';
-import checks from './teaching-inputs/use-case-checks.json';
 
 export function GuidesLink() {
-  return guides.enabled ? <a href="/guides/?from=gallery">Ultrasound Guides →</a> : null;
+  return guides.enabled ? <a href="/guides/?from=gallery">Ultrasound Guides</a> : null;
+}
+
+export function Collections({ compact = false }) {
+  const choices = [
+    ...(guides.enabled ? [{
+      link: <GuidesLink />, name: 'guides',
+      description: 'Practice probe positioning across nine regions. Match the scan plane to the anatomy in 123 guided stops.',
+    }] : []),
+    {
+      link: <Link to="use-cases/systems">Body Systems</Link>, name: 'systems',
+      description: 'Explore eleven body systems. Start with a whole system, then follow a structure into a detailed view.',
+    },
+  ];
+  return (
+    <nav className={compact ? 'ga-shortcuts' : 'ga-lesson-index'} aria-label="Teaching collections">
+      {choices.map(({ name, link, description }) => compact
+        ? <React.Fragment key={name}>{link}</React.Fragment>
+        : <div key={name} className="ga-collection-link">{link}<p>{description}</p></div>)}
+    </nav>
+  );
 }
 
 export function UseCases() {
-  return (
-    <>
-      <Heading title="Use Cases" />
-      <div className="ga-lesson-index">
-        {guides.enabled && <section className="ga-collection-link">
-          <GuidesLink />
-          <p>Explore nine regions, identify landmarks and practice matching a probe angle to a scan plane.</p>
-        </section>}
-        <section className="ga-collection-link">
-          <Link to="use-cases/systems">Body Systems →</Link>
-          <p>Orient in one of eleven system assemblies, then inspect a detail or follow a relationship.</p>
-        </section>
-        <section className="ga-collection-link">
-          <Link to={salivary.lesson + '/location'}>Head &amp; Neck →</Link>
-          <p>Find the major salivary glands and follow the supported parotid duct course.</p>
-          <div className="ga-related">
-            <Link className="ga-collection-related" to={oralSpacesPath}>Oral spaces · <span lang="zh">口腔空间关系</span> →</Link>
-          </div>
-        </section>
-        <section className="ga-collection-link">
-          <Link to="use-cases/airway">Airway Review →</Link>
-          <p>Follow nasal airspace, the open trachea and the bronchial junction.</p>
-        </section>
-        <section className="ga-collection-link">
-          <Link to="use-cases/lessons">Lessons →</Link>
-          <p>Identify a tooth, trace a nerve or follow the path of a breath.</p>
-        </section>
-      </div>
-      <details>
-        <summary>Teaching checks · {checks.filter((c) => c.status === 'passed').length} passed · {checks.filter((c) => c.status === 'blocked').length} blocked</summary>
-        {Array.from(new Set(checks.map((c) => c.collection)), (collection) => <section key={collection}>
-          <h2>{collection}</h2>
-          <ul>{checks.filter((c) => c.collection === collection).map((c) => <li key={c.route}>
-            <Link to={c.route}>{c.action}</Link>{' · '}{c.status}. {c.observation}
-          </li>)}</ul>
-        </section>)}
-        <Link to="use-cases/systems">Review the eleven Body Systems checks →</Link>
-      </details>
-    </>
-  );
+  return <><Heading title="Use Cases" /><Collections /></>;
 }
 
 export function LessonsIndex() {
   return (
     <>
       <Link to="use-cases">← Use Cases</Link>
-      <Heading title="Lessons">Practise a single anatomy task or trace a named pathway.</Heading>
+      <Heading title="Lessons">Earlier lessons are preserved here for saved links.</Heading>
       <section>
         <h2>Locate structures</h2>
         <ul className="ga-lesson-links">
