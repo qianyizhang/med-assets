@@ -5,8 +5,7 @@ trochlear turn and retained optic segment around each globe envelope. It support
 the bounded whole-eye exterior follow-up in #150. The original schematic and the
 independent anterior-segment assets/#99 delivery remain separate and unchanged.
 
-Open [the teaching sheet](../../reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching.svg)
-or its [PNG](../../reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching.png).
+Open the [teaching PNG](../../reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching.png).
 Numbers identify source-named features across unilateral oblique and posterior views;
 the image crop never removes a selected surface. L/R follows the source suffixes.
 

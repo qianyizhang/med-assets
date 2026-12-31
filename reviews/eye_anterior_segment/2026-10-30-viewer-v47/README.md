@@ -32,4 +32,4 @@ Site integration separately passed 68 Node checks, six DOM suites and a build;
 repository offline checks remain a separate gate. Actual browser rendering,
 orbit, layout, keyboard/AT, runtime performance and anatomical/clinical approval
 remain unverified. Historical r01 static evidence is not a fresh r03 rendering:
-[retained multiview](../2026-10-23-hra-v1.3-r01/display/final-multiview.webp).
+[retained multiview](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/eye_anterior_segment/2026-10-23-hra-v1.3-r01/display/final-multiview.webp).

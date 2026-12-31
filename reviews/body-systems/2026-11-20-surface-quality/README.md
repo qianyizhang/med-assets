@@ -10,7 +10,7 @@ The terminal cutaway now shows where air can pass. The s1233 adrenal group keeps
 | s1233 adrenals | 3 → 3 | 1 → 3 | 2 → 3 | 1 → 4 | **7 → 13** |
 | Seated nail | 3 → 4 | 1 → 3 | 2 → 3 | 2 → 3 | **8 → 13** |
 
-![Matched pairs showing the original capped airspace connector, terraced kidney and squared nail tip alongside their revised surfaces.](comparison.jpg)
+[Matched pairs showing the original capped airspace connector, terraced kidney and squared nail tip alongside their revised surfaces.](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/body-systems/2026-11-20-surface-quality/comparison.jpg)
 
 The [original full-size views](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/body-systems/2026-11-20-surface-quality/views) include the seated and lifted nail, the paired airspace renders and both adrenal projections.
 

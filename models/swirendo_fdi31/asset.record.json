@@ -16,7 +16,7 @@
           "evidence": [
             {
               "path": "exports/balanced-20261028/README.md",
-              "sha256": "9eedb260c30456f5ab15fc7d8b2fc251b50de32e388b069984440ec158e80b27"
+              "sha256": "51979f9af3a93c805e53c900706b459b077ab4acfa6e1ecc5686819e5e995efb"
             },
             {
               "path": {
@@ -100,7 +100,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "exports/balanced-20261028/README.md",
-            "sha256": "9eedb260c30456f5ab15fc7d8b2fc251b50de32e388b069984440ec158e80b27"
+            "sha256": "51979f9af3a93c805e53c900706b459b077ab4acfa6e1ecc5686819e5e995efb"
           },
           "sourceIds": [
             "source:swirendo-fdi31:balanced-20261028"

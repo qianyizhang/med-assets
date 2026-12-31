@@ -1,8 +1,6 @@
 """Compose source-bound teaching and matched evidence; keep native panel pixels."""
 import argparse
-import base64
 import hashlib
-import html
 import json
 from pathlib import Path
 
@@ -19,7 +17,7 @@ def digest(path):
 class Sheet:
     def __init__(self,size):
         self.image=Image.new('RGB',size,BG); self.overlay=Image.new('RGBA',size)
-        self.draw=ImageDraw.Draw(self.overlay); self.panels=[]; self.texts=[]; self.elements=[]
+        self.draw=ImageDraw.Draw(self.overlay); self.panels=[]; self.texts=[]
 
     def text(self,xy,text,size=30,fill=FG):
         font=ImageFont.truetype(str(FONT),size)
@@ -27,25 +25,20 @@ class Sheet:
         assert 0<=box[0] and 0<=box[1] and box[2]<=self.image.width and box[3]<=self.image.height, text
         self.draw.text(xy,text,font=font,fill=fill,anchor='lt')
         self.texts.append({'text':text,'box':list(box)})
-        # CJK ascent/descent varies; SVG uses explicit top-edge baseline intent.
-        self.elements.append(f'<text x="{xy[0]}" y="{xy[1]}" font-size="{size}" fill="{fill}" dominant-baseline="text-before-edge">{html.escape(text)}</text>')
 
     def panel(self,path,xy,crop=None):
         source=Image.open(path).convert('RGB'); crop=crop or (0,0,*source.size); panel=source.crop(crop)
         assert 0<=xy[0] and 0<=xy[1] and xy[0]+panel.width<=self.image.width and xy[1]+panel.height<=self.image.height
         self.image.paste(panel,xy)
         self.panels.append({'file':path.name,'sha256':digest(path),'crop':list(crop),'position':list(xy),'size':list(panel.size),'resampling':False})
-        encoded=base64.b64encode(path.read_bytes()).decode(); ident='crop'+str(len(self.panels))
-        self.elements.append(f'<defs><clipPath id="{ident}"><rect x="{xy[0]}" y="{xy[1]}" width="{panel.width}" height="{panel.height}"/></clipPath></defs><image x="{xy[0]-crop[0]}" y="{xy[1]-crop[1]}" width="{source.width}" height="{source.height}" href="data:image/png;base64,{encoded}" clip-path="url(#{ident})"/>')
 
     def leader(self,number,start,end):
         self.draw.line([tuple(start),tuple(end)],fill=FG,width=2)
         x,y=end; self.draw.ellipse((x-4,y-4,x+4,y+4),fill=FG)
         x,y=start; self.draw.ellipse((x-21,y-21,x+21,y+21),fill=FG)
         self.draw.text((x,y-1),str(number),font=ImageFont.truetype(str(FONT),28),fill=BG,anchor='mm')
-        self.elements.append(f'<path d="M {start[0]} {start[1]} L {end[0]} {end[1]}" stroke="{FG}" stroke-width="2"/><circle cx="{end[0]}" cy="{end[1]}" r="4" fill="{FG}"/><circle cx="{x}" cy="{y}" r="21" fill="{FG}"/><text x="{x}" y="{y}" fill="{BG}" font-size="28" text-anchor="middle" dominant-baseline="central">{number}</text>')
 
-    def save(self,path,inputs,svg=False):
+    def save(self,path,inputs):
         final=Image.alpha_composite(self.image.convert('RGBA'),self.overlay).convert('RGB');final.save(path)
         protected=0
         for panel in self.panels:
@@ -55,8 +48,6 @@ class Sheet:
             diff=ImageChops.difference(source,actual);diff.paste((0,0,0),mask=alpha.point(lambda a:255 if a else 0))
             assert diff.getbbox() is None
             protected+=sum(count for count,value in alpha.getcolors(w*h) if value==0)
-        if svg:
-            path.with_suffix('.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.image.width}" height="{self.image.height}" viewBox="0 0 {self.image.width} {self.image.height}"><rect width="100%" height="100%" fill="{BG}"/><g font-family="Noto Sans CJK JP, Noto Sans CJK SC, sans-serif">'+''.join(self.elements)+'</g></svg>')
         return {'file':path.name,'bytes':path.stat().st_size,'sha256':digest(path),'size':list(final.size),
                 'panels':self.panels,'texts':self.texts,'sourcePixelsUnchangedOutsideEditorialOverlay':protected}
 
@@ -119,7 +110,7 @@ def run(args):
     teaching.text((40,1642),'20 source surfaces · neutral display materials · source gaps and overlaps retained',28)
     teaching.text((40,1685),'20个来源表面 · 中性显示材质 · 保留源间隙与重叠；不作附着、肌肉动作或眼前段分层展示。',28)
     teaching.text((40,1740),'Z-Anatomy / BodyParts3D · CC BY-SA 4.0 · Exact source names and attribution in the accompanying manifest.',24,MUTED)
-    records.append(teaching.save(args.output/'teaching.png',inputs,svg=True))
+    records.append(teaching.save(args.output/'teaching.png',inputs))
     ImageOps.grayscale(Image.open(args.output/'teaching.png')).save(args.output/'teaching-grayscale.png')
     for row in receipt['views']:
         pair=Sheet((2120,1140))
@@ -132,7 +123,7 @@ def run(args):
         records.append(pair.save(args.output/('matched-'+row['view']+'.png'),inputs))
     output={'candidateSha256':receipt['candidateSha256'],'font':{'file':FONT.name,'sha256':digest(FONT)},
             'matchedViews':matched,'leaders':leaders,'sheets':records,
-            'otherFiles':[{'file':name,'bytes':(args.output/name).stat().st_size,'sha256':digest(args.output/name)} for name in ('teaching.svg','teaching-grayscale.png')],
+            'otherFiles':[{'file':name,'bytes':(args.output/name).stat().st_size,'sha256':digest(args.output/name)} for name in ('teaching-grayscale.png',)],
             'limits':'Source names/laterality only; static source-preserving display. No anatomy/clinical or browser-runtime certification.'}
     (args.output/'composition.json').write_text(json.dumps(output,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps({'matchedViews':matched,'leaders':len(leaders),'sheets':len(records)},indent=2))

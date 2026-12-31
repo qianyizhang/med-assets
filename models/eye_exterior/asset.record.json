@@ -29,7 +29,7 @@
             },
             {
               "path": "README.md",
-              "sha256": "b4c117648a9c5d62f956dd1fbc806347c6839bbe900187518614946240601859"
+              "sha256": "05dbb46ac1b604df568ed184915afd4f5f49497edf5a7b8d77e0c3b437f91c0a"
             }
           ],
           "limitations": []
@@ -109,7 +109,7 @@
               "owner": "reviews/eye_exterior/2026-10-30-z-native-courses-r01",
               "member": "README.md"
             },
-            "sha256": "6dff2d56e297698ed3b667ecfc96767c6b1b34b7d089178f0ffe665cbce0e7b1"
+            "sha256": "c9b1c943a0983ab34a6919822d88ee7508043b7d12e49c982229f7aa46bb1554"
           },
           "frame": {
             "convention": "glb-y-up-m",

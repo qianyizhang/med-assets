@@ -7,7 +7,6 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 FONT = Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
-BASELINE_SHA = '7451f9806e64fa9c04f55d97dd0f35f61bc09b56ce737f160809d8ea71e61143'
 BG = '#10191e'
 FG = '#edf1f2'
 MUTED = '#bcc9cf'
@@ -75,12 +74,10 @@ class Sheet:
                 'unalteredPanelPixelsOutsideEditorialOverlay': protected}
 
 
-def run(renders, baseline, output):
+def run(renders, output):
     require(not output.exists(), 'Output already exists')
-    require(digest(baseline) == BASELINE_SHA, 'Original schematic image identity differs')
     receipt = json.loads((renders/'reimport-render.json').read_text())
     inputs = {row['file']: renders/row['file'] for row in receipt['views']}
-    inputs[baseline.name] = baseline
     for row in receipt['views']:
         require(digest(inputs[row['file']]) == row['sha256'], 'Render identity differs')
     matched = []
@@ -121,18 +118,6 @@ def run(renders, baseline, output):
     gray = ImageOps.grayscale(Image.open(output/'teaching.png'))
     gray.save(output/'teaching-grayscale.png')
 
-    comparison = Sheet((1600, 1600))
-    comparison.text((32, 26), 'Original schematic / 原示意模型  →  Updated source subset / 更新来源子集', 35)
-    comparison.text((32, 82), 'Different models, independent views and scales / 不同模型，视角和比例独立', 28, MUTED)
-    comparison.panel(baseline, (32, 140))
-    comparison.text((32, 772), 'Original: schematic exterior retained separately / 原模型：示意外形，独立保留', 29)
-    comparison.text((32, 850), 'Updated: both ovaries with native tubal-end context / 更新：双侧卵巢及原生输卵管末端', 31)
-    comparison.panel(renders/'export-overview.png', (200, 920), (0, 150, 1200, 650))
-    comparison.text((32, 1460), 'All 10 acquired meshes; source geometry, gaps and cut ends retained. / 保留全部10个来源网格、间隙与截断端。', 25)
-    comparison.text((32, 1505), 'Source L/R labels; no follicle or attachment reconstruction. / 沿用来源左右标注；未重建卵泡或附着。', 25, MUTED)
-    comparison.text((32, 1550), 'Updated source: Browne & Schlehlein · HuBMAP / HRA · CC BY 4.0', 23, MUTED)
-    records.append(comparison.save(output/'original-updated.png', inputs))
-
     for view in ('overview', 'detail-R', 'detail-L'):
         w, h = Image.open(renders/('source-'+view+'.png')).size
         pair = Sheet((w*2+120, h+230))
@@ -144,7 +129,6 @@ def run(renders, baseline, output):
         pair.text((40, h+165), 'Matched camera, scale and lighting; identical RGB pixels. / 同视角、比例与光照；RGB像素一致。', 26, MUTED)
         records.append(pair.save(output/('matched-'+view+'.png'), inputs))
     result = {'candidateSha256': receipt['candidateSha256'], 'font': {'file': FONT.name, 'sha256': digest(FONT)},
-              'baselineImageSha256': BASELINE_SHA, 'originalComparison': 'Different models, independent views/scales, no registration claim.',
               'matchedSourceExport': matched, 'leaders': leader_bindings, 'sheets': records,
               'grayscale': {'file': 'teaching-grayscale.png', 'bytes': (output/'teaching-grayscale.png').stat().st_size,
                             'sha256': digest(output/'teaching-grayscale.png')},
@@ -157,7 +141,6 @@ def run(renders, baseline, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--renders', type=Path, required=True)
-    parser.add_argument('--baseline', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    run(args.renders, args.baseline, args.output)
+    run(args.renders, args.output)

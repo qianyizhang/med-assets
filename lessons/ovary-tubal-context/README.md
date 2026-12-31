@@ -39,11 +39,10 @@ have independent camera framing and scales. The source overview has a
 background-only crop with at least 84 pixels of vertical clearance around the
 geometry.
 
-Recompose the r01 plate and archived comparison after the documented render
-replay using Pillow and Noto Sans CJK.
+The [historical recipe](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/lessons/ovary-tubal-context/README.md#earlier-comparison-and-replay) uses the original schematic contact sheet to reproduce the archived comparison. To recompose the current r01 plate and matched views, use the documented render replay with Pillow and Noto Sans CJK.
 
 ```sh
-python3 models/ovaries/recipes/tubal-context/compose.py --renders /tmp/ovary-tubal-renders --baseline reviews/ovaries/2026-10-23-v10-exterior-review/draft_ovaries/screenshots/contact.png --output /tmp/ovary-tubal-sheets
+python3 models/ovaries/recipes/tubal-context/compose.py --renders /tmp/ovary-tubal-renders --output /tmp/ovary-tubal-sheets
 ```
 
 The composer verifies input hashes, matched RGB pixels, named visible leader
