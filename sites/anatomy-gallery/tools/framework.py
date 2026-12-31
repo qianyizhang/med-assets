@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from datetime import date
 from pathlib import Path, PurePosixPath
 
 from restore_snapshot import verify_source_seed
@@ -150,6 +151,14 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
             shutil.copyfile(index, index.with_name('r2-trial.json'))
             # The immutable survey seed retains its original catalogue identity.
             seed['title'] = 'Anatomy Gallery'
+            # Date the Gallery edition independently of the original survey and its query timestamps.
+            log = (site / 'changelog.md').read_text()
+            heading = next((line for line in log.splitlines() if line.startswith('## ')), '')
+            edition = date.fromisoformat(heading.rsplit(' · ', 1)[-1]).isoformat()
+            report = seed.setdefault('report', {})
+            if 'asOf' in report:
+                seed.setdefault('survey', {})['asOf'] = report['asOf']
+            report['asOf'] = edition
             raw = (json.dumps(seed, ensure_ascii=False, indent=2) + '\n').encode()
         (staged / 'src/data.json').write_bytes(raw)
         if gallery.is_dir():

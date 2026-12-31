@@ -1,6 +1,12 @@
 # Anatomy Gallery changelog
 
-**The current Gallery release is 0.5.1.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+**The current Gallery release is 0.5.2.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
+
+## 0.5.2 · Maintained collections · 2026-12-31
+
+- [Use Cases](/#/use-cases) now opens Ultrasound Guides and Body Systems. Earlier lessons still open from saved links.
+- [Asset Library](/#/library) lists maintained teaching families and ultrasound models. Use an exact export path or SHA-256 to find an older file.
+- The header dates the Gallery edition. Survey dates stay with individual records. Body Systems shows the date and scope of each recorded check in Development.
 
 ## 0.5.1 · Finding models and lessons · December 31, 2026
 

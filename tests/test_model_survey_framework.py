@@ -122,6 +122,11 @@ class FrameworkTests(unittest.TestCase):
     def test_gallery_assembly_supplies_the_pinned_worker_index(self):
         content = self.site / 'app/src/content'
         (content / 'gallery').mkdir()
+        changelog = self.site / 'changelog.md'
+        changelog.write_text('## 0.5.2 · Test · 2026-12-31\n')
+        (self.site/'app/src/data.json').write_text(
+            '{"id":"report:test","report":{"asOf":"2026-11-06"},"queries":{"rows":[1,2,3]}}')
+        self.save_reference()
         (content / 'gallery/catalog.js').write_text('export const studies = [];')
         index = content / 'assets/delivery-index.json'
         index.parent.mkdir()
@@ -131,6 +136,17 @@ class FrameworkTests(unittest.TestCase):
         with patch.dict(sys.modules, {'gallery_runtime': runtime}), patch.object(framework, 'compile_library') as compile_library:
             self.prepare()
         compile_library.assert_called_once()
+        data = json.loads((self.output / 'src/data.json').read_text())
+        self.assertEqual(data['report']['asOf'], '2026-12-31')
+        self.assertEqual(data['survey']['asOf'], '2026-11-06')
+        self.assertEqual(data['queries']['rows'], [1, 2, 3])
+        changelog.write_text('## 0.5.3 · Invalid · 2026-02-30\n')
+        generated_output = self.output
+        self.output = self.output.with_name('invalid-edition')
+        with patch.dict(sys.modules, {'gallery_runtime': runtime}), self.assertRaises(ValueError):
+            self.prepare()
+        self.assertFalse(self.output.exists())
+        self.output = generated_output
         generated = self.output / 'src/content/assets'
         self.assertEqual((generated / index.name).read_bytes(), payload)
         self.assertEqual((generated / 'r2-trial.json').read_bytes(), payload)

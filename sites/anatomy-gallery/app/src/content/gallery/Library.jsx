@@ -13,7 +13,7 @@ import {
   salivary,
 } from './catalog.js';
 import { adrenalLibrary } from './adrenal-study.js';
-import { exactExportPath, exportRole, librarySearchText, revisionStatus, selectLibraryRow } from './library-view.js';
+import { exactFileMatch, exactExportPath, exportRole, librarySearchText, revisionStatus, selectLibraryRow } from './library-view.js';
 import { baseView, localView } from './presets.js';
 import { Scene } from './Scene.jsx';
 import { BalancedDownload } from './BalancedDownload.jsx';
@@ -87,7 +87,7 @@ export function LibrarySearch({ initial = '', onSearch }) {
   );
 }
 
-export function Library({ rows, query }) {
+export function Library({ rows, catalog, query }) {
   const params = new URLSearchParams(query);
   const text = params.get('q') || '';
   const layout = ['cards', 'tree'].includes(params.get('layout')) ? params.get('layout') : 'list';
@@ -98,7 +98,10 @@ export function Library({ rows, query }) {
     setCount(history.state?.libraryReturn?.count || 18);
   }, [query]);
   const searchTerm = text.toLowerCase().trim();
-  const selected = rows.map((row) => selectLibraryRow(row, searchTerm));
+  const pool = searchTerm.includes('/') || /^[a-f0-9]{64}$/.test(searchTerm)
+    ? catalog.filter(row => rows.includes(row) || exactFileMatch(row, searchTerm))
+    : rows;
+  const selected = pool.map((row) => selectLibraryRow(row, searchTerm));
   const filtered = selected.filter((row) => matches(row, params, searchTerm)).sort((a, b) => compareRows(a, b, sort));
   const groups = [...new Set(filtered.map((r) => r.system))].sort();
   function apply(key, value) {
@@ -422,7 +425,7 @@ export function CollectionEntry({ row, exact, lessonQuery = '' }) {
               </>
             ) : (
               <>
-                <dt>Survey date</dt>
+                <dt>Original survey date</dt>
                 <dd>{row.indexedDate}</dd>
               </>
             )}
