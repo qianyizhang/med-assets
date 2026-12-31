@@ -259,9 +259,10 @@ and the [worked exam packs](../experiments/ultrasound-sweep/gallery-worked/READM
 ### Gallery release recovery
 
 Use [gallery_release.mjs](tools/gallery_release.mjs) with the built release and its
-manifest SHA-256. Keep the independent Object Library backup (manifest, packs and
-offline HTML) under `library/med-assets/gallery/`. Record the server-assigned key,
-size and hash with the release receipt.
+manifest SHA-256. For routine releases, verify the live Site and fix any regressions
+in a new build. If independent offline recovery is required, use an approved
+Object Library backup of the manifest, packs and offline HTML under
+`library/med-assets/gallery/`. Record its key, size and hash in the receipt.
 
 ```sh
 node transport/tools/gallery_release.mjs inventory "$RELEASE" --manifest-sha256 "$RELEASE_SHA256"
@@ -287,7 +288,7 @@ tar -xf "$BACKUP_ARCHIVE" -C "$VERIFIED_BACKUP"
 node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
 ```
 
-For Gallery 0.4.1 (build 20), first restore `guidesV10Publication.backupArchive`
+For Gallery 0.4.1 (build 20), resolve the fields below in the [build 20 receipt](https://github.com/qianyizhang/med-assets/blob/34bb68dce5d63eaa49a29d28b12cd469ad1ce1b0/sites/anatomy-gallery/snapshot-reference.json#L45-L88). First restore `guidesV10Publication.backupArchive`
 as above using the build 18 manifest hash. Keep that directory intact. Download
 `livePublication.deltaArchive` with the same download and SHA-256 checks.
 It contains the new manifest and 13 new Guides packs. Set `DELTA_ARCHIVE` to
