@@ -10,8 +10,10 @@ Open fragments on the Site root. The hosting shell can add `?view=1` before the 
 
 | Link | Compatibility promise |
 | --- | --- |
+| `/#/library?q=<query>` | Browse [maintained families and ultrasound models](asset-library.md#what-the-visitor-sees). An exact export path or full SHA-256 can also find a historical file. URL-encode the query. |
 | `/#/library/<family>/<revision>` | A family opens its recommendation. An exact revision keeps its own identity and assessment. Preserve [filter and sort state](../../sites/anatomy-gallery/app/src/content/gallery/Library.jsx) on return. |
 | `?file=<sha256>` on a revision | Select an exact export. When files share a digest, [the link builder](../../sites/anatomy-gallery/app/src/content/gallery/library-view.js) adds `&export=<encoded path>` for a nondefault file. Reject a mismatched selection. |
+| `/#/use-cases` and `/#/use-cases/lessons` | The first lists maintained collections. Earlier lessons remain available at the second address and through their individual bookmarks. |
 | `/#/use-cases/<lesson>/<stop>` | Use the catalog’s stop ID when provided. Preserve language and the originating detail when supported. [Body Systems](use-cases/body-systems.md) uses `detail` and `view=development` to reopen a teaching check. |
 | `/#/compare/<review>` | Open the [authored evidence](../../sites/anatomy-gallery/app/src/content/gallery/static-reviews.json) or dedicated comparison. A blind adrenal link preserves finish and side order. |
 | `/#/stage/<version>?view=<encoded JSON>` | Reopen the versioned preset. Preserve a supported encoded `from` destination. Bare Stage accepts a local GLB. |

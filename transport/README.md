@@ -264,6 +264,8 @@ and the [worked exam packs](../experiments/ultrasound-sweep/gallery-worked/READM
 
 ### Gallery release recovery
 
+For Gallery 0.5.2 use the [build 24 source and manifest](../sites/anatomy-gallery/README.md#reproduce-gallery-052-build-24). The integrated review correction gives a different manifest.
+
 Use [gallery_release.mjs](tools/gallery_release.mjs) with the built release and its
 manifest SHA-256. For routine releases, verify the live Site and fix any regressions
 in a new build. If independent offline recovery is required, use an approved

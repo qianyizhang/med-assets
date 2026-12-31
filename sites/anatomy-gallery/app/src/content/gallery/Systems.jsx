@@ -83,7 +83,6 @@ export function Systems({ id, query }) {
                 <span className="ga-classification">{s.status}</span>
                 <h2>{s.name}</h2>
                 <p>{s.function}</p>
-                <small>Required teaching check · {s.check.status}</small>
               </div>
             </Link>
           ))}
@@ -116,7 +115,8 @@ export function Systems({ id, query }) {
       <Link to={root}>← Body Systems</Link>
       <Heading title={system.name + ' Development'}>{plate ? plate.title : 'System assembly'} · {system.status}</Heading>
       {views}
-      <h2>Required teaching check · {system.check.status}</h2>
+      <h2>Recorded teaching check</h2>
+      <p>{system.check.reviewer} · <time dateTime={system.check.date}>{system.check.date}</time> · {system.check.status}</p>
       <p>{system.check.action}</p>
       <p>{system.check.observation}</p>
       <Link to={reviewedDetail}>Open the reviewed detail →</Link>
@@ -227,12 +227,6 @@ export function Systems({ id, query }) {
       ) : (
         system.plates.filter((p) => p.kind === 'assembly').map((p) => <Plate key={p.title} plate={p} />)
       )}
-      <details>
-        <summary>Required teaching check · {system.check.status}</summary>
-        <p>{system.check.action}</p>
-        <p>{system.check.observation}</p>
-        <Link to={reviewedDetail}>Open the reviewed detail →</Link>
-      </details>
       <h2>Scope and limits</h2>
       <p>{system.limit}</p>
       <div className="ga-related">
@@ -243,7 +237,6 @@ export function Systems({ id, query }) {
         {id === 'respiratory' && (
           <>
             <Link to={oneBreathPath}>One Breath · <span lang="zh">一次呼吸</span> →</Link>
-            <Link to="use-cases/airway">Explore Airway Review →</Link>
             <Link to="library/terminal-airspaces-r02">Inspect the reviewed airspace revision →</Link>
           </>
         )}

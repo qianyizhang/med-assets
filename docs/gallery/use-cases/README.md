@@ -1,12 +1,12 @@
 # Gallery Use Cases
 
-Start from a learner question. Use the [collection index](../../../sites/anatomy-gallery/app/src/content/gallery/UseCases.jsx) for published entry points, the [study catalog](../../../sites/anatomy-gallery/app/src/content/gallery/catalog.js) for ordered stops and [teaching checks](../../../reviews/teaching-assessments/use-case-checks.json) for actions reviewed outside Body Systems.
+Start from a learner question. Use the [collection index](../../../sites/anatomy-gallery/app/src/content/gallery/UseCases.jsx) for published entry points, the [study catalog](../../../sites/anatomy-gallery/app/src/content/gallery/catalog.js) for ordered stops and [teaching checks](../../../reviews/teaching-assessments/use-case-checks.json) for historical observations. They predate the current release and do not measure its coverage.
 
 [Body Systems](body-systems.md) owns assembly navigation and linked lessons. [Ultrasound Guides](../../ultrasound/README.md) owns the regional study. The [earlier tours](../../ultrasound/frozen-tours.md) require the [archived Development launcher](../../../sites/workbench/README.md#historical-playback) and its original private inputs.
 
 ## Collection pages
 
-For a substantial collection, preserve the selected lesson and stop when switching between **Teaching** and **Development**. A short lesson can show both on one page under **Lessons**.
+For a substantial collection, preserve the selected lesson and stop when switching between **Teaching** and **Development**. The earlier **Lessons** index remains available by bookmark. Use the [discovery rules](../design.md#finding-a-model-or-lesson) for Home and Use Cases.
 
 - **Teaching** leads from a question through an authored sequence to an observable learner action.
 - **Development** ties a real gap to the exact revision, parts, caveats and decisive evidence. Replace resolved entries with their findings under [retention](../../WORKFLOW.md#retention).

@@ -33,7 +33,9 @@ export async function checkBronchialScenes({ browser, base, capture }) {
   };
   await page.goto(base + '/');
   await page.getByRole('navigation', { name: 'Explore the Gallery' }).getByRole('link', { name: 'Use Cases' }).click();
-  await page.getByRole('link', { name: 'Airway Review' }).click();
+  await page.getByRole('heading', { name: 'Use Cases', exact: true }).waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Airway Review' }).count(), 0);
+  await page.goto(base + '/#/use-cases/airway');
   const stop = page.getByRole('link', { name: /Trace the first bronchial fork/ });
   assert.equal(await stop.getAttribute('href'), '#/' + firstForkPath);
   await stop.press('Enter');

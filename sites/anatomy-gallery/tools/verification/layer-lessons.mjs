@@ -58,6 +58,8 @@ export async function checkLayerLessons({ browser, base, capture }) {
         await page.goto(base + '/#/' + system);
         await page.getByRole('navigation', { name: 'Teaching scale' }).locator('a[href*="?detail="]').click();
         await page.getByRole('combobox', { name: 'Detail view' }).selectOption(detail);
+      } else if (id === 'location') {
+        await page.goto(base + '/#/' + route);
       } else {
         const entrance = { duct: tasks.location.route, shoulder: 'use-cases/systems/muscular', elbow: 'use-cases/lessons' }[id] ?? 'use-cases';
         await page.goto(base + '/#/' + entrance);

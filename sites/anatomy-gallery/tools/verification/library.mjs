@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import admission from '../../library-admission.json' with { type: 'json' };
 import snapshotReference from '../../snapshot-reference.json' with { type: 'json' };
 import { assetUrl, byPath, ratingAxes } from '../../app/src/content/gallery/catalog.js';
-import { exactExportPath, selectExactExport } from '../../app/src/content/gallery/library-view.js';
+import { exactExportPath, selectExactExport, isMaintainedFamily } from '../../app/src/content/gallery/library-view.js';
 
 export async function checkLibrary({ browser, base, capture, builtApp }) {
   const repo = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -94,7 +94,10 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   await go('library?layout=tree');
   await heading('Asset Library').waitFor();
   const visibleRoutes = await links.evaluateAll((elements) => elements.map((link) => link.hash.slice(2)));
-  assert.deepEqual(visibleRoutes.sort(), rows.map((row) => row.path).sort());
+  const listed = rows.filter(isMaintainedFamily);
+  assert.deepEqual(visibleRoutes.sort(), listed.map((row) => row.path).sort());
+  assert.ok(!listed.some(row => ['fetus', 'cotton_tweezers', 'mouth_mirror'].includes(row.id)));
+  assert.ok(listed.some(row => row.id === 's1233-adrenal'));
 
   for (const row of rows) {
     await startBrowserBatch();
@@ -242,7 +245,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     const more = page.getByRole('button', { name: 'Show more entries' });
     while (await more.count()) await more.click();
   };
-  const ratedRows = rows.filter((row) => row.ratingLabel !== 'Unrated');
+  const ratedRows = listed.filter((row) => row.ratingLabel !== 'Unrated');
   const totals = ratedRows.map(({ score }) => score).filter((score) => score !== null).sort((a, b) => a - b);
   const partialCount = ratedRows.length - totals.length;
   const ratedLabels = Object.fromEntries(ratedRows.map((row) => [row.path, row.ratingLabel]));

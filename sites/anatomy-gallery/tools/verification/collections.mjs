@@ -50,6 +50,11 @@ async function checkTeaching(page, dest, dir, delivery) {
   await page.goto(url('use-cases'));
   await heading('Use Cases').waitFor();
   await page.screenshot({ path: dir + 'teaching-use-cases.png' });
+  const collectionLinks = page.getByRole('navigation', { name: 'Teaching collections' }).getByRole('link');
+  const links = await collectionLinks.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+  assert.deepEqual(links, [...(links.includes('/guides/?from=gallery') ? ['/guides/?from=gallery'] : []), '#/use-cases/systems']);
+  assert.equal(await page.getByText(/Teaching checks|21 passed/).count(), 0);
+  await page.goto(url('use-cases/lessons'));
   await page.getByRole('link', { name: /Oral spaces/ }).press('Enter');
   await heading(oralSpaces.en.question).waitFor();
   await page.getByRole('link', { name: 'English', exact: true }).click();
@@ -83,7 +88,8 @@ async function checkTeaching(page, dest, dir, delivery) {
   await cutawayLink.click();
   await heading(oralSpaces.en.question).waitFor();
   await page.getByRole('link', { name: '← Use Cases', exact: true }).click();
-  await page.getByRole('link', { name: 'Lessons →', exact: true }).press('Enter');
+  await heading('Use Cases').waitFor();
+  await page.goto(url('use-cases/lessons'));
   await heading('Lessons').waitFor();
   await page.screenshot({ path: dir + 'teaching-lessons.png' });
   await page.getByRole('link', { name: 'Regional locators →' }).click();
@@ -272,10 +278,11 @@ async function checkCollections(p, dest, repo, dir) {
     .evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
   await p.screenshot({ path: dir + 'gallery-home.png' });
   const homeSearch = p.getByRole('searchbox', { name: 'Search assets' });
+  assert.equal(await p.locator('a[href="#/use-cases/lessons"]').count(), 0);
   await homeSearch.fill('  cotton_tweezers  ');
   await homeSearch.press('Enter');
   await p.waitForURL(url => url.hash === '#/library?q=cotton_tweezers');
-  await p.locator('.ga-asset').filter({ hasText: 'Cotton tweezers' }).first().waitFor();
+  await p.getByText('No entries match these filters.').waitFor();
   await p.goBack();
   await p.getByRole('navigation', { name: 'Explore the Gallery' }).waitFor();
   await p.locator('.ga-content').getByRole('link', { name: 'Asset Library', exact: true }).press('Enter');
@@ -326,30 +333,30 @@ async function checkCollections(p, dest, repo, dir) {
     }
   }
 
-  // A cataloged dental tool is outside the maintained-family assessment campaign.
+  // An ultrasound family has no teaching rating.
   const search = p.getByRole('searchbox');
   const waitForFilter = (name, value) => p.waitForURL(
     (url) => new URLSearchParams(url.hash.split('?')[1]).get(name) === value,
   );
-  await search.fill('cotton_tweezers');
+  await search.fill('anatomy-s1233-iliac-arteries');
   await p.getByRole('button', { name: 'Search', exact: true }).click();
-  await waitForFilter('q', 'cotton_tweezers');
+  await waitForFilter('q', 'anatomy-s1233-iliac-arteries');
   await p.waitForFunction(() => !document.querySelector('.ga-asset .ga-scored'));
   await p.getByLabel('Rating', { exact: true }).selectOption('unrated');
   await waitForFilter('rating', 'unrated');
-  const tweezers = entries.filter({ has: p.getByRole('heading', { name: /Cotton tweezers/ }) });
-  await tweezers.getByText('Unrated', { exact: true }).waitFor();
-  const [system] = (await tweezers.locator('.ga-classification').innerText()).split(' · ');
+  const iliac = entries.filter({ has: p.getByRole('heading', { name: /iliac segments/ }) });
+  await iliac.getByText('Unrated', { exact: true }).waitFor();
+  const [system] = (await iliac.locator('.ga-classification').innerText()).split(' · ');
   await p.getByLabel('System', { exact: true }).selectOption(system);
   await waitForFilter('system', system);
   await p.getByRole('button', { name: 'Tree', exact: true }).click();
   await waitForFilter('layout', 'tree');
-  const branch = p.locator('.ga-branch[open]').filter({ has: tweezers });
+  const branch = p.locator('.ga-branch[open]').filter({ has: iliac });
   await branch.waitFor();
   assert.equal(await p.locator('.ga-branch[open]').count(), 1);
   await p.reload();
   await branch.waitFor();
-  await p.waitForFunction(() => document.querySelector('input[type="search"]')?.value === 'cotton_tweezers');
+  await p.waitForFunction(() => document.querySelector('input[type="search"]')?.value === 'anatomy-s1233-iliac-arteries');
   assert.equal(await filters.evaluate(el => el.open), true);
   assert.equal(await p.getByLabel('System', { exact: true }).inputValue(), system);
   assert.equal(await p.getByLabel('Rating', { exact: true }).inputValue(), 'unrated');
@@ -364,17 +371,19 @@ async function checkCollections(p, dest, repo, dir) {
   await p.getByText(declaredEntries, { exact: true }).waitFor();
   assert.equal(await p.getByLabel('Sort', { exact: true }).inputValue(), 'rating-high');
   await expandEntries();
-  for (const [family, revision] of [['uff_tomo1b', 'r01'], ['cotton_tweezers', 'r04'], ['mouth_mirror', 'r01']]) {
+  for (const [family, revision] of [['uff_tomo1b', 'r01']]) {
     await p.goto(dest + '/#/library?q=' + family);
     await p.locator('a[href="#/library/' + family + '/' + revision + '"]').waitFor();
   }
   await p.getByRole('link', { name: 'Use Cases', exact: true }).click();
-  await p.locator('.ga-content').getByRole('link', { name: 'Body Systems →', exact: true }).click();
+  await p.locator('.ga-content').getByRole('link', { name: 'Body Systems', exact: true }).click();
   await p.locator('.ga-system-card').first().waitFor();
   assert.equal(await p.locator('.ga-system-card').count(), 11);
+  assert.equal(await p.locator('.ga-system-card').filter({ hasText: /teaching check|passed/i }).count(), 0);
   await p.waitForFunction(() =>
     [...document.querySelectorAll('.ga-system-card img')].filter(i => i.getBoundingClientRect().top < innerHeight).every(i => i.naturalWidth > 0));
   await p.screenshot({ path: dir + 'body-systems.png' });
+  const reviewed = JSON.parse(await readFile(path.join(repo, 'lessons/body-systems/reviewed-stops.json'), 'utf8'));
   const addresses = await p.locator('.ga-system-card').evaluateAll((cards) => cards.map((a) => a.href));
   for (const address of addresses) {
     await p.goto(address);
@@ -387,7 +396,8 @@ async function checkCollections(p, dest, repo, dir) {
     await detail.selectOption({ index: 1 });
     const teachingUrl = p.url();
     await p.getByRole('link', { name: 'Development', exact: true }).press('Enter');
-    await p.getByRole('heading', { name: /Required teaching check/ }).waitFor();
+    await p.getByRole('heading', { name: /Recorded teaching check/ }).waitFor();
+    assert.equal(await p.locator('.ga-content time').getAttribute('datetime'), reviewed.date);
     await p.reload();
     await p.getByRole('link', { name: 'Teaching', exact: true }).press('Enter');
     assert.equal(p.url(), teachingUrl);
@@ -402,7 +412,7 @@ async function checkCollections(p, dest, repo, dir) {
     await p.locator('.ga-asset').first().waitFor();
   }
   await p.getByRole('link', { name: 'Use Cases', exact: true }).click();
-  await p.getByRole('link', { name: 'Head & Neck' }).click();
+  await p.goto(dest + '/#/use-cases/head-and-neck/location');
   await p.getByRole('heading', { name: 'Find the three gland pairs' }).waitFor();
   await p.locator('.ga-part-frame img').evaluate((image) => image.decode());
   await p.getByText('Source views from the r02 study', { exact: true }).click();
@@ -465,7 +475,9 @@ async function checkCollections(p, dest, repo, dir) {
   await p.screenshot({ path: dir + 'head-neck-mobile.png' });
   await p.setViewportSize({ width: 1280, height: 900 });
   await p.goto(dest + '/#/use-cases/systems/respiratory');
-  await p.getByRole('link', { name: 'Explore Airway Review' }).click();
+  await p.getByRole('heading', { name: 'Scope and limits' }).waitFor();
+  assert.equal(await p.getByRole('link', { name: 'Explore Airway Review' }).count(), 0);
+  await p.goto(dest + '/#/use-cases/airway');
   const airwayLinks = p.locator('.ga-feature');
   await airwayLinks.first().waitFor();
   const airwayUrls = await airwayLinks.evaluateAll((links) => links.map((link) => link.href));

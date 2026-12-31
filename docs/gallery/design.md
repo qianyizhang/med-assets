@@ -26,9 +26,10 @@ Keep the full filter set in one disclosure. Show how many filters are active
 and open the controls when restoring a filtered address.
 
 Keep Asset Library and Use Cases as the two visual entrances. Give frequent
-visitors direct links to Body Systems, Lessons and, when packaged, Ultrasound
-Guides. Group the teaching choices on Use Cases and keep verification notes
-below them.
+visitors the same maintained collections on Home and Use Cases. List Body Systems
+and, when packaged, Ultrasound Guides. Keep earlier lessons accessible by bookmark.
+Show dated task reviews in Development. A historical check count cannot describe
+the current release.
 
 ## Shared design across four surfaces
 
