@@ -74,6 +74,35 @@
 .ga-heading {
   margin: 18px 0 25px;
 }
+.ga-bar h1.ga-brand {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 2.875rem);
+}
+.ga-content > .ga-search {
+  margin-bottom: 1.5rem;
+}
+.ga-gallery .ga-search :is(input, button) {
+  font-size: 1rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
+.ga-shortcuts {
+  display: flex;
+  gap: .75rem 1.75rem;
+  flex-wrap: wrap;
+  margin-block: 1.5rem;
+  font-size: 1rem;
+  font-weight: 550;
+}
+.ga-filter-panel {
+  margin-top: 1rem;
+}
+.ga-filter-panel summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ga-accent);
+}
 .ga-entrances {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -90,7 +119,7 @@
 }
 .ga-entrances img {
   width: 100%;
-  height: clamp(170px, 19vw, 220px);
+  height: clamp(180px, 19vw, 250px);
   object-fit: contain;
   background: light-dark(#f3f2ef, #393a40);
 }
@@ -104,6 +133,7 @@
 .ga-entrances p {
   color: var(--ga-muted);
   margin: 6px 0 0;
+  font-size: 1rem;
 }
 .ga-entrances a:hover {
   border-color: var(--ga-accent);

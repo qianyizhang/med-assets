@@ -148,6 +148,7 @@ async function checkAuthoring(browser, page, base, dir) {
 
   await page.goto(base);
   await page.locator('.ga-content').getByRole('link', { name: 'Asset Library', exact: true }).click();
+  await page.getByRole('heading', { level: 1, name: 'Asset Library' }).waitFor();
   await page.getByRole('searchbox').fill('adrenal');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('heading', { name: adrenalLibrary.label, exact: true }).click();
@@ -270,6 +271,13 @@ async function checkCollections(p, dest, repo, dir) {
   await p.getByRole('navigation', { name: 'Explore the Gallery' }).locator('img')
     .evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
   await p.screenshot({ path: dir + 'gallery-home.png' });
+  const homeSearch = p.getByRole('searchbox', { name: 'Search assets' });
+  await homeSearch.fill('  cotton_tweezers  ');
+  await homeSearch.press('Enter');
+  await p.waitForURL(url => url.hash === '#/library?q=cotton_tweezers');
+  await p.locator('.ga-asset').filter({ hasText: 'Cotton tweezers' }).first().waitFor();
+  await p.goBack();
+  await p.getByRole('navigation', { name: 'Explore the Gallery' }).waitFor();
   await p.locator('.ga-content').getByRole('link', { name: 'Asset Library', exact: true }).press('Enter');
   await p.getByRole('heading', { name: 'Asset Library', exact: true }).waitFor();
   assert.equal(await p.title(), 'Anatomy Gallery');
@@ -290,6 +298,9 @@ async function checkCollections(p, dest, repo, dir) {
     assert.equal(new Set(routes).size, declared, 'Pagination should not repeat a route');
   }
 
+  const filters = p.locator('.ga-filter-panel');
+  assert.equal(await filters.evaluate(el => el.open), false);
+  await filters.locator('summary').press('Enter');
   await p.getByLabel('Rating', { exact: true }).selectOption('rated');
   await p.waitForFunction(() => document.querySelector('.ga-asset .ga-scored') !== null);
   for (const [sort, direction] of [['rating-low', 1], ['rating-high', -1]]) {
@@ -339,6 +350,7 @@ async function checkCollections(p, dest, repo, dir) {
   await p.reload();
   await branch.waitFor();
   await p.waitForFunction(() => document.querySelector('input[type="search"]')?.value === 'cotton_tweezers');
+  assert.equal(await filters.evaluate(el => el.open), true);
   assert.equal(await p.getByLabel('System', { exact: true }).inputValue(), system);
   assert.equal(await p.getByLabel('Rating', { exact: true }).inputValue(), 'unrated');
   assert.equal(await p.locator('.ga-scored').count(), 0);

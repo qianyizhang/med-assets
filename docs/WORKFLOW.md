@@ -207,6 +207,39 @@ availability need separate evidence before retirement. Check package globs,
 discovery, links and symlink targets. Repair surviving readers and narrow any
 claims that lose their evidence. Stage removals before the [verification gates](#verification).
 
+### Periodic cleanup
+
+Run a short audit after a release, when a replacement lands, or when a
+routine change needs edits to obsolete tools. Start with a named commit,
+open PRs and worktrees. Keep the first pass read-only.
+
+1. **Choose the obligation to end.** Name the last user, the replacement or
+   capability lost, and the reason to retire it now. Prefer removing a workflow
+   and its dedicated adapters, checks and instructions together. Rank fewer
+   supported features and historical workflows ahead of file count and bytes.
+2. **Trace one real use.** Run the [retention lookup](#retention), then check
+   package-relative paths, imports, generated names, hashes, archived inputs
+   and public bookmarks. A missing hit is inconclusive. A declaration can name
+   the owner without proving demand. Keep active benchmarks, contrary findings,
+   private inputs, credits and exact review bindings.
+3. **Prove the cut.** Apply the retention table above. Test the remaining
+   consumer from a checkout without the retired files and exercise failure
+   or recovery. Check the combined tree when several PRs touch the same reader.
+4. **Show the decision.** Give each independently reversible change its own PR.
+   Lead its artifact with the old experience, why it can go and what still works.
+   Show an authorized screenshot, replay or concrete example. Label historical
+   evidence and current reruns separately. Put original links, hashes, checks
+   and limits below the explanation. Keep required recovery independent of the PR.
+5. **Close or stop.** Follow [delivery](#contribution-and-delivery). Verify the
+   merged tree and clean only proved, owned scratch and merged branches.
+   Reconcile Gallery links, downloads and release records after the batch.
+   Stop when the next cut mostly moves bytes or needs more compatibility
+   machinery than it removes.
+
+A useful starting request is “Audit one obsolete workflow against current
+main. Show the old experience, remaining readers, recovery and proposed cut.
+Wait for approval before editing.” Expand scope only when it earns its cost.
+
 ### Scratch workspaces
 
 Follow [shared artifact practice](https://github.com/qianyizhang/repo-kit/blob/main/user/practices/artifacts.md).

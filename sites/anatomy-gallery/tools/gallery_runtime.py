@@ -556,7 +556,15 @@ def prepare_retained_lesson(repo, teaching, name, modules):
     owner = repo / 'lessons' / name
     target = teaching / name
     target.mkdir()
-    for file in ('index.html', *modules):
+    # RetainedLesson mounts only the main element. An embedded document head
+    # closes the publisher's snapshot-marker search inside the inline script.
+    html = (owner / 'index.html').read_text()
+    if html.count('<main ') != 1 or html.count('</main>') != 1:
+        raise ValueError(f'Expected one lesson main element in {name}')
+    start = html.index('<main ')
+    end = html.index('</main>', start) + len('</main>')
+    (target / 'index.html').write_text(html[start:end])
+    for file in modules:
         shutil.copyfile(owner / file, target / file)
     # Read the original stylesheet as text and install it only within the lesson's shadow root.
     shutil.copyfile(owner / 'style.css', target / 'style.css.txt')

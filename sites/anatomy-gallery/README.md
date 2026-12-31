@@ -4,7 +4,7 @@
 [Public asset index](https://med-assets-model-survey.landy123007.chatgpt.site/assets/index.json) ·
 [Changelog](changelog.md) ([Site endpoint](https://med-assets-model-survey.landy123007.chatgpt.site/changelog.md))
 
-The [publication record](snapshot-reference.json) identifies the live release and rollback point.
+The [publication record](snapshot-reference.json) identifies the live release. Check the deployed Site version against this record before editing.
 The [frozen v10 rehearsal](#replay-frozen-v10) opens directly on Asset Library.
 Use [AssetKit](../../src/assetkit/README.md#quickstart) for current inventory.
 
@@ -21,7 +21,7 @@ and [imported Blender scenes](../../transport/README.md#editable-blender-sources
 
 ### Ultrasound Anatomy
 
-Gallery 0.4.1 serves Ultrasound Anatomy v1.0.1 and retains native meshes, provenance, review scores and on-demand figures in Asset Library. The quiz, progress cards and packed playback remain retired. Open [Ultrasound Guides](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) from Use Cases. [Include the selected package](#include-ultrasound-guides) to reproduce this entry locally. Without it Gallery keeps the Library view only. The [launch scope](../../docs/ultrasound/README.md#public-release-scope) records the separate product version and the treatment of earlier learner links.
+Gallery serves Ultrasound Anatomy v1.0.1 and retains native meshes, provenance, review scores and on-demand figures in Asset Library. The quiz, progress cards and packed playback remain retired. Open [Ultrasound Guides](https://med-assets-model-survey.landy123007.chatgpt.site/guides/?from=gallery) from Use Cases. [Include the selected package](#include-ultrasound-guides) to reproduce this entry locally. Without it Gallery keeps the Library view only. The [launch scope](../../docs/ultrasound/README.md#public-release-scope) records the separate product version and the treatment of earlier learner links.
 
 ### Offline teaching deck
 
@@ -225,6 +225,15 @@ when retiring its last route or admitting a governed export for the file. The
 planner writes only its proposal to standard output.
 
 ## Publish
+
+For a cleanup release, compare the current Site source with the assembled
+candidate before changing anything live. Check the public index separately
+from the packed evidence routes. Test home search, filter restoration, a
+lesson, an exact download and the missing-resource path. Keep the existing
+Site identity, audience, stored edits and authorized storage bindings.
+After deployment, record observed version and content identities. Fix
+regressions in a new verified build. An independent offline archive is a
+separate storage decision.
 
 | Goal | Acceptance |
 | --- | --- |

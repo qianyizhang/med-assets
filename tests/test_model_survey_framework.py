@@ -20,6 +20,27 @@ recipe = TOOLS / 'framework.py'
 
 
 class FrameworkTests(unittest.TestCase):
+    def test_retained_lesson_only_embeds_its_main_element(self):
+        spec = importlib.util.spec_from_file_location('gallery_runtime', recipe.with_name('gallery_runtime.py'))
+        runtime = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runtime)
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp)
+            owner = repo / 'lessons' / 'example'
+            owner.mkdir(parents=True)
+            (owner / 'style.css').write_text('main {}')
+            lesson = '<main id="lesson"><p>Tooth</p></main>'
+            for index, fragment in enumerate([lesson, '', lesson + lesson]):
+                (owner / 'index.html').write_text('<head></head><body>' + fragment + '</body>')
+                teaching = repo / str(index)
+                teaching.mkdir()
+                if index:
+                    with self.assertRaisesRegex(ValueError, 'one lesson main'):
+                        runtime.prepare_retained_lesson(repo, teaching, 'example', ())
+                else:
+                    runtime.prepare_retained_lesson(repo, teaching, 'example', ())
+                    self.assertEqual((teaching / 'example/index.html').read_text(), lesson)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

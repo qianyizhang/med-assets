@@ -106,7 +106,6 @@ export async function checkLymph(page, dest, dir) {
   const id = 'lymph-collecting-routes';
   const owner = 'models/lymph-collecting-routes/source-context-refined-r01/';
   const binding = JSON.parse(await readFile(new URL(owner + 'projection-binding.json', repo), 'utf8'));
-  const standalone = await readFile(new URL(owner + 'index.html', repo), 'utf8');
   const lesson = pathways[id];
   const parent = 'use-cases/systems/lymphatic?detail=lymphatic-venous-angle';
   const suffix = '?from=lymphatic-venous-angle';
@@ -140,7 +139,11 @@ export async function checkLymph(page, dest, dir) {
   })));
   assert.equal(geometry.length, 2);
   for (const { view, d, mask, dash, duration } of geometry) {
-    assert.ok(standalone.includes('id="' + view + '-flow" d="' + d + '"'));
+    const expected = binding.selected_projection[view].panel_points;
+    assert.deepEqual(d.split(' L ').map((point, index) => {
+      if (!index) assert.ok(point.startsWith('M '));
+      return (index ? point : point.slice(2)).split(' ').map(Number);
+    }), expected.map(point => point.map(value => Number(value.toFixed(6)))), view);
     assert.equal(mask, 'url(#lymph-cap-mask)');
     assert.equal(dash, '5px, 19px');
     assert.equal(duration, '3.2s');

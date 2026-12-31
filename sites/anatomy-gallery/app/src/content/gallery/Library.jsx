@@ -74,15 +74,27 @@ function AssetItem({ row, remember, layout }) {
   );
 }
 
+export function LibrarySearch({ initial = '', onSearch }) {
+  return (
+    <form className="ga-search" role="search" onSubmit={(event) => {
+      event.preventDefault();
+      onSearch(event.currentTarget.elements.namedItem('q').value.trim());
+    }}>
+      <input type="search" name="q" aria-label="Search assets"
+        placeholder="Search by anatomy, tag or file path" defaultValue={initial} />
+      <button type="submit">Search</button>
+    </form>
+  );
+}
+
 export function Library({ rows, query }) {
   const params = new URLSearchParams(query);
   const text = params.get('q') || '';
   const layout = ['cards', 'tree'].includes(params.get('layout')) ? params.get('layout') : 'list';
   const sort = params.get('sort') || 'name';
-  const [search, setSearch] = useState(text);
+  const activeFilters = fields.filter(([key]) => params.get(key)).length + Number(Boolean(params.get('rating')));
   const [count, setCount] = useState(() => history.state?.libraryReturn?.count || 18);
   useEffect(() => {
-    setSearch(text);
     setCount(history.state?.libraryReturn?.count || 18);
   }, [query]);
   const searchTerm = text.toLowerCase().trim();
@@ -115,55 +127,41 @@ export function Library({ rows, query }) {
   const item = (row) => <AssetItem key={row.id} row={row} layout={layout} remember={remember} />;
   return (
     <>
-      <Heading title="Asset Library">
-        Browse models by anatomy, teaching purpose and review evidence.
-      </Heading>
+      <Heading title="Asset Library" />
       <section aria-label="Browse assets">
-        <form
-          className="ga-search"
-          onSubmit={(event) => {
-            event.preventDefault();
-            apply('q', search.trim());
-          }}
-        >
-          <input
-            type="search"
-            aria-label="Search assets"
-            placeholder="Search names, tags or file paths"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-          <button>Search</button>
-        </form>
-        <div className="ga-facets">
-          {fields.map(([key, label]) => (
-            <label key={key}>
-              {label}
+        <LibrarySearch key={text} initial={text} onSearch={(value) => apply('q', value)} />
+        <details className="ga-filter-panel" open={activeFilters > 0}>
+          <summary>Filters{activeFilters > 0 && ` (${activeFilters})`}</summary>
+          <div className="ga-facets">
+            {fields.map(([key, label]) => (
+              <label key={key}>
+                {label}
+                <select
+                  aria-label={label}
+                  value={params.get(key) || ''}
+                  onChange={(e) => apply(key, e.target.value)}
+                >
+                  <option value="">All</option>
+                  {[...new Set(selected.map((r) => r[key]))].sort().map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+            <label>
+              Rating
               <select
-                aria-label={label}
-                value={params.get(key) || ''}
-                onChange={(e) => apply(key, e.target.value)}
+                aria-label="Rating"
+                value={params.get('rating') || ''}
+                onChange={(e) => apply('rating', e.target.value)}
               >
                 <option value="">All</option>
-                {[...new Set(selected.map((r) => r[key]))].sort().map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
+                <option value="rated">Rated</option>
+                <option value="unrated">Unrated</option>
               </select>
             </label>
-          ))}
-          <label>
-            Rating
-            <select
-              aria-label="Rating"
-              value={params.get('rating') || ''}
-              onChange={(e) => apply('rating', e.target.value)}
-            >
-              <option value="">All</option>
-              <option value="rated">Rated</option>
-              <option value="unrated">Unrated</option>
-            </select>
-          </label>
-        </div>
+          </div>
+        </details>
         <div className="ga-browse-tools">
           <div>
             <strong aria-live="polite">{filtered.length} entries</strong>
