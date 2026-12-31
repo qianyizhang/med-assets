@@ -15,6 +15,7 @@ NAVIGATION_DOCS = (
     'packages/contracts/README.md', 'packages/ultrasound-runtime/README.md', 'packages/review-deck/README.md',
     'lessons/body-systems/README.md', 'lessons/ultrasound-anatomy/README.md', 'lessons/bio-os/README.md',
     'reviews/README.md', 'reviews/ultrasound/README.md', 'records/work-items/backlog.md',
+    'models/pregnancy_mid_ultrasound/README.md', 'reviews/testes/2026-10-30-native-epididymis/README.md',
     'sources/README.md', 'transport/README.md',
     'experiments/ultrasound-sweep/README.md', 'experiments/ultrasound-sweep/cases/README.md',
     'experiments/ultrasound-sweep/carotid-survey/README.md',
