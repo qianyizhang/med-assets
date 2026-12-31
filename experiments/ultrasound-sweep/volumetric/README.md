@@ -51,40 +51,17 @@ The [builder](rebuild.py) validates the issued bundle and opening controls, rebu
 
 The resulting volume has no new captures or assessments. It does not change the adopted installation.
 
-## Reproduce the registered scans
+## Replay historical scanner evidence
 
-Use the [read-only Workbench](../../../sites/workbench/README.md#regional-scanner) with the built viewer and the installed viewer inputs. In a second terminal, serve the pre-capture directory with the paths from the build.
+Use the [capture, sealing and physics tools at `9956c632`](https://github.com/qianyizhang/med-assets/blob/9956c63275b2208006e4039cf2f4f6c3cb27bd29/experiments/ultrasound-sweep/volumetric/README.md#reproduce-the-registered-scans) in a separate checkout. Keep its package registry, viewer, recipes and private controls together. Later browser checks required the selected Guides digest even for a historical study. The paired verifier requires the combined or cardiac digest recorded at capture.
 
-```sh
-sites/workbench/workbench scanner --no-open --study "$STUDY/volume"
-```
+For a saved comparison, verify the issued v0.2 bundle, matching sealed study, stage inputs, private physics controls and browser pairs. Run the [full historical report](https://github.com/qianyizhang/med-assets/blob/9956c63275b2208006e4039cf2f4f6c3cb27bd29/experiments/ultrasound-sweep/volumetric/README.md#recompute-the-complete-physics-report). Use the cardiac flag only for the corresponding study and pairs. The [registered fit recipe](../../../models/pregnancy_mid_ultrasound/registered-fits.md#replay-the-surfaces) can regenerate four earlier short controls. Verify each against its original object hash and byte count before replay.
 
-In the build shell set `URL` to the printed loopback address. Use Chrome and Playwright as described in the Workbench instructions. The [browser check](../../../sites/workbench/tests/capture-volume.mjs) writes the saved acquisition for every preset. Stop the server after capture.
-
-```sh
-node sites/workbench/tests/capture-volume.mjs "$URL" "$STUDY/scans"
-uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
-  --with scikit-image==0.26.0 --with trimesh==5.2.0 --with pillow==13.0.0 \
-  python -B "$V/seal.py" "$STUDY/volume" "$STUDY/scans" "$STUDY/sealed"
-```
-
-The [sealer](seal.py) checks the renderer, image membership, file hashes, decoded pixels and registered manifest. PNG encoding can vary by browser version. If a comparison fails, retain the private results for inspection. The sealed directory is a local replay. It adds no rulings and does not replace the installed baseline.
-
-## Check the sealed scanner controls
-
-Serve the sealed study with the [read-only Workbench](../../../sites/workbench/README.md#regional-scanner). Use its loopback address as `URL`. Set `CONTROLS` to the private physics directory containing `controls.json`, six compressed head stacks and `rv-targets.json`. Use a new path for `PAIRS`. Keep the generated images and measurements local.
-
-```sh
-node sites/workbench/tests/physics-controls.mjs "$URL" "$PAIRS"
-uv run --offline --no-sync --with numpy==2.5.5 --with pillow==13.0.0 \
-  python -B "$V/physics_controls.py" "$STUDY/sealed" "$PAIRS" "$CONTROLS"
-```
-
-The [browser check](../../../sites/workbench/tests/physics-controls.mjs) switches each patch off and back on and checks both repeated images. The [measurement check](physics_controls.py) verifies the sealed scan bindings, measures probe contact, compares the two inflow windows and tests head containment across 23 planes. The [mask projection](breast-masks.mjs) uses the registered patch and beam geometry for the breast and axillary comparisons. These are controls on synthetic images and geometry. They provide no new clinical assessment.
+These checks apply to the recorded settings. For new work use the [paired launchers](../../../sites/workbench/README.md#check-both-launchers) and [regional benchmark](../../../docs/ultrasound/protocol-benchmark.md).
 
 ## Verify the three pregnancy stages
 
-Use the same shell and `run_volume_check` function as above. Set `RECIPE` to the private regional recovery directory or a smaller copy prepared below. Use the issued v0.2 bundle as `BUNDLE` and the separate combined study as the first argument.
+Use the [replay environment](#historical-regional-replay). Set `SEALED` to the verified historical combined study. Set `RECIPE` to the private regional recovery directory or a smaller copy prepared below. Use the issued v0.2 bundle as `BUNDLE`.
 
 To prepare a smaller copy, set `RECOVERY` to the original private directory and choose an unused `RECIPE` path outside it. The [source reader](stage_sources.py) checks the original recipe and each required mesh before installing the copy.
 
@@ -92,28 +69,13 @@ To prepare a smaller copy, set `RECOVERY` to the original private directory and 
 run_volume_check "$V/stage_sources.py" "$RECOVERY" "$RECIPE"
 ```
 
-Keep this directory private. The original `recipe.json` is retained byte for byte, including references to files outside the stage checks. The smaller copy supports these checks and the complete physics report only. Keep the original recovery directory for other uses.
+Keep this directory private. The original `recipe.json` is retained byte for byte, including references to files outside the stage checks. The smaller copy supports stage checks and the historical physics report only. Keep the original recovery directory for other uses.
 
 ```sh
-run_volume_check "$V/stage_checks.py" "$STUDY/sealed" "$BUNDLE" "$RECIPE"
+run_volume_check "$V/stage_checks.py" "$SEALED" "$BUNDLE" "$RECIPE"
 ```
 
 The [source reader](stage_sources.py) restores the normal donors in maternal millimetres. The [stage check](stage_checks.py) verifies variant routing, native display meshes, the coarse label grids and the three fine fields. It tests the original and seated head sections, the abdominal cuts, cord attachments and nuchal protection. The source and seated head stacks each have 23 planes. The reported spans describe the synthetic geometry only.
-
-## Recompute the complete physics report
-
-Use the same issued bundle, sealed study, recipe, private physics controls and freshly generated browser pairs as above. Run this from the repository root in the prepared scientific environment.
-
-```sh
-uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
-  --with scikit-image==0.26.0 --with trimesh==5.2.0 --with pillow==13.0.0 \
-  python -B "$V/verify_regional_physics.py" "$STUDY/sealed" --bundle "$BUNDLE" \
-  --pairs "$PAIRS" --controls "$CONTROLS" --inputs "$RECIPE"
-```
-
-The [report command](verify_regional_physics.py) runs both sets of checks, verifies the renal and thyroid variants, and measures the carotid lumen, cranial structures, aortic shadow and superficial neck interfaces. It reads the aortic image directly from the verified study. It prints one JSON report on success. Keep the output local. No teaching decisions or installation files change.
-
-Use the selected study’s saved presets for comparisons. Prior qualification decisions remain scoped to the original settings.
 
 ## Rebuild the articulated fetal heart
 
@@ -134,28 +96,6 @@ run_volume_check "$V/cardiac_candidate.py" "$FROZEN" "$STUDY/volume"
 run_volume_check "$V/cardiac_candidate.py" "$FROZEN" "$STUDY/filling" --filling-control
 ```
 
-Use [the Workbench capture procedure](#reproduce-the-registered-scans)
-against this new volume, from a clean checkout. Capture all 116 preset IDs. Only the two outflow presets use revised
-acquisition settings. Both pivot at the original left outflow skin contact.
-The left plane follows the ventricular apex, root and ascending aorta.
-The right plane follows the pulmonary trunk toward its junction. The
-supplemental branches plane cuts both pulmonary branches in the prototype.
-It has no independent saved assessment. The original registration records
-retain the source poses and landmarks for comparison. Use the active
-preset pose, zoom window and console to reproduce the new images.
-Append `--cardiac` to the seal command. To inspect the sealed study, serve
-it with `scanner --no-open --study "$STUDY/sealed"`.
-Open `#/volumetric?view=pregnancy-mid-normal--four-chamber` for the chamber
-view or `#/volumetric?view=pregnancy-mid-normal--3vt` for the saved plane.
-For sweep playback and local scan diagnostics, [upgrade the sealed cardiac
-study](../../../sites/workbench/guides/README.md#build-and-serve) and serve
-the resulting v2 directory with `--study`.
+Follow [historical replay](#replay-historical-scanner-evidence) for the corresponding capture and cardiac seal. Of the 116 presets, only the two outflow presets changed acquisition settings. They pivot at the original left outflow skin contact. The supplemental branches plane has no independent saved assessment. Keep original registration records for comparison and preserve the current teaching holds.
 
-Use the [paired controls](#check-the-sealed-scanner-controls) and
-[complete physics report](#recompute-the-complete-physics-report) against
-the new sealed study. Append `--cardiac` to `physics-controls.mjs` and
-`verify_regional_physics.py`. The complete report includes the paired checks.
-Append the same flag to the [Workbench checks](../../../sites/workbench/README.md#regional-scanner).
-Run `probe-sweep.mjs` on the registered v2 study.
-Run `fidelity.mjs` on v2 only.
-The unflagged comparison commands keep their original pins.
+For a sealed v1 study use the [regional scanner](../../../sites/workbench/README.md#regional-scanner). Motion and local scan diagnostics require the upgraded v2 study.
