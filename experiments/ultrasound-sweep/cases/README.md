@@ -58,18 +58,11 @@ The [original drawings and generators](https://github.com/qianyizhang/med-assets
 are historical evidence. They are independent of the private
 [Protocol View targets](../../../docs/ultrasound/protocol-benchmark.md).
 
-The [frozen Workbench](../../../sites/workbench/README.md#historical-playback) owns playback. Its original asset review frames and registered playback frames can differ for the same chapter. Use the saved route and frame together. For a restored snapshot, set `WORKED` to its absolute `portable/ultrasound-player/worked` directory. These checks read the archived meshes, viewer dependencies and scan poses without running the old UI.
-
-```sh
-cases=experiments/ultrasound-sweep/cases
-node "$cases/verify-geometry.mjs" "$WORKED"
-node "$cases/vascular/verify-surfaces.mjs" "$WORKED"
-node "$cases/echo/verify-leaflets.mjs" "$WORKED"
-```
+The [frozen Workbench](../../../sites/workbench/README.md#historical-playback) owns playback. Its original asset review frames and registered playback frames can differ for the same chapter. Use the saved route and frame together. Use the [original scene checks](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/experiments/ultrasound-sweep/cases/README.md#replay-and-review) with the matching packed study to inspect assembled geometry, vascular surfaces and valve leaflets. The independent [cardiac contact check](../cardiac/torso/verify-contact.mjs) still reads the registered chest meshes.
 
 ## Editable anatomy and B-mode assets
 
-The family scene adapters provide case geometry in patient coordinates to the [shared case scene](../../../packages/ultrasound-runtime/case-scene.js). The [3D modeling standard](../../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) defines the relationship to standalone sweeps and the checks at a saved finding.
+The [3D modeling standard](../../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) defines the relationship to standalone sweeps and the checks at a saved finding.
 
 | Family | Geometry, acquisition and inspection |
 | --- | --- |
