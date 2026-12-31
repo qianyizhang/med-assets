@@ -89,3 +89,8 @@ status is promoted by those checks.
 ## Restore archived figures
 
 From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.
+
+
+## October replay records
+
+Use the [original verification files](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/pharynx_larynx/2026-10-30-visibility) for the archived build, render and replay details. Read relative paths in those receipts in the same checkout. The review findings and their original limits still apply to the exact assets assessed there.

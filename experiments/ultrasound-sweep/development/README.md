@@ -7,10 +7,12 @@ ratings, evidence hashes and licensing limits. They confer no current qualificat
 
 | Historical task | Findings | Images at e1a025ab |
 | --- | ---: | ---: |
-| [Carotid cut planes and blood pools](asset-reviews/vascular/findings.json) | 8 | 37 |
-| [Organ surfaces and comparison limits](asset-reviews/organs/findings.json) | 27 | 89 |
-| [Pregnancy surfaces and fluid boundary](asset-reviews/pregnancy/findings.json) | 3 | 32 |
-| [Aortic valve cusp](asset-reviews/echo/findings.json) | 1 | 9 |
+| [Carotid cut planes and blood pools](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep/development/asset-reviews/vascular/findings.json) | 8 | 37 |
+| [Organ surfaces and comparison limits](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep/development/asset-reviews/organs/findings.json) | 27 | 89 |
+| [Pregnancy surfaces and fluid boundary](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep/development/asset-reviews/pregnancy/findings.json) | 3 | 32 |
+| [Aortic valve cusp](https://github.com/qianyizhang/med-assets/blob/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/experiments/ultrasound-sweep/development/asset-reviews/echo/findings.json) | 1 | 9 |
+
+The [organ rights record](asset-reviews/organs/findings.json) stays local because the archive tool uses its license decisions and hashes to exclude restricted images. Read its measurement links at the revision above. The 67 current review packages keep their own source and evidence bindings.
 
 ## Recover the earlier images
 

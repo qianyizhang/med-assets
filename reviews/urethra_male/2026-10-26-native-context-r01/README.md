@@ -25,3 +25,8 @@ Selected media: annotated context, model comparison, translucent oblique and iso
 - Source repository: https://github.com/Z-Anatomy/Models-of-human-anatomy/tree/c08bde5325e35a46404d86a6bd458c484297cc2d . Exact archive and extracted-file hashes are pinned in source records. Archive remains external; reuse existing pinned source rather than downloading duplicates.
 - Source-derived geometry and renders retain CC BY-SA4.0 plus historical BodyParts3D CC BY-SA2.1Japan attribution: DBCLS, Kousaku Okubo, Gauthier Kervyn, Marcin Zielinski and other upstream contributors listed in License.txt. No separate public license is declared for newly authored scripts/prose. Do not apply one blanket license to third-party reference material.
 - Reference figures/PDFs are not included. No patient data or clinical-expert certification.
+
+
+## October replay records
+
+Use the [original verification files](https://github.com/qianyizhang/med-assets/tree/eed6ba363f311c3c174aa8b9a89660e1f0bfe80c/reviews/urethra_male/2026-10-26-native-context-r01) for the archived build, render and replay details. Read relative paths in those receipts in the same checkout. The review findings and their original limits still apply to the exact assets assessed there.
