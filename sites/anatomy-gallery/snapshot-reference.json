@@ -43,32 +43,32 @@
     "sourceSeedBytes": 520272
   },
   "livePublication": {
-    "version": 23,
-    "productVersion": "0.5.1",
-    "publicationCommit": "94cd25c03e7342bffd13ce23cab0847ed43081e5",
-    "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_7605c0d3b8ac8191b760a8fa001ff403",
-    "deploymentId": "appgdep_6b361647747c8191aefd00ae10b488ee",
+    "version": 24,
+    "productVersion": "0.5.2",
+    "publicationCommit": "d03b90ec66c92e3f0383d67f1d43c3f10a7815ac",
+    "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_8438aa8021e881918f1b7992f1f67335",
+    "deploymentId": "appgdep_6b362ec961108191a63c5f22cf229b5b",
     "environmentRevision": 12,
-    "publishedAt": "2026-12-31T08:46:04.529474+00:00",
+    "publishedAt": "2026-12-31T10:30:46.317563+00:00",
     "accessMode": "public",
-    "archiveSha256": "212cfce595b08aed286ba649f2dac4d66beffdd3a2ea25a20f91cfdeeb5cbfcb",
-    "repositoryRevision": "deb1fec7bb121e5150bf033baab2893bcf77ee74",
-    "workerSha256": "d3599832d548ad286f8a59b585ca5bfbed70039ee23df7529642525fe4a84e5f",
-    "manifestSha256": "f1ef026634bb5bb780abc9c58df590b451921c2e90619af916f6ed196d4c0c01",
-    "changelogSha256": "8f9deeaaf63f46759e9550ffd83e7724d963b488b85a4fc313289e6c1ec4b6eb",
+    "archiveSha256": "5bd3a4358215422a928c561b7f9e3a52aaab7f232908bd6296f92dfc135c888b",
+    "repositoryRevision": "bab61fb08c45bfea37f8d3a5e954af7f1eaeef45",
+    "workerSha256": "d019670e81f395f67866e3d2892187cbb14dacccf00d26a541c27a265dca3db2",
+    "manifestSha256": "6387c4b7f93d48178c3a922efe17d37e10ad4e2820bee433c181e1be3b24d960",
+    "changelogSha256": "57d21e8c5747800743c3813e2cfec16aa0c088bc2c7a2d9de3e306ddf65a7d43",
     "html": {
-      "key": "data-app/html/42fb471b957193e1cd04d1749a9559d134ecf6afe0cb7c44edadbd3ff026fac3",
-      "sha256": "42fb471b957193e1cd04d1749a9559d134ecf6afe0cb7c44edadbd3ff026fac3",
-      "bytes": 6528779
+      "key": "data-app/html/15506e1def2bbd46f9d5e14684478196641af04b885271b607de37dbec21ce70",
+      "sha256": "15506e1def2bbd46f9d5e14684478196641af04b885271b607de37dbec21ce70",
+      "bytes": 6521749
     },
     "snapshot": {
-      "key": "data-app/snapshot/41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
-      "sha256": "41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
-      "bytes": 409860
+      "key": "data-app/snapshot/cc59909c2c3519133b41e0f7e1564e4cc8a99b20d671b1e2ee0c2f3258027bdb",
+      "sha256": "cc59909c2c3519133b41e0f7e1564e4cc8a99b20d671b1e2ee0c2f3258027bdb",
+      "bytes": 409880
     },
     "snapshotResponse": {
-      "sha256": "89525017f3873260cbb24a04ce8177c60b63b39cbd8586f36521d283fc1a9984",
-      "bytes": 409860,
+      "sha256": "4371d7bac6788a281c56a2c5ca143fb111ced72eac81955ab0e0ab4e12d464e6",
+      "bytes": 409880,
       "queryCount": 4,
       "rowCount": 238
     },
