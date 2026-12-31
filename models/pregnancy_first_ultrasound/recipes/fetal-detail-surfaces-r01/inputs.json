@@ -38,8 +38,8 @@
       "bytes": 1475
     },
     "experiments/ultrasound-sweep/prepare_scenes.py": {
-      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-      "bytes": 5064
+      "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+      "bytes": 3794
     },
     "experiments/ultrasound-sweep/build_pregnancy.py": {
       "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de",
@@ -50,12 +50,8 @@
       "bytes": 4536
     },
     "experiments/ultrasound-sweep/scene_assets.py": {
-      "sha256": "9701c357b281bf5e4f8a2a6254368545f2e93b92a7567f65627c1392ed16610d",
-      "bytes": 3587
-    },
-    "experiments/ultrasound-sweep/scene.js": {
-      "sha256": "8bafa2b0f59664911cb95b3fcc78b66acd39b7af779a1441d47dd776759888b8",
-      "bytes": 44222
+      "sha256": "4c84376b5caf1a02c73fc705da0c1e57ed6be3da9e495260c56c297e51dea19a",
+      "bytes": 3556
     },
     "experiments/ultrasound-sweep/gallery-discovery/fetal-exterior-control.js": {
       "sha256": "b46759b3f4443b9fd2b3710737586aadd1907267f0be8ef2868a1ed17e1eb52e",

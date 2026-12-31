@@ -54,8 +54,8 @@
       "bytes": 1475
     },
     "experiments/ultrasound-sweep/prepare_scenes.py": {
-      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-      "bytes": 5064
+      "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+      "bytes": 3794
     },
     "src/med_assets/triangle_geometry.py": {
       "sha256": "8eb51df1814ef76580821386ea5bf976d4b59cd2791814cf91d81af1b2520184",

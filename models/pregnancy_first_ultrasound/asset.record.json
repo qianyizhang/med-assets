@@ -46,7 +46,7 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/shared-context-r02/inputs.json",
           "bytes": 2137,
-          "sha256": "7fb9ab1c7ea203594ead2b0fadfd543617814657a2389100071abfd35f38361e",
+          "sha256": "f5ef7507e5a7f2e3ccbb6d18a9c385ed223f44d0b6b6045531607d0e5c61cc7d",
           "evidence": [
             {
               "path": "recipes/shared-context-r02/rebuild.py",
@@ -66,8 +66,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "bytes": 5064,
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "bytes": 3794,
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -95,7 +95,7 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/maternal-context-r01/inputs.json",
           "bytes": 2672,
-          "sha256": "6707360d19d57eecd9b0c6be5f8b743f31d02ba251f4b29a192cb721e7d23d9d",
+          "sha256": "493fccc84bb08c447f81551d66e2fdf6077cb47bf066c67a04052649f44d4b17",
           "evidence": [
             {
               "path": "recipes/maternal-context-r01/rebuild.py",
@@ -131,8 +131,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "bytes": 5064,
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "bytes": 3794,
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -155,7 +155,7 @@
           "subject": "authored-pregnancy-12-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/calvarium-r01/inputs.json",
-          "sha256": "c776e75f469825e3812a64f9b6eb8ad25130b8a100560f262c35ec520e39a30c",
+          "sha256": "6ed266c42ad30b6cff9f42926bafe28260ba604a0c1ca69806ed5ef3cf146695",
           "bytes": 2505,
           "evidence": [
             {
@@ -177,7 +177,7 @@
           "subject": "authored-pregnancy-12-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/fetal-landmarks-r01/inputs.json",
-          "sha256": "c26a4c75c3774c241f71617c8a891f6cbf9d5be108f5065b8e00d1afcba16ed7",
+          "sha256": "ea5a157a03878709645683384fcfc1a0a7bf4672046fe37218fb471457262fba",
           "bytes": 1827,
           "evidence": [
             {
@@ -194,8 +194,8 @@
           "subject": "authored-pregnancy-12-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/fetal-detail-surfaces-r01/inputs.json",
-          "sha256": "a10750aba1c4bbb026bb7008e0e6c5a114231cc8bc283211eb14272dc980da35",
-          "bytes": 9526,
+          "sha256": "f2f472920cae4eaea8db5983b1e768f1fd58eb1f8dff7deaed36329c5a565feb",
+          "bytes": 9367,
           "evidence": [
             {
               "path": "recipes/fetal-detail-surfaces-r01/rebuild.py",
@@ -216,7 +216,7 @@
           "subject": "authored-pregnancy-12-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/choroid-plexus-r01/inputs.json",
-          "sha256": "6e372d74e97f3456bb85c5f5b6500fa539c5857904aa86550c7f2178e2e2880a",
+          "sha256": "9579f70afbee24d3158e923ff1fe8e05b107ea7bfbfd5a0fa7ca23d392c85e70",
           "bytes": 4383,
           "evidence": [
             {
@@ -392,7 +392,7 @@
           "recipeEvidence": {
             "path": "recipes/shared-context-r02/inputs.json",
             "bytes": 2137,
-            "sha256": "7fb9ab1c7ea203594ead2b0fadfd543617814657a2389100071abfd35f38361e"
+            "sha256": "f5ef7507e5a7f2e3ccbb6d18a9c385ed223f44d0b6b6045531607d0e5c61cc7d"
           },
           "frame": {
             "convention": "authored-sweep",
@@ -437,7 +437,7 @@
           "recipe": "recipes/authored-torso-r03/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/authored-torso-r03/inputs.json",
-            "sha256": "1e12fbd7fe359631fcc1d94d831c2439ff33a8053d3b761121028936c5597f9d",
+            "sha256": "bb8a2987ba473b6d656a1e17b824abee269cba48fff4ef3b833478a3fa922dec",
             "bytes": 2723
           },
           "frame": {
@@ -483,7 +483,7 @@
           "recipeEvidence": {
             "path": "recipes/maternal-context-r01/inputs.json",
             "bytes": 2672,
-            "sha256": "6707360d19d57eecd9b0c6be5f8b743f31d02ba251f4b29a192cb721e7d23d9d"
+            "sha256": "493fccc84bb08c447f81551d66e2fdf6077cb47bf066c67a04052649f44d4b17"
           },
           "frame": {
             "convention": "authored-sweep",
@@ -527,7 +527,7 @@
           "recipe": "recipes/calvarium-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/calvarium-r01/inputs.json",
-            "sha256": "c776e75f469825e3812a64f9b6eb8ad25130b8a100560f262c35ec520e39a30c",
+            "sha256": "6ed266c42ad30b6cff9f42926bafe28260ba604a0c1ca69806ed5ef3cf146695",
             "bytes": 2505
           },
           "frame": {
@@ -573,7 +573,7 @@
           "recipe": "recipes/fetal-landmarks-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/fetal-landmarks-r01/inputs.json",
-            "sha256": "c26a4c75c3774c241f71617c8a891f6cbf9d5be108f5065b8e00d1afcba16ed7",
+            "sha256": "ea5a157a03878709645683384fcfc1a0a7bf4672046fe37218fb471457262fba",
             "bytes": 1827
           },
           "frame": {
@@ -619,8 +619,8 @@
           "recipe": "recipes/fetal-detail-surfaces-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/fetal-detail-surfaces-r01/inputs.json",
-            "sha256": "a10750aba1c4bbb026bb7008e0e6c5a114231cc8bc283211eb14272dc980da35",
-            "bytes": 9526
+            "sha256": "f2f472920cae4eaea8db5983b1e768f1fd58eb1f8dff7deaed36329c5a565feb",
+            "bytes": 9367
           },
           "frame": {
             "convention": "authored-sweep",
@@ -701,7 +701,7 @@
           "recipe": "recipes/choroid-plexus-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/choroid-plexus-r01/inputs.json",
-            "sha256": "6e372d74e97f3456bb85c5f5b6500fa539c5857904aa86550c7f2178e2e2880a",
+            "sha256": "9579f70afbee24d3158e923ff1fe8e05b107ea7bfbfd5a0fa7ca23d392c85e70",
             "bytes": 4383
           },
           "frame": {
@@ -747,7 +747,7 @@
           "recipe": "recipes/authored-torso-r03/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/authored-torso-r03/inputs.json",
-            "sha256": "1e12fbd7fe359631fcc1d94d831c2439ff33a8053d3b761121028936c5597f9d",
+            "sha256": "bb8a2987ba473b6d656a1e17b824abee269cba48fff4ef3b833478a3fa922dec",
             "bytes": 2723
           },
           "frame": {

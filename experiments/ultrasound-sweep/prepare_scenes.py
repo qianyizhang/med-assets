@@ -1,11 +1,8 @@
 """Stage the registered 3D view in an existing gallbladder sweep build."""
 
 import argparse
-import hashlib
 import json
-import shutil
 import struct
-import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -24,9 +21,6 @@ from geometry import (
 )
 from scene_assets import scene_assets
 
-HERE = Path(__file__).resolve().parent
-VENDOR_LOCK = HERE.parents[1] / 'sites/anatomy-gallery/viewer.lock.json'
-VENDOR_PATHS = {'vendor/LICENSE', 'vendor/build/three.core.js', 'vendor/build/three.module.js'}
 
 
 def mesh_bytes(vertices, triangles):
@@ -38,26 +32,6 @@ def mesh_bytes(vertices, triangles):
             or not len(indices) or np.max(indices) >= len(positions)):
         raise ValueError('Invalid scene mesh positions or triangle indices')
     return struct.pack('<2I', len(positions), len(indices)) + positions.tobytes() + indices.tobytes()
-
-
-def read_vendor(vendor_dir):
-    lock = json.loads(VENDOR_LOCK.read_text())
-    files = {}
-    for item in lock['resources']:
-        path = item['path']
-        if path not in VENDOR_PATHS:
-            continue
-        if vendor_dir is None:
-            with urllib.request.urlopen(item['url'], timeout=45) as response:
-                raw = response.read()
-        else:
-            raw = (vendor_dir / path.removeprefix('vendor/')).read_bytes()
-        if len(raw) != item['bytes'] or hashlib.sha256(raw).hexdigest() != item['sha256']:
-            raise ValueError(f'Three.js dependency identity mismatch: {path}')
-        files[path] = raw
-    if files.keys() != VENDOR_PATHS:
-        raise ValueError('Incomplete Three.js lock')
-    return files
 
 
 def shared_geometry():
@@ -77,7 +51,7 @@ def shared_geometry():
     return files
 
 
-def stage(output, vendor_dir=None):
+def stage(output):
     poses = read_poses(output / 'sweep.js')
     contacts = np.array([frame['contact'] for frame in poses])
     track, = [track for track in read_tracks() if track['id'] == 'gallbladder']
@@ -102,22 +76,19 @@ def stage(output, vendor_dir=None):
     files['scenes/torso.mesh'] = torso_mesh
     files['verification.json'] = (json.dumps(source.source_digests(), indent=2) + '\n').encode()
     files.update(shared_geometry())
-    files.update(read_vendor(vendor_dir))
     for relative, raw in files.items():
         path = output / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
     write_manifest(output, sweep_files(('torso', 'liver', 'ribs', 'gallbladder')) +
                    ['media/acquired-long.webp', 'media/acquired-short.webp', 'verification.json'])
-    shutil.copyfile(HERE / 'scene.js', output / 'scene.js')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='Existing study output containing the four NPZ meshes')
-    parser.add_argument('--vendor-dir', type=Path, help='Reuse a locally staged, hash-checked Three.js vendor directory')
     args = parser.parse_args()
-    stage(args.output, args.vendor_dir)
+    stage(args.output)
 
 
 if __name__ == '__main__':

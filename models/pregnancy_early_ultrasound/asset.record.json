@@ -41,8 +41,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             }
           ],
           "limitations": [
@@ -58,7 +58,7 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "recipes/maternal-context-r01/inputs.json",
           "bytes": 2939,
-          "sha256": "b08da6e43f68eb72655113fd383e7fdc6f668a82b0af856845de94bbfd440f5a",
+          "sha256": "f8fed98d4490c0e79ddec68f984b80c8982c2d6eb7c27785a6732e8bd09d676e",
           "evidence": [
             {
               "path": "recipes/maternal-context-r01/rebuild.py",
@@ -110,8 +110,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "bytes": 5064,
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+              "bytes": 3794,
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
             },
             {
               "path": {
@@ -254,7 +254,7 @@
           "recipeEvidence": {
             "path": "recipes/maternal-context-r01/inputs.json",
             "bytes": 2939,
-            "sha256": "b08da6e43f68eb72655113fd383e7fdc6f668a82b0af856845de94bbfd440f5a"
+            "sha256": "f8fed98d4490c0e79ddec68f984b80c8982c2d6eb7c27785a6732e8bd09d676e"
           },
           "frame": {
             "convention": "authored-sweep",

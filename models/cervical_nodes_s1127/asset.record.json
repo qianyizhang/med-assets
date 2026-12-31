@@ -55,7 +55,7 @@
           "sourceType": "repository recipe",
           "license": "Retain HRA CC BY 4.0 donor attribution and Workshop source notices.",
           "path": "placement.json",
-          "sha256": "67857197202756be450decf0c398abc7370199d4836663cd8cb1f36df7cb2bd6",
+          "sha256": "7dd2add890545fa7074e189a1374107928ea23bf6950c6beff8d21b70fef7db3",
           "bytes": 5520,
           "evidence": [
             {
@@ -71,7 +71,7 @@
                 "asset": "anatomy:authored:axilla-ultrasound",
                 "member": "atlas_reference.json"
               },
-              "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
+              "sha256": "f97925d469e25d765a363bb029ef4386a25001b61edbfc1795e0b3ec88ed8210",
               "bytes": 3601
             },
             {
@@ -87,8 +87,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "build_study.py"
               },
-              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-              "bytes": 8947
+              "sha256": "443273be0dbb1522f775c7eee607770ea4e529e539a87846d354a1cae5688d0c",
+              "bytes": 8807
             },
             {
               "path": {
@@ -103,8 +103,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             }
           ]
         }

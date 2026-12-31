@@ -174,8 +174,8 @@
             "member": "prepare_scenes.py"
           },
           "license": "Repository-authored implementation",
-          "bytes": 5064,
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+          "bytes": 3794,
+          "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
         },
         {
           "sourceId": "volumetric-r02-femur",

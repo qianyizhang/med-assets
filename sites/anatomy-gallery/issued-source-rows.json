@@ -1,6 +1,6 @@
 {
   "anatomy:s1233:ribs/source:repo:s1233-regional-rib-extraction": {
-    "sha256": "af8e990d4ee38cab279e7042ecb6bfb8910d786de8a21c9874840efbb3e4e625",
+    "sha256": "51fe9dbf7e99277b32baae0eb34dd0fd0f79e2b8bfa174701eb8e4bebfcda8e9",
     "issued": {
       "sourceId": "source:repo:s1233-regional-rib-extraction",
       "title": "Retained sweep rib extraction and native mesh packer",
@@ -402,7 +402,7 @@
     }
   },
   "anatomy:s1127:internal-jugular-right/source:repo:s1127:right-jugular-contrast-trace": {
-    "sha256": "64f18014509310c3b0c0153ef736daf857b6ce6ff982d9fc18b310d4d54ffff2",
+    "sha256": "3d0526ab8aa92c87d6e984144ddb240cd9153b0ed4c4e882dc0079fc9a45ec95",
     "issued": {
       "sourceId": "source:repo:s1127:right-jugular-contrast-trace",
       "title": "Nine axial seeds and retained contrast-column trace",
@@ -470,7 +470,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:authored-bilateral-pectoralis": {
-    "sha256": "a8d2651a3e66864415a09ca52b470e09d3f46c0f12cf9b5c98a17de032b92cd3",
+    "sha256": "8fcbc1066ecccaff84720b292542fed33b8e625fcdd256fa5387b17f314660c2",
     "issued": {
       "sourceId": "source:med-assets:authored-bilateral-pectoralis",
       "title": "Retained bilateral authored pectoralis",
@@ -553,7 +553,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:breast-authored-posterior-context": {
-    "sha256": "b55afc4eeb7b930e59e503125fd31b1a56051af6799308a74cae13b44926d76d",
+    "sha256": "538563cd073695377050fb78e27066f71655c4799b3522308e9bec55b7744aeb",
     "issued": {
       "sourceId": "source:med-assets:breast-authored-posterior-context",
       "title": "Existing authored posterior tissue context",
@@ -631,7 +631,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:lobes-protected-r01": {
-    "sha256": "a55688def4b6fafcd15629f3620688315610ce612d771b77775157fac9da1995",
+    "sha256": "fcf591c776c16a80677032f9d9437616f78c553a0a2fef305afb1e19b754188a",
     "issued": {
       "sourceId": "source:med-assets:lobes-protected-r01",
       "title": "Exact bilateral HRA mammary lobes with frozen projected hole guards",
@@ -671,7 +671,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:areola-adaptive-replay": {
-    "sha256": "f7c68d5d942c93ead8829cd8cc5289d8448fd78736c9fd2ed5bb4f22fe7cb945",
+    "sha256": "3689545c1d6b5a2954d0b7ce7763d81d18ed799e1c4cb34725d9d540d845f493",
     "issued": {
       "sourceId": "source:med-assets:areola-adaptive-replay",
       "title": "Exact bilateral HRA areola and saved-contact adaptive refinement",
@@ -696,7 +696,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:breast-fat-envelope-replay": {
-    "sha256": "cc198f7962ce09c72d4a29d42651c45d3cc7eaf1b9816c986d8965b4aa8dc51f",
+    "sha256": "2c1164c14fadb9e437881e183cf272579bd8eeecbf0f5f5eae47a45c65635071",
     "issued": {
       "sourceId": "source:med-assets:breast-fat-envelope-replay",
       "title": "Exact HRA fat envelope and protected turning and saved-field contraction",
@@ -726,7 +726,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:breast-teaching-mantle": {
-    "sha256": "5144ccb2619f5e18883253c7d2ff01081f7a1a642b250a7e235a1bc6149e6d24",
+    "sha256": "a1f3860e9b5dd2c811b2b9059a0395567c34a96c3a48d7b4fb342b6074b0744c",
     "issued": {
       "sourceId": "source:med-assets:breast-teaching-mantle",
       "title": "Authored stroma envelope and supine profile recipe",
@@ -790,7 +790,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:ducts-protected-r01": {
-    "sha256": "9e5cd69906e35e08a909abf42a532c0bcc23fa882c5b0daf8a537956b2935618",
+    "sha256": "d44519f66453fb113dc341041e64f86cce4eed875d4bbeeabe0141017307c127",
     "issued": {
       "sourceId": "source:med-assets:ducts-protected-r01",
       "title": "Topology and projection guarded bilateral HRA duct envelopes",
@@ -825,7 +825,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:focused-native-papilla": {
-    "sha256": "e11095ee14587891122027226d0a4246309cd02d42dc366fc7e1b7c854d45695",
+    "sha256": "69ea69e98bb01d6cc33fe66f3485563bb59443951e711318f0b249148ac8e969",
     "issued": {
       "sourceId": "source:med-assets:focused-native-papilla",
       "title": "Focused HRA papilla packing and retention recipe",
@@ -874,7 +874,7 @@
     }
   },
   "anatomy:authored:axilla-ultrasound/source:med-assets:axilla-authored-posterior-context": {
-    "sha256": "4d4c87d05e4f5da9805aab61277d335163f5768ff2c9a08fa8d3b36d7c48578f",
+    "sha256": "8606e1ef5df19aad1b5e4e86746dc42b9e4cfe0b2014146fdab714009f09379e",
     "issued": {
       "sourceId": "source:med-assets:axilla-authored-posterior-context",
       "title": "Existing authored posterior tissue context",
@@ -990,7 +990,7 @@
     }
   },
   "anatomy:authored:axilla-ultrasound/source:med-assets:axilla-hra-r02-placement": {
-    "sha256": "d37c90bade710582260ea733eee83e656f9ed75670c15de9a6c62f7014715a23",
+    "sha256": "1cec4bdc013e53dcf226edff8215ad1b4271a9eb1a5383fa98742c2b7fcb67b3",
     "issued": {
       "sourceId": "source:med-assets:axilla-hra-r02-placement",
       "title": "Axillary study teaching pose and authored acoustic envelope",
@@ -1040,7 +1040,7 @@
     }
   },
   "anatomy:authored:axilla-ultrasound/source:med-assets:right-axillary-vessel-model": {
-    "sha256": "466b35fda54a950f66e39dde4f325894d62cbc1df64770ec994e142a5a77a045",
+    "sha256": "be88fb98d0a94b8f205a461070cb4c89fe3c4621231f10a8b17bd369cf69542a",
     "issued": {
       "sourceId": "source:med-assets:right-axillary-vessel-model",
       "title": "Authored axillary vessels and female-skin placement recipe",
@@ -1100,7 +1100,7 @@
     }
   },
   "anatomy:authored:pregnancy-early/source:authored:gestational-model-early": {
-    "sha256": "b70271a181388c3d4679389600555ee9aaefff593a8b235918fef5189d782552",
+    "sha256": "5962f135f59264d4517956d47614aa6f21677e7febaab4645a45912eda7319ce",
     "issued": {
       "sourceId": "source:authored:gestational-model-early",
       "title": "Authored seven-week zero surfaces and acquisition",
@@ -1134,7 +1134,7 @@
     }
   },
   "anatomy:authored:pregnancy-early/source:gestation:early-maternal-context-r01": {
-    "sha256": "4f06c4f2403ed1b56da13cb04bae30b3e473f883aa9688ef85307d55fd82f2f4",
+    "sha256": "7023abf92a9dd4f835af298ec039c0589949a5afef14afb9703bd517c4c00898",
     "issued": {
       "sourceId": "source:gestation:early-maternal-context-r01",
       "title": "Modeled gestational rim from the exact authored standalone field",
@@ -1193,7 +1193,7 @@
     }
   },
   "anatomy:authored:pregnancy-early-context/source:authored:gestational-model-early-context": {
-    "sha256": "8cdc0637660ea1288bd3c96661fd77ae1d959c0a4a23fe2b6823b64b25537eb7",
+    "sha256": "e78097c03e7d7843f620b7aa397c3092f7aaf7fcb3b970b1202d5e1a9c3874e4",
     "issued": {
       "sourceId": "source:authored:gestational-model-early-context",
       "title": "Authored seven-week cardiac region and maternal bladder zero surfaces",
@@ -1272,7 +1272,7 @@
     }
   },
   "anatomy:authored:pregnancy-first/source:gestation:first-calvarium": {
-    "sha256": "7dbcfbb2e9d55ef9896cff4b7e1cc52fd48a3134c97d9d727a9da73281892683",
+    "sha256": "a77a83e0b52899931f25bd11d16b82631d4795bf87fd5e3633375a27cff21ce4",
     "issued": {
       "sourceId": "source:gestation:first-calvarium",
       "title": "First-trimester authored calvarium",
@@ -1297,7 +1297,7 @@
     }
   },
   "anatomy:authored:pregnancy-first/source:gestation:first-choroid-plexus": {
-    "sha256": "18c60484ea785965bdb904016f9e217abf62cb085ee355872044811843a18d1a",
+    "sha256": "ec49ecfa86f398b2a0463eaa99db74f68141477ff521840b1b9de7689df0f809",
     "issued": {
       "sourceId": "source:gestation:first-choroid-plexus",
       "title": "Authored first-trimester choroid plexus corner repair",
@@ -1322,7 +1322,7 @@
     }
   },
   "anatomy:authored:pregnancy-first/source:gestation:first-fetal-detail-surfaces": {
-    "sha256": "033b2427549d7ed4b0f8e506d75388aed5b2f241e0e4b16b58915da0f2fec813",
+    "sha256": "ade7dd4937c1b126fbb986f538d72ee450fc4964135305e93d967e8ee0f6cd68",
     "issued": {
       "sourceId": "source:gestation:first-fetal-detail-surfaces",
       "title": "Four lighter authored 12-week fetal detail surfaces",
@@ -1347,7 +1347,7 @@
     }
   },
   "anatomy:authored:pregnancy-first/source:gestation:first-fetal-bladder": {
-    "sha256": "905dc7a1912a97d3d6cae5e361162a202bb0014480d97f017c5f0d2de24e7676",
+    "sha256": "e9efdd2ee66a51079f75248fef29e92245754f3fc2117453e8d233b43c22b3db",
     "issued": {
       "sourceId": "source:gestation:first-fetal-bladder",
       "title": "First-trimester authored fetal bladder",
@@ -1367,7 +1367,7 @@
     }
   },
   "anatomy:authored:pregnancy-first/source:gestation:first-maternal-context-r01": {
-    "sha256": "135c97582239f025aa67006d1da5b04baf934fc9e6fa82ac52ff4a59a9aa42c1",
+    "sha256": "ffd876f7c09856b89d326710af8d73f5996f596744da6eeaa470c333cad06b92",
     "issued": {
       "sourceId": "source:gestation:first-maternal-context-r01",
       "title": "Modeled maternal bladder from the exact authored standalone field",
@@ -1416,7 +1416,7 @@
     }
   },
   "anatomy:authored:pregnancy-first/source:gestation:first-shared-cord": {
-    "sha256": "b442b4dc25485dea2759ec983c908354abcf9bbe9dcab17b7d72a8e745fdce71",
+    "sha256": "ff12c0639828f7b7a6aa24b9850c05e3c831d76e960749f6dba3f0425044a339",
     "issued": {
       "sourceId": "source:gestation:first-shared-cord",
       "title": "Exact packed first-trimester cord from the authored static field",
@@ -1456,7 +1456,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-neuro-face": {
-    "sha256": "7477053e1043f12b917886cca465b64fad110ac183a602c7fed38647b5420e31",
+    "sha256": "c741c4f0024b45328871c7cf4a72a1af5c678868fecdb0700f9265ce56294b65",
     "issued": {
       "sourceId": "source:gestation:mid-neuro-face",
       "title": "Authored 20-week neuro and face fields",
@@ -1509,7 +1509,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-thalami": {
-    "sha256": "289cecac0de9be852935dda79483b785e4e8ca066b6808648931e458f17b6c77",
+    "sha256": "4f667cd1d1a00dae7af2cde164af08af3b67f30ae8ace1fba136b752ae588c52",
     "issued": {
       "sourceId": "source:gestation:mid-thalami",
       "title": "Authored paired 20-week thalami",
@@ -1559,7 +1559,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:authored:gestational-model-mid": {
-    "sha256": "e8ce6dc0b950f12e1adf402e4af35e574057c739ce90501e28854e64026790b9",
+    "sha256": "01c6dd36620afe3fc6190c89910bea77ef42b90898713d65fcb6b6417a2ee3b5",
     "issued": {
       "sourceId": "source:authored:gestational-model-mid",
       "title": "Authored mid-trimester zero surfaces and stage pose",
@@ -1593,7 +1593,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-maternal-context": {
-    "sha256": "d94114d28a0f3651daaf868ef2b484bf462988eeb5b0f8fb1404e67a7de67b54",
+    "sha256": "97b45f81f33837468ff3116d126be46583024217d3bcf2094cc731a00d0964ae",
     "issued": {
       "sourceId": "source:gestation:mid-maternal-context",
       "title": "Modeled 20-week maternal context display surfaces",
@@ -1683,7 +1683,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-fetal-tail": {
-    "sha256": "17b185cba4f975f862f63320264bceb09da869ae191e880df3b3bcd10ae50ac5",
+    "sha256": "088aad48fecc5685328c38b9bd0ea446641568044fb9ae616ea9047075ff2b07",
     "issued": {
       "sourceId": "source:gestation:mid-fetal-tail",
       "title": "Exact authored mid-gestation fetal tail display inputs",
@@ -1736,7 +1736,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-cord-display": {
-    "sha256": "06a45a7eee8cb49f1dc822702e203c1fc9800f10f73722f20de86995b03100c3",
+    "sha256": "794e32c61a2f3bd13993ca770bd3f0b099d43424452650444d659aff6a367829",
     "issued": {
       "sourceId": "source:gestation:mid-cord-display",
       "title": "Reviewed fixed 1.2 mm extraction of the authored 20-week cord",
@@ -1781,7 +1781,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-abdomen-limbs": {
-    "sha256": "8d430566ef7e4121cdd475e35d5a9e45894bdb7ff5288f881fbb0e7420dd33fa",
+    "sha256": "3f7caa6cadaf7771baf809bbc190bd81332eba29df2d5ae9afbaabd24d133beb",
     "issued": {
       "sourceId": "source:gestation:mid-abdomen-limbs",
       "title": "Exact packed modeled 20-week abdomen and hand anatomy",
@@ -1826,7 +1826,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-feet-q12": {
-    "sha256": "2cc2eb101f5427f70f6ce8f8066f19087092decdd9674e27a9c9016eebfc39e5",
+    "sha256": "fa74463e7a34b3dc2041b138381ded0d2e758e15661878bfafa3c7014ce40cf4",
     "issued": {
       "sourceId": "source:gestation:mid-feet-q12",
       "subject": "authored-pregnancy-20-weeks",
@@ -1891,7 +1891,7 @@
     }
   },
   "anatomy:authored:pregnancy-late/source:gestation:late-maternal-context-r01": {
-    "sha256": "d4cc8c9b23cff243add46055e3ad71a10bbca8d1426a9d952859d46fca44057d",
+    "sha256": "c6b3d95c61e080066ad7d87bdfd596a7da332912da23c25d97be5478e26ad815",
     "issued": {
       "sourceId": "source:gestation:late-maternal-context-r01",
       "title": "Late uterine wall with exact caudal source-facet guards",
@@ -1948,7 +1948,7 @@
     }
   },
   "anatomy:authored:pregnancy-late/source:gestation:late-context": {
-    "sha256": "51e05b5bf6ae9dbbc248752868896d497ebcdf5294ee0c0bb8315b5b99119f25",
+    "sha256": "65f74586808ce7ede912277443c29c9c9a7fc39ea50c63602e2cad20fb7ac95e",
     "issued": {
       "sourceId": "source:gestation:late-context",
       "title": "Exact packed modeled late-trimester context",
@@ -2063,7 +2063,7 @@
     }
   },
   "anatomy:authored:pregnancy-late/source:gestation:late-fetal-tail": {
-    "sha256": "a3461b1d3411c5ac5d0d59cf9b09f7f2700671c9f9675e46be65d1a107fd3c98",
+    "sha256": "809acb3a482000ac4ad4430485614e8b40b4faf006942117c8e179d097ea3d38",
     "issued": {
       "sourceId": "source:gestation:late-fetal-tail",
       "title": "Exact authored late-gestation fetal tail display inputs",
@@ -2116,7 +2116,7 @@
     }
   },
   "anatomy:authored:pregnancy-mid/source:gestation:mid-shared-context": {
-    "sha256": "357991c83a47b43ecd0eb2b975d5bfcbd26af8a77e322d6b8b0db020acb4e33d",
+    "sha256": "b531d60b258f82e31daf7b2c80b8b3b889e20ca2c67b858e07df9cd42297707a",
     "issued": {
       "sourceId": "source:gestation:mid-shared-context",
       "title": "Exact packed modeled 20-week cervical canal",
@@ -2161,7 +2161,7 @@
     }
   },
   "anatomy:s1233:screening-vertebrae/source:repo:s1233-screening-extraction": {
-    "sha256": "7d98b40bf46f52087d4b08eeec4aed345820fb620cab511331894443fb6e10e3",
+    "sha256": "48cd2c359a997990512fb45ac12db7be6a9bd597659a1574a0138bb94bd80927",
     "issued": {
       "sourceId": "source:repo:s1233-screening-extraction",
       "title": "Retained transverse screening label extraction",
@@ -2191,7 +2191,7 @@
     }
   },
   "anatomy:s1233:iliac-arteries/source:repo:s1233-screening-extraction": {
-    "sha256": "7d98b40bf46f52087d4b08eeec4aed345820fb620cab511331894443fb6e10e3",
+    "sha256": "48cd2c359a997990512fb45ac12db7be6a9bd597659a1574a0138bb94bd80927",
     "issued": {
       "sourceId": "source:repo:s1233-screening-extraction",
       "title": "Retained transverse screening label extraction",
@@ -2446,6 +2446,31 @@
       "url": "https://zenodo.org/records/10047263",
       "limitations": [
         "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications."
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:lobes-shared-r01": {
+    "sha256": "3dd11e35dae829427429f9be2639212d240b2873a813c20d7170b0b9d09d87f7",
+    "issued": {
+      "sourceId": "source:med-assets:lobes-shared-r01",
+      "title": "Shared native HRA mammary lobes with survey and focused section guards",
+      "sourceType": "Repository replay recipe",
+      "subject": "hra-breast-right",
+      "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+      "path": "recipes/lobes-protected-r01/shared-inputs.json",
+      "sha256": "c60c668970c8cd8f18a23a0e087cefc7fcc700881b21fa567b669cf402703cf5",
+      "bytes": 998,
+      "evidence": [
+        {
+          "path": "recipes/lobes-protected-r01/rebuild_shared.py",
+          "sha256": "d2a1cac64aa50112b41460f05a01e1f4364be86c5ed77b0bc60bb59daddad47c",
+          "bytes": 3563
+        },
+        {
+          "path": "recipes/lobes-protected-r01/verify_shared.py",
+          "sha256": "08ca21717de4be19c6685213b457604a715c7599453e127de9853708b356e3f8",
+          "bytes": 6242
+        }
       ]
     }
   }

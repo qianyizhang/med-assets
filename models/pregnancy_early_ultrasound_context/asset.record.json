@@ -41,12 +41,12 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": "inputs.json",
-              "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
+              "sha256": "125477857a35a69f67bafdeff790c2b4acb251eabf0014970e2bc87ca311c5c6",
               "bytes": 2207
             },
             {
@@ -84,7 +84,7 @@
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "inputs.json",
-            "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
+            "sha256": "125477857a35a69f67bafdeff790c2b4acb251eabf0014970e2bc87ca311c5c6",
             "bytes": 2207
           },
           "frame": {
@@ -127,7 +127,7 @@
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "inputs.json",
-            "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
+            "sha256": "125477857a35a69f67bafdeff790c2b4acb251eabf0014970e2bc87ca311c5c6",
             "bytes": 2207
           },
           "frame": {

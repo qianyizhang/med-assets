@@ -60,8 +60,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "build_study.py"
               },
-              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-              "bytes": 8947
+              "sha256": "443273be0dbb1522f775c7eee607770ea4e529e539a87846d354a1cae5688d0c",
+              "bytes": 8807
             },
             {
               "path": {
@@ -84,8 +84,8 @@
                 "owner": "experiments/ultrasound-sweep",
                 "member": "prepare_scenes.py"
               },
-              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-              "bytes": 5064
+              "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b",
+              "bytes": 3794
             },
             {
               "path": {

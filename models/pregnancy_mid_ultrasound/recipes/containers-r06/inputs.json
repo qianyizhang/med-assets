@@ -37,8 +37,8 @@
       "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
     },
     "experiments/ultrasound-sweep/prepare_scenes.py": {
-      "bytes": 5064,
-      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+      "bytes": 3794,
+      "sha256": "aaaa5591b56f5e8473cf363c162bec566a822c60282d3451c409db357cbe1f2b"
     },
     "experiments/ultrasound-sweep/build_gestational.py": {
       "bytes": 19648,
