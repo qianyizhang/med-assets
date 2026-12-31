@@ -55,21 +55,21 @@
       "reason": "The regional input and the original biometry case have distinct femur and head evidence. Preserve each measurement frame.",
       "recheck": "Check femoral spans, head boundaries and adjacent saved planes in all three cases.",
       "evidence": "models/pregnancy_mid_biometry_worked/README.md",
-      "evidenceSha256": "690eca99bf7c9988c093d73e825bae9b0b2ffe43969396311487ddf3986672bf",
-      "scopeSha256": "9b0a3fcea027631ada104c6bee059deef68fd5c734edf72cda501fce1e548e25"
+      "evidenceSha256": "3739599c1c8e035b5aa3849e9f6f5d9136584164293c6a963ca475b29858f013",
+      "scopeSha256": "9bcd05cc2570199c400d5f7fcab584e1e470b24829bd35c11623165119f906b9"
     },
     "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01": {
       "reason": "The thigh and cartilage surfaces share a fitted fetal assembly. Preserve the source and the separate clearance correction.",
       "recheck": "Recheck the shafts, both cartilage ends and the fitted trunk together.",
       "evidence": "models/pregnancy_mid_biometry_worked/README.md",
-      "evidenceSha256": "690eca99bf7c9988c093d73e825bae9b0b2ffe43969396311487ddf3986672bf",
+      "evidenceSha256": "3739599c1c8e035b5aa3849e9f6f5d9136584164293c6a963ca475b29858f013",
       "scopeSha256": "b6579db399de3be11b3708ab2538711f63ac1dcb46b84ffac501ee418dc17b9b"
     },
     "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r02": {
       "reason": "The clearance adjustment serves the selected display and preserves the fixed shaft and cartilage.",
       "recheck": "Replay muscle clearance and inspect both ends of the shaft before changing the fit.",
       "evidence": "models/pregnancy_mid_biometry_worked/README.md",
-      "evidenceSha256": "690eca99bf7c9988c093d73e825bae9b0b2ffe43969396311487ddf3986672bf",
+      "evidenceSha256": "3739599c1c8e035b5aa3849e9f6f5d9136584164293c6a963ca475b29858f013",
       "scopeSha256": "e7460175f639eb2ad0edaecae3b12bbd32eeacbb90af7d6ac3dd91a533932557"
     },
     "anatomy:authored:pregnancy-mid@arch-fit-r01": {
@@ -131,16 +131,6 @@
     {
       "left": "anatomy:authored:pregnancy-late-normal-worked@r01:head",
       "right": "anatomy:authored:pregnancy-late-normal-worked@r02:calvarium",
-      "reason": "At draft promotion, bind the outer surface to the matching head and test the new inner wall separately."
-    },
-    {
-      "left": "anatomy:authored:pregnancy-mid-biometry-worked@r01:abnormal-head",
-      "right": "anatomy:authored:pregnancy-mid-biometry-worked@r02:abnormal-calvarium",
-      "reason": "At draft promotion, bind the outer surface to the matching head and test the new inner wall separately."
-    },
-    {
-      "left": "anatomy:authored:pregnancy-mid-biometry-worked@r01:limited-head",
-      "right": "anatomy:authored:pregnancy-mid-biometry-worked@r02:limited-calvarium",
       "reason": "At draft promotion, bind the outer surface to the matching head and test the new inner wall separately."
     },
     {
