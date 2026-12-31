@@ -28,14 +28,16 @@ rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 
 ## Completed work
 
+Use the [rebuild owners](../campaigns/maintained-state/recipe-dependencies.md) for current replay. The [maintained-state audit](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/records/campaigns/maintained-state/audit.md) and [seven acceptance checks](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/records/campaigns/maintained-state/README.md) describe the November baseline. Use those checkouts for historical counts and recovery receipts.
+
 | Question | Decision and evidence |
 | --- | --- |
 | Did the contact-constrained solver improve probe dragging? | [US-GUIDES-001](items/US-GUIDES-001-contact-constrained-probe.md#decision-and-replay) · Keep the current grip. The last prototype missed the tracking and runtime targets. |
-| Which compatibility paths were retired? | [Gallery links, Workbench frames and Worked verification](../campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
-| Should imported atlases move? | [Keep the original paths](../campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
+| Which compatibility paths were retired? | [Gallery links, Workbench frames and Worked verification](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/records/campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
+| Should imported atlases move? | [Keep the original paths](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/records/campaigns/repository-compaction.md#compatibility-retirement--2026-12-24) |
 | Which Gallery journeys, bookmarks and downloads survived migration? | [Gallery closeout](../campaigns/anatomy-gallery-consolidation.md#delivery-decisions) and [collection ledger](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) |
-| Which teaching tasks and models share a source? | [Lesson and model overlap](../campaigns/organ-and-lesson-overlaps.md), [asset reconciliation](../campaigns/asset-reconciliation-wave-2.md) and [teaching review](../campaigns/teaching-asset-review.md#outcome--2026-11-22) |
-| What changed in tooling, storage and recovery? | [AssetKit](../campaigns/asset-toolkit.md), [compaction results](../campaigns/repository-compaction.md#local-slice-results) and [body placement](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) |
+| Which teaching tasks and models share a source? | [Lesson and model overlap](../campaigns/organ-and-lesson-overlaps.md), [asset reconciliation](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/records/campaigns/asset-reconciliation-wave-2.md) and [teaching review](../campaigns/teaching-asset-review.md#outcome--2026-11-22) |
+| What changed in tooling, storage and recovery? | [AssetKit](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/records/campaigns/asset-toolkit.md), [compaction results](https://github.com/qianyizhang/med-assets/blob/4327f833c742af1ce25ff6a5682feac028802ba3/records/campaigns/repository-compaction.md#local-slice-results) and [body placement](https://github.com/qianyizhang/med-assets/blob/929a07962b4aca3a9fca6679009daf15d43fbdbf/records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) |
 
 ## Closed decisions
 
