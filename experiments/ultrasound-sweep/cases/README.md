@@ -50,7 +50,7 @@ uv run python -m unittest discover -s tests -p test_worked_simulation.py
 ```
 
 This checks all 163 views against the visits, exercises the simulations and
-tissue overlays, and checks the two cutaways and 12 acquired comparisons
+section geometry, and checks the two cutaways and 12 acquired comparisons
 against their recorded identities. Offline checkouts use LFS pointers.
 Run `uv run python tools/verify.py payload-integrity` for hydrated bytes.
 
@@ -67,6 +67,6 @@ The [3D modeling standard](../../../docs/gallery/use-cases/ultrasound-anatomy.md
 | Family | Geometry, acquisition and inspection |
 | --- | --- |
 | Aorta and carotids | [Vessel centerlines, walls, lumens, thrombus and plaque](vascular/playable-model.js) · [probe paths, tissue sampling and spectra](vascular/playable.js) |
-| Abdomen, thyroid and breast | [Abdominal anatomy](organs/playable-abdomen.js) · [neck and breast anatomy](organs/playable-neck-breast.js) · [physical planes and caliper intersections](organs/playable-geometry.js) · [B-mode and overlay](organs/playable-render.js) |
+| Abdomen, thyroid and breast | [Abdominal anatomy](organs/playable-abdomen.js) · [neck and breast anatomy](organs/playable-neck-breast.js) · [physical planes and caliper intersections](organs/playable-geometry.js) |
 | Pregnancy | [Stage volume recipe](pregnancy/build_playable.py) · [case-specific anatomy](pregnancy/playable-model.js) · [acquisition planes and measurements](pregnancy/playable-chapters.js) · [B-mode, labels and time traces](pregnancy/playable.js) |
 | Adult echo | [Beating heart geometry](../cardiac/heart-geometry.js) · [cardiac section intersections](../cardiac/heart-slice.js) · [B-mode renderer](../cardiac/heart-echo.js) · [case-specific valve, calipers, spectra and 3D view](echo/playable.js) |

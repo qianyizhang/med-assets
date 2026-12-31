@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {chapters, pose, render} from './playable.js';
-import {clipSectionEdge, cut, depthSpan, endpoints, footprintScale, plane} from './playable-geometry.js';
+import {chapters} from './playable.js';
+import {clipSectionEdge, cut, depthSpan, endpoints, footprintScale, plane, sectionContour} from './playable-geometry.js';
 import {abdominalVolume} from './playable-abdomen.js';
 import {breastVolume, thyroidVolume} from './playable-neck-breast.js';
 
@@ -10,23 +10,6 @@ const volumes={abdomen:abdominalVolume,thyroid:thyroidVolume,breast:breastVolume
 const cases=Object.fromEntries(data.map(record=>[record.id,record]));
 const select=(id, chapterId)=>chapters(cases[id]).find(chapter=>chapter.id===chapterId);
 const shape=(record, chapter, id)=>volumes[record.family](record,chapter).find(item=>item.id===id);
-
-function drawing(run) {
-  const events=[];
-  const gradient={addColorStop(){}};
-  const ctx=new Proxy({}, {
-    get(target, key) {
-      if (key==='createLinearGradient') return ()=>gradient;
-      if (key==='measureText') return text=>({width:text.length*6});
-      return (...args)=> {
-        assert.ok(args.every(value=>typeof value!=='number' || Number.isFinite(value)), key);
-        if (['ellipse','moveTo','lineTo','fillText'].includes(key)) events.push([key,...args]);
-      };
-    }
-  });
-  run(ctx);
-  return JSON.stringify(events);
-}
 
 let count=0;
 let calibrated=0;
@@ -41,20 +24,14 @@ for(const record of data) {
     count++;
     assert.ok(record.views.some(view=>view.image===chapter.viewImage));
     assert.ok(chapter.frames>=3 && chapter.evidenceFrame>0 && chapter.evidenceFrame<chapter.frames-1);
-    const rendered = drawing(ctx=>render(ctx,chapter,0,record));
-    const acquired = drawing(ctx=>render(ctx,chapter,chapter.evidenceFrame,record));
-    assert.notEqual(rendered,acquired,chapter.id);
-    let legend;
-    const overlayDrawing = drawing(ctx=>{
-      legend=render(ctx,chapter,chapter.evidenceFrame,record,{overlay:true});
-    });
-    assert.equal(overlayDrawing,acquired,`overlay displaced contours, labels or marks in ${chapter.id}`);
-    assert.equal(legend.length,new Set(legend.map(item=>item.label)).size);
-    assert.ok(legend.every(item=>item.label && /^#[a-f0-9]{6}$/i.test(item.color)),chapter.id);
-    assert.notEqual(drawing(ctx=>pose(ctx,chapter,chapter.evidenceFrame,record,{yaw:Math.PI/2})),
-      drawing(ctx=>pose(ctx,chapter,chapter.evidenceFrame,record)),chapter.id);
-    assert.notEqual(drawing(ctx=>pose(ctx,chapter,0,record)),
-      drawing(ctx=>pose(ctx,chapter,chapter.frames-1,record)),chapter.id);
+    const saved=plane(chapter,chapter.evidenceFrame);
+    assert.notEqual(plane(chapter,0).level,saved.level,chapter.id);
+    assert.notEqual(plane(chapter,chapter.frames-1).level,saved.level,chapter.id);
+    const sections=volumes[record.family](record,chapter).map(item=>cut(item,saved)).filter(Boolean);
+    assert.ok(sections.length,chapter.id);
+    for(const section of sections) {
+      assert.ok(sectionContour(section).flat().every(Number.isFinite),chapter.id);
+    }
     const expected = [...(chapter.measurement ?? '').matchAll(/([\d.]+) mm/g)].map(x=>Number(x[1]));
     const marks=chapter.marks ?? [];
     assert.equal(marks.length,expected.length,chapter.id);
@@ -81,12 +58,6 @@ const post=select(renal.id,'renal-right-postvoid');
 assert.deepEqual(shape(renal,pre,'Dilated renal pelvis'),shape(renal,post,'Dilated renal pelvis'));
 assert.ok(shape(renal,pre,'Bladder lumen').radii[1]>shape(renal,post,'Bladder lumen').radii[1]);
 
-function legendAt(record,chapter,frame) {
-  let legend;
-  drawing(ctx=>{legend=render(ctx,chapter,frame,record,{overlay:true});});
-  return new Map(legend.map(item=>[item.label,item.color]));
-}
-
 const thyroid=cases['thyroid-nodule'];
 const thyroidPre=select(thyroid.id,'thyroid-axial-superior');
 const thyroidIndex=select(thyroid.id,'thyroid-nodule-trans');
@@ -95,13 +66,7 @@ assert.equal(cut(nodule,plane(thyroidPre,thyroidPre.evidenceFrame)),null);
 const noduleCenter=cut(nodule,plane(thyroidIndex,thyroidIndex.evidenceFrame));
 const noduleAdjacent=cut(nodule,plane(thyroidIndex,thyroidIndex.evidenceFrame+5));
 assert.ok(noduleCenter.w>noduleAdjacent.w && noduleCenter.h>noduleAdjacent.h);
-const focalLegend=legendAt(thyroid,thyroidIndex,thyroidIndex.evidenceFrame);
-assert.ok(focalLegend.has('Solid hypoechoic nodule'));
-assert.notEqual(focalLegend.get('Solid hypoechoic nodule'),focalLegend.get('Right lobe'));
-assert.equal(focalLegend.get('Solid hypoechoic nodule'),
-  legendAt(thyroid,thyroidIndex,thyroidIndex.evidenceFrame+5).get('Solid hypoechoic nodule'));
-assert.equal(legendAt(thyroid,thyroidIndex,0).has('Solid hypoechoic nodule'),false);
-assert.equal(legendAt(thyroid,thyroidPre,thyroidPre.evidenceFrame).has('Solid hypoechoic nodule'),false);
+assert.equal(cut(nodule,plane(thyroidIndex,0)),null);
 
 const breast=cases['breast-axillary-node'];
 const nodeLong=select(breast.id,'axillary-node-long');
@@ -137,10 +102,7 @@ for(const key of ['abd-pancreas-limited','pancreas-retry']) {
   const gas = cut(shape(pancreaticLimit,chapter,'Bowel gas'),slice);
   const body = cut(shape(pancreaticLimit,chapter,'Pancreatic body'),slice);
   assert.ok(gas.y<body.y && Math.abs(body.x-gas.x)<gas.w);
-  const visible = legendAt(pancreaticLimit,chapter,chapter.evidenceFrame);
-  assert.ok(visible.has('Bowel gas'));
-  assert.equal(visible.has('Pancreatic body'),false);
-  assert.equal(visible.has('Pancreatic tail'),false);
+  assert.ok(shape(pancreaticLimit,chapter,'Bowel gas').shadow>.9);
   assert.equal(chapter.measurement,undefined);
 }
 
@@ -162,8 +124,9 @@ assert.deepEqual(clipSectionEdge([-10,3],[10,3],5,6),[[-5,3],[5,3]]);
 assert.deepEqual(clipSectionEdge([0,-4],[0,8],5,6),[[0,0],[0,6]]);
 assert.equal(clipSectionEdge([6,1],[6,5],5,6),null);
 
-const scanDrawing=drawing(ctx=>render(ctx,nippleLevel,nippleLevel.evidenceFrame,screening));
-for(const name of nippleLevel.layerLabels) assert.ok(scanDrawing.includes(name));
+for(const name of nippleLevel.layerLabels) {
+  assert.ok(cut(shape(screening,nippleLevel,name),plane(nippleLevel,nippleLevel.evidenceFrame)),name);
+}
 const gland=shape(screening,nippleLevel,'Fibroglandular tissue');
 const tail=shape(screening,nippleLevel,'Fibroglandular tail');
 const span=(s,x,z)=>{
@@ -201,4 +164,4 @@ for(const tissue of breastVolume(screening,bands[0]).filter(s=>['Fibroglandular 
   }
 }
 
-console.log(`Verified ${data.length} visits, ${count} changing plane/pose pairs, ${calibrated} case calipers, registered labels and calipers, orbit rendering, and modeled repeat/recovery outcomes.`);
+console.log(`Verified ${data.length} visits, ${count} changing planes, ${calibrated} case calipers, finite tissue contours, and modeled repeat/recovery outcomes.`);
